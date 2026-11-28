@@ -841,6 +841,20 @@ html.tile-drag #bank .tile, html.tile-drag #answer .tile { touch-action: none; }
 .pandu-pop b { display: block; font: 800 16px/1.2 var(--display); color: #1f2a44; } .pandu-pop small { font-size: 11px; font-weight: 700; color: var(--muted); } @media (prefers-reduced-motion: reduce) { .pandu-btn.hop img, .pandu-pop { animation: none; } }
 .trace-box .spark { position: absolute; z-index: 4; pointer-events: none; font-style: normal; font-size: 16px; line-height: 1; transform: translate(-50%, -50%); text-shadow: 0 0 6px rgba(255,236,170,.9); animation: spark .7s ease-out forwards; }
 @keyframes spark { to { transform: translate(-50%, -140%) scale(.3) rotate(90deg); opacity: 0; } }
+.slow-say { min-width: 52px; justify-content: center; font-size: 22px; }
+.pic-only-en { visibility: hidden; } .opt:active .pic-only-en, .opt.right .pic-only-en, .opt.wrong .pic-only-en { visibility: visible; }
+.syl-row { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; } .syl-w { display: inline-flex; gap: 0; }
+.syl { padding: 0 1px; border-radius: 8px; transition: background .12s, color .12s, transform .12s; }
+.syl-w .syl:nth-child(odd) { color: #1f2a44; } .syl-w .syl:nth-child(even) { color: #2f6fd6; }
+.syl.lit { background: #f6b71c; color: #1f2a44 !important; transform: translateY(-3px); }
+.opt.wiggle { animation: shake .4s; } .opt.faded { opacity: .28; filter: grayscale(.8); transition: opacity .4s, filter .4s; }
+.nudge { animation: nudge 1s ease-in-out 2; } @keyframes nudge { 50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(246,183,28,.4); } }
+.mb-open { margin-top: 6px; }
+.mbadge { max-width: 520px; margin: 10px auto; padding: 26px 20px 22px; text-align: center; border-radius: 28px; background: radial-gradient(circle at 50% 20%, #fff8e1, #ffe9b8); border: 6px solid #f6b71c; box-shadow: 0 6px 0 #d89f18; }
+.mb-ring { position: relative; width: 150px; height: 150px; margin: 0 auto 6px; border-radius: 50%; background: #fffdf8; border: 5px solid #1f2a44; display: grid; place-items: center; } .mb-pandu { width: 120px; height: 120px; } .mb-star { position: absolute; right: -6px; top: -6px; font-size: 40px; }
+.mb-k { margin: 6px 0 0; font: 800 13px var(--display); letter-spacing: .14em; color: #b9541a; } .mbadge h2 { margin: 2px 0 8px; font: 800 34px/1.1 var(--display); color: #1f2a44; }
+.mb-ne { margin: 0; font: 800 38px/1.2 var(--display); color: #1d4f9e; } .mb-rom { margin: 2px 0 10px; font-weight: 800; color: #3d4a66; } .mb-go { margin: 0 0 10px; font-weight: 700; color: #5a4300; } .mb-date { margin: 0; font-weight: 800; color: #8a6400; }
+@media print { .mbadge { box-shadow: none; } }
 .vu-pop { position: fixed; z-index: 9500; transform: translate(-50%, -100%); display: flex; align-items: flex-end; gap: 4px; height: 58px; padding: 8px 14px 10px; border-radius: 18px; background: #1f2a44; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
 .vu-pop i { width: 7px; height: 36px; border-radius: 4px; background: linear-gradient(#f6b71c, #e8742a); transform-origin: 50% 100%; transform: scaleY(.15); transition: transform .06s; }
 .vu-pop b { align-self: center; margin-left: 8px; color: #fff; font: 800 13px var(--display); white-space: nowrap; }
@@ -1342,7 +1356,8 @@ const FEATURES_NOT_IN_APP_YET = [
   // in app 1.2 (built and sent to Apple; switch these on for the website once 1.2 is live)
   "first-card-spotlight", "map-arrows", "app-landing", "landing-v2", "home-tidy", "sticker-talk", "grandparent-prompt", "trace-finish", "festival-badge", "madal-follow", "word-order-hint",
   // for app 1.3 (test site only for now)
-  "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle"];
+  "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
+  "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
@@ -1449,6 +1464,8 @@ async function famLoad() { try { const db = await famDB(); const st = db.transac
 async function famPut(k, blob) { const db = await famDB(); await new Promise((ok, no) => { const tx = db.transaction("v", "readwrite"); blob ? tx.objectStore("v").put(blob, k) : tx.objectStore("v").delete(k); tx.oncomplete = ok; tx.onerror = no; });
   if (FAM[k]) URL.revokeObjectURL(FAM[k]); if (blob) FAM[k] = URL.createObjectURL(blob); else delete FAM[k]; }
 famLoad();
+let slowNext = false;   // slow-voice: the 🐢 button plays the next clip at about 70% speed, same pitch
+const slowBtn = key => featureOn("slow-voice") && AUDIO[key] ? `<button class="say slow-say" type="button" data-slowsay="${esc(key)}" aria-label="Hear it slowly">🐢</button>` : "";
 function say(key, el) {
   if (!P.sound || !key) return;
   if (lastEl) lastEl.classList.remove("playing");
@@ -1459,6 +1476,7 @@ function say(key, el) {
     // One shared player: iPhones only allow sound from a player the child has already tapped.
     const a = player || (player = new Audio());
     a.onended = done; a.onerror = done; a.src = FAM[key] || AUDIO[key]; current = a;
+    try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = slowNext ? .72 : 1; } catch (e) {} slowNext = false;
     try { a.currentTime = 0; } catch (e) {}
     const pr = a.play(); if (pr) pr.catch(done); return;
   }
@@ -1714,6 +1732,7 @@ function render() {
   else if (S.screen === "scene") renderScene();
   else if (S.screen === "room") renderRoom();
   else if (S.screen === "cert") renderCert();
+  else if (S.screen === "mbadge") renderMBadge();
   else if (S.screen === "nametrace") renderNameTrace();
   else if (S.screen === "blend") renderBlend();
   else if (S.screen === "rhymes") renderRhymes();
@@ -2200,10 +2219,10 @@ function renderCards() {
       <div class="bar"><i style="width:${((S.cardIdx + 1) / n) * 100}%"></i></div><span class="hearts" style="color:var(--muted)" lang="ne">${toDeva(S.cardIdx + 1)} / ${toDeva(n)}</span></div>
     <p class="ask">📖 ${esc(S.lesson.title)}: tap the card to hear it again</p>
     <button class="flashcard" type="button" id="flash" data-flashsay="${esc(c.key)}">
-      ${c.ctx ? `<span class="ctx">${esc(c.ctx)}</span>` : ""}
+      ${c.ctx ? `<span class="ctx">${esc(c.ctx)}</span>` : ""}${featureOn("respect-badge") && !c.letter ? aadarHTML(c.ne || "") : ""}
       ${c.letter ? `<span class="letter-big" lang="ne">${esc(c.letter)}</span><span class="rom">${esc(c.rom)}</span>` : ""}
       ${picHTML(c, c.letter ? 54 : 84)}
-      <span class="ne" lang="ne">${esc(c.ne || "")}</span>${c.letter ? (c.wordRom ? `<span class="rom">${esc(c.wordRom)}</span>` : "") : `<span class="rom">${esc(c.rom)}</span>`}
+      ${!c.letter && featureOn("syllable-tap") && c.ne ? sylChips(c.ne) : `<span class="ne" lang="ne">${esc(c.ne || "")}</span>`}${c.letter ? (c.wordRom ? `<span class="rom">${esc(c.wordRom)}</span>` : "") : `<span class="rom">${esc(c.rom)}</span>`}
       <span class="en">${esc(c.en)}</span>
     </button>
     ${c.tip ? `<p class="card-tip">💡 ${esc(c.tip)}</p>` : ""}
@@ -2211,6 +2230,7 @@ function renderCards() {
     <div class="card-nav">
       <button class="chip big" type="button" id="cardPrev" ${S.cardIdx ? "" : "disabled"} aria-label="Previous card">◀</button>
       <button class="say" type="button" data-say="${esc(c.key)}">${SPEAKER} <span>Hear it</span></button>
+      ${slowBtn(c.key)}
       ${echoBtn(c.key, "chip big")}
       <button class="chip big" type="button" id="cardNext" ${last ? "disabled" : ""} aria-label="Next card">▶</button>
     </div>
@@ -2240,7 +2260,7 @@ function missionHTML() {
   return `<div class="mission"><p class="mission-h">🗣️ Real-life mission</p><p><b>${esc(m.go)}</b></p>
     <button class="say mission-say" type="button" data-say="${esc(K(m.ne))}">${SPEAKER} <span lang="ne">${esc(m.ne)}</span></button>
     <span class="rom">${esc(m.rom)}</span><small>${esc(m.en)}</small>
-    <button class="chip${done ? "" : " primary"}" type="button" id="missionDone" ${done ? "disabled" : ""}>${done ? "✓ You said it today! +5 ⭐" : "✋ High five! I said it (+5 ⭐)"}</button></div>`;
+    <button class="chip${done ? "" : " primary"}" type="button" id="missionDone" ${done ? "disabled" : ""}>${done ? "✓ You said it today! +5 ⭐" : "✋ High five! I said it (+5 ⭐)"}</button>${done && featureOn("mission-badge") ? `<button class="chip mb-open" type="button" id="mbadgeOpen">🏅 My "I said it!" badge</button>` : ""}</div>`;
 }
 /* ---------- Echo: hear the word, then hear yourself (recorded on this device only, never saved or sent) ---------- */
 async function playSeq(keys) { const my = (playSeq.n = (playSeq.n || 0) + 1); for (const k of keys) { if (my !== playSeq.n) return; await sayAndWait(k); await new Promise(r => setTimeout(r, 250)); } }
@@ -2827,6 +2847,7 @@ function startChallenge() {
   S.screen = "lesson"; beep("tap"); render(); window.scrollTo(0, 0);
 }
 function startLesson(id) {
+  S.guided = new Set(); S.greenTold = false;
   const l = window.LESSONS.find(x => x.id === id);
   S.lesson = l; S.queue = buildQuestions(l); S.total = S.queue.length; S.done = 0; S.hearts = LV().hearts || Infinity; S.mistakes = 0; S.answered = false;
   S.screen = "lesson"; render(); window.scrollTo(0, 0);
@@ -2848,7 +2869,9 @@ const HOSTS = [
   [["body", "clothes", "what-i-have", "house-objects", "rooms-house", "helping-verbs", "likes-dislikes"], "w-dad", "Baba"]];
 function hostFor(l) { const h = HOSTS.find(([ids]) => ids.includes(l.id)); const img = h && (window.IMG || {})[h[1]]; return img ? { img, who: h[2] } : null; }
 const RESPECT = /नुहोस्$|^हजुर$|हुनुहुन्छ\??$|तपाईं/;
-const aadarHTML = ne => RESPECT.test(ne) ? `<span class="aadar" title="Respectful form: use it with elders">🙏 <span lang="ne">आदर</span> · for elders</span>` : "";
+const RESPECT_MORE = /नुहोस्|हजुर|हुनुहुन्छ|तपाईं|तपाईँ|उहाँ|नुभयो|नमस्कार|ढोग/;   // respect-badge: polite forms and elder family words, anywhere in the phrase
+const respectful = ne => typeof ne === "string" && (featureOn("respect-badge") ? RESPECT_MORE : RESPECT).test(ne.replace(/[!।?.,]/g, "").trim());
+const aadarHTML = ne => respectful(ne) ? `<span class="aadar" title="Respectful form: use it with elders">🙏 <span lang="ne">आदर</span> · for elders</span>` : "";
 // Pandu says a whole sentence when you put certain stickers in his room (all already recorded)
 const ROOM_TALK = { "दियो": ["साँझमा दियो बाल", "saanjhmaa diyo baal", "Light the lamp in the evening."], "मोमो": ["मोमो धेरै मिठो छ", "momo dherai mitho chha", "Momo is very yummy."],
   "कुकुर": ["यो मेरो कुकुर हो", "yo mero kukur ho", "This is my dog."], "बिरालो": ["बिरालो सानो छ", "biraalo saano chha", "The cat is small."], "हात्ती": ["हात्ती ठूलो छ", "haatti thulo chha", "The elephant is big."],
@@ -2871,7 +2894,7 @@ function renderQuestion() {
     body = `<p class="ask">Meet the ${l.letters ? "letters" : "words"}! Tap each card to hear it.</p><div class="cards">${cards}</div>`;
   } else if (q.type === "pickMeaning") {
     body = `<p class="ask">What does this mean?</p>
-      <div class="prompt">${q.item.ctx ? `<span class="ctx">${esc(q.item.ctx)}</span>` : ""}${neHTML(q.item.ne, q.item.rom)}${sayBtn(K(q.item.ne))}</div>
+      <div class="prompt">${q.item.ctx ? `<span class="ctx">${esc(q.item.ctx)}</span>` : ""}${neHTML(q.item.ne, q.item.rom)}${sayBtn(K(q.item.ne))}${slowBtn(K(q.item.ne))}</div>
       <div class="opts">${q.opts.map((o, i) => optBtn(i, `${picHTML(o)}<span class="en">${esc(o.en)}</span>`)).join("")}</div>`;
     autoKey = K(q.item.ne);
   } else if (q.type === "pickNepali" || q.type === "pickNepaliText") {
@@ -2886,8 +2909,8 @@ function renderQuestion() {
     autoKey = K(q.item.ne);
   } else if (q.type === "listen") {
     body = `<p class="ask">Listen. Which picture is it?</p>
-      <div class="prompt">${q.item.ctx ? `<span class="ctx">${esc(q.item.ctx)}</span>` : ""}<div class="say-row">${pandu("listen", "side-pandu bob")}${sayBtn(K(q.item.ne), "huge")}</div></div>
-      <div class="opts">${q.opts.map((o, i) => optBtn(i, `${picHTML(o)}${(q.turn ? q.turn === "big" : P.level === "big") ? "" : `<span class="en">${esc(o.en)}</span>`}`)).join("")}</div>`;
+      <div class="prompt">${q.item.ctx ? `<span class="ctx">${esc(q.item.ctx)}</span>` : ""}<div class="say-row">${pandu("listen", "side-pandu bob")}${sayBtn(K(q.item.ne), "huge")}${slowBtn(K(q.item.ne))}</div></div>
+      <div class="opts">${q.opts.map((o, i) => optBtn(i, `${picHTML(o)}${(q.turn ? q.turn === "big" : P.level === "big") ? "" : featureOn("pic-only") ? `<span class="en pic-only-en">${esc(o.en)}</span>` : `<span class="en">${esc(o.en)}</span>`}`)).join("")}</div>`;
     autoKey = K(q.item.ne);
   } else if (q.type === "whoTalk") {
     const a = (window.IMG || {})[q.to.img];
@@ -2973,7 +2996,7 @@ function renderQuestion() {
   if (q.type === "order") { const g = (window.IMG || {})[q.box === "thali" ? "w-grandpa" : "w-grandma"]; if (g) body = body.replace('<p class="ask">', `<p class="ask asked"><img class="host" src="${g}" alt=""><span>`).replace(/(<p class="ask asked">[\s\S]*?)<\/p>/, "$1</span></p>"); }
   const host = !S.lesson.team && q.type !== "match" && q.type !== "order" && hostFor(l);
   if (host) body = body.replace('<p class="ask">', `<p class="ask asked"><img class="host" src="${host.img}" alt=""><span><b>${esc(host.who)}:</b> `).replace(/(<p class="ask asked">[\s\S]*?)<\/p>/, "$1</span></p>");
-  if (q.item && q.item.ne && RESPECT.test(q.item.ne)) body = body.replace('<div class="prompt">', `<div class="prompt">${aadarHTML(q.item.ne)}`);
+  if (q.item && q.item.ne && respectful(q.item.ne)) body = body.replace('<div class="prompt">', `<div class="prompt">${aadarHTML(q.item.ne)}`);
   body = turn + body;
   const footer = q.type === "match" ? "" : q.type === "learn"
     ? `<div class="feedback" id="fb"><button class="go" type="button" id="next" disabled>${learnLabel(0)}</button></div>`
@@ -2981,9 +3004,46 @@ function renderQuestion() {
   $("#app").innerHTML = `${lessonTop()}<section class="q">${body}</section>${footer}`;
   if (q.type === "trace") setupTrace(q.item);
   if (q.type === "typeMeaning") { const inp = $("#typed"); inp.focus(); inp.oninput = () => { $("#check").disabled = !inp.value.trim(); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) checkTyped(); }; }
-  if (autoKey && P.sound) setTimeout(() => say(autoKey), 350);
+  S.retried = false; idleClear();
+  const g = littleGuide(q) && GUIDE[q.type] && AUDIO[K(GUIDE[q.type])] && !(S.guided || (S.guided = new Set())).has(q.type) ? GUIDE[q.type] : null;
+  if (g) { S.guided.add(q.type); if (P.sound) { setTimeout(() => say(K(g)), 300); if (autoKey) setTimeout(() => { if (S.queue[0] === q) say(autoKey); }, 2900); } }
+  else if (autoKey && P.sound) setTimeout(() => say(autoKey), 350);
+  idleArm(q, autoKey);
 }
 
+/* syllable-tap: the Nepali word on a flashcard is split into syllables that light up in turn while it is spoken (tap one to hear the word slowly) */
+const sylChips = ne => `<span class="ne syl-row" lang="ne">${ne.split(/\s+/).map(w => `<span class="syl-w">${syllables(w).map(x => `<span class="${/[\u0900-\u097F]/.test(x) ? "syl" : "syl-p"}">${esc(x)}</span>`).join("")}</span>`).join(" ")}</span>`;
+function sylGlow(slow) {
+  const chips = [...document.querySelectorAll(".syl-row .syl")]; if (!chips.length) return;
+  let tries = 0; const go = () => { const d = current && current.duration; if (!(d > 0) && tries++ < 12) return setTimeout(go, 60);
+    const total = (d > 0 ? d : chips.length * .35) / (slow ? .72 : 1) * .82, step = total / chips.length;
+    chips.forEach((c, i) => { c.classList.remove("lit"); setTimeout(() => { chips.forEach(x => x.classList.remove("lit")); c.classList.add("lit"); }, 120 + i * step * 1000); });
+    setTimeout(() => chips.forEach(x => x.classList.remove("lit")), 200 + total * 1000 + 300); }; go();
+}
+/* voice-guide: for little learners, Pandu says what to do the first time each kind of question appears in a lesson */
+const GUIDE = { listen: "सुन्नुहोस्, अनि तस्बिर छुनुहोस्!", pickMeaning: "सही तस्बिर छान्नुहोस्!", match: "जोडा मिलाउनुहोस्!", learn: "कार्ड छुनुहोस्, अनि सुन्नुहोस्!", trace: "अक्षरमाथि औँलाले कोर्नुहोस्!" };
+const littleGuide = q => featureOn("voice-guide") && (q.turn ? q.turn === "little" : P.level !== "big");
+/* idle-hint: a little learner who has not tapped for a while hears the word again; a bit later one wrong picture fades away */
+let idleT = [];
+function idleClear() { idleT.forEach(clearTimeout); idleT = []; }
+function idleArm(q, key) {
+  idleClear(); if (!featureOn("idle-hint") || !littleGuide(q) || !["listen", "pickMeaning"].includes(q.type)) return;
+  const live = () => S.screen === "lesson" && S.queue[0] === q && !S.answered;
+  idleT.push(setTimeout(() => { if (live() && S.sel == null) { say(key); document.querySelector(".prompt .say")?.classList.add("nudge"); } }, 7000));
+  idleT.push(setTimeout(() => { if (!live() || S.sel != null) return; const opts = [...document.querySelectorAll(".opt:not(:disabled)")], wrong = opts.filter((b, i) => q.opts[+b.dataset.i] !== q.item);
+    if (opts.length > 2 && wrong.length) { const w = wrong[Math.floor(Math.random() * wrong.length)]; w.disabled = true; w.classList.add("faded"); } }, 13000));
+}
+document.addEventListener("pointerdown", () => { if (idleT.length && S.screen === "lesson") { const q = S.queue && S.queue[0]; if (q) idleArm(q, q.item && K(q.item.ne)); } }, true);
+/* mission-badge: a printable "I said it!" badge once a grown-up has confirmed today's real-life mission */
+function renderMBadge() {
+  const m = missionToday(); if (!m) { S.screen = "map"; return render(); }
+  const date = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  $("#app").innerHTML = `<div class="print-bar no-print"><button class="chip" type="button" id="quit">← Back</button><button class="go" type="button" id="printNow" style="width:auto;padding:10px 22px">🖨️ Print</button></div>
+    <div class="mbadge"><div class="mb-ring">${pandu("cheer", "mb-pandu")}<span class="mb-star">⭐</span></div>
+      <p class="mb-k">REAL-LIFE MISSION</p><h2>${esc(me().name)} said it!</h2>
+      <p class="mb-ne" lang="ne">${esc(m.ne)}</p><p class="mb-rom">${esc(m.rom)} · ${esc(m.en)}</p>
+      <p class="mb-go">${esc(m.go || "")}</p><p class="mb-date">${esc(date)} · <span lang="ne">स्याबास!</span></p></div>`;
+}
 /* Kids hear a few cards before the quiz unlocks. */
 const learnNeeded = () => { const q = S.queue && S.queue[0]; return Math.min(q && q.items ? q.items.length : 3, (S.lesson.items || []).length); };
 const learnLabel = heard => heard >= learnNeeded() ? "Start the quiz" : `Tap ${toDeva(learnNeeded())} cards to start (${toDeva(heard)}/${toDeva(learnNeeded())})`;
@@ -3066,6 +3126,13 @@ function grade(good) {
 function checkChoice() {
   const q = S.queue[0], l = S.lesson; if (S.sel == null || S.answered) return;
   const good = q.opts[S.sel] === q.item;
+  if (!good && featureOn("try-again") && littleGuide(q) && !S.retried && document.querySelectorAll(".opt:not(:disabled)").length > 2) {
+    // try-again: little learners get a second go: the wrong picture wiggles and fades, Pandu says "let's try again", and the word plays again
+    S.retried = true; const b = document.querySelector(`.opt[data-i="${S.sel}"]`); S.sel = null; $("#check").disabled = true;
+    beep("bad"); b.classList.add("wiggle"); b.disabled = true; setTimeout(() => { b.classList.add("faded"); }, 450);
+    say(K("फेरि प्रयास गरौँ!")); setTimeout(() => { if (S.queue[0] === q && !S.answered) say(K(q.item.ne)); }, 1700);
+    return;
+  }
   document.querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (q.opts[i] === q.item) b.classList.add("right"); else if (i === S.sel) b.classList.add("wrong"); });
   grade(good);
   if (l.letters) {
@@ -3830,6 +3897,7 @@ document.addEventListener("click", e => {
     const c = document.querySelector(".lesson-top .car-score"); if (c) c.textContent = `${toDeva(S.found.size)} / ${toDeva(s.spots.length)}`; if (S.found.size === s.spots.length) { beep("done"); confetti(); } return; }
   if (t.id === "openRoom") { S.stickers = false; S.screen = "room"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "roomClear") { P.room = []; save(); renderRoom(); return; }
+  if (t.id === "mbadgeOpen") { S.screen = "mbadge"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "missionDone") { P.missionDay = today(); P.xp += 5; save(); beep("good"); t.disabled = true; t.classList.remove("primary"); t.textContent = "✓ You said it today! +5 ⭐"; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti(); return; }
   if (t.id === "goKin") { S.sheet = null; S.screen = "kin"; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.kin) {
@@ -3866,6 +3934,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.wotdLesson) { const l = window.LESSONS.find(x => x.id === t.dataset.wotdLesson); say(K(l.ne)); S.sheet = l.id; render(); return; }
+  if (t.dataset.slowsay) { slowNext = true; say(t.dataset.slowsay, t); if (featureOn("syllable-tap")) sylGlow(true); return; }
   if (t.matches("button.say, button.phrase")) { say(t.dataset.say, t); return; }   // the Everyday phrases cards play too
   if (t.dataset.playnext) { const l = window.LESSONS.find(x => x.id === t.dataset.playnext); say(K(l.ne)); startLesson(l.id); return; }
   if (t.dataset.lesson) { const l = window.LESSONS.find(x => x.id === t.dataset.lesson); say(K(l.ne));
@@ -3907,7 +3976,9 @@ document.addEventListener("click", e => {
   if (t.id === "cardPrev") { moveCard(-1); return; }
   if (t.id === "cardNext") { moveCard(1); return; }
   if (t.id === "cardsPlay") { startLesson(S.lesson.id); return; }
-  if (t.dataset.flashsay) { if (t.dataset.swiped) { delete t.dataset.swiped; return; } say(t.dataset.flashsay, t); return; }
+  if (t.dataset.flashsay) { if (t.dataset.swiped) { delete t.dataset.swiped; return; }
+    if (featureOn("syllable-tap") && e.target.closest(".syl")) { slowNext = true; say(t.dataset.flashsay, t); sylGlow(true); return; }   // a tapped syllable plays the word slowly
+    say(t.dataset.flashsay, t); if (featureOn("syllable-tap")) sylGlow(false); return; }
   if (t.id === "shareApp") {
     const url = SITE_URL + "/", text = "Check out Sajilo Nepali: easy Nepali for kids and beginners, with Pandu the red panda!";
     shareOrCopy(t, { title: "Sajilo Nepali · Easy Nepali for Kids & Beginners", text, url }, text + " " + url);
@@ -4014,6 +4085,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === t));
     $("#check").disabled = false;
     if (t.dataset.optsay) say(t.dataset.optsay, t); else beep("tap");
+    if (littleGuide(S.queue[0]) && !S.greenTold) { S.greenTold = true; const q0 = S.queue[0]; setTimeout(() => { if (S.queue[0] === q0 && !S.answered) { say(K("हरियो बटन थिच्नुहोस्!")); $("#check")?.classList.add("nudge"); } }, 1500); }
     return;
   }
   if (t.dataset.l != null) { matchTap("l", +t.dataset.l); return; }
