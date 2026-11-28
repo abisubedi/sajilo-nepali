@@ -1749,5 +1749,8 @@ window.AUDIO = {
  "किनभने": "audio/c86a4474be.mp3?v=2bbfa82d",
  "त्यसैले": "audio/37967427a3.mp3?v=bdfd79e0",
  "पछि": "audio/795b2cb73c.mp3?v=6933ced4",
- "[] गर्नुहोस्": "audio/cc2710efec.mp3?v=a8e110e4"
+ "[] गर्नुहोस्": "audio/cc2710efec.mp3?v=a8e110e4",
+ "हाहा गुदगुदी लाग्यो": "audio/26e255cbea.mp3?v=33ebe3ee",
+ "म खुसी छु": "audio/0caa9ae6ee.mp3?v=0386bffc",
+ "मलाई चिया मन पर्छ": "audio/d05da0069b.mp3?v=c5ebe1cc"
 };

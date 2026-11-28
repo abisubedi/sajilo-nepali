@@ -831,6 +831,24 @@ body.night .x, body.night .hearts { color: #c7d2fe; }
 .scene { position: relative; width: 100%; border-radius: 18px; overflow: hidden; border: 3px solid var(--line); }
 .scene > img { width: 100%; display: block; }
 .spot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: transparent; padding: 0; }
+html.tile-drag #bank .tile, html.tile-drag #answer .tile { touch-action: none; }
+.tile-ghost { position: fixed; z-index: 9600; pointer-events: none; transform: translate(-50%, -60%) scale(1.08) rotate(-3deg); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.tile.dragging { opacity: .3; } #answer.drop-on { outline: 3px dashed #f6b71c; outline-offset: 4px; background: #fff8e1; }
+.bagh-tip { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: #fff8e1; border: 2px solid #f3d37a; } .bagh-tip p { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.35; } .bt-pandu { width: 50px; height: 50px; flex: none; }
+.bagh-board.guided .bagh-node.reach { animation: btPulse 1.1s ease-in-out infinite; } @keyframes btPulse { 50% { box-shadow: 0 0 0 8px rgba(246,183,28,.45); } } @media (prefers-reduced-motion: reduce) { .bagh-board.guided .bagh-node.reach { animation: none; } }
+.pandu-btn { position: relative; } .pandu-btn.hop img { animation: pHop .5s cubic-bezier(.3,1.6,.5,1); } @keyframes pHop { 30% { transform: translateY(-10px) rotate(-6deg) scale(1.06); } 60% { transform: translateY(0) rotate(4deg); } }
+.pandu-pop { position: absolute; left: 50%; bottom: 100%; transform: translateX(-30%); z-index: 3; white-space: nowrap; background: #fff; border: 2px solid #1f2a44; border-radius: 14px; padding: 4px 10px; box-shadow: 0 3px 0 #1f2a44; animation: lpChip .3s cubic-bezier(.3,1.5,.5,1); text-align: left; }
+.pandu-pop b { display: block; font: 800 16px/1.2 var(--display); color: #1f2a44; } .pandu-pop small { font-size: 11px; font-weight: 700; color: var(--muted); } @media (prefers-reduced-motion: reduce) { .pandu-btn.hop img, .pandu-pop { animation: none; } }
+.trace-box .spark { position: absolute; z-index: 4; pointer-events: none; font-style: normal; font-size: 16px; line-height: 1; transform: translate(-50%, -50%); text-shadow: 0 0 6px rgba(255,236,170,.9); animation: spark .7s ease-out forwards; }
+@keyframes spark { to { transform: translate(-50%, -140%) scale(.3) rotate(90deg); opacity: 0; } }
+.vu-pop { position: fixed; z-index: 9500; transform: translate(-50%, -100%); display: flex; align-items: flex-end; gap: 4px; height: 58px; padding: 8px 14px 10px; border-radius: 18px; background: #1f2a44; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.vu-pop i { width: 7px; height: 36px; border-radius: 4px; background: linear-gradient(#f6b71c, #e8742a); transform-origin: 50% 100%; transform: scaleY(.15); transition: transform .06s; }
+.vu-pop b { align-self: center; margin-left: 8px; color: #fff; font: 800 13px var(--display); white-space: nowrap; }
+.rh-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 16px; background: #fff8e1; border: 2px solid #f3d37a; } .rh-bar p { margin: 0; flex: 1; font-weight: 800; font-size: 16px; }
+.rh-pandu { width: 48px; height: 48px; } .rh-word { display: inline-flex; padding: 2px 10px; } .rh-word b { font-family: var(--display); font-size: 22px; } .rh-n { font-weight: 800; color: #8a6400; } .rh-done { background: #eafaf0; border-color: var(--flag-green); }
+.spot.rh-no { animation: rhNo .45s; box-shadow: 0 0 0 4px rgba(226,69,60,.7); } @keyframes rhNo { 25% { transform: translate(-60%, -50%); } 75% { transform: translate(-40%, -50%); } }
+.spot.rh-yes { box-shadow: 0 0 0 5px rgba(47,167,90,.9), 0 0 24px rgba(47,167,90,.8); }
+.spot.rh-hint { box-shadow: 0 0 0 5px rgba(246,183,28,.95), 0 0 26px rgba(246,183,28,.9); animation: rhHint 1s ease-in-out infinite; } @keyframes rhHint { 50% { box-shadow: 0 0 0 9px rgba(246,183,28,.4); } }
 .spot.found::after { content: "✓"; position: absolute; right: 0; top: 0; background: var(--flag-green); color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 14px; display: grid; place-items: center; }
 .scene-label { position: absolute; transform: translate(-50%, -130%); background: #fff8e1; border: 2px solid #f3d37a; border-radius: 12px; padding: 4px 10px; font-weight: 800; white-space: nowrap; pointer-events: none; animation: pop .3s; }
 /* Decorate Pandu's room */
@@ -1320,8 +1338,13 @@ if (NATIVE) document.documentElement.classList.add("native");
 const NOT_IN_APP_YET = ["first-steps"];
 /* New features that are not in the App Store app yet: same rule as chapters. They show in the app build, on the test site and in previews, never on the public website.
    When the app update with a feature is out on the App Store, delete its name here. */
-const FEATURES_NOT_IN_APP_YET = ["first-card-spotlight", "map-arrows", "app-landing", "landing-v2", "home-tidy", "sticker-talk", "grandparent-prompt", "trace-finish", "festival-badge", "madal-follow", "word-order-hint"];
+const FEATURES_NOT_IN_APP_YET = [
+  // in app 1.2 (built and sent to Apple; switch these on for the website once 1.2 is live)
+  "first-card-spotlight", "map-arrows", "app-landing", "landing-v2", "home-tidy", "sticker-talk", "grandparent-prompt", "trace-finish", "festival-badge", "madal-follow", "word-order-hint",
+  // for app 1.3 (test site only for now)
+  "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
+document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -2237,15 +2260,28 @@ async function echo(btn, key) {
     rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
     const stopped = new Promise(r => { rec.onstop = r; });
     btn.classList.add("rec"); btn.innerHTML = short("🔴 Say it now!");
+    const vu = featureOn("echo-meter") ? voiceMeter(stream, btn) : null;
     rec.start(); await new Promise(r => setTimeout(r, 2300)); rec.stop(); await stopped;
-    stream.getTracks().forEach(t => t.stop()); btn.classList.remove("rec");
+    if (vu) vu(); stream.getTracks().forEach(t => t.stop()); btn.classList.remove("rec");
     btn.innerHTML = short("👂 Listen… then you!");
     const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
     await sayAndWait(key);
     const me = new Audio(url); await new Promise(r => { me.onended = r; me.onerror = r; me.play().catch(r); setTimeout(r, 4000); });
     URL.revokeObjectURL(url);
     beep("good"); back("🎉 Great job!", 1800);
+    if (featureOn("echo-meter") && FAM[K("स्याबास!")]) setTimeout(() => say(K("स्याबास!")), 500);   // a family member's own cheer, if they recorded one
   } catch (e) { stream && stream.getTracks().forEach(t => t.stop()); btn.classList.remove("rec"); back("🎤 Couldn't record"); }
+}
+/* echo-meter: little bars that bounce with the child's voice while the echo records (the sound is only measured on the device, never kept or sent) */
+function voiceMeter(stream, btn) {
+  let raf = 0, src = null; const box = document.createElement("div"); box.className = "vu-pop"; box.innerHTML = "<i></i>".repeat(7) + "<b>🎤 I'm listening!</b>";
+  document.body.appendChild(box); const r = btn.getBoundingClientRect();
+  box.style.left = Math.min(innerWidth - 110, Math.max(110, r.left + r.width / 2)) + "px"; box.style.top = Math.max(70, r.top - 12) + "px";
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); src = actx.createMediaStreamSource(stream);
+    const an = actx.createAnalyser(); an.fftSize = 256; src.connect(an); const d = new Uint8Array(an.frequencyBinCount), bars = [...box.querySelectorAll("i")];
+    const tick = () => { an.getByteFrequencyData(d); bars.forEach((b, i) => { const v = d[2 + i * 4] / 255; b.style.transform = `scaleY(${.15 + v * 1.1})`; }); raf = requestAnimationFrame(tick); }; tick();
+  } catch (e) {}
+  return () => { cancelAnimationFrame(raf); try { src && src.disconnect(); } catch (e) {} box.remove(); };
 }
 const echoBtn = (key, cls = "chip") => P.sound && AUDIO[key] ? `<button class="${cls} echo" type="button" data-echo="${esc(key)}" aria-label="Try saying it: record yourself and hear it back">🎤<span class="echo-l"> Try it</span></button>` : "";
 /* ---------- Festivals and Saturdays on Pandu's card ---------- */
@@ -2619,10 +2655,25 @@ const sceneReady = s => s && (window.IMG || {})[s.img] && s.spots.length;
 function renderScene() {
   const s = window.SCENES[S.sceneId], found = S.found || new Set();
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🔍 <span lang="ne">${esc(s.title)}</span> · ${esc(s.en)}</h2><span class="car-score" lang="ne">${toDeva(found.size)} / ${toDeva(s.spots.length)}</span></div>
-    <p class="note" style="margin:0">Tap things in the picture to hear their Nepali names. Can you find them all?</p>
-    <div class="scene" id="scene"><img src="${window.IMG[s.img]}" alt="">${s.spots.map((p, i) => `<button class="spot${found.has(i) ? " found" : ""}" type="button" data-spot="${i}" aria-label="${esc(p.en)}" style="left:${p.x}%;top:${p.y}%;width:${p.r * 2}%;aspect-ratio:1"></button>`).join("")}</div>`;
+    ${featureOn("room-hunt") ? huntBar(s) : `<p class="note" style="margin:0">Tap things in the picture to hear their Nepali names. Can you find them all?</p>`}
+    <div class="scene${S.rh ? " hunting" : ""}" id="scene"><img src="${window.IMG[s.img]}" alt="">${s.spots.map((p, i) => `<button class="spot${found.has(i) ? " found" : ""}${S.rh && S.rh.miss >= 2 && S.rh.order[S.rh.i] === i ? " rh-hint" : ""}" type="button" data-spot="${i}" aria-label="${esc(p.en)}" style="left:${p.x}%;top:${p.y}%;width:${p.r * 2}%;aspect-ratio:1"></button>`).join("")}</div>`;
 }
 
+/* room-hunt: Pandu says a word and the child finds it in the picture (a wrong tap says what that thing is; two misses light up the answer) */
+function huntBar(s) {
+  const R = S.rh;
+  if (!R) return `<div class="rh-bar"><p class="note" style="margin:0">Tap things in the picture to hear their Nepali names.</p><button class="chip primary" type="button" id="rhStart">🎯 Find it with Pandu</button></div>`;
+  if (R.i >= R.order.length) return `<div class="rh-bar rh-done">${pandu("cheer", "rh-pandu")}<p>🎉 ${neSpan("स्याबास!")} You found all ${toDeva(R.order.length)}! <b>+${R.order.length} ⭐</b></p><button class="chip primary" type="button" id="rhStart">🎯 Again</button></div>`;
+  const p = s.spots[R.order[R.i]];
+  return `<div class="rh-bar">${pandu("think", "rh-pandu")}<p>Can you find <button class="say rh-word" type="button" data-say="${esc(K(p.ne))}"><b lang="ne">${esc(p.ne)}</b> 🔊</button>?${R.miss ? ` <small>(the ${esc(p.en)})</small>` : ""}</p><span class="rh-n" lang="ne">${toDeva(R.i + 1)}/${toDeva(R.order.length)}</span></div>`;
+}
+function huntTap(i, el) {
+  const s = window.SCENES[S.sceneId], R = S.rh, want = R.order[R.i], p = s.spots[i];
+  if (i === want) { R.miss = 0; S.found.add(i); el.classList.add("found", "rh-yes"); say(K(p.ne)); beep("good"); P.xp += 1; save(); R.i++;
+    setTimeout(() => { if (S.screen !== "scene" || S.rh !== R) return; renderScene(); if (R.i < R.order.length) setTimeout(() => say(K(s.spots[R.order[R.i]].ne)), 250); else { beep("done"); confetti(); } }, 1100); return; }
+  R.miss++; beep("bad"); say(K(p.ne)); el.classList.remove("rh-no"); void el.offsetWidth; el.classList.add("rh-no");
+  setTimeout(() => { if (S.screen === "scene" && S.rh === R) renderScene(); }, 550);   // shows the English hint, then lights up the answer after a second miss
+}
 /* ================= Decorate Pandu's room: drag picture stickers into a room ================= */
 function renderRoom() {
   const mine = (P.pics || []).map(picByName).filter(Boolean), placed = P.room || [];
@@ -2650,18 +2701,49 @@ function setupRoomDrag() {
     const r = room.getBoundingClientRect(), inside = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
     const tap = Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 8;
     const x = picByName(d.name);
-    if (tap) { d.el.style.opacity = ""; if (x) { say(K(x.it.ne)); d.el.classList.remove("boing"); void d.el.offsetWidth; d.el.classList.add("boing"); } return; }
+    if (tap) { d.el.style.opacity = ""; if (x) { roomSfx(x) ? setTimeout(() => say(K(x.it.ne)), 450) : say(K(x.it.ne)); d.el.classList.remove("boing"); void d.el.offsetWidth; d.el.classList.add("boing"); } return; }
     P.room = P.room || [];
     if (inside) {
       const pos = { n: d.name, x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 };
       if (d.from != null) P.room[d.from] = pos; else if (P.room.length < 40) P.room.push(pos);
       beep("tap");
-      if (x && d.from == null) { const line = ROOM_TALK[x.it.ne]; say(K(x.it.ne)); if (line && AUDIO[K(line[0])]) setTimeout(() => { say(K(line[0])); const b = $("#roomSay"); if (b) b.innerHTML = `${pandu("cheer", "room-pandu")}<span>${neHTML(line[0], line[1])}<small>${esc(line[2])}</small></span>`; }, 1100); }
+      if (x && d.from == null) { const line = ROOM_TALK[x.it.ne]; roomSfx(x); say(K(x.it.ne)); if (line && AUDIO[K(line[0])]) setTimeout(() => { say(K(line[0])); const b = $("#roomSay"); if (b) b.innerHTML = `${pandu("cheer", "room-pandu")}<span>${neHTML(line[0], line[1])}<small>${esc(line[2])}</small></span>`; }, 1100); }
     } else if (d.from != null) P.room.splice(d.from, 1);
     save(); renderRoom();
   };
   room.parentElement.onpointerdown = down;
   window.onpointermove = move; window.onpointerup = up; window.onpointercancel = () => { if (drag) { drag.g.remove(); drag = null; renderRoom(); } };
+}
+/* trace-sparkle: little chalk sparkles follow the finger on the slate */
+let sparkAt = 0;
+function chalkSpark(e, el) {
+  if (!featureOn("trace-sparkle") || Date.now() - sparkAt < 40 || matchMedia("(prefers-reduced-motion: reduce)").matches) return; sparkAt = Date.now();
+  const box = el.closest(".trace-box") || el.parentElement, r = box.getBoundingClientRect(), sp = document.createElement("i");
+  sp.className = "spark"; sp.textContent = ["✦", "✧", "·", "✦"][Math.floor(Math.random() * 4)];
+  sp.style.left = (e.clientX - r.left + (Math.random() * 16 - 8)) + "px"; sp.style.top = (e.clientY - r.top + (Math.random() * 16 - 8)) + "px";
+  sp.style.color = ["#fff8e1", "#f6b71c", "#ffd86b", "#ffffff"][Math.floor(Math.random() * 4)]; box.appendChild(sp); setTimeout(() => sp.remove(), 700);
+}
+/* pandu-tap: each tap on Pandu's home card gets a different little reaction: a new pose, a hop and something to say */
+const PANDU_REACT = [["cheer", "हाहा, गुदगुदी लाग्यो!", "Haha, that tickles!"], ["tea", "मलाई चिया मन पर्छ!", "I like tea!"], ["wave", "मेरो नाम पाण्डु हो", "My name is Pandu"],
+  ["cheer", "म खुसी छु!", "I'm happy!"], ["listen", "कस्तो छ?", "How are you?"], ["namaste", "खेलौँ!", "Let's play!"]];
+function panduReact(btn) {
+  const n = window._prN = ((window._prN ?? -1) + 1) % (PANDU_REACT.length + 1);
+  if (n === 0) { say(btn.dataset.pandusay); return; }   // the first tap is still his greeting for the time of day
+  const [pose, ne, en] = PANDU_REACT[n - 1], img = btn.querySelector("img.pandu-art"), was = img && img.src;
+  if (img && panduSrc(pose)) img.src = panduSrc(pose);
+  btn.classList.remove("hop"); void btn.offsetWidth; btn.classList.add("hop"); say(K(ne));
+  document.querySelector(".pandu-pop")?.remove(); const pop = document.createElement("span"); pop.className = "pandu-pop"; pop.innerHTML = `<b lang="ne">${esc(ne)}</b><small>${esc(en)}</small>`; btn.appendChild(pop);
+  clearTimeout(window._prT); window._prT = setTimeout(() => { pop.remove(); if (img && was) img.src = was; }, 2600);
+}
+/* room-sounds: some stickers make their own little sound when placed or tapped in Pandu's room */
+const ROOM_SFX = [[/\b(tea|milk|chiya|juice|cup|glass)\b/i, "pour"], [/\b(water|river|tap|bucket|jug|fish)\b/i, "river"], [/\b(bird|crow|sparrow|parrot|hen|rooster|cuckoo|pigeon|peacock)\b/i, "bird"],
+  [/\b(rain|umbrella|cloud)\b/i, "rain"], [/\b(lamp|diyo|bell|temple|candle)\b/i, "bell"], [/\b(drum|madal)\b/i, "madal"]];
+function roomSfx(x) {
+  if (!featureOn("room-sounds") || !x || !x.it) return false;
+  const hit = ROOM_SFX.find(([re]) => re.test(x.it.en || "")); if (!hit) return false;
+  if (hit[1] === "madal") { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t0 = actx.currentTime + .01; [0, .18, .3].forEach((d, i) => madal(t0 + d, i !== 1)); } catch (e) {} }
+  else villageSfx(hit[1]);
+  return true;
 }
 function renderVoices() {
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🎙️ Family voices</h2></div>
@@ -2934,7 +3016,7 @@ async function setupTrace(item) {
   let drawing = false, last = null;
   const pos = e => { const r = ink.getBoundingClientRect(); return [(e.clientX - r.left) * size / r.width, (e.clientY - r.top) * size / r.height]; };
   ink.onpointerdown = e => { drawing = true; last = pos(e); ink.setPointerCapture(e.pointerId); dot(last); };
-  ink.onpointermove = e => { if (!drawing) return; const p = pos(e); [c, ix].forEach(x => { x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); }); last = p; TR.drawn = true; updateMeter(); };
+  ink.onpointermove = e => { if (!drawing) return; const p = pos(e); [c, ix].forEach(x => { x.beginPath(); x.moveTo(...last); x.lineTo(...p); x.stroke(); }); last = p; TR.drawn = true; updateMeter(); chalkSpark(e, ink); };
   ink.onpointerup = ink.onpointercancel = () => { drawing = false; updateMeter(); };
   const dot = p => { [c, ix].forEach(x => { x.beginPath(); x.moveTo(...p); x.lineTo(p[0] + .1, p[1]); x.stroke(); }); TR.drawn = true; };
   $("#traceClear").onclick = () => { c.clearRect(0, 0, size, size); ix.clearRect(0, 0, size, size); TR.drawn = false; updateMeter(); };
@@ -3064,6 +3146,28 @@ function checkBuild() {
   grade(good); if (good) say(K(q.s.ne.join(" ")));
   setFeedback(good, q.s.ne.map((w, i) => neHTML(w, q.s.rom[i])).join(" "), K(q.s.ne.join(" ")));
 }
+/* tile-drag: sentence tiles can be dragged into the sentence (dropped where they should go), dragged around inside it,
+   or dragged back out to remove them. Tapping still works the same. */
+let tileDragEnd = 0;
+(() => {
+  let d = null;
+  const on = () => featureOn("tile-drag") && S.screen === "lesson" && S.queue && S.queue[0] && S.queue[0].type === "build" && !S.answered;
+  const over = (el, e) => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 10 && e.clientX <= r.right + 10 && e.clientY >= r.top - 24 && e.clientY <= r.bottom + 24; };
+  const slot = (ans, e) => { const kids = [...ans.querySelectorAll(".tile:not(.dragging)")]; const i = kids.findIndex(k => { const r = k.getBoundingClientRect(); return e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2); }); return i < 0 ? kids.length : i; };
+  document.addEventListener("pointerdown", e => { if (!on()) return; const tl = e.target.closest("#bank .tile, #answer .tile"); if (!tl || tl.classList.contains("used")) return;
+    d = { tl, fromAns: !!tl.closest("#answer"), x0: e.clientX, y0: e.clientY, moved: false }; });
+  document.addEventListener("pointermove", e => { if (!d) return;
+    if (!d.moved) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 10) return; d.moved = true; d.g = d.tl.cloneNode(true); d.g.className = "tile tile-ghost"; document.body.appendChild(d.g); d.tl.classList.add("dragging"); }
+    d.g.style.left = e.clientX + "px"; d.g.style.top = e.clientY + "px"; const ans = $("#answer"); if (ans) ans.classList.toggle("drop-on", over(ans, e)); e.preventDefault(); }, { passive: false });
+  const end = e => { if (!d) return; const D = d; d = null; const ans = $("#answer"); if (ans) ans.classList.remove("drop-on"); if (!D.moved) return;
+    D.g.remove(); D.tl.classList.remove("dragging"); tileDragEnd = Date.now(); if (!ans || !on()) return;
+    if (!D.fromAns && over(ans, e)) { const ti = +D.tl.dataset.t; S.built.splice(slot(ans, e), 0, ti); say(K(S.bank[ti][0])); }
+    else if (D.fromAns && over(ans, e)) { const from = +D.tl.dataset.b, ti = S.built.splice(from, 1)[0]; S.built.splice(slot(ans, e), 0, ti); beep("tap"); }
+    else if (D.fromAns) { S.built.splice(+D.tl.dataset.b, 1); beep("tap"); }
+    else return;
+    drawBuilt(); };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => { if (d && d.g) { d.g.remove(); d.tl.classList.remove("dragging"); } d = null; });
+})();
 function drawBuilt() {
   const q = S.queue[0];
   if (q.type === "sequence") {
@@ -3507,12 +3611,23 @@ function startBagh() {
   S.bagh = { pos: 0, tigers: new Set(pickN([1, 2, 3, 5, 6, 7], 2)), words, pick: null, opts: [], won: false };
   S.screen = "bagh"; render(); window.scrollTo(0, 0);
 }
+/* bagh-guide: Pandu talks the child through their first goat trail, one step at a time (until they bring the goat home once) */
+function baghTip(B, reach) {
+  if (!featureOn("bagh-guide") || (P.baghGuided && !B.won)) return "";
+  if (B.won) { if (!P.baghGuided) { P.baghGuided = true; save(); return `<div class="bagh-tip">${pandu("cheer", "bt-pandu")}<p>🎉 You brought the goat home! Now you know the rules. Next time, try a new path!</p></div>`; } return ""; }
+  const step = B.pick != null ? "Now pick what this word means. Get it right and the goat 🐐 walks there!"
+    : B.pos === 0 ? "The goat 🐐 can walk along the lines to a <b>glowing circle</b> next to it. Tap one!"
+    : reach.has(8) ? "Almost home! The house 🏡 is right next to the goat. Tap it!"
+    : "Well done! Keep walking towards 🏡. Tigers 🐅 are sleeping: never step on their circles.";
+  return `<div class="bagh-tip">${pandu(B.pick != null ? "think" : "wave", "bt-pandu")}<p>${step}</p></div>`;
+}
 const baghPiece = (img, emo) => (window.IMG || {})[img] ? `<img src="${window.IMG[img]}" alt="">` : emo;
 function renderBagh() {
   const B = S.bagh, reach = new Set((BAGH_ADJ[B.pos] || []).filter(n => !B.tigers.has(n))), q = B.pick != null ? B.words[B.pick] : null;
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🐐 ${neSpan("बाघ")}-chal trail</h2></div>
     <p class="note" style="margin:0">${B.won ? "🏡 The goat is home safe! स्याबास!" : "Lead the goat 🐐 home to 🏡. Tigers 🐅 are sleeping: don't step on them! Tap a glowing circle, then pick its meaning."}</p>
-    <div class="bagh-board"><svg class="bagh-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100M0 50H100M0 100H100M0 0V100M50 0V100M100 0V100M0 0L100 100M100 0L0 100" fill="none"/></svg>
+    ${baghTip(B, reach)}
+    <div class="bagh-board${featureOn("bagh-guide") && !P.baghGuided ? " guided" : ""}"><svg class="bagh-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100M0 50H100M0 100H100M0 0V100M50 0V100M100 0V100M0 0L100 100M100 0L0 100" fill="none"/></svg>
       ${B.words.map((w, i) => { const here = B.pos === i, tiger = B.tigers.has(i), goal = i === 8, can = !B.won && reach.has(i);
         return `<button type="button" class="bagh-node${here ? " visited" : ""}${tiger ? " tiger" : ""}${goal ? " goal" : ""}${can ? " reach" : ""}" data-baghnode="${i}" ${can ? "" : "disabled"}>
           <span class="bagh-ic">${here ? baghPiece("w-goat", "🐐") : tiger ? baghPiece("w-tiger", "🐅") : goal ? "🏡" : ""}</span><span class="ne" lang="ne">${esc(tiger ? "बाघ" : w.ne)}</span></button>`; }).join("")}</div>
@@ -3707,7 +3822,9 @@ document.addEventListener("click", e => {
   if (t.id === "carStart") { carRound(); return; }
   if (t.id === "carYes" || t.id === "carNext") { const C = S.car; if (!C) return; if (t.id === "carYes" && C.item && !C.counted) { C.score++; beep("good"); } C.rounds += C.item ? 1 : 0; C.counted = false; clearTimeout(C.timer); C.paused = false; carRound(); return; }
   if (t.id === "carPause") { const C = S.car; if (!C) return; C.paused = !C.paused; clearTimeout(C.timer); C.token++; try { speechSynthesis.cancel(); } catch (e) {} if (player) player.pause(); if (C.paused) renderCar(); else carRound(); return; }
-  if (t.dataset.scene) { S.sheet = null; S.sceneId = t.dataset.scene; S.found = new Set(); S.stickers = false; S.screen = "scene"; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.scene) { S.sheet = null; S.rh = null; S.sceneId = t.dataset.scene; S.found = new Set(); S.stickers = false; S.screen = "scene"; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "rhStart") { const s = window.SCENES[S.sceneId]; S.rh = { order: shuffle(s.spots.map((_, i) => i)), i: 0, miss: 0 }; S.found = new Set(); renderScene(); setTimeout(() => say(K(s.spots[S.rh.order[0]].ne)), 200); return; }
+  if (t.dataset.spot && S.rh && S.rh.i < S.rh.order.length) { huntTap(+t.dataset.spot, t); return; }
   if (t.dataset.spot) { const s = window.SCENES[S.sceneId], i = +t.dataset.spot, p = s.spots[i]; say(K(p.ne)); S.found.add(i); t.classList.add("found");
     document.querySelectorAll(".scene-label").forEach(e => e.remove()); const lb = document.createElement("span"); lb.className = "scene-label"; lb.style.left = p.x + "%"; lb.style.top = p.y + "%"; if (p.x > 68) lb.style.transform = "translate(-100%, -130%)"; else if (p.x < 22) lb.style.transform = "translate(0, -130%)"; if (p.y < 15) lb.style.transform = lb.style.transform.replace("-130%", "60%") || "translate(-50%, 60%)"; lb.innerHTML = `<span lang="ne">${esc(p.ne)}</span> · ${esc(p.en)}`; $("#scene").appendChild(lb);
     const c = document.querySelector(".lesson-top .car-score"); if (c) c.textContent = `${toDeva(S.found.size)} / ${toDeva(s.spots.length)}`; if (S.found.size === s.spots.length) { beep("done"); confetti(); } return; }
@@ -3732,6 +3849,7 @@ document.addEventListener("click", e => {
       box.innerHTML = `📼 <b>Old-days mode!</b> The cassette tape got tangled! Quick, wind it back with a ${neHTML("पेन्सिल", "pensil")} (pencil). Ask a grown-up if they remember!`;
       setTimeout(() => { box.innerHTML = before; delete box.dataset.retro; }, 6000); return;
     }
+    if (featureOn("pandu-tap") && t.matches(".pandu-btn")) { panduReact(t); return; }
     say(t.dataset.pandusay); return;
   }
   if (t.dataset.picst) {
@@ -3748,7 +3866,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.dataset.wotdLesson) { const l = window.LESSONS.find(x => x.id === t.dataset.wotdLesson); say(K(l.ne)); S.sheet = l.id; render(); return; }
-  if (t.matches("button.say")) { say(t.dataset.say, t); return; }
+  if (t.matches("button.say, button.phrase")) { say(t.dataset.say, t); return; }   // the Everyday phrases cards play too
   if (t.dataset.playnext) { const l = window.LESSONS.find(x => x.id === t.dataset.playnext); say(K(l.ne)); startLesson(l.id); return; }
   if (t.dataset.lesson) { const l = window.LESSONS.find(x => x.id === t.dataset.lesson); say(K(l.ne));
     if (P.level !== "big" && !P.stars[starKey(l.id)]) { startLesson(l.id); return; }   // little learners: a new lesson starts straight away (meet the words first)
@@ -3900,6 +4018,7 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.l != null) { matchTap("l", +t.dataset.l); return; }
   if (t.dataset.r != null) { matchTap("r", +t.dataset.r); return; }
+  if ((t.dataset.t != null || t.dataset.b != null) && Date.now() - tileDragEnd < 400) return;   // a drag just ended: not a tap
   if (t.dataset.t != null && !t.classList.contains("used")) { S.built.push(+t.dataset.t); S.queue[0].type === "cassette" ? beep("tap") : say(K(S.bank[+t.dataset.t][0]), t); drawBuilt(); return; }
   if (t.dataset.b != null) { S.built.splice(+t.dataset.b, 1); drawBuilt(); return; }
 });
