@@ -1355,7 +1355,8 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 const FEATURES_NOT_IN_APP_YET = [
   // for app 1.3 (test site only for now)
   "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
-  "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge"];
+  "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
+  "letter-voice"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
@@ -1439,6 +1440,7 @@ const liveStreak = () => (P.lastDay === today() || P.lastDay === yesterday() || 
 
 /* ---------- Audio: recorded clips first, device voice as backup ---------- */
 const AUDIO = window.AUDIO || {};
+if (featureOn("letter-voice")) Object.assign(AUDIO, window.AUDIO_13 || {});   // 1.3: letters, हलो and टर्रो re-recorded in Abi's voice
 const SPEECH = {};   // key -> text for the device voice
 let voice = null;
 function pickVoice() {
@@ -2591,7 +2593,8 @@ function finishTale() {
 /* ================= Car ride: eyes-free family quiz over the car speakers ================= */
 function carPool() {
   const out = [], seen = new Set(), add = it => { const k = K(it.ne); if (!seen.has(k) && canSay(k)) { seen.add(k); out.push(it); } };
-  for (const l of visibleLessons()) if (!l.letters) for (const it of l.items || []) if (typeof it.ne === "string" && it.en && !/^Say /.test(it.en) && !isLabel(it.pic)) add(it);
+  const skip = new Set((window.CHAPTERS.find(c => c.id === "first-steps") || {}).lessons || []);   // First Steps stays out of Car ride
+  for (const l of visibleLessons()) if (!l.letters && !skip.has(l.id)) for (const it of l.items || []) if (typeof it.ne === "string" && it.en && !/^Say /.test(it.en) && !isLabel(it.pic)) add(it);
   for (const it of window.CAR_EXTRA || []) if (!it.big || P.level === "big") add(it);   // words from the rest of the app
   return out;
 }
