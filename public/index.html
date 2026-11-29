@@ -1389,6 +1389,7 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .lori-lines li.on { opacity: 1; background: rgba(255, 233, 168, .14); }
 .lori-lines [lang="ne"] { display: block; font: 700 24px/1.5 var(--display); } .lori-lines small { color: #c7d2fe; }
 .lori .rom { background: #2b3760; color: #dce6ff; } .lori-night { color: #fdf6e3; }
+.lori .chip { color: #1f2a44; background: #fdf6e3; border-color: #c7d2fe; } .lori .chip [lang="ne"] { color: #1f2a44; }
 /* riddle hunt */
 .rh-ask { display: flex; gap: 10px; align-items: center; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 12px; }
 .rh-pandu { width: 72px; flex: none; } .rh-q { margin: 4px 0; font: 700 21px/1.5 var(--display); } .rh-en { display: block; color: var(--muted); font-weight: 700; }
@@ -4114,7 +4115,7 @@ function renderRiddleHunt() {
   const r = R.list[R.i], ans = r.answer;
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(R.i / R.list.length) * 100}%"></i></div><span class="hearts" style="color:var(--muted)"><span lang="ne">${toDeva(R.i + 1)}/${toDeva(R.list.length)}</span></span></div>
     <div class="rh-ask">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rh-pandu")}<div><p class="q-head" style="margin:0">🧩 <span lang="ne">गाउँखाने कथा</span> · Pandu's riddle</p>
-      <p class="rh-q">${sayBtn(K(r.say))} ${neSpan(r.ne)}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div></div>
+      <p class="rh-q">${sayBtn(K(r.say))} ${neSpan(r.ne, "ne", K(r.say))}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div></div>
     <div class="rh-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rh-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg;--dy:${x.dy}px" data-rhpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
     ${R.found ? `<div class="rh-sol">✓ ${neHTML(ans.ne, ans.rom, K(ans.ne))} · ${esc(ans.en)}</div><button class="go" type="button" id="rhNext">${R.i + 1 < R.list.length ? "Next riddle ▶" : "Finish ✓"}</button>` : `<p class="note" style="margin:0">${R.tries >= 2 ? "💡 Look for the one that is glowing!" : "Tap the answer hiding in the courtyard."}</p>`}`;
 }
