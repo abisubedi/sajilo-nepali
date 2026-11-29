@@ -666,6 +666,12 @@ window.FESTIVALS = [
   { from: "2027-09-30", to: "2027-10-14", approx: true, tint: "dashain", ne: "दशैँ", rom: "dashain", en: "Dashain", line: "Happy Dashain! Time for tika, jamara and big family visits.", soon: "Get ready for tika and jamara!" },
   { from: "2027-10-27", to: "2027-10-31", approx: true, tint: "marigold", ne: "तिहार", rom: "tihaar", en: "Tihar", line: "Happy Tihar! Diyo lamps, marigold garlands and Bhai Tika.", soon: "Diyo lamps and marigolds are coming!", diyo: true },
   { from: "2027-11-25", to: "2027-11-25", tint: "harvest", ne: "थ्याङ्क्सगिभिङ", rom: "thyaanks-giving", en: "Thanksgiving", line: "Happy Thanksgiving! Around the world, families in places like the USA and Canada share a big meal and say धन्यवाद (thank you) for everything they have.", soon: "A day to say धन्यवाद, thank you!" },
+  { from: "2027-11-04", to: "2027-11-04", approx: true, tint: "sun", ne: "छठ", rom: "chhath", en: "Chhath", line: "Happy Chhath! Families pray to the rising and setting sun at the riverbank.", soon: "Prayers to the sun at the river." },
+  { from: "2027-12-25", to: "2027-12-25", tint: "xmas", ne: "क्रिसमस", rom: "krismas", en: "Christmas", line: "Merry Christmas! It is a public holiday in Nepal too.", soon: "A public holiday in Nepal too." },
+  { from: "2027-12-30", to: "2027-12-30", tint: "lhosar", ne: "तमु ल्होसार", rom: "tamu lhosaar", en: "Tamu Lhosar", line: "Happy Tamu Lhosar! The Gurung New Year, with songs and dances.", soon: "The Gurung New Year is coming." },
+  { from: "2028-01-01", to: "2028-01-01", tint: "sparkle", ne: "अङ्ग्रेजी नयाँ वर्ष", rom: "angreji nayaa barsha", en: "New Year's Day", line: "Happy New Year 2028! All around the world, people count down to midnight and welcome the new year with fireworks.", soon: "Get ready to count down to 2028!" },
+  { from: "2028-09-19", to: "2028-10-03", approx: true, tint: "dashain", ne: "दशैँ", rom: "dashain", en: "Dashain", line: "Happy Dashain! Time for tika, jamara and big family visits.", soon: "Get ready for tika and jamara!", diyo: false },
+  { from: "2028-10-15", to: "2028-10-19", approx: true, tint: "marigold", ne: "तिहार", rom: "tihaar", en: "Tihar", line: "Happy Tihar! Diyo lamps, marigold garlands and Bhai Tika.", soon: "Diyo lamps and marigolds are coming!", diyo: true },
 ];
 
 /* Gau Khane Katha (गाउँ खाने कथा): Pandu's riddle, the last question of Today's challenge. say = the recorded line. */

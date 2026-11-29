@@ -1402,6 +1402,7 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 @keyframes rhGlow { 50% { box-shadow: 0 0 0 8px rgba(246, 183, 28, .6); } }
 .rh-sol { font-size: 20px; text-align: center; }
 /* festival corner */
+.fest-count { display: flex; flex-direction: column; gap: 4px; margin-top: 8px !important; font-size: 15px; }
 .fest-now { background: var(--snow); border: 2px dashed var(--line); border-radius: 18px; padding: 10px 14px; } .fest-now.on { border: 2px solid #f6b71c; background: #fff6d6; } .fest-now p { margin: 0; }
 .fest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .fest-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 20px; border: 2px solid var(--line); background: var(--snow); box-shadow: 0 4px 0 var(--line); font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
@@ -4133,10 +4134,13 @@ const FEST_ACTS = [
   { id: "deusi", fest: ["Tihar"], ico: "🥁", img: "w-nepali-drum", en: "Deusi-Bhailo", ne: "देउसी भैलो", btn: 'id="openDeusi"', note: "Answer Pandu's song on the madal" }];
 const festNow = () => { const f = festivalToday(); return f && FEST_ACTS.filter(a => a.fest.includes(f.en)); };
 function renderFest() {
-  const f = festivalToday(), nx = festivalNext && festivalNext(), live = festNow() || [], B = P.festBadges || {};
-  const daysTo = x => x ? Math.max(0, Math.round((new Date(x.from) - new Date(isoToday())) / 864e5)) : null;
+  const f = festivalToday(), live = festNow() || [], B = P.festBadges || {}, d0 = isoToday();
+  const upcoming = (window.FESTIVALS || []).filter(x => x.from > d0).sort((a, b) => a.from < b.from ? -1 : 1), nx = upcoming[0];   // no 21-day limit here
+  const daysTo = x => x ? Math.max(0, Math.round((new Date(x.from + "T00:00:00") - new Date(d0 + "T00:00:00")) / 864e5)) : null;
+  const big = ["Dashain", "Tihar"].map(n => upcoming.find(x => x.en === n)).filter(Boolean);
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🎉 <span lang="ne">चाडपर्व</span> · Festival corner</h2></div>
-    <div class="fest-now${f ? " on" : ""}">${f ? `<p><b>🎊 It's ${esc(f.en)}${f.ne ? ` (<span lang="ne">${esc(f.ne)}</span>)` : ""}!</b> ${live.length ? "Special festival games are open now:" : "Happy festival!"}</p>` : `<p><b>Next festival:</b> ${nx ? `${esc(nx.en)}${nx.ne ? ` (<span lang="ne">${esc(nx.ne)}</span>)` : ""} in <b lang="ne">${toDeva(daysTo(nx))}</b> days` : "coming soon"}. You can practise every festival game any time.</p>`}</div>
+    <div class="fest-now${f ? " on" : ""}">${f ? `<p><b>🎊 It's ${esc(f.en)}${f.ne ? ` (<span lang="ne">${esc(f.ne)}</span>)` : ""}!</b> ${live.length ? "Special festival games are open now:" : "Happy festival!"}</p>` : `<p><b>Next festival:</b> ${nx ? `${esc(nx.en)}${nx.ne ? ` (<span lang="ne">${esc(nx.ne)}</span>)` : ""} in <b lang="ne">${toDeva(daysTo(nx))}</b> days` : "coming soon"}. You can practise every festival game any time.</p>`}
+      ${big.length ? `<p class="fest-count">${big.map(x => `<span>${x.en === "Dashain" ? "🔴" : "🪔"} <b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}: ${new Date(x.from + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}${x.approx ? " (expected)" : ""} · <b lang="ne">${toDeva(daysTo(x))}</b> days to go</span>`).join("")}</p>` : ""}</div>
     <div class="fest-grid">${FEST_ACTS.map(a => { const on = live.includes(a), I = window.IMG || {};
       return `<button class="fest-card${on ? " live" : ""}" type="button" ${a.btn}>${on ? `<em class="fest-live">Now!</em>` : ""}<span class="fest-ico">${a.img && I[a.img] ? `<img src="${I[a.img]}" alt="">` : a.ico}</span><b>${esc(a.en)}</b><span lang="ne">${esc(a.ne)}</span><small>${esc(a.note)}</small></button>`; }).join("")}</div>
     <h3 class="kin-h">🏅 My festival badges</h3>
