@@ -503,3 +503,30 @@ window.AUDIO_13_CAR = {
 "EN:younger brother": "audio/80f6e63a6e.mp3?v=7c4a2235",
 "EN:younger sister": "audio/73d0a185d5.mp3?v=cb907112"
 };
+
+// New lines for 1.3 (lullabies, riddles, Deusi-Bhailo, family cheers), used where featureOn("lullaby") and friends are on
+window.AUDIO_13_NEW = {
+"स्याबास बाबु": "audio/0c6999e824.mp3?v=1f408b45",
+"स्याबास नानी": "audio/bd98724e09.mp3?v=5ba7cb7c",
+"निदाऊ नानी निदाऊ": "audio/4af3e00a1e.mp3?v=44d198f3",
+"जून आयो आकाशमा": "audio/c799d97414.mp3?v=9e6ef3ea",
+"तारा हाँस्छन् झिलिमिली": "audio/34d18a6492.mp3?v=8893e4b1",
+"पाण्डु सुत्यो डालीमा": "audio/8c13ec388d.mp3?v=595b25ca",
+"आमाको काखमा मीठो सपना": "audio/09e63e0d47.mp3?v=2888bdce",
+"सुत बाबु सुत सुत है": "audio/f02937e6cd.mp3?v=1ea93ba2",
+"चरी गइन् गुँडमा": "audio/4e212793d5.mp3?v=8acee6da",
+"हावा गायो सुसेली": "audio/cb44d4a405.mp3?v=e741bdc4",
+"हिमालमा जून चम्क्यो": "audio/14e1c9a7dd.mp3?v=53737c5a",
+"शुभ रात्रि मीठो सपना": "audio/af39c58286.mp3?v=9288643b",
+"जति काट्यो उति बढ्छ के हो": "audio/f93f346155.mp3?v=9b912420",
+"दिनभरि आकाशमा साँझ परे घर जान्छ के हो": "audio/6857b4d8eb.mp3?v=b79ac967",
+"रातभरि झिलिमिली बिहान लुक्छ के हो": "audio/dd5801dfdf.mp3?v=01a2a0ac",
+"दुई भाइ छेउछेउमा कहिल्यै भेट हुँदैन के हो": "audio/b06681b1db.mp3?v=5cad3968",
+"पानीबाट जन्मन्छ पानीमै हराउँछ के हो": "audio/eddd989830.mp3?v=141b3ab0",
+"सधैँ अनुहारको बीचमा सुगन्ध चिन्छ के हो": "audio/b93c4b2567.mp3?v=d51b0d3a",
+"भन मेरा भाइ हो देउसी रे": "audio/4663f4fbf1.mp3?v=1f98956c",
+"झिलिमिली बत्ती देउसी रे": "audio/5845aac2ac.mp3?v=15f90222",
+"हे औँसीको बारो भैलो": "audio/d6a2f7c7fc.mp3?v=06f33f86",
+"गाईतिहारो भैलो": "audio/775cfc1559.mp3?v=8ec50615",
+"देउसी रे": "audio/a2c1ff42aa.mp3?v=8e41d911"
+};

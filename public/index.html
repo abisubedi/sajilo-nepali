@@ -1364,6 +1364,70 @@ html.eve .jump, html.eve .jump.mini { background: #262e46; }
 html.eve .rom { background: #e1d4b6; color: #183f80; }
 html.eve img.wpic, html.eve .disc img { filter: saturate(.9) brightness(.96); }
 html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stroke: #d6b98b; }
+
+/* ================= 1.3 standout features ================= */
+.q-head { margin: 0; font: 800 16px var(--display); color: var(--ink); }
+.q-timer { font: 800 16px var(--display); color: #1d4f9e; background: #eaf2ff; border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.big-say { font-size: 18px; padding: 12px 20px; }
+.q-opt { min-height: 110px; } .q-opt .ne { font: 700 24px/1.5 var(--display); }
+.opt.right { border-color: var(--flag-green); background: var(--good-bg); box-shadow: 0 4px 0 #2a8a4c; } .opt.wrong { border-color: #e2453c; background: #fde7e5; }
+.q-echo .ne { font: 700 40px/1.5 var(--display); } .q-echo .en { font-weight: 800; }
+.chiya-chip, .ember-chip, .fest-chip { text-align: left; white-space: normal; line-height: 1.35; }
+.ember-chip { background: #fff3d6; border-color: #f0b95a; color: #5c3d00; }
+.stat.ember { opacity: .8; } .stat.ember::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f2a12e; margin-left: 2px; animation: emberGlow 1.6s ease-in-out infinite; }
+@keyframes emberGlow { 50% { opacity: .25; transform: scale(.7); } }
+.ft-opts { display: flex; flex-direction: column; gap: 10px; } .ft-opt { min-height: 60px; } .ft-opt .en { font-size: 18px; font-weight: 800; }
+.ft-recap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+/* lullaby */
+.lori { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #fdf6e3; }
+.lori-sky { position: relative; width: min(320px, 90%); aspect-ratio: 16 / 10; border-radius: 24px; background: radial-gradient(circle at 75% 25%, #3d4a7a, #1b2440 70%); overflow: hidden; }
+.lori-moon { position: absolute; right: 12%; top: 10%; font-size: 48px; filter: drop-shadow(0 0 14px #ffe9a8); }
+.lori-pandu { position: absolute; left: 8%; bottom: 0; width: 46%; }
+.lori-title { margin: 0; font: 800 26px/1.5 var(--display); } .lori-title small { display: block; font: 700 15px var(--body); color: #c7d2fe; }
+.lori-lines { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; width: min(480px, 100%); }
+.lori-lines li { padding: 8px 12px; border-radius: 16px; opacity: .55; transition: opacity .4s, background .4s; }
+.lori-lines li.on { opacity: 1; background: rgba(255, 233, 168, .14); }
+.lori-lines [lang="ne"] { display: block; font: 700 24px/1.5 var(--display); } .lori-lines small { color: #c7d2fe; }
+.lori .rom { background: #2b3760; color: #dce6ff; } .lori-night { color: #fdf6e3; }
+/* riddle hunt */
+.rh-ask { display: flex; gap: 10px; align-items: center; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 12px; }
+.rh-pandu { width: 72px; flex: none; } .rh-q { margin: 4px 0; font: 700 21px/1.5 var(--display); } .rh-en { display: block; color: var(--muted); font-weight: 700; }
+.rh-scene { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #f9e7c4, #e8c99a); border: 3px solid #c98b3a; box-shadow: inset 0 -12px 0 rgba(156, 98, 40, .18); }
+.rh-obj { aspect-ratio: 1; border: 0; border-radius: 50%; background: #fffdf8; padding: 6px; transform: rotate(var(--rot)) translateY(var(--dy)); box-shadow: 0 4px 0 rgba(120, 70, 20, .3); cursor: pointer; }
+.rh-obj img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.rh-obj.miss { animation: rhShake .4s; } .rh-obj.got { outline: 5px solid var(--flag-green); transform: scale(1.12); }
+.rh-scene.hint .rh-obj.ans { animation: rhGlow 1.2s ease-in-out infinite; }
+@keyframes rhShake { 25% { transform: rotate(var(--rot)) translateX(-6px); } 75% { transform: rotate(var(--rot)) translateX(6px); } }
+@keyframes rhGlow { 50% { box-shadow: 0 0 0 8px rgba(246, 183, 28, .6); } }
+.rh-sol { font-size: 20px; text-align: center; }
+/* festival corner */
+.fest-now { background: var(--snow); border: 2px dashed var(--line); border-radius: 18px; padding: 10px 14px; } .fest-now.on { border: 2px solid #f6b71c; background: #fff6d6; } .fest-now p { margin: 0; }
+.fest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.fest-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 20px; border: 2px solid var(--line); background: var(--snow); box-shadow: 0 4px 0 var(--line); font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
+.fest-card.live { border-color: #f6b71c; box-shadow: 0 4px 0 #d89f18; } .fest-card b { font: 800 17px var(--display); } .fest-card small { color: var(--muted); font-weight: 700; }
+.fest-ico { font-size: 44px; line-height: 64px; } .fest-ico img { width: 64px; height: 64px; object-fit: contain; }
+.fest-live { position: absolute; top: -10px; right: 8px; background: #e2453c; color: #fff; font: 800 12px var(--display); font-style: normal; padding: 2px 8px; border-radius: 999px; }
+.fest-badges { display: flex; gap: 10px; flex-wrap: wrap; } .fest-badge { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 90px; opacity: .45; filter: grayscale(1); }
+.fest-badge.got { opacity: 1; filter: none; } .fest-badge i { font-style: normal; font-size: 34px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #fff3c4; border: 3px solid #f3d37a; } .fest-badge small { font-weight: 800; color: var(--muted); }
+.rg-wrap { display: grid; place-items: center; } .rg-svg { width: min(360px, 92vw); height: auto; touch-action: manipulation; }
+.rg-part { stroke: #b9541a; stroke-width: 1.5; cursor: pointer; transition: fill .25s; }
+.rg-pal { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.rg-col { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; font: 700 14px var(--display); min-width: 56px; cursor: pointer; }
+.rg-col i { width: 44px; height: 44px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); }
+.rg-col.on i { box-shadow: 0 0 0 4px #1f2a44; transform: scale(1.1); }
+.deu-stage { display: flex; align-items: center; gap: 12px; } .deu-pandu { width: 96px; flex: none; }
+.deu-call { flex: 1; background: var(--snow); border: 2px solid var(--line); border-radius: 18px; padding: 10px 14px; min-height: 70px; } .deu-call .ne { font: 700 22px/1.5 var(--display); display: block; } .deu-call small { display: block; color: var(--muted); font-weight: 700; }
+.deu-line { text-align: center; }
+.deu-drum { display: block; margin: 0 auto; width: 170px; height: 170px; border-radius: 50%; border: 4px solid #b9541a; background: #fff3d6; font-size: 90px; cursor: pointer; box-shadow: 0 6px 0 #b9541a; }
+.deu-drum img { width: 80%; height: 80%; object-fit: contain; } .deu-drum:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9541a; }
+.deu-drum.go-now { animation: drumCall .6s ease-in-out infinite; border-color: #e2453c; }
+@keyframes drumCall { 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .deu-drum.go-now, .rh-scene.hint .rh-obj.ans, .stat.ember::after { animation: none; } }
+/* postcard */
+.sc-prev img { width: 100%; max-width: 480px; display: block; margin: 0 auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(31,42,68,.18); }
+.sc-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sc-wa { background: #0f7a52; color: #fff; border-color: #0a5c3d; } .sc-vb { background: #5a48d0; color: #fff; border-color: #4434b0; } .sc-fb { background: #0f5fc9; color: #fff; border-color: #0b4a9e; }
+.fam-packs { display: flex; flex-wrap: wrap; gap: 6px; }
 </style>
 </head>
 <body>
@@ -1434,6 +1498,7 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 <script src="lessons.js"></script>
 <script src="audio-manifest.js"></script>
 <script src="audio-13.js"></script>
+<script src="content-13.js"></script>
 <script src="img-manifest.js"></script>
 <script src="coloring-manifest.js"></script>
 <script>if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
@@ -1451,7 +1516,8 @@ const FEATURES_NOT_IN_APP_YET = [
   "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
   "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
   "letter-voice", "car-voice",
-  "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"];
+  "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
+  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -1528,7 +1594,7 @@ function bumpStreak() {
   P.freezes = P.freezes || 0;
   if (P.lastDay === yesterday()) P.streak += 1;
   else if (P.lastDay === daysAgo(2) && P.freezes > 0) { P.freezes -= 1; P.streak += 1; S.streakNews = "🌼 Your marigold garland kept the 🪔 diyo lit!"; }
-  else P.streak = 1;
+  else { if (featureOn("diyo-ember") && P.streak > 1) { P.ember = P.streak; P.emberDay = t; } P.streak = 1; }   // 1.3: the old flame waits as an ember for today
   if (P.streak % 7 === 0 && P.freezes < 2) { P.freezes += 1; S.streakNews = `🌼 ${toDeva(P.streak)} days in a row! You wove a marigold garland (माला). It keeps your diyo lit if you miss a day.`; }
   P.lastDay = t;
 }
@@ -1537,7 +1603,8 @@ const liveStreak = () => (P.lastDay === today() || P.lastDay === yesterday() || 
 /* ---------- Audio: recorded clips first, device voice as backup ---------- */
 const AUDIO = window.AUDIO || {};
 if (featureOn("letter-voice")) Object.assign(AUDIO, window.AUDIO_13 || {});   // 1.3: letters, हलो and टर्रो re-recorded in Abi's voice
-if (featureOn("car-voice")) Object.assign(AUDIO, window.AUDIO_13_CAR || {});   // 1.3: Car ride questions, intro and cheers re-recorded in Abi's voice
+if (featureOn("car-voice")) Object.assign(AUDIO, window.AUDIO_13_CAR || {});
+if (featureOn("lullaby")) Object.assign(AUDIO, window.AUDIO_13_NEW || {});   // 1.3: new lines (lullabies, riddles, Deusi-Bhailo, family cheers)   // 1.3: Car ride questions, intro and cheers re-recorded in Abi's voice
 const SPEECH = {};   // key -> text for the device voice
 let voice = null;
 function pickVoice() {
@@ -1809,10 +1876,10 @@ function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
   document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || S.play));
-  document.body.classList.toggle("night", (S.screen === "story" && !isTale(curStory())) || S.screen === "goodnight");
+  document.body.classList.toggle("night", (S.screen === "story" && !isTale(curStory())) || S.screen === "goodnight" || S.screen === "lori");
   if (S.screen !== "car" && S.car) stopCar();
   // leaving a screen that talks or sings (rhymes, stories, letters, rooms): stop its voice so it never plays over the next one
-  if (S.lastScreen && S.lastScreen !== S.screen && ["rhymes", "story", "goodnight", "blend", "scene"].includes(S.lastScreen)) { S.rhymeRun = (S.rhymeRun || 0) + 1; try { player && player.pause(); } catch (e) {} }
+  if (S.lastScreen && S.lastScreen !== S.screen && ["rhymes", "story", "goodnight", "blend", "scene", "lori", "deusi"].includes(S.lastScreen)) { S.rhymeRun = (S.rhymeRun || 0) + 1; try { player && player.pause(); } catch (e) {} }
   S.lastScreen = S.screen;
   keepAwake(S.screen === "story" && !!P.autoRead);
   if (S.screen !== "room") { window.onpointermove = null; window.onpointerup = null; }
@@ -1846,6 +1913,14 @@ function render() {
   else if (S.screen === "nameprint") renderNamePrint();
   else if (S.screen === "madal") renderMadal();
   else if (S.screen === "tika") renderTika();
+  else if (S.screen === "quick") renderQuick();
+  else if (S.screen === "fast") renderFast();
+  else if (S.screen === "lori") renderLori();
+  else if (S.screen === "rhunt") renderRiddleHunt();
+  else if (S.screen === "fest") renderFest();
+  else if (S.screen === "rangoli") renderRangoli();
+  else if (S.screen === "deusi") renderDeusi();
+  else if (S.screen === "share") renderShare();
   else if (S.screen === "jar") renderJar();
   else if (S.screen === "bagh") renderBagh();
   else if (S.screen === "hunt") renderHunt();
@@ -1987,6 +2062,7 @@ function playHTML() {
       ${window.STORY ? tile('data-story="1"', "story-2", "🌙", "Moon story", window.STORY.ne) : ""}
       ${window.STORY2 ? tile('data-story="2"', "story-danphe-2", "🐦", "Danphe story", window.STORY2.ne) : ""}
       ${window.RHYMES ? tile('id="openRhymes"', "scene-rhyme-tara", "🎵", "Rhymes", window.RHYMES_TITLE.ne, W.openRhymes) : ""}
+      ${featureOn("lullaby") ? (window.LORIS || []).map(L => tile(`data-lori="${L.id}"`, "pandu-sleep", "🎶", "Lullaby", L.ne)).join("") : ""}
     </div>
     ${tales().length ? `<h4 class="play-shelf">🦊 <span lang="ne">रमाइलो कथा</span> · Daytime stories</h4>
     <div class="play-grid">
@@ -2010,6 +2086,7 @@ function playHTML() {
       ${tile('id="openJar"', "li-family-jar", "🏺", "Story jar", "कथाको भाँडो", W.openJar)}
       ${tile('id="openBagh"', "li-family-bagh", "🐐", "Bagh-chal", "बाघचाल", W.openBagh)}
     </div>
+    ${play13HTML(tile, W)}
     ${window.HUNT ? `<h4 class="play-shelf">🇳🇵 <span lang="ne">घरमै नेपाल</span> · Nepal at home <i class="new-badge">New</i></h4>
     <div class="play-grid">
       ${tile('id="openHunt"', "tile-hunt", "🔎", "Treasure hunt", window.HUNT_TITLE.ne, W.openHunt)}
@@ -2279,7 +2356,7 @@ function renderMap() {
       <div class="brand">${pandu("wave", "brand-pandu")}<h1>Sajilo Nepali<small>${neSpan(window.PHRASES.brand, "", K(window.PHRASES.brand))} · easy Nepali</small></h1></div>
       <button class="stat stat-btn player-pill" type="button" id="openPlayers" title="Change player"><span aria-hidden="true">${avatarHTML(me().avatar)}</span> ${esc(me().name)} ▾</button>
       <div class="stats">
-      <span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>
+      ${emberCount() ? `<span class="stat ember" title="Your diyo is glowing low: a 60-second review lights it again">🪔 <span lang="ne">${toDeva(emberCount())}</span></span>` : `<span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>`}
       <span class="stat" title="Stars: ${P.xp}">⭐ <span lang="ne">${toDeva(P.xp)}</span></span>
       ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">🌼 <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
       ${featureOn("calm-top") ? "" : `<button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>`}
@@ -2304,6 +2381,7 @@ function renderMap() {
       ${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
       ${S.showMission ? missionHTML() : ""}
       ${littleDailyHTML()}
+      ${routine13HTML()}
       ${window.STORY && storyTime() ? `<button class="greet-story" type="button" id="openStory">🌙 Read tonight's bedtime story →</button>` : ""}</div></div>
     ${dailyHTML()}
     ${chapters}
@@ -2400,7 +2478,7 @@ function moveCard(d) { const i = S.cardIdx + d; if (i < 0 || i >= S.cards.length
 document.addEventListener("keydown", e => { if (S.screen !== "cards") return; if (e.key === "ArrowRight") moveCard(1); if (e.key === "ArrowLeft") moveCard(-1); });
 
 /* ---------- Real-life mission: one a day, said out loud at home ---------- */
-function missionToday() { const ms = window.MISSIONS || []; let h = 0; for (const ch of today() + PL.current) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ms[h % ms.length]; }
+function missionToday() { const hr = new Date().getHours(), ms = (window.MISSIONS || []).concat(featureOn("home-quests") ? (window.HOME_QUESTS || []).filter(q => !q.when || (q.when === "morn" ? hr < 12 : hr >= 16)) : []); let h = 0; for (const ch of today() + PL.current) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ms[h % ms.length]; }
 function missionHTML() {
   const m = missionToday(); if (!m) return "";
   const done = P.missionDay === today();
@@ -2916,11 +2994,12 @@ function roomSfx(x) {
 function renderVoices() {
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🎙️ Family voices</h2></div>
     <p class="note" style="text-align:left;margin:0">Aama, Baba, Hajuraama or Hajurbaa: record these in your own voice. The game will cheer your child with <b>your</b> voice instead. Recordings stay on this device only.</p>
-    <div class="voice-list">${window.FAMILY_PHRASES.map(ph => { const k = K(ph), mine = !!FAM[k];
+    <div class="voice-list">${window.FAMILY_PHRASES.concat(featureOn("family-packets") ? window.FAMILY_PHRASES_13 || [] : []).map(ph => { const k = K(ph), mine = !!FAM[k];
       return `<div class="voice-row"><span class="ne" lang="ne">${esc(ph)}</span><span class="voice-who">${mine ? "👪 Family voice" : "App voice"}</span>
         <button class="say" type="button" data-say="${esc(k)}" aria-label="Listen">${SPEAKER}</button>
         <button class="chip primary" type="button" data-famrec="${esc(k)}">🎙️ ${mine ? "Again" : "Record"}</button>
-        ${mine ? `<button class="chip" type="button" data-famdel="${esc(k)}" aria-label="Use the app voice again">🗑️</button>` : ""}</div>`; }).join("")}</div>`;
+        ${mine ? `<button class="chip" type="button" data-famdel="${esc(k)}" aria-label="Use the app voice again">🗑️</button>` : ""}</div>`; }).join("")}</div>
+    ${featureOn("family-packets") ? famPacketsHTML() : ""}`;
 }
 async function famRecord(btn, k) {
   if (!navigator.mediaDevices || !window.MediaRecorder) { btn.textContent = "🎤 Not on this device"; return; }
@@ -3465,6 +3544,7 @@ function renderDone() {
   const st = [1, 2, 3].map(n => `<span class="${n <= S.earned ? "" : "off"}">★</span>`).join("");
   const words = knownWordCount(), fresh = SEALS.filter(x => words >= x[0] && !(P.seals || []).includes(x[0]));
   if (fresh.length) { P.seals = [...(P.seals || []), ...fresh.map(x => x[0])]; save(); }
+  if (featureOn("share-card") && S.lesson && S.lesson.id) { P.lastWin = { kind: "lesson", id: S.lesson.id, day: today() }; save(); }
   const newSeal = fresh[fresh.length - 1];
   $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>${neSpan(window.PHRASES.wellDone)}<br>Lesson complete!</h2>
     <div class="stars" aria-label="${S.earned} of 3 stars">${st}</div>
@@ -3475,9 +3555,10 @@ function renderDone() {
     ${newSeal ? `<div class="seal-new">${sealHTML(newSeal, true, words)}<p><b>🎖️ New ${newSeal[1].toLowerCase()} seal!</b><br>You know <b lang="ne">${toDeva(words)}</b> (${words}) Nepali words!</p></div>` : ""}
     ${S.earned === 3 ? `<div class="share-card"><p><b>Share your score with Aama or Baba!</b></p><p class="share-text" id="shareText">${esc(shareText())}</p>
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
+    ${featureOn("share-card") && S.lesson && S.lesson.id ? `<button class="chip primary sc-open" type="button" data-sharecard="l:${S.lesson.id}">📮 Make a “Today I learned” postcard</button>` : ""}
     ${missionHTML()}
     <button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button><button class="chip" type="button" id="again">Play again</button>${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
-  if (S.earned === 3 || newSeal) confetti(); beep("done");
+  if (S.earned === 3 || newSeal) confetti(); beep("done"); famCheer();
 }
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -3850,10 +3931,400 @@ function renderBagh() {
       <div class="pick-grid">${B.opts.map((o, j) => `<button type="button" class="opt" data-baghans="${j}">${P.level === "big" ? "" : picHTML(o)}<span class="en">${esc(o.en)}</span></button>`).join("")}</div></div>`
       : B.won ? `<button class="go" type="button" id="baghAgain">🐐 Play again</button>` : ""}`;
 }
+/* ================= 1.3 standout features (each behind its own featureOn flag) ================= */
+const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const seededShuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const audioCtx = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume && actx.resume(); } catch (e) {} return actx; };
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Words this player has met (lessons with stars), with a picture and a recording; topped up from the first lessons
+function reviewWords(n, rnd = Math.random) {
+  const ok = it => it && typeof it.ne === "string" && it.en && artFor(it) && AUDIO[K(it.ne)] && !isLabel(it.pic) && !/^Say /.test(it.en);
+  const ls = visibleLessons().filter(l => !l.letters && l.items);
+  let pool = ls.filter(l => P.stars[starKey(l.id)]).flatMap(l => l.items).filter(ok);
+  if (pool.length < n + 3) pool = pool.concat(ls.slice(0, 6).flatMap(l => l.items).filter(ok));
+  const seen = new Set(); pool = pool.filter(w => !seen.has(w.en) && seen.add(w.en));
+  return seededShuffle(pool, rnd).slice(0, Math.max(n, 3) + 6);
+}
+const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
+
+/* ---------- diyo-ember: the diyo never goes out. A missed day only dims it; a 60-second review lights it again ---------- */
+function emberCount() {
+  if (!featureOn("diyo-ember")) return 0;
+  if (P.ember && P.emberDay === today()) return P.ember;
+  return liveStreak() === 0 && P.streak > 1 ? P.streak : 0;
+}
+function rekindle() {
+  const old = emberCount(); if (!old) return;
+  P.streak = old + 1; P.lastDay = today(); delete P.ember; delete P.emberDay; save();
+}
+
+/* ---------- morning-chiya + rekindle: a 2-minute (or 60-second) quick review ---------- */
+const CHIYA_MODES = [
+  { id: "listen", ico: "👂", en: "Listen & find", ne: "सुन र छान" },
+  { id: "picture", ico: "🖼️", en: "What's in the picture?", ne: "यो के हो?" },
+  { id: "echo", ico: "🗣️", en: "Say it with Pandu", ne: "सँगै भनौँ" }];
+const chiyaMode = () => CHIYA_MODES[dayNum() % CHIYA_MODES.length];
+const isMorning = () => { const h = new Date().getHours(); return h >= 5 && h < 12; };
+function startQuick(kind) {
+  const morning = kind === "chiya", mode = morning ? chiyaMode() : CHIYA_MODES[0];
+  const words = reviewWords(morning ? 8 : 6, morning ? seeded(dayNum() * 7 + 3) : Math.random);
+  S.quick = { kind, mode, words: words.slice(0, morning ? 8 : 6), extra: words, i: 0, right: 0, answered: false, endAt: Date.now() + (morning ? 120 : 60) * 1000, over: false };
+  quickQ(); S.screen = "quick"; render(); window.scrollTo(0, 0); quickTick();
+}
+function quickQ() {
+  const Q = S.quick, w = Q.words[Q.i]; if (!w) return;
+  const others = Q.extra.filter(x => x.en !== w.en);
+  Q.opts = shuffle([w, ...pickN(others, 2)]); Q.answered = false;
+  setTimeout(() => { if (S.screen === "quick" && S.quick === Q) say(K(w.ne)); }, 350);
+}
+function quickTick() {
+  clearInterval(S.quickTimer);
+  S.quickTimer = setInterval(() => {
+    const Q = S.quick; if (S.screen !== "quick" || !Q || Q.over) { clearInterval(S.quickTimer); return; }
+    const left = Math.round((Q.endAt - Date.now()) / 1000), el = document.getElementById("qTimer"); if (el) el.textContent = fmtTime(left);
+    if (left <= 0) { quickEnd(); }
+  }, 500);
+}
+function quickEnd() {
+  const Q = S.quick; if (!Q || Q.over) return; Q.over = true; clearInterval(S.quickTimer);
+  if (Q.kind === "rekindle") { Q.lit = emberCount(); rekindle(); }
+  else { if (P.chiyaDay !== today()) { P.chiyaDay = today(); P.xp += 3; Q.gain = 3; } bumpStreak(); save(); }
+  render(); beep("done"); if (!reduced()) confetti();
+}
+function renderQuick() {
+  const Q = S.quick, w = Q.words[Q.i], n = Q.words.length, left = Math.round((Q.endAt - Date.now()) / 1000);
+  const head = Q.kind === "chiya" ? `☕ <span lang="ne">बिहानी चिया</span> · Morning chiya` : `🪔 Light your diyo again`;
+  if (Q.over) {
+    $("#app").innerHTML = `<section class="done">${pandu(Q.kind === "chiya" ? (panduSrc("tea") ? "tea" : "wave") : (panduSrc("cheer") ? "cheer" : "wave"), "pop")}
+      <h2>${Q.kind === "chiya" ? `☕ ${neSpan("स्याबास!")} Morning chiya done!` : `🪔 Your diyo is bright again!`}</h2>
+      <p>${Q.kind === "chiya" ? `${toDeva(Q.right)} of ${toDeva(n)} right${Q.gain ? " · <strong>+3 ⭐</strong>" : ""}. Come back tomorrow for a new chiya game: <b>${esc(CHIYA_MODES[(dayNum() + 1) % 3].en)}</b>.` : `All <b lang="ne">${toDeva(Q.lit || liveStreak())}</b> days are lit again. Nothing was lost. 🌟`}</p>
+      <p class="ctx">🪔 Diyo: <span lang="ne">${toDeva(liveStreak())}</span> day${liveStreak() === 1 ? "" : "s"} in a row</p>
+      <button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button></section>`;
+    return;
+  }
+  const body = Q.mode.id === "echo"
+    ? `<div class="prompt q-echo">${picHTML(w, 80)}<span class="ne" lang="ne">${esc(w.ne)}</span><span class="rom">${esc(w.rom)}</span><span class="en">${esc(w.en)}</span>
+        <div class="share-btns">${sayBtn(K(w.ne))}${echoBtn(K(w.ne), "chip big")}</div></div>
+        <button class="go" type="button" id="qSaid">✋ I said it!</button>`
+    : `<div class="prompt">${Q.mode.id === "picture" ? `${picHTML(w, 90)}<p class="ask" style="margin:0">What is this in Nepali?</p>` : `<button class="say big-say" type="button" data-say="${esc(K(w.ne))}">${SPEAKER} <span>Hear it again</span></button><p class="ask" style="margin:0">Tap the picture you hear!</p>`}</div>
+       <div class="pick-grid">${Q.opts.map((o, j) => `<button type="button" class="opt q-opt${Q.answered ? (o === w ? " right" : Q.pickedJ === j ? " wrong" : "") : ""}" data-qpick="${j}" ${Q.answered ? "disabled" : ""}>${Q.mode.id === "picture" ? `<span class="ne" lang="ne">${esc(o.ne)}</span><span class="rom">${esc(o.rom)}</span>` : picHTML(o, 60)}</button>`).join("")}</div>
+       ${Q.answered ? `<button class="go" type="button" id="qNext">${Q.i + 1 < n ? "Next ▶" : "Finish ✓"}</button>` : ""}`;
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(Q.i / n) * 100}%"></i></div><span class="q-timer" id="qTimer" aria-label="Time left">${fmtTime(left)}</span></div>
+    <p class="q-head">${head} · <b>${Q.mode.ico} ${esc(Q.mode.en)}</b></p>${body}`;
+}
+function quickPick(j) {
+  const Q = S.quick, w = Q.words[Q.i], o = Q.opts[j]; if (Q.answered) return;
+  Q.answered = true; Q.pickedJ = j; const good = o === w; if (good) Q.right++; beep(good ? "good" : "bad"); say(K(w.ne)); render();
+}
+function quickNext() { const Q = S.quick; Q.i++; if (Q.i >= Q.words.length) return quickEnd(); quickQ(); render(); }
+
+/* ---------- fast-tracks: 3-minute survival modules for family visits and trips ---------- */
+function ftItems(ft) { const fs = new Set((window.CHAPTERS.find(c => c.id === "first-steps") || {}).lessons || []), all = [...window.LESSONS.filter(l => fs.has(l.id)), ...window.LESSONS.filter(l => !fs.has(l.id))].flatMap(l => l.items || []); return ft.words.map(ne => all.find(i => i.ne === ne)).filter(Boolean); }
+function startFast(id) {
+  const ft = (window.FASTTRACKS || []).find(f => f.id === id); if (!ft) return;
+  const items = ftItems(ft);
+  S.ft = { ft, items, i: 0, phase: "learn", qs: pickN(items, 3), qi: 0, right: 0, answered: false };
+  S.screen = "fast"; render(); window.scrollTo(0, 0); setTimeout(() => S.screen === "fast" && say(K(items[0].ne)), 400);
+}
+function renderFast() {
+  const F = S.ft, ft = F.ft, n = F.items.length;
+  const top = (p, label) => `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${p * 100}%"></i></div><span class="hearts" style="color:var(--muted)">${label}</span></div>`;
+  if (F.phase === "learn") {
+    const w = F.items[F.i];
+    $("#app").innerHTML = `${top(F.i / (n + 3), `<span lang="ne">${toDeva(F.i + 1)}/${toDeva(n)}</span>`)}
+      <p class="q-head">🧳 ${esc(ft.en)} · <span lang="ne">${esc(ft.ne)}</span> · 3-minute fast-track</p>
+      ${F.i === 0 ? `<p class="card-tip">💡 ${esc(ft.tip)}</p>` : ""}
+      <button class="flashcard" type="button" data-flashsay="${esc(K(w.ne))}">${picHTML(w, 70)}<span class="ne" lang="ne">${esc(w.ne)}</span><span class="rom">${esc(w.rom)}</span><span class="en">${esc(w.en)}</span></button>
+      <div class="card-nav">${sayBtn(K(w.ne))}${slowBtn(K(w.ne))}${echoBtn(K(w.ne), "chip big")}</div>
+      <div class="feedback"><button class="go" type="button" id="ftNext">${F.i + 1 < n ? "Next phrase ▶" : "🎯 Quick check: 3 questions"}</button></div>`;
+    return;
+  }
+  if (F.phase === "quiz") {
+    const w = F.qs[F.qi], opts = F.opts || (F.opts = shuffle([w, ...pickN(F.items.filter(x => x !== w), 2)]));
+    $("#app").innerHTML = `${top((n + F.qi) / (n + 3), `<span lang="ne">${toDeva(F.qi + 1)}/३</span>`)}
+      <p class="q-head">🎯 What does it mean?</p>
+      <div class="prompt"><button class="say big-say" type="button" data-say="${esc(K(w.ne))}">${SPEAKER} <span lang="ne">${esc(w.ne)}</span></button><span class="rom">${esc(w.rom)}</span></div>
+      <div class="ft-opts">${opts.map((o, j) => `<button type="button" class="opt ft-opt${F.answered ? (o === w ? " right" : F.pickedJ === j ? " wrong" : "") : ""}" data-ftpick="${j}" ${F.answered ? "disabled" : ""}><span class="en">${esc(o.en)}</span></button>`).join("")}</div>
+      ${F.answered ? `<button class="go" type="button" id="ftQNext">${F.qi < 2 ? "Next ▶" : "Finish ✓"}</button>` : ""}`;
+    return;
+  }
+  $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🧳 ${neSpan("स्याबास!")} You're ready: ${esc(ft.en.toLowerCase())}!</h2>
+    <p>${toDeva(F.right)}/३ right · <strong>${F.gain ? "+5 ⭐" : "Practice makes perfect!"}</strong></p>
+    <div class="ft-recap">${F.items.map(w => `<button class="chip" type="button" data-say="${esc(K(w.ne))}"><span lang="ne">${esc(w.ne)}</span> · ${esc(w.en)}</button>`).join("")}</div>
+    ${featureOn("share-card") ? `<button class="chip primary" type="button" data-sharecard="ft:${ft.id}">📮 Make a postcard for the family</button>` : ""}
+    <button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button></section>`;
+}
+function ftPick(j) {
+  const F = S.ft, w = F.qs[F.qi], o = F.opts[j]; if (F.answered) return;
+  F.answered = true; F.pickedJ = j; if (o === w) F.right++; beep(o === w ? "good" : "bad"); say(K(w.ne)); render();
+}
+function ftNext() {
+  const F = S.ft;
+  if (F.phase === "learn") { F.i++; if (F.i >= F.items.length) { F.phase = "quiz"; F.qi = 0; F.opts = null; render(); const w0 = F.qs[0]; setTimeout(() => S.screen === "fast" && S.ft === F && say(K(w0.ne)), 350); return; } render(); say(K(F.items[F.i].ne)); return; }
+  F.qi++; F.answered = false; F.opts = null;
+  if (F.qi >= 3) { F.phase = "done"; P.fast = P.fast || {}; if (P.fast[F.ft.id] !== today()) { P.fast[F.ft.id] = today(); P.xp += 5; F.gain = true; } P.lastWin = { kind: "ft", id: F.ft.id, day: today() }; bumpStreak(); save(); render(); beep("done"); if (!reduced()) confetti(); return; }
+  const w = F.qs[F.qi]; render(); setTimeout(() => S.screen === "fast" && S.ft === F && F.phase === "quiz" && say(K(w.ne)), 300);
+}
+
+/* ---------- lullaby: लोरी at bedtime, sung line by line under the moon ---------- */
+const loriTonight = () => (window.LORIS || [])[dayNum() % Math.max(1, (window.LORIS || []).length)];
+function startLori(id) { const L = (window.LORIS || []).find(x => x.id === id) || loriTonight(); if (!L) return; S.lori = { L, line: -1, run: (S.lori ? S.lori.run : 0) + 1, playing: false }; S.screen = "lori"; render(); window.scrollTo(0, 0); singLori(); }
+async function singLori() {
+  const Lo = S.lori, run = ++Lo.run, alive = () => S.screen === "lori" && S.lori === Lo && Lo.run === run;
+  Lo.playing = true; render(); audioCtx();
+  for (let rep = 0; rep < 2; rep++) for (let i = 0; i < Lo.L.lines.length; i++) {
+    if (!alive()) return; Lo.line = i; render();
+    try { if (actx && P.beeps !== false) bowl(actx.currentTime, 196, .05); } catch (e) {}
+    await new Promise(r => setTimeout(r, 500)); if (!alive()) return;
+    await sayAndWait(K(Lo.L.lines[i].ne)); if (!alive()) return;
+    await new Promise(r => setTimeout(r, 900));
+  }
+  if (!alive()) return; Lo.playing = false; Lo.line = -1; Lo.done = true; render();
+}
+function renderLori() {
+  const Lo = S.lori, L = Lo.L;
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🎶 <span lang="ne">लोरी</span> · Lullaby</h2></div>
+    <section class="lori"><div class="lori-sky" aria-hidden="true"><span class="lori-moon">🌙</span>${pandu(panduSrc("sleep") ? "sleep" : "wave", "lori-pandu")}</div>
+      <h3 class="lori-title">${neSpan(L.ne)} <span class="rom">${esc(L.rom)}</span><small>${esc(L.en)}</small></h3>
+      <ol class="lori-lines">${L.lines.map((x, i) => `<li class="${i === Lo.line ? "on" : ""}"><span lang="ne" data-say="${esc(K(x.ne))}">${esc(x.ne)}</span><span class="rom">${esc(x.rom)}</span><small>${esc(x.en)}</small></li>`).join("")}</ol>
+      <div class="share-btns">${Lo.playing ? `<button class="chip" type="button" id="loriStop">⏸ Pause</button>` : `<button class="go" type="button" id="loriPlay" style="width:auto;padding:10px 24px">▶ ${Lo.done ? "Sing again" : "Sing"}</button>`}
+      ${(window.LORIS || []).filter(x => x !== L).map(x => `<button class="chip" type="button" data-lori="${x.id}">🎶 <span lang="ne">${esc(x.ne)}</span></button>`).join("")}</div>
+      ${Lo.done ? `<p class="note lori-night">🌙 <span lang="ne">शुभ रात्रि!</span> Sweet dreams.</p>` : ""}</section>`;
+}
+
+/* ---------- riddle-hunt: Pandu asks a गाउँखाने कथा; find the answer in the courtyard ---------- */
+function riddlePool() { return [...(window.RIDDLES || []), ...(featureOn("riddle-hunt") ? window.RIDDLES_13 || [] : [])].filter(r => r.answer && artFor(r.answer)); }
+function startRiddleHunt() {
+  const list = pickN(riddlePool(), 5);
+  const things = reviewWords(30).concat(window.LESSONS.flatMap(l => l.items || []).filter(it => it.ne && it.en && artFor(it) && AUDIO[K(it.ne)] && !isLabel(it.pic)).slice(0, 80));
+  S.rh = { list, i: 0, things, solved: 0, tries: 0 }; rhScene(); S.screen = "rhunt"; render(); window.scrollTo(0, 0); rhAsk();
+}
+function rhScene() {
+  const R = S.rh, r = R.list[R.i], ans = r.answer;
+  const wrong = (r.wrong || []).filter(w => artFor(w));
+  const fill = shuffle(R.things.filter(t => t.en !== ans.en && !wrong.some(w => w.en === t.en)));
+  const seen = new Set([ans.en]); const objs = [ans, ...wrong]; for (const t of fill) { if (objs.length >= 8) break; if (!seen.has(t.en)) { seen.add(t.en); objs.push(t); } }
+  R.objs = shuffle(objs).map(o => ({ o, rot: Math.round(Math.random() * 16 - 8), dy: Math.round(Math.random() * 14 - 7) })); R.tries = 0; R.found = false; R.miss = null;
+}
+function rhAsk() { const r = S.rh.list[S.rh.i]; setTimeout(() => { if (S.screen === "rhunt") (AUDIO[K(r.say)] ? say(K(r.say)) : speakEn(r.en)); }, 400); }
+function renderRiddleHunt() {
+  const R = S.rh; if (R.i >= R.list.length) {
+    $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🧩 ${neSpan("स्याबास!")} Riddle master!</h2><p>You solved <b lang="ne">${toDeva(R.solved)}</b> of <span lang="ne">${toDeva(R.list.length)}</span> riddles. <strong>+5 ⭐</strong></p>
+      <button class="go" type="button" id="rhAgain">🧩 More riddles</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
+  const r = R.list[R.i], ans = r.answer;
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(R.i / R.list.length) * 100}%"></i></div><span class="hearts" style="color:var(--muted)"><span lang="ne">${toDeva(R.i + 1)}/${toDeva(R.list.length)}</span></span></div>
+    <div class="rh-ask">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rh-pandu")}<div><p class="q-head" style="margin:0">🧩 <span lang="ne">गाउँखाने कथा</span> · Pandu's riddle</p>
+      <p class="rh-q">${sayBtn(K(r.say))} ${neSpan(r.ne)}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div></div>
+    <div class="rh-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rh-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg;--dy:${x.dy}px" data-rhpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
+    ${R.found ? `<div class="rh-sol">✓ ${neHTML(ans.ne, ans.rom, K(ans.ne))} · ${esc(ans.en)}</div><button class="go" type="button" id="rhNext">${R.i + 1 < R.list.length ? "Next riddle ▶" : "Finish ✓"}</button>` : `<p class="note" style="margin:0">${R.tries >= 2 ? "💡 Look for the one that is glowing!" : "Tap the answer hiding in the courtyard."}</p>`}`;
+}
+function rhPick(j) {
+  const R = S.rh, r = R.list[R.i], x = R.objs[j]; if (R.found) return;
+  if (x.o.en === r.answer.en) { R.found = true; if (R.tries < 2) R.solved++; beep("good"); render(); say(K(r.answer.ne)); if (!reduced()) confetti(); }
+  else { R.tries++; R.miss = j; beep("bad"); render(); if (AUDIO[K(x.o.ne)]) say(K(x.o.ne)); setTimeout(() => { if (S.rh === R) { R.miss = null; } }, 600); }
+}
+function rhNext() { const R = S.rh; R.i++; if (R.i >= R.list.length) { P.xp += 5; bumpStreak(); save(); render(); beep("done"); return; } rhScene(); render(); rhAsk(); }
+
+/* ---------- fest-corner: seasonal festival events (Dashain tika, Tihar rangoli, Deusi-Bhailo) ---------- */
+const FEST_ACTS = [
+  { id: "tika", fest: ["Dashain"], ico: "🔴", img: "w-tika", en: "Dashain tika", ne: "दशैँको टीका", btn: 'id="openTika"', note: "Receive tika and jamara from Hajuraama" },
+  { id: "rangoli", fest: ["Tihar", "Holi"], ico: "🌸", img: "", en: "Tihar rangoli", ne: "रङ्गोली", btn: 'id="openRangoli"', note: "Colour a rangoli for Laxmi Puja" },
+  { id: "deusi", fest: ["Tihar"], ico: "🥁", img: "w-nepali-drum", en: "Deusi-Bhailo", ne: "देउसी भैलो", btn: 'id="openDeusi"', note: "Answer Pandu's song on the madal" }];
+const festNow = () => { const f = festivalToday(); return f && FEST_ACTS.filter(a => a.fest.includes(f.en)); };
+function renderFest() {
+  const f = festivalToday(), nx = festivalNext && festivalNext(), live = festNow() || [], B = P.festBadges || {};
+  const daysTo = x => x ? Math.max(0, Math.round((new Date(x.from) - new Date(isoToday())) / 864e5)) : null;
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🎉 <span lang="ne">चाडपर्व</span> · Festival corner</h2></div>
+    <div class="fest-now${f ? " on" : ""}">${f ? `<p><b>🎊 It's ${esc(f.en)}${f.ne ? ` (<span lang="ne">${esc(f.ne)}</span>)` : ""}!</b> ${live.length ? "Special festival games are open now:" : "Happy festival!"}</p>` : `<p><b>Next festival:</b> ${nx ? `${esc(nx.en)}${nx.ne ? ` (<span lang="ne">${esc(nx.ne)}</span>)` : ""} in <b lang="ne">${toDeva(daysTo(nx))}</b> days` : "coming soon"}. You can practise every festival game any time.</p>`}</div>
+    <div class="fest-grid">${FEST_ACTS.map(a => { const on = live.includes(a), I = window.IMG || {};
+      return `<button class="fest-card${on ? " live" : ""}" type="button" ${a.btn}>${on ? `<em class="fest-live">Now!</em>` : ""}<span class="fest-ico">${a.img && I[a.img] ? `<img src="${I[a.img]}" alt="">` : a.ico}</span><b>${esc(a.en)}</b><span lang="ne">${esc(a.ne)}</span><small>${esc(a.note)}</small></button>`; }).join("")}</div>
+    <h3 class="kin-h">🏅 My festival badges</h3>
+    <div class="fest-badges">${FEST_ACTS.map(a => `<span class="fest-badge${B[a.id] ? " got" : ""}" title="${esc(a.en)}"><i>${a.ico}</i><small>${B[a.id] ? `<span lang="ne">${esc(a.ne)}</span> ${esc(B[a.id])}` : "Not yet"}</small></span>`).join("")}</div>`;
+}
+function earnFestBadge(id) { P.festBadges = P.festBadges || {}; P.festBadges[id] = String(new Date().getFullYear()); save(); }
+// Rangoli: tap a colour (Pandu says its name), then tap a ring of petals: the whole ring fills, in symmetry
+const RG_COLS = [["रातो", "#e2453c"], ["पहेँलो", "#f6b71c"], ["सुन्तला", "#f28c28"], ["गुलाबी", "#ef6fa6"], ["हरियो", "#2fa75a"], ["निलो", "#2f6fd6"], ["सेतो", "#fffdf8"]];
+function startRangoli() { S.rg = { col: 0, fill: {}, done: false }; S.screen = "rangoli"; render(); window.scrollTo(0, 0); }
+function rangoliSVG(fill) {
+  const ring = (id, n, r, size, shape) => Array.from({ length: n }, (_, i) => { const a = i * 360 / n;
+    const d = shape === "petal" ? `M0 ${-r + size} C${size * .7} ${-r + size * .4} ${size * .5} ${-r - size * .6} 0 ${-r - size} C${-size * .5} ${-r - size * .6} ${-size * .7} ${-r + size * .4} 0 ${-r + size}Z` : `M0 ${-r - size} L${size * .8} ${-r} L0 ${-r + size} L${-size * .8} ${-r}Z`;
+    return shape === "dot" ? `<circle class="rg-part" data-rgring="${id}" cx="0" cy="${-r}" r="${size}" transform="rotate(${a})" fill="${fill[id] || "#fff"}"/>` : `<path class="rg-part" data-rgring="${id}" d="${d}" transform="rotate(${a})" fill="${fill[id] || "#fff"}"/>`; }).join("");
+  return `<svg class="rg-svg" viewBox="-150 -150 300 300" role="img" aria-label="Rangoli"><circle r="146" fill="#fbe9c6" stroke="#c98b3a" stroke-width="3"/>
+    ${ring("r5", 24, 132, 7, "dot")}${ring("r4", 12, 104, 22, "diamond")}${ring("r3", 12, 72, 26, "petal")}${ring("r2", 8, 40, 20, "petal")}
+    <circle class="rg-part" data-rgring="r1" r="22" fill="${fill.r1 || "#fff"}"/><text y="7" text-anchor="middle" font-size="18" pointer-events="none">🪔</text></svg>`;
+}
+function renderRangoli() {
+  const G = S.rg, n = Object.keys(G.fill).length;
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🌸 <span lang="ne">रङ्गोली</span> · Tihar rangoli</h2></div>
+    <p class="note" style="margin:0">${G.done ? "🪔 Beautiful! Laxmi will find your door tonight." : "Pick a colour, then tap a ring of the rangoli."}</p>
+    <div class="rg-wrap">${rangoliSVG(G.fill)}</div>
+    <div class="rg-pal" role="group" aria-label="Colours">${RG_COLS.map(([ne, c], i) => `<button type="button" class="rg-col${G.col === i ? " on" : ""}" data-rgcol="${i}" style="--c:${c}" aria-label="${esc(ne)}"><i></i><span lang="ne">${esc(ne)}</span></button>`).join("")}</div>
+    ${G.done ? `<button class="go" type="button" id="rgAgain">🌸 Make another</button>` : `<p class="note" style="margin:0"><span lang="ne">${toDeva(n)}/५</span> rings coloured</p>`}`;
+}
+function rgRing(id) {
+  const G = S.rg; if (G.done) return; G.fill[id] = RG_COLS[G.col][1]; beep("tap");
+  if (Object.keys(G.fill).length >= 5) { G.done = true; earnFestBadge("rangoli"); bumpStreak(); save(); render(); beep("done"); if (!reduced()) confetti(); return; }
+  render();
+}
+// Deusi-Bhailo: Pandu sings the call with the madal; the child answers by tapping the drum (and shouting along)
+function startDeusi() { S.deu = { i: 0, phase: "ready", hits: 0, run: 0 }; S.screen = "deusi"; render(); window.scrollTo(0, 0); }
+async function deusiRound() {
+  const D = S.deu, run = ++D.run, alive = () => S.screen === "deusi" && S.deu === D && D.run === run, c = window.DEUSI.calls[D.i];
+  audioCtx(); D.phase = "call"; render();
+  for (let b = 0; b < 4; b++) { if (!alive()) return; madalHit(b % 2 === 0); await new Promise(r => setTimeout(r, 380)); }
+  await sayAndWait(K(c.ne)); if (!alive()) return;
+  D.phase = "answer"; D.until = Date.now() + 3500; render();
+  await new Promise(r => setTimeout(r, 3600)); if (!alive() || D.phase !== "answer") return;
+  D.phase = "missed"; render(); say(K(c.answer));
+  await new Promise(r => setTimeout(r, 1600)); if (alive()) deusiAdvance();
+}
+function deusiHit() {
+  const D = S.deu; audioCtx(); madalHit(true);
+  if (D.phase !== "answer") return;
+  D.phase = "hit"; D.hits++; const c = window.DEUSI.calls[D.i]; render(); say(K(c.answer)); beep("good");
+  setTimeout(() => { if (S.deu === D && S.screen === "deusi") deusiAdvance(); }, 1800);
+}
+function deusiAdvance() { const D = S.deu; D.i++; D.run++; if (D.i >= window.DEUSI.calls.length) { D.phase = "done"; earnFestBadge("deusi"); P.xp += 5; bumpStreak(); save(); render(); beep("done"); if (!reduced()) confetti(); return; } deusiRound(); }
+function renderDeusi() {
+  const D = S.deu, T = window.DEUSI, c = T.calls[Math.min(D.i, T.calls.length - 1)];
+  const line = D.phase === "ready" ? "Pandu sings a line with the madal. When it's your turn, tap the drum and shout the answer!"
+    : D.phase === "call" ? "🎶 Listen to Pandu…" : D.phase === "answer" ? `🥁 Your turn! Tap the drum and shout <b lang="ne">${esc(c.answer)}</b>` : D.phase === "hit" ? `🎉 ${esc(c.answer)} Well sung!` : D.phase === "missed" ? `Together: <b lang="ne">${esc(c.answer)}</b>` : "";
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🥁 ${neSpan(T.title.ne)} · ${esc(T.title.en)}</h2></div>
+    ${D.phase === "done" ? `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🪔 ${neSpan("देउसी रे!")} You sang Deusi-Bhailo!</h2><p><b lang="ne">${toDeva(D.hits)}/${toDeva(T.calls.length)}</b> answers on the beat · <strong>+5 ⭐</strong></p><button class="go" type="button" id="deusiStart">🥁 Sing again</button><button class="chip" type="button" id="home">Back home</button></section>`
+    : `<div class="deu-stage">${pandu(D.phase === "call" ? (panduSrc("cheer") ? "cheer" : "wave") : "wave", "deu-pandu")}<div class="deu-call">${D.phase === "ready" ? "" : `${neSpan(c.ne)}<span class="rom">${esc(c.rom)}</span><small>${esc(c.en)}</small>`}</div></div>
+      <p class="ask deu-line">${line}</p>
+      <button class="deu-drum${D.phase === "answer" ? " go-now" : ""}" type="button" id="deusiDrum" aria-label="Tap the madal drum">${(window.IMG || {})["w-nepali-drum"] ? `<img src="${window.IMG["w-nepali-drum"]}" alt="">` : "🥁"}</button>
+      ${D.phase === "ready" ? `<button class="go" type="button" id="deusiStart">▶ Start</button>` : `<p class="note" style="margin:0"><span lang="ne">${toDeva(D.i + 1)}/${toDeva(T.calls.length)}</span></p>`}`}`;
+}
+
+/* ---------- share-card: "Today I learned…" postcard with Pandu, ready for WhatsApp, Viber or Facebook ---------- */
+function shareInfo(src) {
+  if (src && src.startsWith("ft:")) { const ft = (window.FASTTRACKS || []).find(f => f.id === src.slice(3)); if (ft) { const it = ftItems(ft); return { line: `to ${ft.en.toLowerCase()} in Nepali!`, words: it.slice(0, 3), stars: 0 }; } }
+  const id = src && src.startsWith("l:") ? src.slice(2) : (P.lastWin && P.lastWin.kind === "lesson" ? P.lastWin.id : null);
+  const l = id && window.LESSONS.find(x => x.id === id);
+  if (!l) { const w = reviewWords(3); return { line: `${w.length} new Nepali words!`, words: w.slice(0, 3), stars: 0 }; }
+  const special = { num: "to count to 10 in Nepali!", "numbers-11-20": "to count to 20 in Nepali!", greet: "to say hello in Nepali!", "respect-family": "to call my family by their Nepali names!" }[l.id];
+  const words = (l.items || []).filter(it => typeof it.ne === "string" && it.en && !isLabel(it.pic) && !/^Say /.test(it.en)).slice(0, 3);
+  return { line: special || (l.letters ? "new Nepali letters!" : `“${l.title}” in Nepali!`), words, stars: P.stars[starKey(l.id)] || 0 };
+}
+async function shareCanvas(info) {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1080; const x = c.getContext("2d");
+  x.fillStyle = "#fff8e8"; x.fillRect(0, 0, 1080, 1080);
+  const cols = ["#2f6fd6", "#ffffff", "#e2453c", "#2fa75a", "#f6b71c"]; for (let i = 0; i < 18; i++) { x.fillStyle = cols[i % 5]; x.beginPath(); x.moveTo(i * 60, 0); x.lineTo(i * 60 + 60, 0); x.lineTo(i * 60 + 30, 46); x.closePath(); x.fill(); }
+  x.strokeStyle = "#e8742a"; x.lineWidth = 12; x.strokeRect(30, 70, 1020, 980);
+  const src = panduSrc("cheer") || panduSrc("wave");
+  if (src) await new Promise(r => { const im = new Image(); im.onload = () => { x.drawImage(im, 70, 110, 300, 300); r(); }; im.onerror = r; im.src = src; });
+  x.textAlign = "left"; x.fillStyle = "#b9541a"; x.font = "800 44px 'Baloo 2', 'Nunito', sans-serif"; x.fillText(`Today ${me().name} learned`, 400, 210, 620);
+  x.fillStyle = "#1f2a44"; let fs = 64; const line = info.line;
+  const wrap = (t, maxW) => { const ws = t.split(" "), out = []; let cur = ""; for (const w of ws) { const tr = cur ? cur + " " + w : w; if (x.measureText(tr).width > maxW && cur) { out.push(cur); cur = w; } else cur = tr; } out.push(cur); return out; };
+  let lines; do { x.font = `800 ${fs}px 'Baloo 2', 'Nunito', sans-serif`; lines = wrap(line, 620); fs -= 4; } while (lines.length > 3 && fs > 36);
+  lines.forEach((l, i) => x.fillText(l, 400, 290 + i * (fs + 10), 620));
+  if (info.stars) { x.fillStyle = "#f6b71c"; x.font = "64px sans-serif"; x.fillText("★".repeat(info.stars) + "☆".repeat(3 - info.stars), 400, 290 + lines.length * (fs + 10) + 40); }
+  info.words.forEach((w, i) => { const y = 520 + i * 140; x.fillStyle = "#ffffff"; x.strokeStyle = "#cfdcef"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(90, y, 900, 118, 30) : x.rect(90, y, 900, 118); x.fill(); x.stroke();
+    x.fillStyle = "#1f2a44"; x.font = "700 56px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText(w.ne, 130, y + 78, 460);
+    x.fillStyle = "#4a5670"; x.font = "800 34px 'Nunito', sans-serif"; x.textAlign = "right"; x.fillText(w.en, 950, y + 72, 360); x.textAlign = "left"; });
+  x.textAlign = "center"; x.fillStyle = "#8a4b00"; x.font = "800 30px 'Nunito', sans-serif"; x.fillText(`🪔 ${liveStreak()} day${liveStreak() === 1 ? "" : "s"} in a row · Sajilo Nepali · ${SITE}`, 540, 1010, 960);
+  return c;
+}
+async function openShareCard(src) {
+  const info = shareInfo(src); S.share = { info, src, url: null }; S.screen = "share"; render(); window.scrollTo(0, 0);
+  const c = await shareCanvas(info); S.share.canvas = c; S.share.url = c.toDataURL("image/png"); if (S.screen === "share") render();
+}
+const shareMsg = () => { const s = S.share; return `${me().name} learned ${s.info.line} ${s.info.words.map(w => `${w.ne} = ${w.en}`).join(" · ")} 🇳🇵 ${SITE_URL}`; };
+function renderShare() {
+  const s = S.share, msg = encodeURIComponent(shareMsg());
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📮 A postcard for the family</h2></div>
+    <div class="sc-prev">${s.url ? `<img src="${s.url}" alt="Postcard: today ${esc(me().name)} learned ${esc(s.info.line)}">` : `<p class="note">Painting your postcard…</p>`}</div>
+    <p class="note" style="margin:0">Send it to Hajuraama, Hajurbaa, Kaka or Phupu with one tap.</p>
+    <div class="sc-btns">
+      <button class="go" type="button" id="scShare" style="width:auto;padding:12px 22px">📤 Share postcard</button>
+      <button class="chip sc-wa" type="button" id="scWhatsApp" data-url="https://wa.me/?text=${msg}">WhatsApp</button>
+      <button class="chip sc-vb" type="button" id="scViber" data-url="viber://forward?text=${msg}">Viber</button>
+      <button class="chip sc-fb" type="button" id="scFacebook" data-url="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL)}&quote=${msg}">Facebook</button>
+      <button class="chip" type="button" id="scCopy">📋 Copy message</button></div>
+    <p class="note" id="scMsg" role="status" style="margin:0"></p>`;
+}
+async function scShare(btn) {
+  const s = S.share; if (!s.canvas) return;
+  try { const blob = await new Promise(r => s.canvas.toBlob(r, "image/png")); const file = new File([blob], "sajilo-nepali-postcard.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: "A postcard from Sajilo Nepali", text: shareMsg(), files: [file] }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = s.url; a.download = "sajilo-nepali-postcard.png"; document.body.appendChild(a); a.click(); a.remove();
+  const m = document.getElementById("scMsg"); if (m) m.textContent = "Saved the picture. Attach it in WhatsApp, Viber or Facebook.";
+}
+
+/* ---------- family-packets: record whole word packets, and सयाबास बाबु / नानी cheers ---------- */
+const FAM_PACKS = [["greet", "👋 Greetings"], ["respect-family", "👵 Family names"], ["kitchen-tummy", "🍛 Food"], ["home-animals", "🐄 Animals"], ["num", "🔢 Numbers"], ["colours", "🎨 Colours"]];
+function famPacketsHTML() {
+  const packs = FAM_PACKS.map(([id, label]) => [window.LESSONS.find(l => l.id === id), label]).filter(([l]) => l && l.items);
+  const cur = S.famPack && window.LESSONS.find(l => l.id === S.famPack);
+  const words = cur ? cur.items.filter(it => typeof it.ne === "string" && AUDIO[K(it.ne)]).slice(0, 12) : [];
+  return `<h3 class="kin-h">📦 Word packets</h3><p class="note" style="text-align:left;margin:0">Record a whole lesson in your voice. Your child will hear <b>you</b> say these words in the cards and games.</p>
+    <div class="fam-packs">${packs.map(([l, label]) => { const n = l.items.filter(it => FAM[K(it.ne)]).length; return `<button class="chip${S.famPack === l.id ? " primary" : ""}" type="button" data-fampack="${l.id}">${label}${n ? ` <small>✓ ${toDeva(n)}</small>` : ""}</button>`; }).join("")}</div>
+    ${cur ? `<div class="voice-list">${words.map(it => { const k = K(it.ne), mine = !!FAM[k]; return `<div class="voice-row"><span class="ne" lang="ne">${esc(it.ne)}</span><span class="voice-who">${esc(it.en)} · ${mine ? "👪 Family voice" : "App voice"}</span>
+      <button class="say" type="button" data-say="${esc(k)}" aria-label="Listen">${SPEAKER}</button><button class="chip primary" type="button" data-famrec="${esc(k)}">🎙️ ${mine ? "Again" : "Record"}</button>${mine ? `<button class="chip" type="button" data-famdel="${esc(k)}" aria-label="Use the app voice again">🗑️</button>` : ""}</div>`; }).join("")}</div>` : ""}`;
+}
+const FAM_CHEERS = ["स्याबास बाबु!", "स्याबास नानी!", "स्याबास!", "राम्रो!", "एकदम ठीक!"];
+function famCheer() { if (!featureOn("family-packets")) return; const ks = FAM_CHEERS.map(K).filter(k => FAM[k]); if (ks.length) setTimeout(() => say(ks[Math.floor(Math.random() * ks.length)]), 1400); }
+
+/* ---------- home: routine and rescue buttons in the greeting card ---------- */
+function routine13HTML() {
+  let h = "";
+  const e = emberCount();
+  if (e) h += `<button class="chip ember-chip" type="button" id="openRekindle">🪔 Your diyo is glowing low. A <b>60-second</b> review lights all <b lang="ne">${toDeva(e)}</b> days again →</button>`;
+  if (featureOn("morning-chiya") && isMorning()) { const m = chiyaMode(), done = P.chiyaDay === today(); h += `<button class="chip chiya-chip${done ? "" : " primary"}" type="button" id="openChiya">☕ <span lang="ne">बिहानी चिया</span> · 2-minute morning review: ${m.ico} ${esc(m.en)}${done ? " ✓" : ""}</button>`; }
+  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) h += `<button class="greet-story lori-chip" type="button" data-lori="${L.id}">🎶 Tonight's lullaby: <span lang="ne">${esc(L.ne)}</span> →</button>`; }
+  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) h += `<button class="chip fest-chip" type="button" id="openFest">🎉 ${esc(festivalToday().en)} is here! ${esc(fn.map(a => a.en).join(" · "))} →</button>`;
+  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) h += `<button class="chip" type="button" data-sharecard="">📮 Send today's postcard to the family</button>`;
+  return h;
+}
+function play13HTML(tile, W) {
+  const I = window.IMG || {}; let h = "";
+  if (featureOn("fast-tracks") && (window.FASTTRACKS || []).length) h += `<h4 class="play-shelf">🧳 <span lang="ne">छिटो सिकौँ</span> · 3-minute fast-tracks for visits & trips <i class="new-badge">New</i></h4>
+    <div class="play-grid">${window.FASTTRACKS.map(f => tile(`data-ft="${f.id}"`, f.art, f.pic, f.en, f.ne, (P.fast || {})[f.id])).join("")}</div>`;
+  const g = [];
+  if (featureOn("morning-chiya")) g.push(tile('id="openChiya"', "pandu-tea", "☕", "Morning chiya", "बिहानी चिया", P.chiyaDay === today()));
+  if (featureOn("riddle-hunt")) g.push(tile('id="openRiddleHunt"', "pandu-think", "🧩", "Riddle hunt", "गाउँखाने कथा", W.openRiddleHunt));
+  if (featureOn("fest-corner")) g.push(tile('id="openFest"', "w-tika", "🎉", "Festival corner", "चाडपर्व", W.openFest));
+  if (g.length) h += `<h4 class="play-shelf">✨ <span lang="ne">नयाँ</span> · New <i class="new-badge">New</i></h4><div class="play-grid">${g.join("")}</div>`;
+  return h;
+}
+
+/* ---------- 1.3 taps (returns true when handled) ---------- */
+function click13(t) {
+  const d = t.dataset || {};
+  if (t.id === "openChiya") { startQuick("chiya"); return true; }
+  if (t.id === "openRekindle") { startQuick("rekindle"); return true; }
+  if (d.qpick) { quickPick(+d.qpick); return true; }
+  if (t.id === "qNext" || t.id === "qSaid") { if (t.id === "qSaid") { S.quick.right++; beep("good"); } quickNext(); return true; }
+  if (d.ft) { startFast(d.ft); return true; }
+  if (t.id === "ftNext" || t.id === "ftQNext") { ftNext(); return true; }
+  if (d.ftpick) { ftPick(+d.ftpick); return true; }
+  if (d.lori) { startLori(d.lori); return true; }
+  if (t.id === "loriPlay") { singLori(); return true; }
+  if (t.id === "loriStop") { S.lori.run++; S.lori.playing = false; try { player && player.pause(); } catch (e) {} render(); return true; }
+  if (t.id === "openRiddleHunt" || t.id === "rhAgain") { P.worlds = P.worlds || {}; P.worlds.openRiddleHunt = P.worlds.openRiddleHunt || today(); startRiddleHunt(); return true; }
+  if (d.rhpick) { rhPick(+d.rhpick); return true; }
+  if (t.id === "rhNext") { rhNext(); return true; }
+  if (t.id === "openFest") { P.worlds = P.worlds || {}; P.worlds.openFest = P.worlds.openFest || today(); S.play = false; S.screen = "fest"; render(); window.scrollTo(0, 0); return true; }
+  if (t.id === "openRangoli" || t.id === "rgAgain") { startRangoli(); return true; }
+  if (d.rgcol) { S.rg.col = +d.rgcol; say(K(RG_COLS[+d.rgcol][0])); render(); return true; }
+  if (t.id === "openDeusi") { startDeusi(); return true; }
+  if (t.id === "deusiStart") { S.deu = { i: 0, phase: "call", hits: 0, run: 0 }; deusiRound(); return true; }
+  if (t.id === "deusiDrum") { deusiHit(); return true; }
+  if (d.sharecard !== undefined) { openShareCard(d.sharecard); return true; }
+  if (t.id === "scShare") { scShare(t); return true; }
+  if (t.id === "scWhatsApp" || t.id === "scViber" || t.id === "scFacebook") { window.open(t.dataset.url, "_blank", "noopener"); return true; }
+  if (t.id === "scCopy") { const txt = shareMsg(), ok = () => { t.textContent = "✓ Copied! Paste it in a message"; }; try { navigator.clipboard.writeText(txt).then(ok, () => legacyCopy(txt) && ok()); } catch (e) { legacyCopy(txt) && ok(); } return true; }
+  if (d.fampack) { S.famPack = S.famPack === d.fampack ? null : d.fampack; renderVoices(); return true; }
+  return false;
+}
+document.addEventListener("click", e => { const g = e.target.closest && e.target.closest("[data-rgring]"); if (g && S.screen === "rangoli") rgRing(g.dataset.rgring); });
+
 /* ---------- Events ---------- */
-const GATED = new Set(["openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert"]);
+const GATED = new Set(["openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
 /* Which taps need the Family Pass (app only): any lesson outside Chapter 1, and every activity in the Play drawer and beyond */
-const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu"]);
+const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi"]);
 function needsPass(el) {
   const d = el.dataset || {};
   if (d.lesson || d.playnext || d.wotdLesson) return !freeLesson(d.lesson || d.playnext || d.wotdLesson);
@@ -3861,6 +4332,7 @@ function needsPass(el) {
     const st = d.story === "tonight" ? stories()[tonightStory()] : allStories()[+d.story - 1];
     return st !== window.STORY;
   }
+  if (d.ft) return true; if (d.lori) return d.lori !== "lori-1";   // fast-tracks use First Steps; the first lullaby is free, like the Moon story
   return PAID_IDS.has(el.id) || !!d.scene;
 }
 function askForPass() { let b = document.getElementById("openPass"); if (!b) { b = document.createElement("button"); b.id = "openPass"; b.type = "button"; b.hidden = true; document.body.appendChild(b); } b.click(); }
@@ -3903,6 +4375,7 @@ document.addEventListener("click", e => {
   if (t.matches("span[data-say]") && t.closest("button")) t = t.closest("button");
   // Any tappable Nepali text (outside answer buttons) just plays its sound.
   if (t.matches("span[data-say]") && !t.closest(".opt, .tile, .card, .stone, .flashcard")) { say(t.dataset.say, t); return; }
+  if (click13(t)) return;   // 1.3 standout features
   // Pictures wiggle when tapped (flashcards also go "boop").
   const host = t.closest(".flashcard, .opt, .wotd-main, .pic-st, .drop, .tile, .pandu-btn");
   const art = host && host.querySelector(".wpic, .big, .art, .mascot");
