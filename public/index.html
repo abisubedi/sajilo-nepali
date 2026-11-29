@@ -1340,6 +1340,7 @@ html.test-site body::after { content: "TEST VERSION"; position: fixed; top: calc
 
 <script src="lessons.js"></script>
 <script src="audio-manifest.js"></script>
+<script src="audio-13.js"></script>
 <script src="img-manifest.js"></script>
 <script src="coloring-manifest.js"></script>
 <script>if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
@@ -1356,7 +1357,7 @@ const FEATURES_NOT_IN_APP_YET = [
   // for app 1.3 (test site only for now)
   "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
   "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
-  "letter-voice"];
+  "letter-voice", "car-voice"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
@@ -1441,6 +1442,7 @@ const liveStreak = () => (P.lastDay === today() || P.lastDay === yesterday() || 
 /* ---------- Audio: recorded clips first, device voice as backup ---------- */
 const AUDIO = window.AUDIO || {};
 if (featureOn("letter-voice")) Object.assign(AUDIO, window.AUDIO_13 || {});   // 1.3: letters, हलो and टर्रो re-recorded in Abi's voice
+if (featureOn("car-voice")) Object.assign(AUDIO, window.AUDIO_13_CAR || {});   // 1.3: Car ride questions, intro and cheers re-recorded in Abi's voice
 const SPEECH = {};   // key -> text for the device voice
 let voice = null;
 function pickVoice() {
@@ -2629,7 +2631,7 @@ async function carRound() {
   }
   C.item = C.pool[C.i++ % C.pool.length]; C.asked = (C.asked || 0) + 1; C.phase = "ask"; renderCar();
   const en = C.item.en, clean = en.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim(), polite = /\(polite\)/i.test(en);
-  const qKey = "EN:" + (clean + (polite ? " polite" : "")).toLowerCase();   // recorded English question (voice: Nepali - Clear Middle Age)
+  const qKey = "EN:" + (clean + (polite ? " polite" : "")).toLowerCase();   // recorded English question (1.3 "car-voice": Abi's voice)
   if (AUDIO[qKey]) await sayAndWait(qKey); else await speakEn(`How do you ${polite ? "politely " : ""}say: ${clean}, in Nepali?`);
   if (!alive()) return;
   C.phase = "count"; drumroll(5);
