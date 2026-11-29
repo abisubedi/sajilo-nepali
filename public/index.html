@@ -1430,6 +1430,17 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .sc-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .sc-wa { background: #0f7a52; color: #fff; border-color: #0a5c3d; } .sc-vb { background: #5a48d0; color: #fff; border-color: #4434b0; } .sc-fb { background: #0f5fc9; color: #fff; border-color: #0b4a9e; }
 .fam-packs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.fest-count-chip { display: flex; align-items: center; gap: 5px; white-space: nowrap; border-color: #f3d37a; background: #fff8e1; }
+.fest-count-chip b { font: 800 16px/1.3 var(--display); } .fest-count-chip small { font: 800 13px var(--display); color: #6b4a00; }
+.fest-count-chip.soon { border-color: #e2453c; animation: festPulse 2.4s ease-in-out infinite; } .fest-count-chip.now { background: #e2453c; border-color: #b4302a; color: #fff; } .fest-count-chip.now small { color: #fff; }
+@keyframes festPulse { 50% { box-shadow: 0 0 0 5px rgba(226, 69, 60, .18); } }
+@media (prefers-reduced-motion: reduce) { .fest-count-chip.soon { animation: none; } }
+@media (max-width: 400px) { .fest-count-chip small { font-size: 12px; } .fest-count-chip { padding: 4px 9px; } }
+.fest-up { display: flex; flex-direction: column; gap: 6px; }
+.fest-up-row { display: flex; align-items: center; gap: 10px; background: var(--snow); border: 2px solid var(--line); border-radius: 16px; padding: 8px 12px; }
+.fest-up-row.now { border-color: #f6b71c; background: #fff6d6; } .fu-ico { font-size: 26px; } .fu-name { flex: 1; } .fu-name b { font: 800 18px/1.4 var(--display); } .fu-name small { display: block; color: var(--muted); font-weight: 700; }
+.fu-days { font: 800 15px var(--display); color: #1d4f9e; white-space: nowrap; } .fu-days b { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -1519,7 +1530,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
   "letter-voice", "car-voice",
   "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
-  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner"];
+  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -2362,6 +2373,7 @@ function renderMap() {
       <span class="stat" title="Stars: ${P.xp}">⭐ <span lang="ne">${toDeva(P.xp)}</span></span>
       ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">🌼 <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
       ${featureOn("calm-top") ? "" : `<button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>`}
+      ${festCountHTML()}
       ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">⚙️</span></button>` : ""}
       </div>
     </div>
@@ -4127,6 +4139,16 @@ function rhPick(j) {
 }
 function rhNext() { const R = S.rh; R.i++; if (R.i >= R.list.length) { P.xp += 5; bumpStreak(); save(); render(); beep("done"); return; } rhScene(); render(); rhAsk(); }
 
+/* ---------- fest-countdown: the next big festival, always in view at the top ---------- */
+const BIG_FEST = { "Dashain": "🔴", "Tihar": "🪔", "Holi": "🎨", "Teej": "💃", "Chhath": "🌅", "Nepali New Year": "🎉", "Tamu Lhosar": "🥁", "Sonam Lhosar": "🐉", "Maghe Sankranti": "🍠", "Maha Shivaratri": "🔱", "Buddha Jayanti": "🪷", "Janai Purnima": "🧵" };
+const festDays = x => Math.max(0, Math.round((new Date(x.from + "T00:00:00") - new Date(isoToday() + "T00:00:00")) / 864e5));
+function bigFests(n = 6) { const d = isoToday(); return (window.FESTIVALS || []).filter(x => BIG_FEST[x.en] && x.to >= d).sort((a, b) => a.from < b.from ? -1 : 1).slice(0, n); }
+function festCountHTML() {
+  if (!featureOn("fest-countdown")) return "";
+  const x = bigFests(1)[0]; if (!x) return "";
+  const on = x.from <= isoToday(), n = festDays(x);
+  return `<button class="stat stat-btn fest-count-chip${on ? " now" : n <= 10 ? " soon" : ""}" type="button" id="openFestCount" title="${esc(x.en)}${on ? " is today!" : ` in ${n} days`}" aria-label="${esc(x.en)}${on ? " is on now" : ` in ${n} days`}"><span aria-hidden="true">${BIG_FEST[x.en]}</span><b lang="ne">${esc(x.ne)}</b><small>${on ? "now!" : n === 1 ? "tomorrow" : `<span lang="ne">${toDeva(n)}</span> days`}</small></button>`;
+}
 /* ---------- fest-corner: seasonal festival events (Dashain tika, Tihar rangoli, Deusi-Bhailo) ---------- */
 const FEST_ACTS = [
   { id: "tika", fest: ["Dashain"], ico: "🔴", img: "w-tika", en: "Dashain tika", ne: "दशैँको टीका", btn: 'id="openTika"', note: "Receive tika and jamara from Hajuraama" },
@@ -4143,6 +4165,8 @@ function renderFest() {
       ${big.length ? `<p class="fest-count">${big.map(x => `<span>${x.en === "Dashain" ? "🔴" : "🪔"} <b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}: ${new Date(x.from + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}${x.approx ? " (expected)" : ""} · <b lang="ne">${toDeva(daysTo(x))}</b> days to go</span>`).join("")}</p>` : ""}</div>
     <div class="fest-grid">${FEST_ACTS.map(a => { const on = live.includes(a), I = window.IMG || {};
       return `<button class="fest-card${on ? " live" : ""}" type="button" ${a.btn}>${on ? `<em class="fest-live">Now!</em>` : ""}<span class="fest-ico">${a.img && I[a.img] ? `<img src="${I[a.img]}" alt="">` : a.ico}</span><b>${esc(a.en)}</b><span lang="ne">${esc(a.ne)}</span><small>${esc(a.note)}</small></button>`; }).join("")}</div>
+    ${featureOn("fest-countdown") ? `<h3 class="kin-h">📅 Coming up</h3><div class="fest-up">${bigFests(6).map(x => { const n = festDays(x), on = x.from <= isoToday();
+      return `<div class="fest-up-row${on ? " now" : ""}"><span class="fu-ico" aria-hidden="true">${BIG_FEST[x.en]}</span><span class="fu-name"><b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}<small>${new Date(x.from + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}${x.approx ? " · expected" : ""}</small></span><span class="fu-days">${on ? "Now! 🎊" : n === 1 ? "Tomorrow" : `<b lang="ne">${toDeva(n)}</b> days`}</span></div>`; }).join("")}</div>` : ""}
     <h3 class="kin-h">🏅 My festival badges</h3>
     <div class="fest-badges">${FEST_ACTS.map(a => `<span class="fest-badge${B[a.id] ? " got" : ""}" title="${esc(a.en)}"><i>${a.ico}</i><small>${B[a.id] ? `<span lang="ne">${esc(a.ne)}</span> ${esc(B[a.id])}` : "Not yet"}</small></span>`).join("")}</div>`;
 }
@@ -4311,6 +4335,7 @@ function click13(t) {
   if (t.id === "openRiddleHunt" || t.id === "rhAgain") { P.worlds = P.worlds || {}; P.worlds.openRiddleHunt = P.worlds.openRiddleHunt || today(); startRiddleHunt(); return true; }
   if (d.rhpick) { rhPick(+d.rhpick); return true; }
   if (t.id === "rhNext") { rhNext(); return true; }
+  if (t.id === "openFestCount") { if (featureOn("fest-corner")) { S.screen = "fest"; render(); window.scrollTo(0, 0); } else { const x = bigFests(1)[0]; if (x) say(K(x.ne), t); } return true; }
   if (t.id === "openFest") { P.worlds = P.worlds || {}; P.worlds.openFest = P.worlds.openFest || today(); S.play = false; S.screen = "fest"; render(); window.scrollTo(0, 0); return true; }
   if (t.id === "openRangoli" || t.id === "rgAgain") { startRangoli(); return true; }
   if (d.rgcol) { S.rg.col = +d.rgcol; say(K(RG_COLS[+d.rgcol][0])); render(); return true; }
