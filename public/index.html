@@ -1271,6 +1271,99 @@ html.locked:not(.native) .chapter.paid .chapter-banner::after { content: "🔒 I
 html.test-site body::after { content: "TEST VERSION"; position: fixed; top: calc(6px + env(safe-area-inset-top)); right: 6px; z-index: 9999; pointer-events: none; background: #7b3fe4; color: #fff; font: 800 11px var(--display); letter-spacing: .04em; padding: 3px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
 .web-app-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 18px 0 0; text-align: center; font-weight: 700; color: #3d4a66; }
 .web-pass .as-badge { margin: 6px auto; }
+
+/* ================= 1.3 home-screen refresh: each part is switched on by its ui-<feature> class on <html> ================= */
+/* 1 · calm-top: only the child's progress on the top bar; switches live behind a small gear (and in For grown-ups) */
+.gear-btn { display: none; }
+html.ui-calm-top .gear-btn { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; border: 2px solid var(--line); background: var(--snow); font-size: 18px; line-height: 1; opacity: .8; cursor: pointer; }
+html.ui-calm-top .stats .stat { font-size: 17px; padding: 5px 14px; }
+html.ui-calm-top .levels-row .levels { flex: 1 1 100%; }
+.mini-me { display: none; }
+html.ui-calm-top .jump.mini .mini-me { display: flex; align-items: center; gap: 6px; flex: none; margin-right: 4px; padding: 2px 10px 2px 3px; background: var(--snow); border: 2px solid var(--line); border-radius: 999px; font: 800 14px var(--display); color: var(--ink); white-space: nowrap; }
+html.ui-calm-top .mini-me img, html.ui-calm-top .mini-me .avatar-emo { width: 28px; height: 28px; border-radius: 50%; font-size: 20px; line-height: 28px; }
+.set-list { display: flex; flex-direction: column; gap: 8px; }
+.set-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; min-height: 64px; border: 2px solid var(--line); border-radius: 18px; background: var(--snow); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.set-row > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; } .set-row b { font: 800 17px var(--display); } .set-row small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.set-ico { width: 34px; text-align: center; font-size: 22px; font-weight: 800; } .set-ico svg { width: 26px; height: 26px; }
+.set-sw { flex: none; width: 52px; height: 30px; border-radius: 999px; background: #b7c3d6; position: relative; transition: background .2s; }
+.set-sw i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.set-row[aria-pressed="true"] .set-sw { background: var(--flag-green); } .set-row[aria-pressed="true"] .set-sw i { transform: translateX(22px); }
+.set-h { margin: 14px 0 6px; font: 800 14px var(--display); color: var(--muted); text-align: center; }
+/* 2 · trail-path: a winding stepping-stone path joins the lessons */
+html.ui-trail-path .trail::before { display: none; }
+html.ui-trail-path .trail { gap: 34px; padding-top: 14px; }
+.trail-path { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
+.trail > .stone { z-index: 1; }
+.tp-ground { fill: none; stroke: #eadcbf; stroke-width: 24; stroke-linecap: round; opacity: .75; }
+.tp-stones { fill: none; stroke: #b48a57; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0 21; opacity: .8; }
+/* 2 · fold-done: finished chapters shrink to gold medals, so "Play next" is never far away */
+.milestones { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 6px; }
+.chapter.milestone { flex: 1 1 160px; gap: 0; }
+.ms-badge { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 2px solid #d9a521; background: linear-gradient(135deg, #fff6cc, #f6d36a); box-shadow: 0 3px 0 #c8951a; font: inherit; color: #4a3300; text-align: left; cursor: pointer; }
+.ms-medal { font-size: 28px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.2)); }
+.ms-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .ms-txt small { font: 800 12px var(--display); color: #5c4200; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-txt .ne { font: 700 18px/1.45 var(--display); color: #3d2a00; }
+.ms-stars { font: 800 13px var(--display); color: #5c4200; white-space: nowrap; }
+/* 3 · deva-type: Devanagari bigger than the Latin text beside it, with room for matras and conjuncts */
+html.ui-deva-type .flashcard .ne, html.ui-deva-type .flashcard .syl-row { font-size: clamp(38px, 12vw, 58px); line-height: 1.5; padding-top: .06em; }
+html.ui-deva-type .flashcard .letter-big { line-height: 1.35; }
+html.ui-deva-type .flashcard .en { font-size: clamp(17px, 4.6vw, 21px); }
+html.ui-deva-type .stone .label span[lang="ne"] { font-size: 19px; line-height: 1.55; color: var(--ink); }
+html.ui-deva-type .chapter-banner .ne { line-height: 1.5; }
+html.ui-deva-type :is(.opt, .tile, .card-ex, .phrase, .play-next, .prompt, .greet, .pride-chip) [lang="ne"] { line-height: 1.5; }
+html.ui-deva-type .opt .ne { font-size: 1.25em; }
+/* 3 · contrast-aa: secondary text dark enough to read in sunlight (WCAG AA, 4.5:1 or better on paper) */
+html.ui-contrast-aa { --muted: #4a5670; }
+html.ui-contrast-aa .stone::after { color: #4d6488; }
+html.ui-contrast-aa .jp-prog span, html.ui-contrast-aa .jp-prog { color: #46536b; }
+html.ui-contrast-aa .chapter-stars { color: #7a5800; }
+html.ui-contrast-aa .levels [aria-pressed="true"] small { color: #fff; }
+html.ui-contrast-aa .jp-done { background: #237a45; }
+html.ui-contrast-aa :is(.greet-drop, .greet-drop small, .drop-go, .greet-wotd small) { color: #1d4f9e; }
+html.ui-contrast-aa .daily small, html.ui-contrast-aa [class*="chal"] small { color: #5e4300; }
+html.ui-contrast-aa .go:disabled { color: #3b4660; }
+html.ui-contrast-aa .stone .label .stars span:not(.off) { -webkit-text-stroke: 1px #a87400; }
+html.ui-contrast-aa .drop small, html.ui-contrast-aa [class*="drop"] small { color: #1d4f9e; }
+html.ui-contrast-aa .greet.night :is(.greet-wotd, .greet-drop) { color: var(--ink); }
+/* 4 · nav-split: a dedicated, high-contrast tab bar; chapter Back / Top / Next sit inside each chapter */
+html.ui-nav-split .bottom-nav { background: #1f2a44; background-image: none; border-top: 0; padding: 6px 8px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(31,42,68,.28); }
+html.ui-nav-split .nav-btn { color: #eef3ff; min-height: 62px; justify-content: center; }
+html.ui-nav-split .nav-btn.active { background: #fffdf8; color: #1d4f9e; }
+html.ui-nav-split .nav-label { font-size: 12.5px; }
+html.ui-nav-split .nav-space { height: calc(108px + env(safe-area-inset-bottom)); }
+.ch-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 12px; }
+.ch-hop { min-height: 48px; max-width: 100%; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--snow); background-image: var(--paper); color: var(--ink); font: 800 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.ch-foot > :first-child { justify-self: start; } .ch-foot > :last-child { justify-self: end; }
+.ch-hop.ch-top { background: #f6b71c; border-color: #c8951a; box-shadow: 0 3px 0 #c8951a; color: #1f2a44; }
+/* 5 · level-scale: Little learners get bigger pictures and taps, fewer words; Big learners keep the question in view above the keyboard */
+html.ui-level-scale body:not(.lv-big) .stone .disc { width: 88px; height: 88px; font-size: 46px; }
+html.ui-level-scale body:not(.lv-big) .stone .disc img { width: 100%; height: 100%; }
+html.ui-level-scale body:not(.lv-big) .stone { min-height: 100px; }
+html.ui-level-scale body:not(.lv-big) .stone .label .rom { display: none; }
+html.ui-level-scale body:not(.lv-big) .stone::after { width: 46px; height: 46px; font-size: 18px; }
+html.ui-level-scale body:not(.lv-big) .stone.next .disc { animation: discWiggle 3s ease-in-out infinite; }
+@keyframes discWiggle { 0%, 78%, 100% { transform: rotate(0); } 83% { transform: rotate(-7deg); } 88% { transform: rotate(6deg); } 93% { transform: rotate(-3deg); } }
+html.ui-level-scale body:not(.lv-big) :is(.card-nav .chip.big, .card-nav .say, .say, .x) { min-height: 64px; min-width: 64px; }
+html.ui-level-scale body:not(.lv-big) .pick-grid .opt .big.has-art img, html.ui-level-scale body:not(.lv-big) .opt .wpic { width: 92px; height: 92px; }
+html.ui-level-scale body:not(.lv-big) .opt { min-height: 120px; }
+html.ui-level-scale body.kb-open .bottom-nav, html.ui-level-scale body.kb-open .map-nav { display: none; }
+html.ui-level-scale body.kb-open #app { padding-bottom: calc(var(--kb, 0px) + 24px); }
+html.ui-level-scale body.lv-big .answer { min-height: 64px; } html.ui-level-scale body.lv-big .tiles, html.ui-level-scale body.lv-big .bank { margin-bottom: 18px; }
+@media (prefers-reduced-motion: reduce) { html.ui-level-scale .stone.next .disc { animation: none; } }
+/* 6 · eve-theme: from 7:30 pm the page turns to a soft twilight and the cards to warm sepia, easier on sleepy eyes */
+html.eve { --sky: #262e46; --snow: #efe3c9; --line: #c7b28d; --muted: #4f4536; --good-bg: #dbe9cf; --bad-bg: #f1dfb2; color-scheme: light; }
+html.eve body { background-color: #262e46; background-image: var(--paper), radial-gradient(1200px 600px at 50% -10%, #3b4263 0%, #262e46 55%, #211f33 100%); background-attachment: scroll, fixed; }
+html.eve .flags { opacity: .35; }
+/* text that sits straight on the twilight page turns light; everything on a card keeps its dark ink */
+html.eve :is(.brand h1, .brand small, .grownups > h3, .ask, .lesson-top .x, .lesson-top .hearts, .web-app-cta a) { color: #f3ead6 !important; }
+html.eve .brand small [lang="ne"] { color: #f3ead6; }
+html.eve #app > .note, html.eve #app > p.note { color: #e9dfc8; }
+html.eve :is(.next-tag, .levels [aria-pressed="true"], .levels [aria-pressed="true"] small, .go:not(:disabled), .say) { color: #fff; }
+html.eve .grownups { border-top-color: #5b6488; }
+html.eve .jump, html.eve .jump.mini { background: #262e46; }
+html.eve .rom { background: #e1d4b6; color: #183f80; }
+html.eve img.wpic, html.eve .disc img { filter: saturate(.9) brightness(.96); }
+html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stroke: #d6b98b; }
 </style>
 </head>
 <body>
@@ -1357,9 +1450,11 @@ const FEATURES_NOT_IN_APP_YET = [
   // for app 1.3 (test site only for now)
   "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
   "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
-  "letter-voice", "car-voice"];
+  "letter-voice", "car-voice",
+  "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -1722,8 +1817,9 @@ function render() {
   keepAwake(S.screen === "story" && !!P.autoRead);
   if (S.screen !== "room") { window.onpointermove = null; window.onpointerup = null; }
   document.body.classList.toggle("hide-rom", !romOn()); document.body.classList.toggle("lv-big", P.level === "big");
+  document.documentElement.classList.toggle("eve", featureOn("eve-theme") && isEvening());   // 1.3: from 7:30 pm the whole app turns to a soft twilight
   if (S.screen !== "done") document.querySelectorAll(".confetti").forEach(c => c.remove());
-  if (S.screen === "map") { renderMap(); watchChapters(); updateMiniBar(); updateMapNav(); }
+  if (S.screen === "map") { renderMap(); watchChapters(); updateMiniBar(); updateMapNav(); drawTrails(); }
   else if (S.screen === "lesson") renderQuestion();
   else if (S.screen === "cards") renderCards();
   else if (S.screen === "print") renderPrint();
@@ -2022,11 +2118,27 @@ function grownHTML() {
     <div class="miss-list">${(P.misses || []).map((m, i) => `<div class="miss"><span>${neSpan(m.ne)}<small>expected “${esc(m.en)}”, typed “<b>${esc(m.got)}</b>”</small></span>
       <button class="chip primary" type="button" data-accept="${i}">Accept</button><button class="chip" type="button" data-dismiss="${i}" aria-label="Remove">✕</button></div>`).join("") || `<p class="note">Nothing to check.</p>`}</div>`;
   if (g === "pride") body = prideHTML();
+  if (g === "settings") body = settingsHTML();
   if (g === "guide") body = guideHTML();
-  const title = { save: "📤 Save code", load: "📥 Load save code", misses: "📝 Answers to check", guide: "👨‍👩‍👧 For grown-ups & teachers", pride: `📊 What ${esc(me().name)} can say` }[g];
+  const title = { save: "📤 Save code", load: "📥 Load save code", misses: "📝 Answers to check", guide: "👨‍👩‍👧 For grown-ups & teachers", settings: "⚙️ Settings", pride: `📊 What ${esc(me().name)} can say` }[g];
   return `<div class="sheet-back" id="grownBack"></div><div class="sheet players" role="dialog" aria-modal="true" aria-label="${title}">
     <button class="x sheet-x" type="button" id="grownClose" aria-label="Close">✕</button>
     <div class="sheet-head"><div><strong>${title}</strong></div></div>${body}</div>`;
+}
+/* 1.3 "calm-top": the switches that used to sit on the home screen, out of reach of small fingers */
+function settingsHTML() {
+  const row = (id, on, ico, name, note) => `<button class="set-row" type="button" id="${id}" aria-pressed="${on}"><span class="set-ico" aria-hidden="true">${ico}</span><span><b>${name}</b><small>${note}</small></span><span class="set-sw" aria-hidden="true"><i></i></span></button>`;
+  return `<div class="set-list">
+      ${row("tSound", !!P.sound, P.sound ? SPEAKER : MUTED, "Sound", "Voices, words and stories")}
+      ${row("tBeeps", P.beeps !== false, P.beeps !== false ? "🎵" : "🔕", "Game chimes", "Little music for right and wrong answers. Voices stay on.")}
+      ${row("tRom", romOn(), "Aa", "How to say it", `The English letters under Nepali words (${P.level === "big" ? "Big" : "Little"} learners)`)}
+    </div>
+    <h4 class="set-h">For grown-ups</h4>
+    <div class="settings">
+      <button class="chip" type="button" id="offlineAudio">📶 Save sounds and pictures for offline</button>
+      <button class="chip" type="button" id="saveCode">📤 Save code</button>
+      <button class="chip" type="button" id="loadCode">📥 Load save code</button>
+    </div>`;
 }
 const offlineUrls = () => [...new Set([...Object.values(AUDIO), ...Object.values(window.IMG || {}), ...Object.values(window.COLORING || {})])];
 async function saveSoundsOffline(btn) {
@@ -2066,6 +2178,33 @@ function watchChapters() {
 }
 function updateMiniBar() { const big = document.querySelector(".jump-big"); document.body.classList.toggle("show-mini", !!big && big.getBoundingClientRect().bottom < 0); }   // small chapter bar slides in once the big one has scrolled away (no layout shift)
 window.addEventListener("scroll", updateMiniBar, { passive: true });
+/* 1.3 "trail-path": a winding path of stepping stones joins the lessons, so a child who can't read yet can still follow the way */
+function drawTrails() {
+  if (!featureOn("trail-path")) return;
+  document.querySelectorAll("nav.trail").forEach(tr => {
+    const old = tr.querySelector(".trail-path"); if (old) old.remove();
+    const box = tr.getBoundingClientRect(); if (!box.width) return;
+    const pts = [...tr.querySelectorAll(".stone .disc")].map(d => { const r = d.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
+    if (pts.length < 2) return;
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2; d += ` C${x0.toFixed(1)} ${(my + 6).toFixed(1)} ${x1.toFixed(1)} ${(my - 6).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "trail-path"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("width", box.width); svg.setAttribute("height", box.height);
+    svg.innerHTML = `<path class="tp-ground" d="${d}"/><path class="tp-stones" d="${d}"/>`;
+    tr.prepend(svg);
+  });
+}
+let trailTimer = 0;
+window.addEventListener("resize", () => { clearTimeout(trailTimer); trailTimer = setTimeout(() => { if (S.screen === "map") drawTrails(); }, 150); });
+/* 1.3 "level-scale": when the phone keyboard opens for a typed answer, keep the question and the box above it */
+if (window.visualViewport) {
+  const vvKb = () => { if (!featureOn("level-scale")) return; const kb = Math.max(0, Math.round(innerHeight - visualViewport.height - visualViewport.offsetTop)); document.documentElement.style.setProperty("--kb", kb + "px"); document.body.classList.toggle("kb-open", kb > 80); };
+  visualViewport.addEventListener("resize", vvKb); visualViewport.addEventListener("scroll", vvKb);
+}
+document.addEventListener("focusin", e => {
+  if (!featureOn("level-scale") || !e.target.matches || !e.target.matches("input.typed")) return;
+  setTimeout(() => { const top = document.querySelector(".lesson-top"), q = document.querySelector(".prompt") || e.target; (q || e.target).scrollIntoView({ block: "start", behavior: "smooth" }); if (top && q) window.scrollBy(0, -top.offsetHeight - 8); }, 320);
+});
 /* The floating Top / Back / Next arrows on the map: Top scrolls up, Back and Next hop one chapter, each with its own little sound */
 function mapNav(dir, btn) {
   const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -2106,12 +2245,16 @@ function renderMap() {
   const visCh = window.CHAPTERS.filter(c => c.lessons.some(id => vis.has(id))), chNum = c => visCh.indexOf(c) + 1;   // number only the chapters this level sees
   const chapters = window.CHAPTERS.map((c, i) => {
     const ls = c.lessons.filter(id => vis.has(id)).map(id => window.LESSONS.find(l => l.id === id));
-    if (!ls.length) return "";
+    if (!ls.length) return null;
     const got = ls.reduce((a, l) => a + (P.stars[starKey(l.id)] || 0), 0), nDone = ls.filter(l => P.stars[starKey(l.id)]).length;
     // Little learners: only one chapter is open at a time (the one with the next lesson); the others fold into a banner
     const little = P.level !== "big", openCh = S.openCh || (window.CHAPTERS.find(x => x.lessons.includes(nextId)) || visCh[0]).id, folded = little && c.id !== openCh;
     const curIdx = window.CHAPTERS.findIndex(x => x.lessons.includes(nextId)), later = folded && curIdx >= 0 && i > curIdx && nDone === 0;   // not reached yet: faded, still tappable
-    return `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
+    if (featureOn("fold-done") && nDone === ls.length && c.id !== S.openCh)   // 1.3: a finished chapter shrinks to a small gold medal; tap it to open the chapter again
+      return { ms: true, html: `<section class="chapter milestone" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}, finished"><button class="ms-badge" type="button" data-opench="${c.id}" style="--c:${c.color}" aria-label="Chapter ${chNum(c)}, ${esc(c.en)}: finished. Open it again"><span class="ms-medal" aria-hidden="true">🏅</span><span class="ms-txt"><small>${chNum(c)} · ${esc(c.en)}</small>${neSpan(c.ne)}</span><span class="ms-stars" aria-hidden="true">★ <span lang="ne">${toDeva(got)}</span></span></button></section>` };
+    const vi = visCh.indexOf(c), prevC = visCh[vi - 1], nextC = visCh[vi + 1];
+    const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> ${esc(prevC.en)}</button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}">${esc(nextC.en)} <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
+    return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em></span>
         <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${little ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? "Later ▾" : "▾ Open"}</small>` : ""}</span>
@@ -2119,9 +2262,9 @@ function renderMap() {
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
       ${c.id === "talk" && stories().length ? `<button class="chip story-chip" type="button" data-story="tonight">🌙 Story time: <span lang="ne">${esc(stories()[tonightStory()].ne)}</span></button>` : ""}
-      ${folded ? "" : `<nav class="trail">${ls.map(stone).join("")}</nav>`}
-    </section>`;
-  }).join("");
+      ${folded ? "" : `<nav class="trail">${ls.map(stone).join("")}</nav>`}${foot}
+    </section>` };
+  }).filter(Boolean).reduce((a, x, i, arr) => a + (x.ms && !(arr[i - 1] || {}).ms ? `<div class="milestones">` : "") + x.html + (x.ms && !(arr[i + 1] || {}).ms ? `</div>` : ""), "");
   let hereSet = false;
   const jump = window.CHAPTERS.map((c, i) => {
     const ls = c.lessons.filter(id => vis.has(id)); if (!ls.length) return "";
@@ -2139,7 +2282,8 @@ function renderMap() {
       <span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>
       <span class="stat" title="Stars: ${P.xp}">⭐ <span lang="ne">${toDeva(P.xp)}</span></span>
       ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">🌼 <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
-      <button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>
+      ${featureOn("calm-top") ? "" : `<button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>`}
+      ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">⚙️</span></button>` : ""}
       </div>
     </div>
     <div class="levels-row">
@@ -2147,14 +2291,14 @@ function renderMap() {
         <button type="button" data-level="little" aria-pressed="${P.level === "little"}">Little learners<small>Listen &amp; tap · ages 4–7</small></button>
         <button type="button" data-level="big" aria-pressed="${P.level === "big"}">Big learners<small>Read &amp; type · ages 8+</small></button>
       </div>
-      <div class="toggles">
+      ${featureOn("calm-top") ? "" : `<div class="toggles">
         <button class="icon-btn" type="button" id="tRom" aria-pressed="${romOn()}" title="Show how to say it" aria-label="How to say it ${romOn() ? "on" : "off"}">Aa<small>${romOn() ? "on" : "off"}</small></button>
         <button class="icon-btn" type="button" id="tSound" aria-pressed="${P.sound}" title="Sound" aria-label="Sound ${P.sound ? "on" : "off"}">${P.sound ? SPEAKER : MUTED}<small>sound ${P.sound ? "on" : "off"}</small></button>
         <button class="icon-btn" type="button" id="tBeeps" aria-pressed="${P.beeps !== false}" title="Game chimes (voice clips stay on)" aria-label="Game chimes ${P.beeps !== false ? "on" : "off"}"><span aria-hidden="true">${P.beeps !== false ? "🎵" : "🔕"}</span><small>chimes ${P.beeps !== false ? "on" : "off"}</small></button>
-      </div>
+      </div>`}
     </div>
     <nav class="jump jump-big" aria-label="Jump to a chapter" style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>
-    <nav class="jump mini jump-mini" aria-label="Chapters">${jump}</nav>
+    <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">⭐ <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">🪔 <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. ${greetExtra() || streakLine()}</p>
       ${(() => { const fc = S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && orderedLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || orderedLessons().find(l => !P.stars[starKey(l.id)]); return nx ? `<button class="play-next" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>▶ Play next</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}</span></button>` : ""; })()}
       ${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
@@ -2168,6 +2312,7 @@ function renderMap() {
       ${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b> below. ${esc(me().name)} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${Object.keys(FAM).length ? ` <span class="gp-done">✓ ${toDeva(Object.keys(FAM).length)} recorded</span>` : ""}</p>` : ""}
       <div class="settings">
         ${NATIVE ? (hasPass() ? `<button class="chip" type="button" id="managePass">🌟 Family Pass: manage subscription</button>` : `<button class="chip" type="button" id="getPass" onclick="askForPass()">🌟 Get the Family Pass</button>`) + `<button class="chip" type="button" id="restorePass">↻ Restore purchases</button>` : ""}
+        ${featureOn("calm-top") ? `<button class="chip" type="button" data-settings="1">⚙️ Settings: sound, chimes, offline, save codes</button>` : ""}
         <button class="chip" type="button" id="openGuide">ℹ️ About this app</button>
         <button class="chip" type="button" id="openPride">📊 What ${esc(me().name)} can say</button>
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
@@ -2176,7 +2321,7 @@ function renderMap() {
     </section>
     ${NATIVE || window.SN_TEST ? "" : `<div class="web-app-cta"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a href="?home" style="color:#1d4f9e">About Sajilo Nepali</a></div>`}
     <div class="nav-space"></div>
-    ${featureOn("map-arrows") ? `<div class="map-nav" role="group" aria-label="Move around the page">
+    ${featureOn("map-arrows") && !featureOn("nav-split") ? `<div class="map-nav" role="group" aria-label="Move around the page">
       <button type="button" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span><small>Top</small></button>
       <button type="button" data-mapnav="back" aria-label="Previous chapter"><span aria-hidden="true">◀</span><small>Back</small></button>
       <button type="button" data-mapnav="next" aria-label="Next chapter"><span aria-hidden="true">▶</span><small>Next</small></button>
@@ -4047,7 +4192,7 @@ document.addEventListener("click", e => {
   if (t.dataset.mapnav) { mapNav(t.dataset.mapnav, t); return; }
   if (t.dataset.opench) { S.openCh = t.dataset.opench; const ch = window.CHAPTERS.find(c => c.id === S.openCh); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne)); render(); const el = document.getElementById("ch-" + S.openCh); if (el) el.scrollIntoView({ block: "start" }); return; }
   if (t.dataset.jump) { S.focusCh = t.dataset.jump; render(); document.querySelectorAll(".jump-pill[data-jump]").forEach(p => p.classList.toggle("here", p.dataset.jump === S.focusCh)); }
-  if (t.dataset.jump && P.level !== "big") { S.openCh = t.dataset.jump; render(); }
+  if (t.dataset.jump && (P.level !== "big" || featureOn("fold-done"))) { S.openCh = t.dataset.jump; render(); }
   if (t.dataset.jump) {
     const ch = window.CHAPTERS.find(c => c.id === t.dataset.jump); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne));
     const el = document.getElementById("ch-" + t.dataset.jump);
@@ -4058,6 +4203,7 @@ document.addEventListener("click", e => {
   if (t.id === "tRom") { P.romBy[P.level] = !romOn(); save(); render(); return; }
   if (t.id === "tBeeps") { P.beeps = P.beeps === false; save(); render(); beep("tap"); return; }
   if (t.id === "tSound") { P.sound = !P.sound; save(); render(); return; }
+  if (t.id === "openSettings" || t.dataset.settings) { S.play = false; S.stickers = false; S.grown = "settings"; render(); return; }
   if (t.id === "tReset") {
     if (t.dataset.confirm) { P = { ...fresh(), level: P.level }; save(); render(); }
     else { t.dataset.confirm = "1"; t.textContent = "Tap again to erase all stars"; }
