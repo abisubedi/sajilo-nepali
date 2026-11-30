@@ -4319,7 +4319,7 @@ function festCountHTML() {
 /* ---------- fest-corner: seasonal festival events (Dashain tika, Tihar rangoli, Deusi-Bhailo) ---------- */
 const FEST_ACTS = [
   { id: "tika", fest: ["Dashain"], ico: "🔴", img: "w-tika", en: "Dashain tika", ne: "दशैँको टीका", btn: 'id="openTika"', note: "Receive tika and jamara from Hajuraama" },
-  { id: "rangoli", fest: ["Tihar", "Holi"], ico: "🌸", img: "", en: "Tihar rangoli", ne: "रङ्गोली", btn: 'id="openRangoli"', note: "Colour a rangoli for Laxmi Puja" },
+  { id: "rangoli", fest: ["Tihar", "Holi"], ico: "🌸", img: "w-rangoli", en: "Tihar rangoli", ne: "रङ्गोली", btn: 'id="openRangoli"', note: "Colour a rangoli for Laxmi Puja" },
   { id: "deusi", fest: ["Tihar"], ico: "🥁", img: "w-nepali-drum", en: "Deusi-Bhailo", ne: "देउसी भैलो", btn: 'id="openDeusi"', note: "Answer Pandu's song on the madal" }];
 const festNow = () => { const f = festivalToday(); return f && FEST_ACTS.filter(a => a.fest.includes(f.en)); };
 function renderFest() {
