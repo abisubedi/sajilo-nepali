@@ -1608,14 +1608,8 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 /* New features that are not in the App Store app yet: same rule as chapters. They show in the app build, on the test site and in previews, never on the public website.
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
-  // for app 1.3 (test site only for now)
-  "room-hunt", "room-sounds", "echo-meter", "bagh-guide", "tile-drag", "pandu-tap", "trace-sparkle",
-  "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
-  "letter-voice", "car-voice",
-  "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
-  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown",
-  "feed-pandu", "talk-pandu", "madal-match", "phrase-postcard", "room-nope",
-  "pandu-stone", "speak-ring", "spell-peek", "chalk-duster", "room-spots", "pandu-tilt", "word-light", "play-next"];
+  // for app 1.4 (none yet). Everything that was listed for 1.3 shipped in app 1.3 and is now on everywhere.
+];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
