@@ -1461,8 +1461,9 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .feed-pic { width: 100%; height: auto; display: block; }
 .feed-pandu.munch .feed-pic { animation: munch .35s ease-in-out 4; }
 @keyframes munch { 50% { transform: scale(1.05, .95) translateY(4px); } }
-.feed-bite { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); font-size: 46px; animation: bite 1.4s ease-in forwards; }
-@keyframes bite { 0% { transform: translate(-50%, 60px) scale(1.2); opacity: 1; } 60% { transform: translate(-50%, 0) scale(.9); opacity: 1; } 100% { transform: translate(-50%, -10px) scale(.2); opacity: 0; } }
+.feed-bite { position: absolute; left: 50%; top: 52%; width: 30%; display: grid; place-items: center; font-size: 46px; pointer-events: none; animation: bite .75s cubic-bezier(.3, 0, .6, 1) forwards; }
+.feed-bite img { width: 100%; height: auto; border-radius: 50%; display: block; }
+@keyframes bite { 0% { transform: translate(-50%, 140%) scale(1); opacity: 1; } 70% { transform: translate(-50%, -10%) scale(.55); opacity: 1; } 100% { transform: translate(-50%, -20%) scale(.15); opacity: 0; } }
 .feed-say { text-align: center; } .feed-say b { display: block; font: 700 22px/1.5 var(--display); color: var(--ink); } .feed-say small { color: var(--muted); font-weight: 700; }
 .feed-belly { display: flex; gap: 6px; font-size: 24px; } .feed-belly i { font-style: normal; }
 .feed-wallet { margin: 0; text-align: center; font-weight: 800; } .feed-wallet b { font-size: 22px; } .feed-wallet small { display: block; color: var(--muted); font-weight: 700; }
@@ -4407,9 +4408,10 @@ const fedToday = () => (P.feed && P.feed.day === today()) ? P.feed.n : 0;
 function startFeed() { S.feedAnim = null; S.screen = "feed"; render(); window.scrollTo(0, 0); setTimeout(() => { if (S.screen === "feed") say(K(fedToday() >= FEED_MAX ? window.PANDU_FEED.full.ne : "मलाई भोक लाग्यो")); }, 400); }
 function renderFeed() {
   const F = window.PANDU_FEED, n = fedToday(), full = n >= FEED_MAX, have = starsToSpend(), eating = S.feedAnim;
-  const pose = eating ? (panduSrc("eat") ? "eat" : "cheer") : full ? (panduSrc("full") ? "full" : "sleep") : (panduSrc("think") ? "think" : "wave");
+  const flying = eating && S.feedStage === "fly", food = eating && ((window.IMG || {})[eating.art] ? `<img src="${(window.IMG || {})[eating.art]}" alt="">` : esc(eating.pic));
+  const pose = flying ? (panduSrc("think") ? "think" : "wave") : eating ? (eating.art === "w-sel-roti" && panduSrc("eat") ? "eat" : "cheer") : full ? (panduSrc("full") ? "full" : "sleep") : (panduSrc("think") ? "think" : "wave");
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🍽️ ${neSpan(F.title.ne)} · ${esc(F.title.en)}</h2></div>
-    <div class="feed-stage"><div class="feed-pandu${eating ? " munch" : ""}" id="feedTarget">${pandu(pose, "feed-pic")}${eating ? `<span class="feed-bite" aria-hidden="true">${esc(eating.pic)}</span>` : ""}</div>
+    <div class="feed-stage"><div class="feed-pandu${eating && !flying ? " munch" : ""}" id="feedTarget">${pandu(pose, "feed-pic")}${flying ? `<span class="feed-bite" aria-hidden="true">${food}</span>` : ""}</div>
       <div class="feed-say">${eating ? `<b lang="ne">${esc(F.yum.ne)}</b><small>${esc(F.yum.en)}</small>` : full ? `<b lang="ne">${esc(F.full.ne)}</b><small>${esc(F.full.en)}</small>` : `<b lang="ne">मलाई भोक लाग्यो!</b><small>I'm hungry! Drag a snack to me, or tap it.</small>`}</div>
       <div class="feed-belly" aria-label="Pandu's tummy: ${n} of ${FEED_MAX} snacks today">${Array.from({ length: FEED_MAX }, (_, i) => `<i class="${i < n ? "on" : ""}">${i < n ? "❤️" : "🤍"}</i>`).join("")}</div></div>
     <p class="feed-wallet">⭐ <b lang="ne">${toDeva(have)}</b> stars to spend <small>(earn more in lessons and games)</small></p>
@@ -4422,7 +4424,8 @@ function feedGive(i) {
   const f = window.PANDU_FOODS[i]; if (!f || fedToday() >= FEED_MAX) return;
   if (starsToSpend() < f.cost) { S.feedMsg = `Pandu would love ${f.en}! Earn ${f.cost - starsToSpend()} more ⭐ in a lesson first.`; beep("bad"); render(); return; }
   S.feedMsg = ""; P.spent = (P.spent || 0) + f.cost; P.feed = { day: today(), n: fedToday() + 1 }; P.fedFoods = P.fedFoods || {}; P.fedFoods[f.en] = (P.fedFoods[f.en] || 0) + 1; save();
-  S.feedAnim = f; render(); beep("good");
+  S.feedAnim = f; S.feedStage = reduced() ? "eat" : "fly"; render(); beep("good");
+  if (S.feedStage === "fly") setTimeout(() => { if (S.screen === "feed" && S.feedAnim === f) { S.feedStage = "eat"; render(); } }, 750);
   (async () => { await sayAndWait(K(f.ne)); if (S.screen !== "feed") return; await sayAndWait(K(window.PANDU_FEED.yum.ne)); if (S.screen !== "feed") return;
     S.feedAnim = null; render(); if (fedToday() >= FEED_MAX) { if (!reduced()) confetti(); say(K(window.PANDU_FEED.full.ne)); } })();
 }
