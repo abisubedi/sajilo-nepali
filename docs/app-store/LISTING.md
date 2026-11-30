@@ -1,6 +1,6 @@
 # App Store listing for Sajilo Nepali (draft: edit anything)
 
-Paste these into App Store Connect, under your app, then **iOS App**, then the version you are preparing (1.2 next). The character limits are Apple's.
+Paste these into App Store Connect, under your app, then **iOS App**, then the version you are preparing (1.3 next). The character limits are Apple's.
 
 ## Name (max 30)
 Sajilo Nepali
@@ -24,7 +24,10 @@ brushing up their own Nepali, partners joining a Nepali family, and anyone start
 
 WHAT'S INSIDE
 • Up to 12 chapters of picture lessons: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
-• NEW: First Steps, a beginner course of 300 real phrases for greetings, tea stalls and restaurants, markets and money, taxis and buses, staying safe, and simple sentence patterns
+• NEW: Pandu friends: feed Pandu Nepali snacks with your stars, chat with him, and play Madal match on the drum beat
+• NEW: Send to Hajuraama: turn a phrase into a postcard with your own voice for grandparents (after a grown-ups' check)
+• NEW: A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and a countdown to the next big festival
+• First Steps, a beginner course of 300 real phrases for greetings, tea stalls and restaurants, markets and money, taxis and buses, staying safe, and simple sentence patterns
 • Every word, sentence and story spoken aloud in a clear, warm Nepali voice. Tap anything to hear it again
 • Two levels: Little learners (listen and tap, ages 4–7) and Big learners (read and type, ages 8 to adult)
 • The Nepali alphabet: vowels, consonants and बाराखरी, with a chalk slate to trace every letter
