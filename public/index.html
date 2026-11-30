@@ -1395,15 +1395,18 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .lori .rom { background: #2b3760; color: #dce6ff; } .lori-night { color: #fdf6e3; }
 .lori .chip { color: #1f2a44; background: #fdf6e3; border-color: #c7d2fe; } .lori .chip [lang="ne"] { color: #1f2a44; }
 /* riddle hunt */
-.rh-ask { display: flex; gap: 10px; align-items: center; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 12px; }
-.rh-pandu { width: 72px; flex: none; } .rh-q { margin: 4px 0; font: 700 21px/1.5 var(--display); } .rh-en { display: block; color: var(--muted); font-weight: 700; }
-.rh-scene { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(180deg, #f9e7c4, #e8c99a); border: 3px solid #c98b3a; box-shadow: inset 0 -12px 0 rgba(156, 98, 40, .18); }
-.rh-obj { aspect-ratio: 1; border: 0; border-radius: 50%; background: #fffdf8; padding: 6px; transform: rotate(var(--rot)) translateY(var(--dy)); box-shadow: 0 4px 0 rgba(120, 70, 20, .3); cursor: pointer; }
-.rh-obj img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-.rh-obj.miss { animation: rhShake .4s; } .rh-obj.got { outline: 5px solid var(--flag-green); transform: scale(1.12); }
+.rh-ask { display: flex; flex-direction: column; gap: 4px; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 14px 12px; }
+.rh-top { display: flex; align-items: center; gap: 10px; }
+.rh-pandu { width: 56px; height: 56px; flex: none; } .rh-top .q-head { flex: 1; min-width: 0; line-height: 1.3; }
+.rh-say { flex: none; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border-radius: 50%; display: grid; place-items: center; } .rh-say svg { width: 26px; height: 26px; }
+.rh-q { margin: 2px 0 0; font: 700 clamp(20px, 5.6vw, 26px)/1.5 var(--display); overflow-wrap: anywhere; } .rh-ask .rom { align-self: flex-start; } .rh-en { display: block; color: var(--muted); font-weight: 700; }
+.rh-scene { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2.4vw, 14px); padding: clamp(10px, 3vw, 18px); border-radius: 22px; background: linear-gradient(180deg, #f9e7c4, #e8c99a); border: 3px solid #c98b3a; box-shadow: inset 0 -12px 0 rgba(156, 98, 40, .18); max-width: 620px; width: 100%; margin: 0 auto; box-sizing: border-box; overflow: hidden; }
+.rh-obj { display: block; width: 100%; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: rotate(var(--rot)); box-shadow: 0 3px 0 rgba(120, 70, 20, .3); cursor: pointer; line-height: 0; }
+.rh-obj img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fffdf8; }
+.rh-obj.miss { animation: rhShake .4s; } .rh-obj.got { outline: 4px solid var(--flag-green); outline-offset: 2px; transform: scale(1.06); }
 .rh-scene.hint .rh-obj.ans { animation: rhGlow 1.2s ease-in-out infinite; }
-@keyframes rhShake { 25% { transform: rotate(var(--rot)) translateX(-6px); } 75% { transform: rotate(var(--rot)) translateX(6px); } }
-@keyframes rhGlow { 50% { box-shadow: 0 0 0 8px rgba(246, 183, 28, .6); } }
+@keyframes rhShake { 25% { transform: rotate(var(--rot)) translateX(-5px); } 75% { transform: rotate(var(--rot)) translateX(5px); } }
+@keyframes rhGlow { 50% { box-shadow: 0 0 0 6px rgba(246, 183, 28, .7); } }
 .rh-sol { font-size: 20px; text-align: center; }
 /* festival corner */
 .fest-count { display: flex; flex-direction: column; gap: 4px; margin-top: 8px !important; font-size: 15px; }
@@ -4123,7 +4126,7 @@ function rhScene() {
   const wrong = (r.wrong || []).filter(w => artFor(w));
   const fill = shuffle(R.things.filter(t => t.en !== ans.en && !wrong.some(w => w.en === t.en)));
   const seen = new Set([ans.en]); const objs = [ans, ...wrong]; for (const t of fill) { if (objs.length >= 8) break; if (!seen.has(t.en)) { seen.add(t.en); objs.push(t); } }
-  R.objs = shuffle(objs).map(o => ({ o, rot: Math.round(Math.random() * 16 - 8), dy: Math.round(Math.random() * 14 - 7) })); R.tries = 0; R.found = false; R.miss = null;
+  R.objs = shuffle(objs).map(o => ({ o, rot: Math.round(Math.random() * 10 - 5) })); R.tries = 0; R.found = false; R.miss = null;
 }
 function rhAsk() { const r = S.rh.list[S.rh.i]; setTimeout(() => { if (S.screen === "rhunt") (AUDIO[K(r.say)] ? say(K(r.say)) : speakEn(r.en)); }, 400); }
 function renderRiddleHunt() {
@@ -4132,9 +4135,10 @@ function renderRiddleHunt() {
       <button class="go" type="button" id="rhAgain">🧩 More riddles</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
   const r = R.list[R.i], ans = r.answer;
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(R.i / R.list.length) * 100}%"></i></div><span class="hearts" style="color:var(--muted)"><span lang="ne">${toDeva(R.i + 1)}/${toDeva(R.list.length)}</span></span></div>
-    <div class="rh-ask">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rh-pandu")}<div><p class="q-head" style="margin:0">🧩 <span lang="ne">गाउँखाने कथा</span> · Pandu's riddle</p>
-      <p class="rh-q">${sayBtn(K(r.say))} ${neSpan(r.ne, "ne", K(r.say))}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div></div>
-    <div class="rh-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rh-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg;--dy:${x.dy}px" data-rhpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
+    <div class="rh-ask"><div class="rh-top">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rh-pandu")}<p class="q-head">🧩 <span lang="ne">गाउँखाने कथा</span><br>Pandu's riddle</p>
+        ${P.sound && AUDIO[K(r.say)] ? `<button class="say rh-say" type="button" data-say="${esc(K(r.say))}" aria-label="Hear the riddle">${SPEAKER}</button>` : ""}</div>
+      <p class="rh-q">${neSpan(r.ne, "ne", K(r.say))}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div>
+    <div class="rh-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rh-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg" data-rhpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
     ${R.found ? `<div class="rh-sol">✓ ${neHTML(ans.ne, ans.rom, K(ans.ne))} · ${esc(ans.en)}</div><button class="go" type="button" id="rhNext">${R.i + 1 < R.list.length ? "Next riddle ▶" : "Finish ✓"}</button>` : `<p class="note" style="margin:0">${R.tries >= 2 ? "💡 Look for the one that is glowing!" : "Tap the answer hiding in the courtyard."}</p>`}`;
 }
 function rhPick(j) {
