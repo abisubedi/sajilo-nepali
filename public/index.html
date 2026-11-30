@@ -1520,6 +1520,10 @@ html.ui-pandu-tilt .fb-pandu.tilt { transform-origin: 50% 90%; animation: headTi
 .tilt-peek { animation-name: headTilt, fadeOutLate; animation-duration: 1.6s, 1.7s; }
 @keyframes fadeOutLate { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .stone-pandu, html.ui-speak-ring .playing, .tilt-peek, html.ui-pandu-tilt .fb-pandu.tilt, .duster { animation: none; } }
+.wl { border-radius: 6px; transition: background .12s, box-shadow .12s; }
+.wl.on { background: #ffd84d; color: #1f2a44; box-shadow: 0 0 0 3px #ffd84d; }
+.wl-host.playing { background: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .wl { transition: none; } }
 </style>
 </head>
 <body>
@@ -1611,7 +1615,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
   "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown",
   "feed-pandu", "talk-pandu", "madal-match", "phrase-postcard", "room-nope",
-  "pandu-stone", "speak-ring", "spell-peek", "chalk-duster", "room-spots", "pandu-tilt"];
+  "pandu-stone", "speak-ring", "spell-peek", "chalk-duster", "room-spots", "pandu-tilt", "word-light"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -1724,6 +1728,33 @@ async function famPut(k, blob) { const db = await famDB(); await new Promise((ok
 famLoad();
 let slowNext = false;   // slow-voice: the 🐢 button plays the next clip at about 70% speed, same pitch
 const slowBtn = key => featureOn("slow-voice") && AUDIO[key] ? `<button class="say slow-say" type="button" data-slowsay="${esc(key)}" aria-label="Hear it slowly">🐢</button>` : "";
+/* word-light: on sentences, each word lights up as it is spoken. The clips have no word timings, so the time is shared
+   out by the size of each word (its letters), following the real playback position, so slow mode and pauses still line up. */
+function wlTarget(el) {
+  if (el.matches(".flashcard")) return el.querySelector(".syl-row, .ne");
+  if (el.closest(".card-nav")) return document.querySelector("#flash .syl-row, #flash .ne");
+  if (el.matches("[lang=ne]")) return el;
+  const c = el.querySelectorAll("[lang=ne]"); return c.length === 1 ? c[0] : null;
+}
+function wordLight(el, a) {
+  const t = wlTarget(el); if (!t) return;
+  let words = [...t.querySelectorAll(".syl-w")];
+  if (!words.length) { const txt = t.textContent.trim(), parts = txt.split(/\s+/); if (parts.length < 2 || t.children.length) return;
+    t.innerHTML = parts.map(w => `<span class="wl">${esc(w)}</span>`).join(" "); words = [...t.querySelectorAll(".wl")]; }
+  if (words.length < 2) return;
+  words.forEach(w => w.classList.add("wl")); t.classList.add("wl-host");
+  const size = w => (w.textContent.replace(/[^\u0905-\u0939\u0958-\u0961\u0960]/g, "").length || 1) + (/[,!?।]$/.test(w.textContent.trim()) ? 1.2 : 0);
+  const wts = words.map(size), sum = wts.reduce((x, y) => x + y, 0), ends = []; wts.reduce((acc, x) => (ends.push((acc + x) / sum), acc + x), 0);
+  const src = a.src, off = () => words.forEach(w => w.classList.remove("on"));
+  const tick = () => {
+    if (current !== a || a.src !== src || !document.contains(t)) return off();
+    const d = a.duration; if (a.ended || (a.paused && a.currentTime > 0)) return off();
+    if (d > 0) { const f = Math.max(0, (a.currentTime - .06) / Math.max(.2, d - .22)), i = Math.min(words.length - 1, ends.findIndex(e => f < e) === -1 ? words.length - 1 : ends.findIndex(e => f < e));
+      words.forEach((w, j) => w.classList.toggle("on", j === i)); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 /* spell-peek: with spellings switched off, tapping a word shows its spelling for a few seconds, just for that word */
 function spellPeek(el) {
   const box = el.querySelector(".rom") ? el : el.closest("button, .flashcard, .tk-bub, .phrase, li, p, div"); if (!box || !box.querySelector(".rom")) return;
@@ -1743,7 +1774,9 @@ function say(key, el) {
     a.onended = done; a.onerror = done; a.src = FAM[key] || AUDIO[key]; current = a;
     try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.playbackRate = slowNext ? .72 : 1; } catch (e) {} slowNext = false;
     try { a.currentTime = 0; } catch (e) {}
-    const pr = a.play(); if (pr) pr.catch(done); return;
+    const pr = a.play(); if (pr) pr.catch(done);
+    if (el && featureOn("word-light")) wordLight(el, a);
+    return;
   }
   if (!voice) { setTimeout(done, 300); return; }
   try {
@@ -3372,6 +3405,7 @@ function renderQuestion() {
 /* syllable-tap: the Nepali word on a flashcard is split into syllables that light up in turn while it is spoken (tap one to hear the word slowly) */
 const sylChips = ne => `<span class="ne syl-row" lang="ne">${ne.split(/\s+/).map(w => `<span class="syl-w">${syllables(w).map(x => `<span class="${/[\u0900-\u097F]/.test(x) ? "syl" : "syl-p"}">${esc(x)}</span>`).join("")}</span>`).join(" ")}</span>`;
 function sylGlow(slow) {
+  if (featureOn("word-light") && document.querySelectorAll(".syl-row .syl-w").length > 1) return;   // sentences light word by word instead
   const chips = [...document.querySelectorAll(".syl-row .syl")]; if (!chips.length) return;
   let tries = 0; const go = () => { const d = current && current.duration; if (!(d > 0) && tries++ < 12) return setTimeout(go, 60);
     const total = (d > 0 ? d : chips.length * .35) / (slow ? .72 : 1) * .82, step = total / chips.length;
