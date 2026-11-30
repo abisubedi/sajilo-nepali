@@ -1399,19 +1399,19 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .lori .rom { background: #2b3760; color: #dce6ff; } .lori-night { color: #fdf6e3; }
 .lori .chip { color: #1f2a44; background: #fdf6e3; border-color: #c7d2fe; } .lori .chip [lang="ne"] { color: #1f2a44; }
 /* riddle hunt */
-.rh-ask { display: flex; flex-direction: column; gap: 4px; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 14px 12px; }
-.rh-top { display: flex; align-items: center; gap: 10px; }
-.rh-pandu { width: 56px; height: 56px; flex: none; } .rh-top .q-head { flex: 1; min-width: 0; line-height: 1.3; }
-.rh-say { flex: none; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border-radius: 50%; display: grid; place-items: center; } .rh-say svg { width: 26px; height: 26px; }
-.rh-q { margin: 2px 0 0; font: 700 clamp(20px, 5.6vw, 26px)/1.5 var(--display); overflow-wrap: anywhere; } .rh-ask .rom { align-self: flex-start; } .rh-en { display: block; color: var(--muted); font-weight: 700; }
-.rh-scene { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2.4vw, 14px); padding: clamp(10px, 3vw, 18px); border-radius: 22px; background: linear-gradient(180deg, #f9e7c4, #e8c99a); border: 3px solid #c98b3a; box-shadow: inset 0 -12px 0 rgba(156, 98, 40, .18); max-width: 620px; width: 100%; margin: 0 auto; box-sizing: border-box; overflow: hidden; }
-.rh-obj { display: block; width: 100%; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: rotate(var(--rot)); box-shadow: 0 3px 0 rgba(120, 70, 20, .3); cursor: pointer; line-height: 0; }
-.rh-obj img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fffdf8; }
-.rh-obj.miss { animation: rhShake .4s; } .rh-obj.got { outline: 4px solid var(--flag-green); outline-offset: 2px; transform: scale(1.06); }
-.rh-scene.hint .rh-obj.ans { animation: rhGlow 1.2s ease-in-out infinite; }
-@keyframes rhShake { 25% { transform: rotate(var(--rot)) translateX(-5px); } 75% { transform: rotate(var(--rot)) translateX(5px); } }
-@keyframes rhGlow { 50% { box-shadow: 0 0 0 6px rgba(246, 183, 28, .7); } }
-.rh-sol { font-size: 20px; text-align: center; }
+.rdl-ask { display: flex; flex-direction: column; gap: 4px; background: var(--snow); border: 2px solid var(--line); border-radius: 20px; padding: 10px 14px 12px; }
+.rdl-top { display: flex; align-items: center; gap: 10px; }
+.rdl-pandu { width: 56px; height: 56px; flex: none; } .rdl-top .q-head { flex: 1; min-width: 0; line-height: 1.3; }
+.rdl-say { flex: none; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border-radius: 50%; display: grid; place-items: center; } .rdl-say svg { width: 26px; height: 26px; }
+.rdl-q { margin: 2px 0 0; font: 700 clamp(20px, 5.6vw, 26px)/1.5 var(--display); overflow-wrap: anywhere; } .rdl-ask .rom { align-self: flex-start; } .rdl-en { display: block; color: var(--muted); font-weight: 700; }
+.rdl-scene { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2.4vw, 14px); padding: clamp(10px, 3vw, 18px); border-radius: 22px; background: linear-gradient(180deg, #f9e7c4, #e8c99a); border: 3px solid #c98b3a; box-shadow: inset 0 -12px 0 rgba(156, 98, 40, .18); max-width: 620px; width: 100%; margin: 0 auto; box-sizing: border-box; overflow: hidden; }
+.rdl-obj { display: block; width: 100%; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: rotate(var(--rot)); box-shadow: 0 3px 0 rgba(120, 70, 20, .3); cursor: pointer; line-height: 0; }
+.rdl-obj img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; background: #fffdf8; }
+.rdl-obj.miss { animation: rdlShake .4s; } .rdl-obj.got { outline: 4px solid var(--flag-green); outline-offset: 2px; transform: scale(1.06); }
+.rdl-scene.hint .rdl-obj.ans { animation: rdlGlow 1.2s ease-in-out infinite; }
+@keyframes rdlShake { 25% { transform: rotate(var(--rot)) translateX(-5px); } 75% { transform: rotate(var(--rot)) translateX(5px); } }
+@keyframes rdlGlow { 50% { box-shadow: 0 0 0 6px rgba(246, 183, 28, .7); } }
+.rdl-sol { font-size: 20px; text-align: center; }
 /* festival corner */
 .fest-count { display: flex; flex-direction: column; gap: 4px; margin-top: 8px !important; font-size: 15px; }
 .fest-now { background: var(--snow); border: 2px dashed var(--line); border-radius: 18px; padding: 10px 14px; } .fest-now.on { border: 2px solid #f6b71c; background: #fff6d6; } .fest-now p { margin: 0; }
@@ -1435,7 +1435,7 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .deu-drum img { width: 80%; height: 80%; object-fit: contain; } .deu-drum:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9541a; }
 .deu-drum.go-now { animation: drumCall .6s ease-in-out infinite; border-color: #e2453c; }
 @keyframes drumCall { 50% { transform: scale(1.07); } }
-@media (prefers-reduced-motion: reduce) { .deu-drum.go-now, .rh-scene.hint .rh-obj.ans, .stat.ember::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .deu-drum.go-now, .rdl-scene.hint .rdl-obj.ans, .stat.ember::after { animation: none; } }
 /* postcard */
 .sc-prev img { width: 100%; max-width: 480px; display: block; margin: 0 auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(31,42,68,.18); }
 .sc-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -1452,6 +1452,53 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 .fest-up-row { display: flex; align-items: center; gap: 10px; background: var(--snow); border: 2px solid var(--line); border-radius: 16px; padding: 8px 12px; }
 .fest-up-row.now { border-color: #f6b71c; background: #fff6d6; } .fu-ico { font-size: 26px; } .fu-name { flex: 1; } .fu-name b { font: 800 18px/1.4 var(--display); } .fu-name small { display: block; color: var(--muted); font-weight: 700; }
 .fu-days { font: 800 15px var(--display); color: #1d4f9e; white-space: nowrap; } .fu-days b { font-size: 20px; }
+
+/* ================= 1.3 part 3: Feed Pandu, Talk with Pandu, Madal match, phrase postcards ================= */
+.feed-chip { text-align: left; white-space: normal; line-height: 1.35; background: #fff3d6; border-color: #f0b95a; color: #5c3d00; }
+.feed-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; background: linear-gradient(180deg, #e9f6ff, #fff8e8); border: 2px solid var(--line); border-radius: 24px; padding: 14px; }
+.feed-pandu { position: relative; width: min(220px, 60vw); border-radius: 50%; transition: transform .2s; }
+.feed-pandu.drop-ok { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(47, 167, 90, .35); }
+.feed-pic { width: 100%; height: auto; display: block; }
+.feed-pandu.munch .feed-pic { animation: munch .35s ease-in-out 4; }
+@keyframes munch { 50% { transform: scale(1.05, .95) translateY(4px); } }
+.feed-bite { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); font-size: 46px; animation: bite 1.4s ease-in forwards; }
+@keyframes bite { 0% { transform: translate(-50%, 60px) scale(1.2); opacity: 1; } 60% { transform: translate(-50%, 0) scale(.9); opacity: 1; } 100% { transform: translate(-50%, -10px) scale(.2); opacity: 0; } }
+.feed-say { text-align: center; } .feed-say b { display: block; font: 700 22px/1.5 var(--display); color: var(--ink); } .feed-say small { color: var(--muted); font-weight: 700; }
+.feed-belly { display: flex; gap: 6px; font-size: 24px; } .feed-belly i { font-style: normal; }
+.feed-wallet { margin: 0; text-align: center; font-weight: 800; } .feed-wallet b { font-size: 22px; } .feed-wallet small { display: block; color: var(--muted); font-weight: 700; }
+.feed-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.feed-food { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 18px; border: 2px solid var(--line); background: var(--snow); box-shadow: 0 4px 0 var(--line); font: inherit; color: var(--ink); cursor: grab; touch-action: none; }
+.feed-food img { width: 72px; height: 72px; object-fit: contain; pointer-events: none; } .feed-emo { font-size: 48px; line-height: 72px; }
+.feed-food [lang="ne"] { font: 700 18px/1.5 var(--display); } .feed-food small { font-weight: 800; color: #6b4a00; }
+.feed-food.off { opacity: .55; } .feed-food[disabled] { opacity: .4; cursor: default; }
+.feed-ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -50%) scale(.9); opacity: .9; width: 110px; }
+.feed-msg { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .feed-pandu.munch .feed-pic, .feed-bite { animation: none; } }
+.tk-chat { display: flex; flex-direction: column; gap: 10px; }
+.tk-msg { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; } .tk-msg.me { align-self: flex-end; flex-direction: row-reverse; }
+.tk-av { width: 52px; height: 52px; flex: none; border-radius: 50%; } .tk-av.me img, .tk-av.me .avatar-emo { width: 44px; height: 44px; }
+.tk-bub { background: var(--snow); border: 2px solid var(--line); border-radius: 20px 20px 20px 6px; padding: 8px 12px; color: var(--ink); }
+.tk-msg.me .tk-bub { background: #e6efff; border-color: #b9cdf0; border-radius: 20px 20px 6px 20px; }
+.tk-bub b { display: block; font: 700 21px/1.5 var(--display); cursor: pointer; } .tk-bub small { display: block; color: var(--muted); font-weight: 700; }
+.tk-ask { margin-top: 6px; }
+.tk-choices { display: flex; flex-direction: column; gap: 10px; }
+.tk-choice { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 72px; border-radius: 22px; border: 2px solid var(--line); background: var(--snow); box-shadow: 0 4px 0 var(--line); font: inherit; color: var(--ink); cursor: pointer; }
+.tk-choice:nth-child(1) { border-color: #9ed5ad; } .tk-choice:nth-child(2) { border-color: #f3d37a; } .tk-choice:nth-child(3) { border-color: #a9c4f0; }
+.tk-pic { font-size: 40px; width: 56px; text-align: center; flex: none; } .tk-pic img { width: 56px; height: 56px; object-fit: contain; }
+.tk-choice b { display: block; font: 700 20px/1.5 var(--display); } .tk-choice small { display: block; color: var(--muted); font-weight: 700; }
+.mm-score { font: 800 18px var(--display); color: var(--ink); flex: 1; text-align: center; } .mm-score em { font-style: normal; color: #e2453c; }
+.mm-stage { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.mm-pandu { width: 96px; height: 96px; } .mm-pandu.beat { animation: mmBob .5s ease-in-out infinite; }
+@keyframes mmBob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+.mm-bubbles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 460px; margin: 0 auto; width: 100%; }
+.mm-bubble { aspect-ratio: 1; border-radius: 50%; border: 4px solid #c7d7ef; background: #fffdf8; display: grid; place-items: center; animation: mmFloat 2.4s ease-in-out infinite; cursor: pointer; padding: 8%; }
+.mm-bubble:nth-child(2) { animation-delay: -1.2s; } .mm-bubble .big, .mm-bubble img { width: 100%; height: auto; }
+.mm-bubble.right { border-color: var(--flag-green); background: var(--good-bg); } .mm-bubble.wrong { border-color: #e2453c; background: #fde7e5; }
+@keyframes mmFloat { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .mm-pandu.beat, .mm-bubble { animation: none; } }
+.phrase-card-btn { align-self: center; }
+.sc-voice { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; } .sc-voice small { width: 100%; text-align: center; color: var(--flag-green); font-weight: 800; }
+html.eve .feed-stage { background: linear-gradient(180deg, #e9dcc0, #efe3c9); }
 </style>
 </head>
 <body>
@@ -1541,7 +1588,8 @@ const FEATURES_NOT_IN_APP_YET = [
   "slow-voice", "try-again", "idle-hint", "voice-guide", "pic-only", "syllable-tap", "respect-badge", "mission-badge",
   "letter-voice", "car-voice",
   "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
-  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown"];
+  "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown",
+  "feed-pandu", "talk-pandu", "madal-match", "phrase-postcard", "room-nope"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -1946,6 +1994,9 @@ function render() {
   else if (S.screen === "rangoli") renderRangoli();
   else if (S.screen === "deusi") renderDeusi();
   else if (S.screen === "share") renderShare();
+  else if (S.screen === "feed") renderFeed();
+  else if (S.screen === "talk") renderTalk();
+  else if (S.screen === "mmatch") renderMadalMatch();
   else if (S.screen === "jar") renderJar();
   else if (S.screen === "bagh") renderBagh();
   else if (S.screen === "hunt") renderHunt();
@@ -2363,6 +2414,7 @@ function renderMap() {
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
+      ${c.id === "talk" && featureOn("talk-pandu") ? `<button class="chip story-chip" type="button" data-talk="talk-hello">💬 Talk with Pandu: <span lang="ne">के छ खबर?</span></button>` : ""}
       ${c.id === "talk" && stories().length ? `<button class="chip story-chip" type="button" data-story="tonight">🌙 Story time: <span lang="ne">${esc(stories()[tonightStory()].ne)}</span></button>` : ""}
       ${folded ? "" : `<nav class="trail">${ls.map(stone).join("")}</nav>`}${foot}
     </section>` };
@@ -2485,6 +2537,7 @@ function renderCards() {
       ${echoBtn(c.key, "chip big")}
       <button class="chip big" type="button" id="cardNext" ${last ? "disabled" : ""} aria-label="Next card">▶</button>
     </div>
+    ${featureOn("phrase-postcard") && POSTCARD_LESSONS.includes(S.lesson.id) && !c.letter && c.ne ? `<button class="chip primary phrase-card-btn" type="button" id="phraseCard">💌 Send this to Hajuraama</button>` : ""}
     <div class="feedback"><button class="go" type="button" id="cardsPlay">${last ? "🎮 I'm ready: play the game!" : "🎮 Play game"}</button></div>`;
   setTimeout(() => say(c.key, $("#flash")), 250);
   const f = $("#flash"); let x0 = null;
@@ -2943,7 +2996,7 @@ function huntTap(i, el) {
   const s = window.SCENES[S.sceneId], R = S.rh, want = R.order[R.i], p = s.spots[i];
   if (i === want) { R.miss = 0; S.found.add(i); el.classList.add("found", "rh-yes"); say(K(p.ne)); beep("good"); P.xp += 1; save(); R.i++;
     setTimeout(() => { if (S.screen !== "scene" || S.rh !== R) return; renderScene(); if (R.i < R.order.length) setTimeout(() => say(K(s.spots[R.order[R.i]].ne)), 250); else { beep("done"); confetti(); } }, 1100); return; }
-  R.miss++; beep("bad"); say(K(p.ne)); el.classList.remove("rh-no"); void el.offsetWidth; el.classList.add("rh-no");
+  R.miss++; beep("bad"); if (featureOn("room-nope") && AUDIO[K(window.ROOM_NOPE.ne)]) { (async () => { await sayAndWait(K(p.ne)); if (S.screen === "scene" && S.rh === R) say(K(window.ROOM_NOPE.ne)); })(); } else say(K(p.ne)); el.classList.remove("rh-no"); void el.offsetWidth; el.classList.add("rh-no");
   setTimeout(() => { if (S.screen === "scene" && S.rh === R) renderScene(); }, 550);   // shows the English hint, then lights up the answer after a second miss
 }
 /* ================= Decorate Pandu's room: drag picture stickers into a room ================= */
@@ -4123,34 +4176,34 @@ function riddlePool() { return [...(window.RIDDLES || []), ...(featureOn("riddle
 function startRiddleHunt() {
   const list = pickN(riddlePool(), 5);
   const things = reviewWords(30).concat(window.LESSONS.flatMap(l => l.items || []).filter(it => it.ne && it.en && artFor(it) && AUDIO[K(it.ne)] && !isLabel(it.pic)).slice(0, 80));
-  S.rh = { list, i: 0, things, solved: 0, tries: 0 }; rhScene(); S.screen = "rhunt"; render(); window.scrollTo(0, 0); rhAsk();
+  S.rdl = { list, i: 0, things, solved: 0, tries: 0 }; rhScene(); S.screen = "rhunt"; render(); window.scrollTo(0, 0); rhAsk();
 }
 function rhScene() {
-  const R = S.rh, r = R.list[R.i], ans = r.answer;
+  const R = S.rdl, r = R.list[R.i], ans = r.answer;
   const wrong = (r.wrong || []).filter(w => artFor(w));
   const fill = shuffle(R.things.filter(t => t.en !== ans.en && !wrong.some(w => w.en === t.en)));
   const seen = new Set([ans.en]); const objs = [ans, ...wrong]; for (const t of fill) { if (objs.length >= 8) break; if (!seen.has(t.en)) { seen.add(t.en); objs.push(t); } }
   R.objs = shuffle(objs).map(o => ({ o, rot: Math.round(Math.random() * 10 - 5) })); R.tries = 0; R.found = false; R.miss = null;
 }
-function rhAsk() { const r = S.rh.list[S.rh.i]; setTimeout(() => { if (S.screen === "rhunt") (AUDIO[K(r.say)] ? say(K(r.say)) : speakEn(r.en)); }, 400); }
+function rhAsk() { const r = S.rdl.list[S.rdl.i]; setTimeout(() => { if (S.screen === "rhunt") (AUDIO[K(r.say)] ? say(K(r.say)) : speakEn(r.en)); }, 400); }
 function renderRiddleHunt() {
-  const R = S.rh; if (R.i >= R.list.length) {
+  const R = S.rdl; if (R.i >= R.list.length) {
     $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🧩 ${neSpan("स्याबास!")} Riddle master!</h2><p>You solved <b lang="ne">${toDeva(R.solved)}</b> of <span lang="ne">${toDeva(R.list.length)}</span> riddles. <strong>+5 ⭐</strong></p>
-      <button class="go" type="button" id="rhAgain">🧩 More riddles</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
+      <button class="go" type="button" id="rdlAgain">🧩 More riddles</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
   const r = R.list[R.i], ans = r.answer;
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(R.i / R.list.length) * 100}%"></i></div><span class="hearts" style="color:var(--muted)"><span lang="ne">${toDeva(R.i + 1)}/${toDeva(R.list.length)}</span></span></div>
-    <div class="rh-ask"><div class="rh-top">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rh-pandu")}<p class="q-head">🧩 <span lang="ne">गाउँखाने कथा</span><br>Pandu's riddle</p>
-        ${P.sound && AUDIO[K(r.say)] ? `<button class="say rh-say" type="button" data-say="${esc(K(r.say))}" aria-label="Hear the riddle">${SPEAKER}</button>` : ""}</div>
-      <p class="rh-q">${neSpan(r.ne, "ne", K(r.say))}</p><span class="rom">${esc(r.rom)}</span><small class="rh-en">${esc(r.en)}</small></div>
-    <div class="rh-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rh-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg" data-rhpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
-    ${R.found ? `<div class="rh-sol">✓ ${neHTML(ans.ne, ans.rom, K(ans.ne))} · ${esc(ans.en)}</div><button class="go" type="button" id="rhNext">${R.i + 1 < R.list.length ? "Next riddle ▶" : "Finish ✓"}</button>` : `<p class="note" style="margin:0">${R.tries >= 2 ? "💡 Look for the one that is glowing!" : "Tap the answer hiding in the courtyard."}</p>`}`;
+    <div class="rdl-ask"><div class="rdl-top">${pandu(R.found ? (panduSrc("cheer") ? "cheer" : "wave") : (panduSrc("think") ? "think" : "wave"), "rdl-pandu")}<p class="q-head">🧩 <span lang="ne">गाउँखाने कथा</span><br>Pandu's riddle</p>
+        ${P.sound && AUDIO[K(r.say)] ? `<button class="say rdl-say" type="button" data-say="${esc(K(r.say))}" aria-label="Hear the riddle">${SPEAKER}</button>` : ""}</div>
+      <p class="rdl-q">${neSpan(r.ne, "ne", K(r.say))}</p><span class="rom">${esc(r.rom)}</span><small class="rdl-en">${esc(r.en)}</small></div>
+    <div class="rdl-scene${R.tries >= 2 && !R.found ? " hint" : ""}" role="group" aria-label="Tap the answer">${R.objs.map((x, j) => `<button type="button" class="rdl-obj${x.o.en === ans.en ? " ans" : ""}${R.found && x.o.en === ans.en ? " got" : ""}${R.miss === j ? " miss" : ""}" style="--rot:${x.rot}deg" data-rdlpick="${j}" aria-label="${esc(x.o.en)}" ${R.found ? "disabled" : ""}><img src="${artFor(x.o)}" alt="" draggable="false"></button>`).join("")}</div>
+    ${R.found ? `<div class="rdl-sol">✓ ${neHTML(ans.ne, ans.rom, K(ans.ne))} · ${esc(ans.en)}</div><button class="go" type="button" id="rdlNext">${R.i + 1 < R.list.length ? "Next riddle ▶" : "Finish ✓"}</button>` : `<p class="note" style="margin:0">${R.tries >= 2 ? "💡 Look for the one that is glowing!" : "Tap the answer hiding in the courtyard."}</p>`}`;
 }
 function rhPick(j) {
-  const R = S.rh, r = R.list[R.i], x = R.objs[j]; if (R.found) return;
+  const R = S.rdl, r = R.list[R.i], x = R.objs[j]; if (R.found) return;
   if (x.o.en === r.answer.en) { R.found = true; if (R.tries < 2) R.solved++; beep("good"); render(); say(K(r.answer.ne)); if (!reduced()) confetti(); }
-  else { R.tries++; R.miss = j; beep("bad"); render(); if (AUDIO[K(x.o.ne)]) say(K(x.o.ne)); setTimeout(() => { if (S.rh === R) { R.miss = null; } }, 600); }
+  else { R.tries++; R.miss = j; beep("bad"); render(); if (AUDIO[K(x.o.ne)]) say(K(x.o.ne)); setTimeout(() => { if (S.rdl === R) { R.miss = null; } }, 600); }
 }
-function rhNext() { const R = S.rh; R.i++; if (R.i >= R.list.length) { P.xp += 5; bumpStreak(); save(); render(); beep("done"); return; } rhScene(); render(); rhAsk(); }
+function rhNext() { const R = S.rdl; R.i++; if (R.i >= R.list.length) { P.xp += 5; bumpStreak(); save(); render(); beep("done"); return; } rhScene(); render(); rhAsk(); }
 
 /* ---------- fest-countdown: the next big festival, always in view at the top ---------- */
 const BIG_FEST = { "Dashain": "🔴", "Tihar": "🪔", "Holi": "🎨", "Teej": "💃", "Chhath": "🌅", "Nepali New Year": "🎉", "Tamu Lhosar": "🥁", "Sonam Lhosar": "🐉", "Maghe Sankranti": "🍠", "Maha Shivaratri": "🔱", "Buddha Jayanti": "🪷", "Janai Purnima": "🧵" };
@@ -4263,10 +4316,17 @@ async function shareCanvas(info) {
   let lines; do { x.font = `800 ${fs}px 'Baloo 2', 'Nunito', sans-serif`; lines = wrap(line, 620); fs -= 4; } while (lines.length > 3 && fs > 36);
   lines.forEach((l, i) => x.fillText(l, 400, 290 + i * (fs + 10), 620));
   if (info.stars) { x.fillStyle = "#f6b71c"; x.font = "64px sans-serif"; x.fillText("★".repeat(info.stars) + "☆".repeat(3 - info.stars), 400, 290 + lines.length * (fs + 10) + 40); }
-  info.words.forEach((w, i) => { const y = 520 + i * 140; x.fillStyle = "#ffffff"; x.strokeStyle = "#cfdcef"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(90, y, 900, 118, 30) : x.rect(90, y, 900, 118); x.fill(); x.stroke();
-    x.fillStyle = "#1f2a44"; x.font = "700 56px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText(w.ne, 130, y + 78, 460);
+  if (info.phrase && info.words[0]) {   // one milestone phrase: big and centred, ready for Hajuraama's phone
+    const w = info.words[0]; x.fillStyle = "#ffffff"; x.strokeStyle = "#f3d37a"; x.lineWidth = 6; x.beginPath(); x.roundRect ? x.roundRect(90, 470, 900, 420, 40) : x.rect(90, 470, 900, 420); x.fill(); x.stroke();
+    x.textAlign = "center"; x.fillStyle = "#1f2a44"; let pf = 120; do { x.font = `700 ${pf}px 'Baloo 2', 'Noto Sans Devanagari', sans-serif`; pf -= 6; } while (x.measureText(w.ne).width > 820 && pf > 50); x.fillText(w.ne, 540, 640);
+    if (w.rom) { x.fillStyle = "#1d4f9e"; x.font = "800 44px 'Nunito', sans-serif"; x.fillText(w.rom, 540, 730, 820); }
+    x.fillStyle = "#4a5670"; x.font = "800 40px 'Nunito', sans-serif"; x.fillText(`“${w.en}”`, 540, 810, 820);
+    x.fillStyle = "#b9541a"; x.font = "800 30px 'Nunito', sans-serif"; x.fillText(`💌 For ${info.to || "the family"}, with love`, 540, 950, 900);
+  } else info.words.forEach((w, i) => { const y = 520 + i * 140; x.fillStyle = "#ffffff"; x.strokeStyle = "#cfdcef"; x.lineWidth = 4; x.beginPath(); x.roundRect ? x.roundRect(90, y, 900, 118, 30) : x.rect(90, y, 900, 118); x.fill(); x.stroke();
+    x.fillStyle = "#1f2a44"; x.font = "700 56px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText(w.ne, 130, info.phrase && w.rom ? y + 62 : y + 78, 460);
+    if (info.phrase && w.rom) { x.fillStyle = "#1d4f9e"; x.font = "800 26px 'Nunito', sans-serif"; x.fillText(w.rom, 130, y + 100, 460); }
     x.fillStyle = "#4a5670"; x.font = "800 34px 'Nunito', sans-serif"; x.textAlign = "right"; x.fillText(w.en, 950, y + 72, 360); x.textAlign = "left"; });
-  x.textAlign = "center"; x.fillStyle = "#8a4b00"; x.font = "800 30px 'Nunito', sans-serif"; x.fillText(`🪔 ${liveStreak()} day${liveStreak() === 1 ? "" : "s"} in a row · Sajilo Nepali · ${SITE}`, 540, 1010, 960);
+  x.textAlign = "center"; x.fillStyle = "#8a4b00"; x.font = "800 30px 'Nunito', sans-serif"; x.fillText(`${liveStreak() ? `🪔 ${liveStreak()} day${liveStreak() === 1 ? "" : "s"} in a row · ` : ""}Sajilo Nepali · ${SITE}`, 540, 1010, 960);
   return c;
 }
 async function openShareCard(src) {
@@ -4279,6 +4339,7 @@ function renderShare() {
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📮 A postcard for the family</h2></div>
     <div class="sc-prev">${s.url ? `<img src="${s.url}" alt="Postcard: today ${esc(me().name)} learned ${esc(s.info.line)}">` : `<p class="note">Painting your postcard…</p>`}</div>
     <p class="note" style="margin:0">Send it to Hajuraama, Hajurbaa, Kaka or Phupu with one tap.</p>
+    ${s.info.phrase && featureOn("phrase-postcard") ? `<div class="sc-voice"><button class="chip" type="button" id="shareVoice">🎤 ${s.voice ? "Record again" : "Add my voice (3 seconds)"}</button>${s.voice ? `<button class="chip" type="button" id="shareVoicePlay">▶ Hear my voice</button><small>✓ Your voice goes with the postcard</small>` : ""}</div>` : ""}
     <div class="sc-btns">
       <button class="go" type="button" id="scShare" style="width:auto;padding:12px 22px">📤 Share postcard</button>
       <button class="chip sc-wa" type="button" id="scWhatsApp" data-url="https://wa.me/?text=${msg}">WhatsApp</button>
@@ -4290,6 +4351,8 @@ function renderShare() {
 async function scShare(btn) {
   const s = S.share; if (!s.canvas) return;
   try { const blob = await new Promise(r => s.canvas.toBlob(r, "image/png")); const file = new File([blob], "sajilo-nepali-postcard.png", { type: "image/png" });
+    const files = [file]; if (s.voice) { const ext = /mp4|aac|m4a/.test(s.voice.type) ? "m4a" : /ogg/.test(s.voice.type) ? "ogg" : "webm"; files.push(new File([s.voice], `${me().name}-says-it.${ext}`, { type: s.voice.type })); }
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ title: "A postcard from Sajilo Nepali", text: shareMsg(), files }); return; }
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: "A postcard from Sajilo Nepali", text: shareMsg(), files: [file] }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = s.url; a.download = "sajilo-nepali-postcard.png"; document.body.appendChild(a); a.click(); a.remove();
   const m = document.getElementById("scMsg"); if (m) m.textContent = "Saved the picture. Attach it in WhatsApp, Viber or Facebook.";
@@ -4314,6 +4377,7 @@ function routine13HTML() {
   let h = "";
   const e = emberCount();
   if (e) h += `<button class="chip ember-chip" type="button" id="openRekindle">🪔 Your diyo is glowing low. A <b>60-second</b> review lights all <b lang="ne">${toDeva(e)}</b> days again →</button>`;
+  if (featureOn("feed-pandu") && fedToday() < 1) h += `<button class="chip feed-chip" type="button" id="openFeed">🍽️ <span lang="ne">पाण्डुलाई भोक लाग्यो!</span> Pandu is hungry. Feed him a snack →</button>`;
   if (featureOn("morning-chiya") && isMorning()) { const m = chiyaMode(), done = P.chiyaDay === today(); h += `<button class="chip chiya-chip${done ? "" : " primary"}" type="button" id="openChiya">☕ <span lang="ne">बिहानी चिया</span> · 2-minute morning review: ${m.ico} ${esc(m.en)}${done ? " ✓" : ""}</button>`; }
   if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) h += `<button class="greet-story lori-chip" type="button" data-lori="${L.id}">🎶 Tonight's lullaby: <span lang="ne">${esc(L.ne)}</span> →</button>`; }
   const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) h += `<button class="chip fest-chip" type="button" id="openFest">🎉 ${esc(festivalToday().en)} is here! ${esc(fn.map(a => a.en).join(" · "))} →</button>`;
@@ -4328,8 +4392,130 @@ function play13HTML(tile, W) {
   if (featureOn("morning-chiya")) g.push(tile('id="openChiya"', "pandu-tea", "☕", "Morning chiya", "बिहानी चिया", P.chiyaDay === today()));
   if (featureOn("riddle-hunt")) g.push(tile('id="openRiddleHunt"', "pandu-think", "🧩", "Riddle hunt", "गाउँखाने कथा", W.openRiddleHunt));
   if (featureOn("fest-corner")) g.push(tile('id="openFest"', "w-tika", "🎉", "Festival corner", "चाडपर्व", W.openFest));
+  if (featureOn("feed-pandu")) g.push(tile('id="openFeed"', "w-sel-roti", "🍽️", "Feed Pandu", "पाण्डुलाई खुवाऊ", fedToday() > 0));
+  if (featureOn("talk-pandu")) g.push(tile('id="openTalk"', "pandu-wave", "💬", "Talk with Pandu", "कुराकानी", W.openTalk));
+  if (featureOn("madal-match")) g.push(tile('id="openMadalMatch"', "w-nepali-drum", "🥁", "Madal match", "मादल खेल", W.openMadalMatch));
   if (g.length) h += `<h4 class="play-shelf">✨ <span lang="ne">नयाँ</span> · New <i class="new-badge">New</i></h4><div class="play-grid">${g.join("")}</div>`;
   return h;
+}
+
+/* ================= 1.3, part 3: Feed Pandu, Talk with Pandu, Madal match, phrase postcards (each behind its own featureOn flag) ================= */
+const starsToSpend = () => Math.max(0, (P.xp || 0) - (P.spent || 0));   // stars earned stay earned; snacks use a separate "spent" count
+/* ---------- feed-pandu: spend stars on Nepali snacks; Pandu eats, says thank you, and is full after three a day ---------- */
+const FEED_MAX = 3;
+const fedToday = () => (P.feed && P.feed.day === today()) ? P.feed.n : 0;
+function startFeed() { S.feedAnim = null; S.screen = "feed"; render(); window.scrollTo(0, 0); setTimeout(() => { if (S.screen === "feed") say(K(fedToday() >= FEED_MAX ? window.PANDU_FEED.full.ne : "मलाई भोक लाग्यो")); }, 400); }
+function renderFeed() {
+  const F = window.PANDU_FEED, n = fedToday(), full = n >= FEED_MAX, have = starsToSpend(), eating = S.feedAnim;
+  const pose = eating ? (panduSrc("eat") ? "eat" : "cheer") : full ? (panduSrc("full") ? "full" : "sleep") : (panduSrc("think") ? "think" : "wave");
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🍽️ ${neSpan(F.title.ne)} · ${esc(F.title.en)}</h2></div>
+    <div class="feed-stage"><div class="feed-pandu${eating ? " munch" : ""}" id="feedTarget">${pandu(pose, "feed-pic")}${eating ? `<span class="feed-bite" aria-hidden="true">${esc(eating.pic)}</span>` : ""}</div>
+      <div class="feed-say">${eating ? `<b lang="ne">${esc(F.yum.ne)}</b><small>${esc(F.yum.en)}</small>` : full ? `<b lang="ne">${esc(F.full.ne)}</b><small>${esc(F.full.en)}</small>` : `<b lang="ne">मलाई भोक लाग्यो!</b><small>I'm hungry! Drag a snack to me, or tap it.</small>`}</div>
+      <div class="feed-belly" aria-label="Pandu's tummy: ${n} of ${FEED_MAX} snacks today">${Array.from({ length: FEED_MAX }, (_, i) => `<i class="${i < n ? "on" : ""}">${i < n ? "❤️" : "🤍"}</i>`).join("")}</div></div>
+    <p class="feed-wallet">⭐ <b lang="ne">${toDeva(have)}</b> stars to spend <small>(earn more in lessons and games)</small></p>
+    <div class="feed-shelf">${window.PANDU_FOODS.map((f, i) => { const can = !full && have >= f.cost, art = (window.IMG || {})[f.art];
+      return `<button class="feed-food${can ? "" : " off"}" type="button" data-feed="${i}" ${full ? "disabled" : ""} aria-label="${esc(f.en)}, ${f.cost} stars">${art ? `<img src="${art}" alt="" draggable="false">` : `<span class="feed-emo">${f.pic}</span>`}<span lang="ne">${esc(f.ne)}</span><small>⭐ ${toDeva(f.cost)}</small></button>`; }).join("")}</div>
+    ${S.feedMsg ? `<p class="note feed-msg" role="status">${esc(S.feedMsg)}</p>` : ""}`;
+  feedDrag();
+}
+function feedGive(i) {
+  const f = window.PANDU_FOODS[i]; if (!f || fedToday() >= FEED_MAX) return;
+  if (starsToSpend() < f.cost) { S.feedMsg = `Pandu would love ${f.en}! Earn ${f.cost - starsToSpend()} more ⭐ in a lesson first.`; beep("bad"); render(); return; }
+  S.feedMsg = ""; P.spent = (P.spent || 0) + f.cost; P.feed = { day: today(), n: fedToday() + 1 }; P.fedFoods = P.fedFoods || {}; P.fedFoods[f.en] = (P.fedFoods[f.en] || 0) + 1; save();
+  S.feedAnim = f; render(); beep("good");
+  (async () => { await sayAndWait(K(f.ne)); if (S.screen !== "feed") return; await sayAndWait(K(window.PANDU_FEED.yum.ne)); if (S.screen !== "feed") return;
+    S.feedAnim = null; render(); if (fedToday() >= FEED_MAX) { if (!reduced()) confetti(); say(K(window.PANDU_FEED.full.ne)); } })();
+}
+function feedDrag() {   // drag a snack onto Pandu (tapping works too)
+  const target = document.getElementById("feedTarget"); if (!target) return;
+  document.querySelectorAll(".feed-food:not([disabled])").forEach(btn => {
+    btn.onpointerdown = e => {
+      const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false;
+      const move = ev => { const dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.hypot(dx, dy) < 10) return;
+        if (!ghost) { moved = true; ghost = btn.cloneNode(true); ghost.classList.add("feed-ghost"); document.body.appendChild(ghost); btn.setPointerCapture && btn.setPointerCapture(ev.pointerId); }
+        ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+        const r = target.getBoundingClientRect(); target.classList.toggle("drop-ok", ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); };
+      const up = ev => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+        if (!ghost) return; ghost.remove(); const r = target.getBoundingClientRect(); target.classList.remove("drop-ok");
+        btn.dataset.dragged = "1"; setTimeout(() => delete btn.dataset.dragged, 50);
+        if (ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom) feedGive(+btn.dataset.feed); };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+    };
+  });
+}
+/* ---------- talk-pandu: two-turn chats with picture speech bubbles ---------- */
+function startTalk(id) { const T = (window.PANDU_TALKS || []).find(x => x.id === id) || window.PANDU_TALKS[0]; S.talk = { T, turn: 0, picked: null, log: [], run: 0 }; S.screen = "talk"; render(); window.scrollTo(0, 0); talkAsk(); }
+function talkAsk() { const C = S.talk, q = C.T.turns[C.turn]; setTimeout(() => { if (S.screen === "talk" && S.talk === C) say(K(q.ne)); }, 400); }
+async function talkPick(j) {
+  const C = S.talk, q = C.T.turns[C.turn], ch = q.choices[j]; if (C.picked != null) return;
+  C.picked = j; const run = ++C.run, alive = () => S.screen === "talk" && S.talk === C && C.run === run; render(); beep("tap");
+  await sayAndWait(K(ch.ne)); if (!alive()) return; C.replying = true; render();
+  await sayAndWait(K(ch.reply.ne)); if (!alive()) return;
+  C.log.push({ q, ch }); await new Promise(r => setTimeout(r, 700)); if (!alive()) return;
+  C.turn++; C.picked = null; C.replying = false;
+  if (C.turn >= C.T.turns.length) { C.done = true; P.talks = P.talks || {}; if (P.talks[C.T.id] !== today()) { P.talks[C.T.id] = today(); P.xp += 3; C.gain = true; } bumpStreak(); save(); render(); beep("done"); return; }
+  render(); talkAsk();
+}
+function renderTalk() {
+  const C = S.talk, T = C.T, I = window.IMG || {};
+  const bubble = (side, ne, rom, en, extra = "") => `<div class="tk-msg ${side}">${side === "pandu" ? pandu(C.replying && extra === "reply" && (panduSrc("tiffin") || panduSrc("cheer")) ? (panduSrc("tiffin") && /रोटी/.test(ne) ? "tiffin" : "cheer") : "wave", "tk-av") : `<span class="tk-av me" aria-hidden="true">${avatarHTML(me().avatar)}</span>`}<div class="tk-bub"><b lang="ne" data-say="${esc(K(ne))}">${esc(ne)}</b><span class="rom">${esc(rom)}</span><small>${esc(en)}</small></div></div>`;
+  const hist = C.log.map(x => bubble("pandu", x.q.ne, x.q.rom, x.q.en) + bubble("me", x.ch.ne, x.ch.rom, x.ch.en) + bubble("pandu", x.ch.reply.ne, x.ch.reply.rom, x.ch.reply.en + " " + x.ch.reply.act)).join("");
+  const other = (window.PANDU_TALKS || []).filter(x => x !== T);
+  if (C.done) { $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">💬 Talk with Pandu</h2></div>
+      <div class="tk-chat">${hist}</div><section class="done tk-done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>💬 ${neSpan("स्याबास!")} You had a chat in Nepali!</h2>${C.gain ? "<p><strong>+3 ⭐</strong></p>" : ""}
+      ${other.map(x => `<button class="go" type="button" data-talk="${x.id}">💬 Next chat: <span lang="ne">${esc(x.ne)}</span></button>`).join("")}<button class="chip" type="button" data-talk="${T.id}">🔁 Same chat again</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
+  const q = T.turns[C.turn];
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><div class="bar"><i style="width:${(C.turn / T.turns.length) * 100}%"></i></div><span class="hearts" style="color:var(--muted)"><span lang="ne">${toDeva(C.turn + 1)}/${toDeva(T.turns.length)}</span></span></div>
+    <div class="tk-chat">${hist}${bubble("pandu", q.ne, q.rom, q.en)}
+      ${C.picked != null ? bubble("me", q.choices[C.picked].ne, q.choices[C.picked].rom, q.choices[C.picked].en) : ""}
+      ${C.replying ? bubble("pandu", q.choices[C.picked].reply.ne, q.choices[C.picked].reply.rom, q.choices[C.picked].reply.en + " " + q.choices[C.picked].reply.act, "reply") : ""}</div>
+    ${C.picked == null ? `<p class="q-head tk-ask">What will you say? Tap a bubble:</p><div class="tk-choices">${q.choices.map((ch, j) => { const art = ch.art && I[ch.art];
+      return `<button class="tk-choice" type="button" data-talkpick="${j}"><span class="tk-pic">${art ? `<img src="${art}" alt="">` : ch.pic}</span><span><b lang="ne">${esc(ch.ne)}</b><span class="rom">${esc(ch.rom)}</span><small>${esc(ch.en)}</small></span></button>`; }).join("")}</div>` : ""}`;
+  const last = document.querySelector(".tk-chat .tk-msg:last-child"); if (last && C.turn + C.log.length) last.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" });
+}
+/* ---------- madal-match: 60 seconds, the madal keeps the beat, tap the picture Pandu calls out ---------- */
+function startMadalMatch() { S.mm = { pool: reviewWords(40), score: 0, combo: 0, best: 0, n: 0, over: false, endAt: Date.now() + 60000, beat: 0 }; mmNext(); S.screen = "mmatch"; render(); window.scrollTo(0, 0); mmLoop(); }
+function mmNext() { const M = S.mm, pool = M.pool, w = pool[Math.floor(Math.random() * pool.length)]; let o; do { o = pool[Math.floor(Math.random() * pool.length)]; } while (o.en === w.en && pool.length > 1);
+  M.want = w; M.opts = Math.random() < .5 ? [w, o] : [o, w]; M.answered = null; M.n++; M.key = M.n;
+  setTimeout(() => { if (S.screen === "mmatch" && S.mm === M && !M.over) say(K(w.ne)); }, 150); }
+function mmLoop() {
+  clearInterval(S.mmTimer); audioCtx();
+  S.mmTimer = setInterval(() => {
+    const M = S.mm; if (S.screen !== "mmatch" || !M || M.over) { clearInterval(S.mmTimer); return; }
+    M.beat++; try { if (actx && P.beeps !== false) madal(actx.currentTime, M.beat % 2 === 1); } catch (e) {}   // धिन ताक धिन ताक
+    const left = Math.max(0, Math.round((M.endAt - Date.now()) / 1000)), el = document.getElementById("mmTime"); if (el) el.textContent = fmtTime(left);
+    if (left <= 0) mmEnd();
+  }, 500);
+}
+function mmTap(j) {
+  const M = S.mm; if (M.over || M.answered != null) return;
+  const good = M.opts[j] === M.want; M.answered = j;
+  if (good) { M.score++; M.combo++; M.best = Math.max(M.best, M.combo); beep("good"); } else { M.combo = 0; beep("bad"); say(K(M.want.ne)); }
+  render(); setTimeout(() => { if (S.screen === "mmatch" && S.mm === M && !M.over) { mmNext(); render(); } }, good ? 450 : 1300);
+}
+function mmEnd() { const M = S.mm; M.over = true; clearInterval(S.mmTimer); const st = Math.min(3, Math.floor(M.score / 5)); M.stars = st; P.xp += M.score; P.mmBest = Math.max(P.mmBest || 0, M.score); bumpStreak(); save(); render(); beep("done"); if (st >= 2 && !reduced()) confetti(); }
+function renderMadalMatch() {
+  const M = S.mm, left = Math.max(0, Math.round((M.endAt - Date.now()) / 1000));
+  if (M.over) { $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🥁 ${neSpan("स्याबास!")} Madal match!</h2>
+      <div class="stars" aria-label="${M.stars} of 3 stars">${[1, 2, 3].map(n => `<span class="${n <= M.stars ? "" : "off"}">★</span>`).join("")}</div>
+      <p><b lang="ne">${toDeva(M.score)}</b> words on the beat · best streak <b lang="ne">${toDeva(M.best)}</b> · <strong>+${toDeva(M.score)} ⭐</strong>${P.mmBest === M.score && M.score ? "<br>🏆 Your best ever!" : ""}</p>
+      <button class="go" type="button" id="mmAgain">🥁 Play again</button><button class="chip" type="button" id="home">Back home</button></section>`; return; }
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><span class="mm-score">⭐ <b lang="ne">${toDeva(M.score)}</b>${M.combo >= 3 ? ` <em>🔥 ×${toDeva(M.combo)}</em>` : ""}</span><span class="q-timer" id="mmTime">${fmtTime(left)}</span></div>
+    <div class="mm-stage">${pandu(panduSrc("cheer") ? "cheer" : "wave", "mm-pandu beat")}<button class="say mm-call" type="button" data-say="${esc(K(M.want.ne))}">${SPEAKER} <span>Listen</span></button></div>
+    <div class="mm-bubbles" data-k="${M.key}">${M.opts.map((o, j) => `<button class="mm-bubble${M.answered === j ? (o === M.want ? " right" : " wrong") : M.answered != null && o === M.want ? " right" : ""}" type="button" data-mmpick="${j}" aria-label="${esc(o.en)}" ${M.answered != null ? "disabled" : ""}>${picHTML(o, 70)}</button>`).join("")}</div>
+    <p class="note" style="margin:0">Tap the picture Pandu says, on the beat of the madal!</p>`;
+}
+/* ---------- phrase-postcard: a "Send to Hajuraama" card for one milestone phrase, with the child's own voice ---------- */
+const POSTCARD_LESSONS = ["greet", "respect-family", "phone-grandparents", "grandparent-sentences", "first-greetings"];
+function phrasePostcard(c) { const info = { line: `to say “${c.en}” in Nepali!`, words: [{ ne: c.ne, rom: c.rom, en: c.en }], stars: 0, phrase: true, to: "Hajuraama" }; S.share = { info, url: null, voice: null }; S.screen = "share"; render(); window.scrollTo(0, 0); shareCanvas(info).then(cv => { S.share.canvas = cv; S.share.url = cv.toDataURL("image/png"); if (S.screen === "share") render(); }); }
+async function recordShareVoice(btn) {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { btn.textContent = "🎤 Not on this device"; return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { btn.textContent = "🎤 Mic is off"; return; }
+  const rec = new MediaRecorder(stream), chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; }); let n = 3; btn.disabled = true; btn.textContent = `🔴 Say it now… ${toDeva(n)}`; rec.start();
+  const tick = setInterval(() => { n--; if (n > 0) btn.textContent = `🔴 Say it now… ${toDeva(n)}`; }, 1000);
+  await new Promise(r => setTimeout(r, 3000)); clearInterval(tick); rec.stop(); await stopped; stream.getTracks().forEach(t => t.stop());
+  const type = rec.mimeType || "audio/webm"; S.share.voice = new Blob(chunks, { type }); S.share.voiceUrl && URL.revokeObjectURL(S.share.voiceUrl); S.share.voiceUrl = URL.createObjectURL(S.share.voice); beep("good"); render();
 }
 
 /* ---------- 1.3 taps (returns true when handled) ---------- */
@@ -4345,9 +4531,9 @@ function click13(t) {
   if (d.lori) { startLori(d.lori); return true; }
   if (t.id === "loriPlay") { singLori(); return true; }
   if (t.id === "loriStop") { S.lori.run++; S.lori.playing = false; try { player && player.pause(); } catch (e) {} render(); return true; }
-  if (t.id === "openRiddleHunt" || t.id === "rhAgain") { P.worlds = P.worlds || {}; P.worlds.openRiddleHunt = P.worlds.openRiddleHunt || today(); startRiddleHunt(); return true; }
-  if (d.rhpick) { rhPick(+d.rhpick); return true; }
-  if (t.id === "rhNext") { rhNext(); return true; }
+  if (t.id === "openRiddleHunt" || t.id === "rdlAgain") { P.worlds = P.worlds || {}; P.worlds.openRiddleHunt = P.worlds.openRiddleHunt || today(); startRiddleHunt(); return true; }
+  if (d.rdlpick) { rhPick(+d.rdlpick); return true; }
+  if (t.id === "rdlNext") { rhNext(); return true; }
   if (t.id === "openFestCount") { if (featureOn("fest-corner")) { S.screen = "fest"; render(); window.scrollTo(0, 0); } else { const x = bigFests(1)[0]; if (x) say(K(x.ne), t); } return true; }
   if (t.id === "openFest") { P.worlds = P.worlds || {}; P.worlds.openFest = P.worlds.openFest || today(); S.play = false; S.screen = "fest"; render(); window.scrollTo(0, 0); return true; }
   if (t.id === "openRangoli" || t.id === "rgAgain") { startRangoli(); return true; }
@@ -4359,6 +4545,15 @@ function click13(t) {
   if (t.id === "scShare") { scShare(t); return true; }
   if (t.id === "scWhatsApp" || t.id === "scViber" || t.id === "scFacebook") { window.open(t.dataset.url, "_blank", "noopener"); return true; }
   if (t.id === "scCopy") { const txt = shareMsg(), ok = () => { t.textContent = "✓ Copied! Paste it in a message"; }; try { navigator.clipboard.writeText(txt).then(ok, () => legacyCopy(txt) && ok()); } catch (e) { legacyCopy(txt) && ok(); } return true; }
+  if (t.id === "openFeed") { P.worlds = P.worlds || {}; P.worlds.openFeed = P.worlds.openFeed || today(); S.play = false; startFeed(); return true; }
+  if (d.feed) { if (!t.dataset.dragged) feedGive(+d.feed); return true; }
+  if (t.id === "openTalk" || d.talk) { P.worlds = P.worlds || {}; P.worlds.openTalk = P.worlds.openTalk || today(); S.play = false; startTalk(d.talk); return true; }
+  if (d.talkpick) { talkPick(+d.talkpick); return true; }
+  if (t.id === "openMadalMatch" || t.id === "mmAgain") { P.worlds = P.worlds || {}; P.worlds.openMadalMatch = P.worlds.openMadalMatch || today(); S.play = false; startMadalMatch(); return true; }
+  if (d.mmpick) { mmTap(+d.mmpick); return true; }
+  if (t.id === "phraseCard") { const c = S.cards && S.cards[S.cardIdx]; if (c) phrasePostcard(c); return true; }
+  if (t.id === "shareVoice") { recordShareVoice(t); return true; }
+  if (t.id === "shareVoicePlay") { try { new Audio(S.share.voiceUrl).play(); } catch (e) {} return true; }
   if (d.fampack) { S.famPack = S.famPack === d.fampack ? null : d.fampack; renderVoices(); return true; }
   return false;
 }
@@ -4367,7 +4562,7 @@ document.addEventListener("click", e => { const g = e.target.closest && e.target
 /* ---------- Events ---------- */
 const GATED = new Set(["openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
 /* Which taps need the Family Pass (app only): any lesson outside Chapter 1, and every activity in the Play drawer and beyond */
-const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi"]);
+const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi", "openTalk", "openMadalMatch"]);
 function needsPass(el) {
   const d = el.dataset || {};
   if (d.lesson || d.playnext || d.wotdLesson) return !freeLesson(d.lesson || d.playnext || d.wotdLesson);
@@ -4375,7 +4570,7 @@ function needsPass(el) {
     const st = d.story === "tonight" ? stories()[tonightStory()] : allStories()[+d.story - 1];
     return st !== window.STORY;
   }
-  if (d.ft) return true; if (d.lori) return d.lori !== "lori-1";   // fast-tracks use First Steps; the first lullaby is free, like the Moon story
+  if (d.ft || d.talk) return true; if (d.lori) return d.lori !== "lori-1";   // fast-tracks use First Steps; the first lullaby is free, like the Moon story
   return PAID_IDS.has(el.id) || !!d.scene;
 }
 function askForPass() { let b = document.getElementById("openPass"); if (!b) { b = document.createElement("button"); b.id = "openPass"; b.type = "button"; b.hidden = true; document.body.appendChild(b); } b.click(); }
