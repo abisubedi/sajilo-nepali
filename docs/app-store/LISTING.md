@@ -2,6 +2,22 @@
 
 Paste these into App Store Connect, under your app, then **iOS App**, then the version you are preparing (1.3 next). The character limits are Apple's.
 
+## For 1.4: search changes (planned, apply with the 1.4 submission)
+
+The owner decided to make these with 1.4 (they can only change with a version submission). Replace the Subtitle and
+Keywords below with these when preparing 1.4:
+
+- **Subtitle (30/30):** `Learn Nepali for Kids & Family`
+- **Keywords (97/100):** `nepal,easy,game,beginner,alphabet,devanagari,language,speak,words,phrases,story,rhymes,नेपाली,abc`
+
+Why: "learn" moves into the subtitle (it ranks higher there); "easy" and "beginner" move to keywords so "easy nepali"
+still matches; "game" covers "nepali games"; नेपाली covers searches in Nepali script. Words already in the name or
+subtitle (nepali, learn, kids, family) are not repeated.
+
+Also worth doing around 1.4 (no review needed for most):
+- Ask happy families for ratings; add an In-App Event (e.g. "Tihar with Pandu") before a festival;
+  consider renaming the subscription's display name to "Nepali Family Pass"; try Apple Ads on "learn nepali".
+
 ## Name (max 30)
 Sajilo Nepali
 
