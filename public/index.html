@@ -2434,7 +2434,7 @@ function renderMap() {
       <div class="brand">${pandu("wave", "brand-pandu")}<h1>Sajilo Nepali<small>${neSpan(window.PHRASES.brand, "", K(window.PHRASES.brand))} · easy Nepali</small></h1></div>
       <button class="stat stat-btn player-pill" type="button" id="openPlayers" title="Change player"><span aria-hidden="true">${avatarHTML(me().avatar)}</span> ${esc(me().name)} ▾</button>
       <div class="stats">
-      ${emberCount() ? `<span class="stat ember" title="Your diyo is glowing low: a 60-second review lights it again">🪔 <span lang="ne">${toDeva(emberCount())}</span></span>` : `<span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>`}
+      ${emberCount() ? `<span class="stat ember" title="Your diyo is glowing low: a 30-second review lights it again">🪔 <span lang="ne">${toDeva(emberCount())}</span></span>` : `<span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>`}
       <span class="stat" title="Stars: ${P.xp}">⭐ <span lang="ne">${toDeva(P.xp)}</span></span>
       ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">🌼 <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
       ${featureOn("calm-top") ? "" : `<button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>`}
@@ -2567,7 +2567,7 @@ function missionHTML() {
     <span class="rom">${esc(m.rom)}</span><small>${esc(m.en)}</small>
     <button class="chip${done ? "" : " primary"}" type="button" id="missionDone" ${done ? "disabled" : ""}>${done ? "✓ You said it today! +5 ⭐" : "✋ High five! I said it (+5 ⭐)"}</button>${done && featureOn("mission-badge") ? `<button class="chip mb-open" type="button" id="mbadgeOpen">🏅 My "I said it!" badge</button>` : ""}</div>`;
 }
-/* ---------- Echo: hear the word, then hear yourself (recorded on this device only, never saved or sent) ---------- */
+/* ---------- Echo: hear the word, then hear yourself (recorded on this device only and never saved; it leaves the phone only if a grown-up adds it to a postcard and shares it) ---------- */
 async function playSeq(keys) { const my = (playSeq.n = (playSeq.n || 0) + 1); for (const k of keys) { if (my !== playSeq.n) return; await sayAndWait(k); await new Promise(r => setTimeout(r, 250)); } }
 function sayAndWait(key) {
   return new Promise(r => { say(key); const a = player; if (!AUDIO[key] || !a) return setTimeout(r, 900); const d = a.onended; a.onended = () => { d && d(); r(); }; a.onerror = () => r(); setTimeout(r, 6000); });
@@ -2589,7 +2589,8 @@ async function echo(btn, key) {
     rec.start(); await new Promise(r => setTimeout(r, 2300)); rec.stop(); await stopped;
     if (vu) vu(); stream.getTracks().forEach(t => t.stop()); btn.classList.remove("rec");
     btn.innerHTML = short("👂 Listen… then you!");
-    const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
+    const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }), url = URL.createObjectURL(blob);
+    if (featureOn("phrase-postcard")) S.lastEcho = { key, blob };   // kept in memory only, so a grown-up can choose to put it on a postcard
     await sayAndWait(key);
     const me = new Audio(url); await new Promise(r => { me.onended = r; me.onerror = r; me.play().catch(r); setTimeout(r, 4000); });
     URL.revokeObjectURL(url);
@@ -2997,7 +2998,9 @@ function huntTap(i, el) {
   const s = window.SCENES[S.sceneId], R = S.rh, want = R.order[R.i], p = s.spots[i];
   if (i === want) { R.miss = 0; S.found.add(i); el.classList.add("found", "rh-yes"); say(K(p.ne)); beep("good"); P.xp += 1; save(); R.i++;
     setTimeout(() => { if (S.screen !== "scene" || S.rh !== R) return; renderScene(); if (R.i < R.order.length) setTimeout(() => say(K(s.spots[R.order[R.i]].ne)), 250); else { beep("done"); confetti(); } }, 1100); return; }
-  R.miss++; beep("bad"); if (featureOn("room-nope") && AUDIO[K(window.ROOM_NOPE.ne)]) { (async () => { await sayAndWait(K(p.ne)); if (S.screen === "scene" && S.rh === R) say(K(window.ROOM_NOPE.ne)); })(); } else say(K(p.ne)); el.classList.remove("rh-no"); void el.offsetWidth; el.classList.add("rh-no");
+  R.miss++; beep("bad"); const thatIs = K(`त्यो त ${p.ne} हो!`);
+  if (featureOn("room-nope") && AUDIO[thatIs]) { (async () => { await sayAndWait(thatIs); if (S.screen === "scene" && S.rh === R && R.order[R.i] === want) { await new Promise(r => setTimeout(r, 300)); say(K(s.spots[want].ne)); } })(); }   // "That's the cat!", then the word we're still looking for
+  else if (featureOn("room-nope") && AUDIO[K(window.ROOM_NOPE.ne)]) { (async () => { await sayAndWait(K(p.ne)); if (S.screen === "scene" && S.rh === R) say(K(window.ROOM_NOPE.ne)); })(); } else say(K(p.ne)); el.classList.remove("rh-no"); void el.offsetWidth; el.classList.add("rh-no");
   setTimeout(() => { if (S.screen === "scene" && S.rh === R) renderScene(); }, 550);   // shows the English hint, then lights up the answer after a second miss
 }
 /* ================= Decorate Pandu's room: drag picture stickers into a room ================= */
@@ -4027,7 +4030,7 @@ function reviewWords(n, rnd = Math.random) {
 }
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
 
-/* ---------- diyo-ember: the diyo never goes out. A missed day only dims it; a 60-second review lights it again ---------- */
+/* ---------- diyo-ember: the diyo never goes out. A missed day only dims it; a 30-second review lights it again ---------- */
 function emberCount() {
   if (!featureOn("diyo-ember")) return 0;
   if (P.ember && P.emberDay === today()) return P.ember;
@@ -4038,7 +4041,7 @@ function rekindle() {
   P.streak = old + 1; P.lastDay = today(); delete P.ember; delete P.emberDay; save();
 }
 
-/* ---------- morning-chiya + rekindle: a 2-minute (or 60-second) quick review ---------- */
+/* ---------- morning-chiya + rekindle: a 2-minute (or 30-second) quick review ---------- */
 const CHIYA_MODES = [
   { id: "listen", ico: "👂", en: "Listen & find", ne: "सुन र छान" },
   { id: "picture", ico: "🖼️", en: "What's in the picture?", ne: "यो के हो?" },
@@ -4047,8 +4050,8 @@ const chiyaMode = () => CHIYA_MODES[dayNum() % CHIYA_MODES.length];
 const isMorning = () => { const h = new Date().getHours(); return h >= 5 && h < 12; };
 function startQuick(kind) {
   const morning = kind === "chiya", mode = morning ? chiyaMode() : CHIYA_MODES[0];
-  const words = reviewWords(morning ? 8 : 6, morning ? seeded(dayNum() * 7 + 3) : Math.random);
-  S.quick = { kind, mode, words: words.slice(0, morning ? 8 : 6), extra: words, i: 0, right: 0, answered: false, endAt: Date.now() + (morning ? 120 : 60) * 1000, over: false };
+  const words = reviewWords(morning ? 8 : 4, morning ? seeded(dayNum() * 7 + 3) : Math.random);
+  S.quick = { kind, mode, words: words.slice(0, morning ? 8 : 3), extra: words, i: 0, right: 0, answered: false, endAt: Date.now() + (morning ? 120 : 30) * 1000, over: false };
   quickQ(); S.screen = "quick"; render(); window.scrollTo(0, 0); quickTick();
 }
 function quickQ() {
@@ -4340,7 +4343,7 @@ function renderShare() {
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📮 A postcard for the family</h2></div>
     <div class="sc-prev">${s.url ? `<img src="${s.url}" alt="Postcard: today ${esc(me().name)} learned ${esc(s.info.line)}">` : `<p class="note">Painting your postcard…</p>`}</div>
     <p class="note" style="margin:0">Send it to Hajuraama, Hajurbaa, Kaka or Phupu with one tap.</p>
-    ${s.info.phrase && featureOn("phrase-postcard") ? `<div class="sc-voice"><button class="chip" type="button" id="shareVoice">🎤 ${s.voice ? "Record again" : "Add my voice (3 seconds)"}</button>${s.voice ? `<button class="chip" type="button" id="shareVoicePlay">▶ Hear my voice</button><small>✓ Your voice goes with the postcard</small>` : ""}</div>` : ""}
+    ${s.info.phrase && featureOn("phrase-postcard") ? `<div class="sc-voice"><button class="chip" type="button" id="shareVoice">🎤 ${s.voice ? "Record again" : "Add my voice (3 seconds)"}</button>${s.voice ? `<button class="chip" type="button" id="shareVoicePlay">▶ Hear my voice</button><small>✓ ${s.fromEcho ? "Your 🎤 Try it voice" : "Your voice"} goes with the postcard</small>` : ""}</div>` : ""}
     <div class="sc-btns">
       <button class="go" type="button" id="scShare" style="width:auto;padding:12px 22px">📤 Share postcard</button>
       <button class="chip sc-wa" type="button" id="scWhatsApp" data-url="https://wa.me/?text=${msg}">WhatsApp</button>
@@ -4377,7 +4380,7 @@ function famCheer() { if (!featureOn("family-packets")) return; const ks = FAM_C
 function routine13HTML() {
   let h = "";
   const e = emberCount();
-  if (e) h += `<button class="chip ember-chip" type="button" id="openRekindle">🪔 Your diyo is glowing low. A <b>60-second</b> review lights all <b lang="ne">${toDeva(e)}</b> days again →</button>`;
+  if (e) h += `<button class="chip ember-chip" type="button" id="openRekindle">🪔 Your diyo is glowing low. A <b>30-second</b> review lights all <b lang="ne">${toDeva(e)}</b> days again →</button>`;
   if (featureOn("feed-pandu") && fedToday() < 1) h += `<button class="chip feed-chip" type="button" id="openFeed">🍽️ <span lang="ne">पाण्डुलाई भोक लाग्यो!</span> Pandu is hungry. Feed him a snack →</button>`;
   if (featureOn("morning-chiya") && isMorning()) { const m = chiyaMode(), done = P.chiyaDay === today(); h += `<button class="chip chiya-chip${done ? "" : " primary"}" type="button" id="openChiya">☕ <span lang="ne">बिहानी चिया</span> · 2-minute morning review: ${m.ico} ${esc(m.en)}${done ? " ✓" : ""}</button>`; }
   if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) h += `<button class="greet-story lori-chip" type="button" data-lori="${L.id}">🎶 Tonight's lullaby: <span lang="ne">${esc(L.ne)}</span> →</button>`; }
@@ -4510,7 +4513,9 @@ function renderMadalMatch() {
 }
 /* ---------- phrase-postcard: a "Send to Hajuraama" card for one milestone phrase, with the child's own voice ---------- */
 const POSTCARD_LESSONS = ["greet", "respect-family", "phone-grandparents", "grandparent-sentences", "first-greetings"];
-function phrasePostcard(c) { const info = { line: `to say “${c.en}” in Nepali!`, words: [{ ne: c.ne, rom: c.rom, en: c.en }], stars: 0, phrase: true, to: "Hajuraama" }; S.share = { info, url: null, voice: null }; S.screen = "share"; render(); window.scrollTo(0, 0); shareCanvas(info).then(cv => { S.share.canvas = cv; S.share.url = cv.toDataURL("image/png"); if (S.screen === "share") render(); }); }
+function phrasePostcard(c) { const info = { line: `to say “${c.en}” in Nepali!`, words: [{ ne: c.ne, rom: c.rom, en: c.en }], stars: 0, phrase: true, to: "Hajuraama" }; S.share = { info, url: null, voice: null };
+  const ec = S.lastEcho; if (ec && ec.key === K(c.ne)) { S.share.voice = ec.blob; S.share.voiceUrl = URL.createObjectURL(ec.blob); S.share.fromEcho = true; }
+  S.screen = "share"; render(); window.scrollTo(0, 0); shareCanvas(info).then(cv => { S.share.canvas = cv; S.share.url = cv.toDataURL("image/png"); if (S.screen === "share") render(); }); }
 async function recordShareVoice(btn) {
   if (!navigator.mediaDevices || !window.MediaRecorder) { btn.textContent = "🎤 Not on this device"; return; }
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { btn.textContent = "🎤 Mic is off"; return; }
@@ -4518,7 +4523,7 @@ async function recordShareVoice(btn) {
   const stopped = new Promise(r => { rec.onstop = r; }); let n = 3; btn.disabled = true; btn.textContent = `🔴 Say it now… ${toDeva(n)}`; rec.start();
   const tick = setInterval(() => { n--; if (n > 0) btn.textContent = `🔴 Say it now… ${toDeva(n)}`; }, 1000);
   await new Promise(r => setTimeout(r, 3000)); clearInterval(tick); rec.stop(); await stopped; stream.getTracks().forEach(t => t.stop());
-  const type = rec.mimeType || "audio/webm"; S.share.voice = new Blob(chunks, { type }); S.share.voiceUrl && URL.revokeObjectURL(S.share.voiceUrl); S.share.voiceUrl = URL.createObjectURL(S.share.voice); beep("good"); render();
+  const type = rec.mimeType || "audio/webm"; S.share.voice = new Blob(chunks, { type }); S.share.voiceUrl && URL.revokeObjectURL(S.share.voiceUrl); S.share.voiceUrl = URL.createObjectURL(S.share.voice); S.share.fromEcho = false; beep("good"); render();
 }
 
 /* ---------- 1.3 taps (returns true when handled) ---------- */
