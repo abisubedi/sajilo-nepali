@@ -1362,6 +1362,10 @@ html.eve #app > .note, html.eve #app > p.note { color: #e9dfc8; }
 html.eve :is(.next-tag, .levels [aria-pressed="true"], .levels [aria-pressed="true"] small, .go:not(:disabled), .say) { color: #fff; }
 html.eve .grownups { border-top-color: #5b6488; }
 html.eve .jump, html.eve .jump.mini { background: #262e46; }
+/* finish screens (lesson complete, riddles, fast-tracks, chiya, Deusi) are drawn for a paper page: give them a warm paper card at night */
+html.eve body:not(.night) section.done { background: var(--snow); background-image: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 24px; padding: 18px 16px 22px; margin-top: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+html.eve .share-text { background: #e6d6b4; color: var(--ink); }   /* --sky is the night sky in the evening; keep this message box light */
+html.eve body:not(.night) .lesson-top .kin-title { color: #f3ead6; }   /* screen titles sit on the twilight page */
 /* daytime stories, rhymes and their quiz are drawn for a paper page: in the evening they get warm sepia paper, not the dark sky */
 html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) { background-color: #efe3c9; background-image: var(--paper); }
 html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) :is(.ask, .lesson-top .x, .lesson-top .hearts) { color: var(--ink) !important; }
