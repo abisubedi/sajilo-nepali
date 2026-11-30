@@ -1615,7 +1615,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme",
   "family-packets", "share-card", "home-quests", "fast-tracks", "morning-chiya", "lullaby", "diyo-ember", "riddle-hunt", "fest-corner", "fest-countdown",
   "feed-pandu", "talk-pandu", "madal-match", "phrase-postcard", "room-nope",
-  "pandu-stone", "speak-ring", "spell-peek", "chalk-duster", "room-spots", "pandu-tilt", "word-light"];
+  "pandu-stone", "speak-ring", "spell-peek", "chalk-duster", "room-spots", "pandu-tilt", "word-light", "play-next"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -3694,6 +3694,13 @@ function nextStep() {
   }
   render(); window.scrollTo(0, 0);
 }
+/* play-next: the finish screen offers the next lesson on the path (the next one without stars, else simply the next one) */
+function nextLessonAfter(l) {
+  if (!featureOn("play-next") || !l || !l.id) return null;
+  const ord = orderedLessons(), i = ord.findIndex(x => x.id === l.id); if (i < 0) return null;
+  const after = ord.slice(i + 1);
+  return after.find(x => !P.stars[starKey(x.id)]) || after[0] || null;
+}
 function renderDone() {
   if (S.outOfHearts) {
     $("#app").innerHTML = `<section class="done">${pandu("oops", "pop")}<h2>Out of hearts!</h2><p>That's okay. Practice makes perfect.<br>${neSpan(window.PHRASES.tryAgain)} <span class="rom">pheri prayas garaun!</span> Let's try again!</p>
@@ -3737,7 +3744,7 @@ function renderDone() {
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
     ${featureOn("share-card") && S.lesson && S.lesson.id ? `<button class="chip primary sc-open" type="button" data-sharecard="l:${S.lesson.id}">📮 Make a “Today I learned” postcard</button>` : ""}
     ${missionHTML()}
-    <button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button><button class="chip" type="button" id="again">Play again</button>${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
+    ${nextLessonAfter(S.lesson) ? `<button class="go play-next" type="button" data-lesson="${nextLessonAfter(S.lesson).id}">▶ Play next: ${esc(nextLessonAfter(S.lesson).title)} →</button><button class="chip" type="button" id="home">🗺️ Back to the map</button>` : `<button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button>`}<button class="chip" type="button" id="again">Play again</button>${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
   if (S.earned === 3 || newSeal) confetti(); beep("done"); famCheer();
 }
 function confetti() {
@@ -4903,7 +4910,7 @@ document.addEventListener("click", e => {
   if (t.dataset.playnext) { const l = window.LESSONS.find(x => x.id === t.dataset.playnext); say(K(l.ne)); startLesson(l.id); return; }
   if (t.dataset.lesson) { const l = window.LESSONS.find(x => x.id === t.dataset.lesson); say(K(l.ne));
     if (P.level !== "big" && !P.stars[starKey(l.id)]) { startLesson(l.id); return; }   // little learners: a new lesson starts straight away (meet the words first)
-    S.sheet = l.id; render(); return; }
+    if (S.screen === "done") S.screen = "map"; S.sheet = l.id; render(); return; }
   if (t.id === "sheetClose") { S.sheet = null; render(); return; }
   if (t.id === "goCards") { openCards(S.sheet); return; }
   if (t.id === "goPrint") { S.lesson = window.LESSONS.find(l => l.id === S.sheet); S.sheet = null; S.screen = "print"; render(); window.scrollTo(0, 0); return; }
