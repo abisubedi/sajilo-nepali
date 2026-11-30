@@ -762,6 +762,7 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
 body.night .flags { opacity: .25; transition: opacity 2s; }
 body.night { background: #16203a; color: #fdf6e3; }
 body.night .x, body.night .hearts { color: #c7d2fe; }
+body.night p.rom { color: #c7d2fe; }   /* the spelling line under bedtime stories, readable on the night sky */
 .story { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .story-pic { width: min(70vw, 300px); aspect-ratio: 1; display: grid; place-items: center; }
 .story-pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
@@ -1361,7 +1362,10 @@ html.eve #app > .note, html.eve #app > p.note { color: #e9dfc8; }
 html.eve :is(.next-tag, .levels [aria-pressed="true"], .levels [aria-pressed="true"] small, .go:not(:disabled), .say) { color: #fff; }
 html.eve .grownups { border-top-color: #5b6488; }
 html.eve .jump, html.eve .jump.mini { background: #262e46; }
-html.eve .rom { background: #e1d4b6; color: #183f80; }
+/* daytime stories, rhymes and their quiz are drawn for a paper page: in the evening they get warm sepia paper, not the dark sky */
+html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) { background-color: #efe3c9; background-image: var(--paper); }
+html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) :is(.ask, .lesson-top .x, .lesson-top .hearts) { color: var(--ink) !important; }
+html.eve body:not(.night) .rom { background: #e1d4b6; color: #183f80; }
 html.eve img.wpic, html.eve .disc img { filter: saturate(.9) brightness(.96); }
 html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stroke: #d6b98b; }
 
@@ -1897,7 +1901,8 @@ function render() {
   keepAwake(S.screen === "story" && !!P.autoRead);
   if (S.screen !== "room") { window.onpointermove = null; window.onpointerup = null; }
   document.body.classList.toggle("hide-rom", !romOn()); document.body.classList.toggle("lv-big", P.level === "big");
-  document.documentElement.classList.toggle("eve", featureOn("eve-theme") && isEvening());   // 1.3: from 7:30 pm the whole app turns to a soft twilight
+  document.documentElement.classList.toggle("eve", featureOn("eve-theme") && isEvening());
+  document.body.dataset.screen = S.screen;   // lets the evening theme give story pages a warm paper background   // 1.3: from 7:30 pm the whole app turns to a soft twilight
   if (S.screen !== "done") document.querySelectorAll(".confetti").forEach(c => c.remove());
   if (S.screen === "map") { renderMap(); watchChapters(); updateMiniBar(); updateMapNav(); drawTrails(); }
   else if (S.screen === "lesson") renderQuestion();
