@@ -1555,6 +1555,21 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 .gotd .gotd-k { display: block; font-weight: 800; color: #8a6200; } .gotd b { display: block; font: 800 22px var(--display); } .gotd small { font-weight: 700; color: #5c3d00; } .gotd.done { border-color: #2fa75a; background: #eafaf0; }
 .cr-pace { display: inline-flex; gap: 6px; margin-top: 10px; } .cr-pace button { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; color: #1f2a44; } .cr-pace button[aria-pressed="true"] { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .lpq-ask, .lpq-go, .lp-plus, html.ui-first-start .play-next.first-go, .go.play-next { animation: none; } }
+
+.daily-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.daily-grid > :only-child, .daily-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gg { border: 2px solid var(--line); border-radius: 16px; background: var(--snow); margin: 8px 0; color: var(--ink); }
+.gg summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; } .gg summary::-webkit-details-marker { display: none; }
+.gg summary b { display: block; font: 800 17px var(--display); } .gg summary small { color: var(--muted); font-weight: 700; } .gg summary > i { margin-left: auto; font-style: normal; transition: transform .2s; }
+.gg[open] summary > i { transform: rotate(180deg); } .gg .gg-ico { font-size: 24px; } .gg .settings { padding: 0 14px 12px; }
+.st-room { margin-bottom: 6px; }
+
+.dg-tile { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 58px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--line); background: var(--snow); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.dg-tile .dg-ico { flex: none; font-size: 24px; } .dg-tile b { display: block; font: 800 15px/1.2 var(--display); } .dg-tile small { display: block; font-weight: 700; font-size: 12.5px; color: var(--muted); line-height: 1.25; }
+.dg-tile small b { display: inline; font: 800 15px var(--display); color: var(--ink); }
+.dg-tile.warm { background: #fff3d6; border-color: #f0b95a; box-shadow: 0 3px 0 #f0b95a; } .dg-tile.blue { background: #2f6fd6; border-color: #2f6fd6; box-shadow: 0 3px 0 #1d4f9e; } .dg-tile.blue b, .dg-tile.blue small { color: #fff; }
+html.eve .dg-tile:not(.warm):not(.blue) { background: rgba(255,255,255,.08); color: #f1ead8; border-color: rgba(255,255,255,.2); box-shadow: none; } html.eve .dg-tile:not(.warm):not(.blue) small { color: #c9c2b0; }
+html.eve .dg-tile.warm b, html.eve .dg-tile.warm small { color: #5c3d00; }
 </style>
 </head>
 <body>
@@ -1642,10 +1657,10 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
   // for app 1.4 (test site only for now). Everything that was listed for 1.3 shipped in app 1.3 and is now on everywhere.
-  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace"];
+  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace", "sticker-order", "grown-groups", "daily-grid", "later-peek"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -2297,14 +2312,14 @@ function stickersHTML() {
     <button class="x sheet-x" type="button" id="stickClose" aria-label="Close">✕</button>
     <div class="sheet-head"><div><strong>🏅 My stickers</strong>${neSpan(window.PHRASES.stickers)} <span class="rom">mero stikar</span></div></div>
     <div class="stick-say" id="stickSay">${S.showPic ? picSayHTML(picByName(S.showPic)) : `<span class="stick-say-pic" aria-hidden="true">💬</span><span>Tap a sticker to hear it talk!</span>`}</div>
-    ${picBookHTML()}
+    ${featureOn("sticker-order") ? stickers14HTML() : picBookHTML() + `
     <h4 class="book-h">🏅 Chapter stickers</h4>
     <p class="note" style="text-align:left;margin:0">Finish every lesson in a chapter to win its sticker. Get ★★★ on all of them to make it gold!</p>
     <div class="sticker-grid">${stickerState().map(x => `<button class="sticker${x.got ? " got" : ""}${x.gold ? " gold" : ""}" type="button" data-sticker="${x.id}" aria-label="${esc(x.name)}${x.got ? "" : " (not won yet)"}">
       <span class="sticker-pic">${stickerPic(x, true)}</span>
       <b>${esc(x.name)}</b><small>${x.got ? (x.gold ? "★★★ Gold!" : "Won!") : esc(x.need)}</small></button>`).join("")}</div>
     ${storyStickersHTML()}
-    ${sealsHTML()}</div>`;
+    ${sealsHTML()}`}</div>`;
 }
 const picSayHTML = x => x ? `<span class="stick-say-pic" aria-hidden="true"><img class="art" src="${window.IMG[x.name]}" alt=""></span><span>${neSpan(x.it.ne)} <span class="rom">${esc(x.it.rom)}</span><small>${esc(x.it.en)}</small></span>` : "";
 function picBookHTML() {
@@ -2508,7 +2523,7 @@ function renderMap() {
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em></span>
-        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? "Later ▾" : "▾ Open"}</small>` : ""}</span>
+        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}</span>
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
@@ -2554,17 +2569,17 @@ function renderMap() {
     <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">⭐ <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">🪔 <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. ${greetExtra() || streakLine()}</p>
       ${(() => { const fc = S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && orderedLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || orderedLessons().find(l => !P.stars[starKey(l.id)]); const fresh = featureOn("first-start") && !Object.keys(P.stars).some(k => P.stars[k]); return nx ? `<button class="play-next${fresh ? " first-go" : ""}" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>${fresh ? "▶ Start your first 2-minute lesson" : "▶ Play next"}</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}${fresh ? " →" : ""}</span></button>` : ""; })()}
-      ${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
+      ${featureOn("daily-grid") ? `<div class="daily-grid">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}${littleDailyHTML()}` : `${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
       ${S.showMission ? missionHTML() : ""}
       ${littleDailyHTML()}
       ${routine13HTML()}
-      ${home14HTML()}
+      ${home14HTML()}`}
       ${window.STORY && storyTime() ? `<button class="greet-story" type="button" id="openStory">🌙 Read tonight's bedtime story →</button>` : ""}</div></div>
     ${dailyHTML()}
     ${weekGoalsHTML()}
     ${chapters}
     ${playFabHTML()}
-    <section class="grownups" aria-label="For grown-ups">
+    ${featureOn("grown-groups") ? grown14HTML() : `    <section class="grownups" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
       ${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b> below. ${esc(me().name)} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${Object.keys(FAM).length ? ` <span class="gp-done">✓ ${toDeva(Object.keys(FAM).length)} recorded</span>` : ""}</p>` : ""}
       <div class="settings">
@@ -2575,7 +2590,7 @@ function renderMap() {
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>
       </div>
-    </section>
+    </section>`}
     ${NATIVE || window.SN_TEST ? "" : `<div class="web-app-cta"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a href="?home" style="color:#1d4f9e">About Sajilo Nepali</a></div>`}
     <div class="nav-space"></div>
     ${featureOn("map-arrows") && !featureOn("nav-split") ? `<div class="map-nav" role="group" aria-label="Move around the page">
@@ -4544,6 +4559,56 @@ function play13HTML(tile, W) {
 }
 
 
+
+
+/* daily-grid: today's small jobs as a tidy 2-column grid of short tiles under Pandu's card */
+function dailyGridHTML() {
+  const T = [], tile = (attr, ico, label, sub, cls = "") => T.push(`<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`);
+  if (missionToday()) tile('id="toggleMission"', "🗣️", S.showMission ? "Hide mission" : "Today's mission", "Say it at home");
+  const e = emberCount(); if (e) tile('id="openRekindle"', "🪔", "Relight your diyo", "30 seconds", " warm");
+  if (featureOn("feed-pandu") && fedToday() < 1) tile('id="openFeed"', "🍽️", "Feed Pandu", `<span lang="ne">भोक लाग्यो!</span>`, " warm");
+  if (featureOn("morning-chiya") && isMorning()) { const done = P.chiyaDay === today(); tile('id="openChiya"', "☕", "Morning chiya", done ? "✓ Done today" : "2-minute review", done ? "" : " blue"); }
+  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) tile(`data-lori="${L.id}"`, "🎶", "Tonight's lullaby", `<span lang="ne">${esc(L.ne)}</span>`); }
+  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) tile('id="openFest"', "🎉", `${esc(festivalToday().en)} is here!`, "Festival corner", " warm");
+  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) tile('data-sharecard=""', "📮", "Today's postcard", "Send it to the family");
+  if (featureOn("day-cards") && !isEvening() && window.HUNT && window.HUNT.length) { const x = window.HUNT[dayNum() % window.HUNT.length]; tile('id="openHunt"', "🔎", "Treasure hunt", `Find a <b lang="ne">${esc(x.l)}</b> at home`); }
+  if (featureOn("cal-hub")) { const bs = bsMonth(); if (bs) tile('data-calhub="1"', "📅", "Calendar", `<span lang="ne">${esc(bs.ne)} ${toDeva(bs.year)}</span>`); }
+  return T.join("");
+}
+/* sticker-order: the Stickers drawer in three clear parts: Pandu's room, my picture stickers, badges & certificates */
+function stickers14HTML() {
+  const mine = (P.pics || []).map(picByName).filter(Boolean).reverse(), all = picPool().length;
+  return `<button class="sheet-btn learn st-room" type="button" id="openRoom">🏡 <span><b>Pandu's room</b><small>${mine.length ? "Drag your stickers into the room, then tap them to hear them" : "Win picture stickers to decorate it"}</small></span></button>
+    <h4 class="book-h">🖼️ My picture stickers <small lang="ne">${toDeva(mine.length)} / ${toDeva(all)}</small></h4>
+    <p class="note" style="text-align:left;margin:0">A new picture drops every day you visit, and one for each lesson you finish. Tap one to hear it.</p>
+    <div class="pic-grid">${mine.map(x => `<button class="pic-st${x.name === P.dropName && P.picDay === today() ? " new" : ""}" type="button" data-picst="${x.name}" aria-label="${esc(x.it.en)}"><img class="wpic" src="${window.IMG[x.name]}" alt="" draggable="false"><small lang="ne">${esc(x.it.ne)}</small></button>`).join("") || `<p class="pic-empty">Your first picture drops today!</p>`}</div>
+    <h4 class="book-h">🏅 Badges &amp; certificates</h4>
+    <p class="note" style="text-align:left;margin:0">Finish every lesson in a chapter to win its badge (★★★ on all of them makes it gold). Tap a badge you've won for its certificate.</p>
+    <div class="sticker-grid">${stickerState().map(x => `<button class="sticker${x.got ? " got" : ""}${x.gold ? " gold" : ""}" type="button" data-sticker="${x.id}" aria-label="${esc(x.name)}${x.got ? "" : " (not won yet)"}">
+      <span class="sticker-pic">${stickerPic(x, true)}</span><b>${esc(x.name)}</b><small>${x.got ? (x.gold ? "★★★ Gold!" : "Won!") : esc(x.need)}</small></button>`).join("")}</div>
+    ${storyStickersHTML()}
+    ${sealsHTML()}`;
+}
+/* grown-groups: the grown-ups' area in three groups (family & voice, progress, device & app) */
+function grown14HTML() {
+  const nm = esc(me().name), nf = Object.keys(FAM).length, nm2 = (P.misses || []).length;
+  const grp = (open, ico, title, sub, body) => `<details class="gg"${open ? " open" : ""}><summary><span class="gg-ico" aria-hidden="true">${ico}</span><span><b>${title}</b><small>${sub}</small></span><i aria-hidden="true">▾</i></summary><div class="settings">${body}</div></details>`;
+  return `<section class="grownups gg-wrap" aria-label="For grown-ups">
+      <h3>👨‍👩‍👧 For grown-ups</h3>
+      ${grp(true, "🎙️", "Family &amp; voice", "Grandparents' cheers and everyday phrases",
+        `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
+        <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
+        <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>`)}
+      ${grp(false, "📊", "Progress", `What ${nm} can say, and answers to check`,
+        `<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
+        ${nm2 ? `<button class="chip" type="button" id="openMisses">📝 Answers to check (${toDeva(nm2)})</button>` : ""}
+        <p class="note" style="text-align:left;margin:0">Certificates: open 🏅 Stickers and tap a badge ${nm} has won.</p>`)}
+      ${grp(false, "⚙️", "Device &amp; app", "Sound, offline, save codes" + (NATIVE ? ", Family Pass" : ""),
+        `${NATIVE ? (hasPass() ? `<button class="chip" type="button" id="managePass">🌟 Family Pass: manage subscription</button>` : `<button class="chip" type="button" id="getPass" onclick="askForPass()">🌟 Get the Family Pass</button>`) + `<button class="chip" type="button" id="restorePass">↻ Restore purchases</button>` : ""}
+        ${featureOn("calm-top") ? `<button class="chip" type="button" data-settings="1">⚙️ Settings: sound, chimes, offline, save codes</button>` : ""}
+        <button class="chip" type="button" id="openGuide">ℹ️ About this app</button>`)}
+    </section>`;
+}
 /* ================= 1.4 (each behind its own featureOn flag; test site, app build and previews only) ================= */
 /* praise-pool: Pandu's spoken praise, picked at random so it never gets stale */
 const PRAISE_14 = ["स्याबास!", "कस्तो राम्रो!", "कति छिटो!", "आहा, मलाई गर्व लाग्यो!", "राम्रो!"];
