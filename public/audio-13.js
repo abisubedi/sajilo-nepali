@@ -506,6 +506,11 @@ window.AUDIO_13_CAR = {
 
 // New lines for 1.3 (lullabies, riddles, Deusi-Bhailo, family cheers), used where featureOn("lullaby") and friends are on
 window.AUDIO_13_NEW = {
+  "कस्तो राम्रो": "audio/5a98308d39.mp3?v=59fd2da4",
+  "कति छिटो": "audio/3bc819e979.mp3?v=ed7b5848",
+  "आहा मलाई गर्व लाग्यो": "audio/24be1b080d.mp3?v=bb047181",
+  "ढोका कहाँ छ": "audio/e3fcf9dc05.mp3?v=78d7a950",
+  "नमस्ते हजुरबुबा": "audio/f8b3f7fd36.mp3?v=e63ad2c2",
   "त्यो त झ्याल हो": "audio/a7d3c9a2c9.mp3?v=dabcb3e7",
   "त्यो त सोफा हो": "audio/6ea431b351.mp3?v=3ccc5804",
   "त्यो त गलैंचा हो": "audio/02fd3df493.mp3?v=a27fe43f",
