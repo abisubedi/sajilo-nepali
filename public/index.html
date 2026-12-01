@@ -3983,30 +3983,20 @@ function renderMadal() {
 // For grown-ups & teachers: how the app works, privacy, culture
 function guideHTML() {
   const sec = (h, items) => `<div class="guide-sec"><h4>${h}</h4><ul>${items.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join("")}</ul></div>`;
-  return `<p class="note" style="margin:0;text-align:left">Why Sajilo Nepali is built a little differently for your family.</p>
-    ${sec("🔒 Private: no accounts, no ads", [
-      ["No sign-up.", "No email or password. Stars, stickers and settings are saved only in this browser on this device."],
-      ["No ads, no analytics.", "The app doesn't track your child, and it never contacts any other company: even its fonts are built in."],
-      ["Voice practice stays on the device.", "🎤 Try it records 2 seconds so your child can hear themselves next to the native voice. Nothing is saved or sent anywhere."],
-      ["Family voices stay here too.", "Recordings you make in 🎙️ Family voices are kept on this device only, and are not part of save codes."],
-      ["Move to a new device.", "📤 Copy save code, then 📥 Load save code on the other phone or tablet."]])}
-    ${sec("🇳🇵 Real Nepali, real culture", [
-      ["Abi's voice.", "Every Nepali word, letter and sentence uses the voice of Abi Subedi (अबी सुवेदी), made for now with a digital model of his voice. Abi is recording them all himself. The English car-ride questions use a separate voice."],
-      ["Made to feel like home.", "Hand-drawn storybook pictures on lokta-paper texture, with madal, singing-bowl and bamboo-flute sounds made right in the browser."],
-      ["Festivals and folk ways.", "Dashain and Tihar decorations in season, the Bikram Sambat month on Pandu's card, sound words like टम्म and मुसुक्क, गाउँ खाने कथा riddles, एकादेशमा stories, and 🙏 आदर badges on respectful words for elders."]])}
-    ${sec("🤝 Made for families", [
-      ["Family corner.", "✍️ Your child's name in Nepali letters, 🥁 madal, 🪔 tika and blessing, 🏺 a story jar of questions for parents and grandparents, and 🐐 bagh-chal."],
-      ["🎙️ Family voices.", "Record नमस्ते, स्याबास and other cheers in your own voice, and the game cheers your child with it."],
-      ["🤝 Team round.", "An older sibling reads, a younger one listens and taps the picture, and they win a Team Star together."],
-      ["🚗 Car ride.", "An eyes-free family quiz: an English question, a madal drumroll, then the Nepali answer out loud."],
-      ["🌳 Family words.", "Kaka, Mama, Phupu… on Dad's and Mom's side, with how to greet each one."],
-      ["🌙 Bedtime story.", "पाण्डु र जून, read aloud with each word lighting up. It appears on Pandu's card in the evening, and anytime in Chapter 7."]])}
-    ${sec("🖨️ For home and the classroom", [
-      ["Printable flashcards.", "Print cut-out cards from any lesson for practice away from screens."],
-      ["🏅 Mero Nepali Passport.", "A printable certificate for each finished chapter, listing the words learned."],
-      ["📊 What your child can say.", "A sentence to try at dinner tonight, words practised, and words to practise together."],
-      ["📝 Answers to check.", "Big learners type answers. You can accept a near miss (like mum for mom) so it counts from then on."],
-      ["📶 Works offline.", "Once opened, the app works without internet. 📶 Save sounds and pictures for offline downloads every recording and picture (about 35 MB) for trips. After an update, the button offers to add just the new ones."]])}`;
+  return `<p class="note" style="margin:0;text-align:left">Sajilo Nepali in one minute.</p>
+    ${sec("🇳🇵 Authentic Nepali roots", [
+      ["Abi Subedi's voice.", "Every Nepali word, letter, story and song is spoken in my voice, Abi Subedi (अबी सुवेदी)."],
+      ["Culture built in.", "Festivals in season, the Nepali calendar, folk tales, rhymes, riddles, sayings and बाघचाल."]])}
+    ${sec("🎮 Learning that feels like play", [
+      ["Lessons and games.", "Picture lessons, letters to trace, quick games, and Pandu to feed and chat with."],
+      ["Two levels.", "Little learners listen and tap. Big learners read and type."]])}
+    ${sec("👨‍👩‍👧 Made for families", [
+      ["🎙️ Family voices.", "Grandparents record cheers, and your child hears them in the games."],
+      ["Talk together.", "🚗 Car ride, 🤝 Team round, bedtime stories and dinner-table missions."],
+      ["See the progress.", "📊 What your child can say, printable flashcards and chapter certificates."]])}
+    ${sec("🔒 Private and safe", [
+      ["No sign-up, no ads, no tracking.", "Progress and recordings stay on this device. A voice clip only leaves if a grown-up shares a postcard."],
+      ["Works offline.", "📶 Save sounds for trips, and move progress to another device with a save code."]])}`;
 }
 // 3. For grown-ups: what my child can say tonight
 function prideHTML() {
