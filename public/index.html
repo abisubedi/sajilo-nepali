@@ -1570,6 +1570,7 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 .dg-tile.warm { background: #fff3d6; border-color: #f0b95a; box-shadow: 0 3px 0 #f0b95a; } .dg-tile.blue { background: #2f6fd6; border-color: #2f6fd6; box-shadow: 0 3px 0 #1d4f9e; } .dg-tile.blue b, .dg-tile.blue small { color: #fff; }
 html.eve .dg-tile:not(.warm):not(.blue) { background: rgba(255,255,255,.08); color: #f1ead8; border-color: rgba(255,255,255,.2); box-shadow: none; } html.eve .dg-tile:not(.warm):not(.blue) small { color: #c9c2b0; }
 html.eve .dg-tile.warm b, html.eve .dg-tile.warm small { color: #5c3d00; }
+.chapter.folded .fold-hint { max-width: 118px; margin-left: auto; white-space: normal; line-height: 1.25; }
 </style>
 </head>
 <body>
@@ -1657,7 +1658,7 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
   // for app 1.4 (test site only for now). Everything that was listed for 1.3 shipped in app 1.3 and is now on everywhere.
-  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace", "sticker-order", "grown-groups", "daily-grid", "later-peek"];
+  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace", "sticker-order", "grown-groups", "daily-grid", "later-peek", "big-trail"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -2484,7 +2485,7 @@ function mapNav(dir, btn) {
   if (to < 0 || to >= secs.length) { beep("bad"); return; }   // already at the last chapter
   const id = secs[to].id.replace(/^ch-/, "");
   beep(dir === "next" ? "navNext" : "navBack");
-  if (P.level !== "big" && S.openCh !== id) { S.openCh = id; render(); }   // little learners: open that chapter
+  if ((P.level !== "big" || featureOn("big-trail")) && S.openCh !== id) { S.openCh = id; render(); }   // little learners: open that chapter
   const el = document.getElementById("ch-" + id); if (el) el.scrollIntoView({ behavior: smooth, block: "start" });
 }
 /* on phones the arrows wake up while the page moves (and for a few seconds at first), then fade so they never sit on words being read */
@@ -2514,7 +2515,7 @@ function renderMap() {
     if (!ls.length) return null;
     const got = ls.reduce((a, l) => a + (P.stars[starKey(l.id)] || 0), 0), nDone = ls.filter(l => P.stars[starKey(l.id)]).length;
     // Little learners: only one chapter is open at a time (the one with the next lesson); the others fold into a banner
-    const little = P.level !== "big", openCh = S.openCh || (window.CHAPTERS.find(x => x.lessons.includes(nextId)) || visCh[0]).id, folded = little && c.id !== openCh;
+    const little = P.level !== "big", openCh = S.openCh || (window.CHAPTERS.find(x => x.lessons.includes(nextId)) || visCh[0]).id, folded = (little || featureOn("big-trail")) && c.id !== openCh;   // 1.4 big-trail: Big learners fold too
     const curIdx = window.CHAPTERS.findIndex(x => x.lessons.includes(nextId)), later = folded && curIdx >= 0 && i > curIdx && nDone === 0;   // not reached yet: faded, still tappable
     if (featureOn("fold-done") && nDone === ls.length && c.id !== S.openCh)   // 1.3: a finished chapter shrinks to a small gold medal; tap it to open the chapter again
       return { ms: true, html: `<section class="chapter milestone" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}, finished"><button class="ms-badge" type="button" data-opench="${c.id}" style="--c:${c.color}" aria-label="Chapter ${chNum(c)}, ${esc(c.en)}: finished. Open it again"><span class="ms-medal" aria-hidden="true">🏅</span><span class="ms-txt"><small>${chNum(c)} · ${esc(c.en)}</small>${neSpan(c.ne)}</span><span class="ms-stars" aria-hidden="true">★ <span lang="ne">${toDeva(got)}</span></span></button></section>` };
@@ -2523,7 +2524,7 @@ function renderMap() {
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em></span>
-        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}</span>
+        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}</span>
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
@@ -5258,7 +5259,7 @@ document.addEventListener("click", e => {
   if (t.dataset.mapnav) { mapNav(t.dataset.mapnav, t); return; }
   if (t.dataset.opench) { S.openCh = t.dataset.opench; const ch = window.CHAPTERS.find(c => c.id === S.openCh); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne)); render(); const el = document.getElementById("ch-" + S.openCh); if (el) el.scrollIntoView({ block: "start" }); return; }
   if (t.dataset.jump) { S.focusCh = t.dataset.jump; render(); document.querySelectorAll(".jump-pill[data-jump]").forEach(p => p.classList.toggle("here", p.dataset.jump === S.focusCh)); }
-  if (t.dataset.jump && (P.level !== "big" || featureOn("fold-done"))) { S.openCh = t.dataset.jump; render(); }
+  if (t.dataset.jump && (P.level !== "big" || featureOn("fold-done") || featureOn("big-trail"))) { S.openCh = t.dataset.jump; render(); }
   if (t.dataset.jump) {
     const ch = window.CHAPTERS.find(c => c.id === t.dataset.jump); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne));
     const el = document.getElementById("ch-" + t.dataset.jump);
