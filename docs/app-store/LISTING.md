@@ -1,8 +1,8 @@
 # App Store listing for Sajilo Nepali (draft: edit anything)
 
-Paste these into App Store Connect, under your app, then **iOS App**, then the version you are preparing (1.3 next). The character limits are Apple's.
+Paste these into App Store Connect, under your app, then **iOS App**, then the version you are preparing (1.4 next). The character limits are Apple's.
 
-## For 1.4: search changes (planned, apply with the 1.4 submission)
+## For 1.4: search changes (now applied below, in the Subtitle and Keywords)
 
 The owner decided to make these with 1.4 (they can only change with a version submission). Replace the Subtitle and
 Keywords below with these when preparing 1.4:
@@ -22,13 +22,13 @@ Also worth doing around 1.4 (no review needed for most):
 Sajilo Nepali
 
 ## Subtitle (max 30)
-Easy Nepali: Kids & Beginners
+Learn Nepali for Kids & Family
 
 ## Promotional text (max 170, can be changed any time without a new review)
 नमस्ते! Picture lessons, folk tales, rhymes and games in a warm Nepali voice, for kids and beginners. Start free with Chapter 1, then try the Family Pass free for 7 days.
 
 ## Keywords (max 100, commas, no spaces)
-learn,devanagari,alphabet,nepal,language,speak,words,phrases,stories,rhymes,family,heritage,lesson
+nepal,easy,game,beginner,alphabet,devanagari,language,speak,words,phrases,story,rhymes,नेपाली,abc
 (Words already in the app name or subtitle, like nepali, easy, kids and beginners, are searched anyway, so they are left out here.)
 
 ## Description (max 4000)
@@ -40,9 +40,11 @@ brushing up their own Nepali, partners joining a Nepali family, and anyone start
 
 WHAT'S INSIDE
 • Up to 12 chapters of picture lessons: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
-• NEW: Pandu friends: feed Pandu Nepali snacks with your stars, chat with him, and play Madal match on the drum beat
-• NEW: Send to Hajuraama: turn a phrase into a postcard with your own voice for grandparents (after a grown-ups' check)
-• NEW: A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and a countdown to the next big festival
+• NEW: A Game of the day, a tidy Play room with shelves, and spoken cheers from Pandu as you learn
+• NEW: A Nepali calendar with the six seasons, your Nepali birthday and the next big festivals
+• Pandu friends: feed Pandu Nepali snacks with your stars, chat with him, and play Madal match on the drum beat
+• Send to Hajuraama: turn a phrase into a postcard with your own voice for grandparents (after a grown-ups' check)
+• A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and a countdown to the next big festival
 • First Steps, a beginner course of 300 real phrases for greetings, tea stalls and restaurants, markets and money, taxis and buses, staying safe, and simple sentence patterns
 • Every word, sentence and story spoken aloud in a clear, warm Nepali voice. Tap anything to hear it again
 • Two levels: Little learners (listen and tap, ages 4–7) and Big learners (read and type, ages 8 to adult)
