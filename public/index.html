@@ -1571,6 +1571,15 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 html.eve .dg-tile:not(.warm):not(.blue) { background: rgba(255,255,255,.08); color: #f1ead8; border-color: rgba(255,255,255,.2); box-shadow: none; } html.eve .dg-tile:not(.warm):not(.blue) small { color: #c9c2b0; }
 html.eve .dg-tile.warm b, html.eve .dg-tile.warm small { color: #5c3d00; }
 .chapter.folded .fold-hint { max-width: 118px; margin-left: auto; white-space: normal; line-height: 1.25; }
+/* stats row: the ⚙️ button always fits on the screen; the festival chip shrinks first */
+html.ui-calm-top .stats { min-width: 0; max-width: 100%; }
+html.ui-calm-top .stats .stat { flex: none; }
+html.ui-calm-top .stats .fest-count-chip { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+html.ui-calm-top .stats .fest-count-chip b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 460px) { html.ui-calm-top .stats { gap: 6px; } html.ui-calm-top .stats .stat { font-size: 15px; padding: 4px 10px; } html.ui-calm-top .gear-btn { width: 36px; height: 36px; font-size: 16px; } }
+
+img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28em; display: inline-block; }
+.nav-icon img.ic { width: 30px; height: 30px; } .dg-ico img.ic, .gg-ico img.ic, .rs-ico img.ic { width: 30px; height: 30px; } .cr-steps b img.ic { width: 40px; height: 40px; } .lp-trust span img.ic { width: 28px; height: 28px; }
 </style>
 </head>
 <body>
@@ -1587,11 +1596,11 @@ html.eve .dg-tile.warm b, html.eve .dg-tile.warm small { color: #5c3d00; }
         <div class="lp-ctas"><button type="button" class="lp-try" data-lpstart>🚀 Start free<span class="lp-long"> · no sign-up</span></button><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
         <p class="lp-note"><span class="lp-web-only">Chapter 1 is free in your browser and in the app. No sign-up.</span><span class="lp-app-only">No sign-up and no account: tap Start and play.</span> <button type="button" class="lp-link" data-lpslide="2">📖 See all 600+ words &amp; phrases →</button></p>
         <ul class="lp-trust">
-          <li><span>🛡️</span><b>100% ad-free</b><small>No pop-ups, no ads, ever</small></li>
-          <li><span>🔒</span><b>No tracking</b><small>No account; progress stays on your device</small></li>
-          <li><span>🎙️</span><b>Warm Nepali voice</b><small>Clear, natural pronunciation for every word</small></li>
-          <li class="lp-gp-li"><span>❤️</span><b>The Grandparent Bridge</b><small>Record Hajurba &amp; Hajuraama's cheers, and your child hears them for every right answer. <button type="button" class="lp-link" data-lpgp>🔊 Hear a cheer: स्याबास नानी!</button></small></li>
-          <li><span>📶</span><b>Works offline</b><small class="lp-web-only">In the app, for flights and road trips</small><small class="lp-app-only">Learn anywhere, even on flights and road trips</small></li>
+          <li><span data-ic="adfree">🛡️</span><b>100% ad-free</b><small>No pop-ups, no ads, ever</small></li>
+          <li><span data-ic="private">🔒</span><b>No tracking</b><small>No account; progress stays on your device</small></li>
+          <li><span data-ic="voice">🎙️</span><b>Warm Nepali voice</b><small>Clear, natural pronunciation for every word</small></li>
+          <li class="lp-gp-li"><span data-ic="heart">❤️</span><b>The Grandparent Bridge</b><small>Record Hajurba &amp; Hajuraama's cheers, and your child hears them for every right answer. <button type="button" class="lp-link" data-lpgp>🔊 Hear a cheer: स्याबास नानी!</button></small></li>
+          <li><span data-ic="offline">📶</span><b>Works offline</b><small class="lp-web-only">In the app, for flights and road trips</small><small class="lp-app-only">Learn anywhere, even on flights and road trips</small></li>
         </ul>
       </div>
       <div class="lp-playground">
@@ -1658,7 +1667,7 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
   // for app 1.4 (test site only for now). Everything that was listed for 1.3 shipped in app 1.3 and is now on everywhere.
-  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace", "sticker-order", "grown-groups", "daily-grid", "later-peek", "big-trail"];
+  "lp-quest", "first-start", "gp-bridge", "num-help", "week-goals", "play-fab", "play-shelves", "rest-stops", "day-cards", "cal-hub", "praise-pool", "car-pace", "sticker-order", "grown-groups", "daily-grid", "later-peek", "big-trail", "pic-icons"];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
@@ -2547,12 +2556,12 @@ function renderMap() {
       <div class="brand">${pandu("wave", "brand-pandu")}<h1>Sajilo Nepali<small>${neSpan(window.PHRASES.brand, "", K(window.PHRASES.brand))} · easy Nepali</small></h1></div>
       <button class="stat stat-btn player-pill" type="button" id="openPlayers" title="Change player"><span aria-hidden="true">${avatarHTML(me().avatar)}</span> ${esc(me().name)} ▾</button>
       <div class="stats">
-      ${emberCount() ? `<span class="stat ember" title="Your diyo is glowing low: a 30-second review lights it again">🪔 <span lang="ne">${toDeva(emberCount())}</span></span>` : `<span class="stat" title="Diyo lamp: days in a row you played">🪔 <span lang="ne">${toDeva(liveStreak())}</span></span>`}
-      <span class="stat" title="Stars: ${P.xp}">⭐ <span lang="ne">${toDeva(P.xp)}</span></span>
-      ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">🌼 <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
+      ${emberCount() ? `<span class="stat ember" title="Your diyo is glowing low: a 30-second review lights it again">${ic("diyo", "🪔")} <span lang="ne">${toDeva(emberCount())}</span></span>` : `<span class="stat" title="Diyo lamp: days in a row you played">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></span>`}
+      <span class="stat" title="Stars: ${P.xp}">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></span>
+      ${P.freezes ? `<span class="stat" title="Marigold garlands: each one keeps your diyo lit if you miss a day">${ic("garland", "🌼")} <span lang="ne">${toDeva(P.freezes)}</span></span>` : ""}
       ${featureOn("calm-top") ? "" : `<button class="stat stat-btn" type="button" id="openStickers" title="My stickers">🏅 <span lang="ne">${toDeva(stickerState().filter(x => x.got).length + (P.pics || []).filter(picByName).length)}</span></button>`}
       ${festCountHTML()}
-      ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">⚙️</span></button>` : ""}
+      ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">${ic("gear", "⚙️")}</span></button>` : ""}
       </div>
     </div>
     <div class="levels-row">
@@ -2567,7 +2576,7 @@ function renderMap() {
       </div>`}
     </div>
     <nav class="jump jump-big" aria-label="Jump to a chapter" style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>
-    <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">⭐ <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">🪔 <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
+    <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. ${greetExtra() || streakLine()}</p>
       ${(() => { const fc = S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && orderedLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || orderedLessons().find(l => !P.stars[starKey(l.id)]); const fresh = featureOn("first-start") && !Object.keys(P.stars).some(k => P.stars[k]); return nx ? `<button class="play-next${fresh ? " first-go" : ""}" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>${fresh ? "▶ Start your first 2-minute lesson" : "▶ Play next"}</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}${fresh ? " →" : ""}</span></button>` : ""; })()}
       ${featureOn("daily-grid") ? `<div class="daily-grid">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}${littleDailyHTML()}` : `${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
@@ -2600,10 +2609,10 @@ function renderMap() {
       <button type="button" data-mapnav="next" aria-label="Next chapter"><span aria-hidden="true">▶</span><small>Next</small></button>
     </div>` : ""}
     <nav class="bottom-nav" aria-label="Main">
-      <button type="button" class="nav-btn${S.play || S.stickers ? "" : " active"}" id="navLearn"><span class="nav-icon">🗺️</span><span class="nav-label"><span lang="ne">सिकौँ</span> · Learn</span></button>
-      <button type="button" class="nav-btn${S.play ? " active" : ""}" id="navPlay"><span class="nav-icon">🎪</span><span class="nav-label"><span lang="ne">खेलौँ</span> · Play</span></button>
-      <button type="button" class="nav-btn${S.stickers ? " active" : ""}" id="navStickers"><span class="nav-icon">🏅</span><span class="nav-label"><span lang="ne">स्टिकर</span> · Stickers</span></button>
-      <button type="button" class="nav-btn" id="navGrown"><span class="nav-icon">👨‍👩‍👧</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
+      <button type="button" class="nav-btn${S.play || S.stickers ? "" : " active"}" id="navLearn"><span class="nav-icon">${ic("learn", "🗺️")}</span><span class="nav-label"><span lang="ne">सिकौँ</span> · Learn</span></button>
+      <button type="button" class="nav-btn${S.play ? " active" : ""}" id="navPlay"><span class="nav-icon">${ic("play", "🎪")}</span><span class="nav-label"><span lang="ne">खेलौँ</span> · Play</span></button>
+      <button type="button" class="nav-btn${S.stickers ? " active" : ""}" id="navStickers"><span class="nav-icon">${ic("stickers", "🏅")}</span><span class="nav-label"><span lang="ne">स्टिकर</span> · Stickers</span></button>
+      <button type="button" class="nav-btn" id="navGrown"><span class="nav-icon">${ic("grownups", "👨‍👩‍👧")}</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
     </nav>
     ${S.play ? playHTML() : ""}
     ${S.stickers ? stickersHTML() : ""}
@@ -3071,7 +3080,7 @@ function renderCar() {
   if (C.phase === "cheer") card = `<div class="cr-card cheer">${pandu("cheer", "car-cheer pop")}<p class="cr-big-ne" lang="ne">🎉 पाँच शब्द!</p><p class="cr-en">Five words!</p>
       <p class="cr-small">You got <b lang="ne">${toDeva(C.score)}</b> of <b lang="ne">५</b>. ${neSpan(window.PHRASES.wellDone)} Here come five more!</p></div>`;
   else if (!it) card = `<div class="cr-card start"><p class="cr-title">Ready for a car ride?</p>
-      <div class="cr-steps"><span><b>👂</b>Listen</span><span><b>📣</b>Shout it in Nepali</span><span><b>✅</b>Check!</span></div>
+      <div class="cr-steps"><span><b>${ic("listen", "👂")}</b>Listen</span><span><b>${ic("shout", "📣")}</b>Shout it in Nepali</span><span><b>${ic("check", "✅")}</b>Check!</span></div>
       <p class="cr-small">Turn the sound up. Everyone can play!${featureOn("car-pace") ? " It plays by itself: nobody needs to touch the screen." : ""}</p>
       ${featureOn("car-pace") ? `<div class="cr-pace" role="group" aria-label="Pace"><button type="button" data-carpace="relaxed" aria-pressed="${!carQuick()}">🐢 Relaxed</button><button type="button" data-carpace="quick" aria-pressed="${carQuick()}">🚀 Quick</button></div>` : ""}</div>`;
   else if (C.phase === "ask") card = `<div class="cr-card"><p class="cr-kicker">How do you say…</p><div class="cr-pic pop">${pic}</div><p class="cr-en pill">${esc(it.en)}</p></div>`;
@@ -4363,7 +4372,7 @@ function festCountHTML() {
   if (!featureOn("fest-countdown")) return "";
   const x = bigFests(1)[0]; if (!x) return "";
   const on = x.from <= isoToday(), n = festDays(x);
-  return `<button class="stat stat-btn fest-count-chip${on ? " now" : n <= 10 ? " soon" : ""}" type="button" id="openFestCount" title="${esc(x.en)}${on ? " is today!" : ` in ${n} days`}" aria-label="${esc(x.en)}${on ? " is on now" : ` in ${n} days`}"><span aria-hidden="true">${BIG_FEST[x.en]}</span><b lang="ne">${esc(x.ne)}</b><small>${on ? "now!" : n === 1 ? "tomorrow" : `<span lang="ne">${toDeva(n)}</span> days`}</small></button>`;
+  return `<button class="stat stat-btn fest-count-chip${on ? " now" : n <= 10 ? " soon" : ""}" type="button" id="openFestCount" title="${esc(x.en)}${on ? " is today!" : ` in ${n} days`}" aria-label="${esc(x.en)}${on ? " is on now" : ` in ${n} days`}"><span aria-hidden="true">${festIc(x.en)}</span><b lang="ne">${esc(x.ne)}</b><small>${on ? "now!" : n === 1 ? "tomorrow" : `<span lang="ne">${toDeva(n)}</span> days`}</small></button>`;
 }
 /* ---------- fest-corner: seasonal festival events (Dashain tika, Tihar rangoli, Deusi-Bhailo) ---------- */
 const FEST_ACTS = [
@@ -4382,7 +4391,7 @@ function renderFest() {
     <div class="fest-grid">${FEST_ACTS.map(a => { const on = live.includes(a), I = window.IMG || {};
       return `<button class="fest-card${on ? " live" : ""}" type="button" ${a.btn}>${on ? `<em class="fest-live">Now!</em>` : ""}<span class="fest-ico">${a.img && I[a.img] ? `<img src="${I[a.img]}" alt="">` : a.ico}</span><b>${esc(a.en)}</b><span lang="ne">${esc(a.ne)}</span><small>${esc(a.note)}</small></button>`; }).join("")}</div>
     ${featureOn("fest-countdown") ? `<h3 class="kin-h">📅 Coming up</h3><div class="fest-up">${bigFests(6).map(x => { const n = festDays(x), on = x.from <= isoToday();
-      return `<div class="fest-up-row${on ? " now" : ""}"><span class="fu-ico" aria-hidden="true">${BIG_FEST[x.en]}</span><span class="fu-name"><b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}<small>${new Date(x.from + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}${x.approx ? " · expected" : ""}</small></span><span class="fu-days">${on ? "Now! 🎊" : n === 1 ? "Tomorrow" : `<b lang="ne">${toDeva(n)}</b> days`}</span></div>`; }).join("")}</div>` : ""}
+      return `<div class="fest-up-row${on ? " now" : ""}"><span class="fu-ico" aria-hidden="true">${festIc(x.en)}</span><span class="fu-name"><b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}<small>${new Date(x.from + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}${x.approx ? " · expected" : ""}</small></span><span class="fu-days">${on ? "Now! 🎊" : n === 1 ? "Tomorrow" : `<b lang="ne">${toDeva(n)}</b> days`}</span></div>`; }).join("")}</div>` : ""}
     <h3 class="kin-h">🏅 My festival badges</h3>
     <div class="fest-badges">${FEST_ACTS.map(a => `<span class="fest-badge${B[a.id] ? " got" : ""}" title="${esc(a.en)}"><i>${a.ico}</i><small>${B[a.id] ? `<span lang="ne">${esc(a.ne)}</span> ${esc(B[a.id])}` : "Not yet"}</small></span>`).join("")}</div>`;
 }
@@ -4552,28 +4561,31 @@ function play13HTML(tile, W) {
 
 
 
+/* pic-icons: interface icons drawn in the app's style (art/ic-<name>.png); until a picture exists the emoji shows, so nothing breaks */
+const ic = (name, emo) => { const u = featureOn("pic-icons") && (window.IMG || {})["ic-" + name]; return u ? `<img class="ic" src="${u}" alt="" draggable="false">` : emo; };
+const festIc = en => ic("fest-" + slugOf(en), BIG_FEST[en] || "🎉");
 /* daily-grid: today's small jobs as a tidy 2-column grid of short tiles under Pandu's card */
 function dailyGridHTML() {
   const T = [], tile = (attr, ico, label, sub, cls = "") => T.push(`<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`);
-  if (missionToday()) tile('id="toggleMission"', "🗣️", S.showMission ? "Hide mission" : "Today's mission", "Say it at home");
-  const e = emberCount(); if (e) tile('id="openRekindle"', "🪔", "Relight your diyo", "30 seconds", " warm");
-  if (featureOn("feed-pandu") && fedToday() < 1) tile('id="openFeed"', "🍽️", "Feed Pandu", `<span lang="ne">भोक लाग्यो!</span>`, " warm");
-  if (featureOn("morning-chiya") && isMorning()) { const done = P.chiyaDay === today(); tile('id="openChiya"', "☕", "Morning chiya", done ? "✓ Done today" : "2-minute review", done ? "" : " blue"); }
-  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) tile(`data-lori="${L.id}"`, "🎶", "Tonight's lullaby", `<span lang="ne">${esc(L.ne)}</span>`); }
-  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) tile('id="openFest"', "🎉", `${esc(festivalToday().en)} is here!`, "Festival corner", " warm");
-  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) tile('data-sharecard=""', "📮", "Today's postcard", "Send it to the family");
-  if (featureOn("day-cards") && !isEvening() && window.HUNT && window.HUNT.length) { const x = window.HUNT[dayNum() % window.HUNT.length]; tile('id="openHunt"', "🔎", "Treasure hunt", `Find a <b lang="ne">${esc(x.l)}</b> at home`); }
-  if (featureOn("cal-hub")) { const bs = bsMonth(); if (bs) tile('data-calhub="1"', "📅", "Calendar", `<span lang="ne">${esc(bs.ne)} ${toDeva(bs.year)}</span>`); }
+  if (missionToday()) tile('id="toggleMission"', ic("mission", "🗣️"), S.showMission ? "Hide mission" : "Today's mission", "Say it at home");
+  const e = emberCount(); if (e) tile('id="openRekindle"', ic("diyo", "🪔"), "Relight your diyo", "30 seconds", " warm");
+  if (featureOn("feed-pandu") && fedToday() < 1) tile('id="openFeed"', ic("feed", "🍽️"), "Feed Pandu", `<span lang="ne">भोक लाग्यो!</span>`, " warm");
+  if (featureOn("morning-chiya") && isMorning()) { const done = P.chiyaDay === today(); tile('id="openChiya"', ic("chiya", "☕"), "Morning chiya", done ? "✓ Done today" : "2-minute review", done ? "" : " blue"); }
+  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) tile(`data-lori="${L.id}"`, ic("lullaby", "🎶"), "Tonight's lullaby", `<span lang="ne">${esc(L.ne)}</span>`); }
+  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) tile('id="openFest"', ic("festival", "🎉"), `${esc(festivalToday().en)} is here!`, "Festival corner", " warm");
+  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) tile('data-sharecard=""', ic("postcard", "📮"), "Today's postcard", "Send it to the family");
+  if (featureOn("day-cards") && !isEvening() && window.HUNT && window.HUNT.length) { const x = window.HUNT[dayNum() % window.HUNT.length]; tile('id="openHunt"', ic("hunt", "🔎"), "Treasure hunt", `Find a <b lang="ne">${esc(x.l)}</b> at home`); }
+  if (featureOn("cal-hub")) { const bs = bsMonth(); if (bs) tile('data-calhub="1"', ic("calendar", "📅"), "Calendar", `<span lang="ne">${esc(bs.ne)} ${toDeva(bs.year)}</span>`); }
   return T.join("");
 }
 /* sticker-order: the Stickers drawer in three clear parts: Pandu's room, my picture stickers, badges & certificates */
 function stickers14HTML() {
   const mine = (P.pics || []).map(picByName).filter(Boolean).reverse(), all = picPool().length;
-  return `<button class="sheet-btn learn st-room" type="button" id="openRoom">🏡 <span><b>Pandu's room</b><small>${mine.length ? "Drag your stickers into the room, then tap them to hear them" : "Win picture stickers to decorate it"}</small></span></button>
-    <h4 class="book-h">🖼️ My picture stickers <small lang="ne">${toDeva(mine.length)} / ${toDeva(all)}</small></h4>
+  return `<button class="sheet-btn learn st-room" type="button" id="openRoom">${ic("room", "🏡")} <span><b>Pandu's room</b><small>${mine.length ? "Drag your stickers into the room, then tap them to hear them" : "Win picture stickers to decorate it"}</small></span></button>
+    <h4 class="book-h">${ic("pictures", "🖼️")} My picture stickers <small lang="ne">${toDeva(mine.length)} / ${toDeva(all)}</small></h4>
     <p class="note" style="text-align:left;margin:0">A new picture drops every day you visit, and one for each lesson you finish. Tap one to hear it.</p>
     <div class="pic-grid">${mine.map(x => `<button class="pic-st${x.name === P.dropName && P.picDay === today() ? " new" : ""}" type="button" data-picst="${x.name}" aria-label="${esc(x.it.en)}"><img class="wpic" src="${window.IMG[x.name]}" alt="" draggable="false"><small lang="ne">${esc(x.it.ne)}</small></button>`).join("") || `<p class="pic-empty">Your first picture drops today!</p>`}</div>
-    <h4 class="book-h">🏅 Badges &amp; certificates</h4>
+    <h4 class="book-h">${ic("stickers", "🏅")} Badges &amp; certificates</h4>
     <p class="note" style="text-align:left;margin:0">Finish every lesson in a chapter to win its badge (★★★ on all of them makes it gold). Tap a badge you've won for its certificate.</p>
     <div class="sticker-grid">${stickerState().map(x => `<button class="sticker${x.got ? " got" : ""}${x.gold ? " gold" : ""}" type="button" data-sticker="${x.id}" aria-label="${esc(x.name)}${x.got ? "" : " (not won yet)"}">
       <span class="sticker-pic">${stickerPic(x, true)}</span><b>${esc(x.name)}</b><small>${x.got ? (x.gold ? "★★★ Gold!" : "Won!") : esc(x.need)}</small></button>`).join("")}</div>
@@ -4586,15 +4598,15 @@ function grown14HTML() {
   const grp = (open, ico, title, sub, body) => `<details class="gg"${open ? " open" : ""}><summary><span class="gg-ico" aria-hidden="true">${ico}</span><span><b>${title}</b><small>${sub}</small></span><i aria-hidden="true">▾</i></summary><div class="settings">${body}</div></details>`;
   return `<section class="grownups gg-wrap" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
-      ${grp(true, "🎙️", "Family &amp; voice", "Grandparents' cheers and everyday phrases",
+      ${grp(true, ic("voice", "🎙️"), "Family &amp; voice", "Grandparents' cheers and everyday phrases",
         `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>`)}
-      ${grp(false, "📊", "Progress", `What ${nm} can say, and answers to check`,
+      ${grp(false, ic("progress", "📊"), "Progress", `What ${nm} can say, and answers to check`,
         `<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
         ${nm2 ? `<button class="chip" type="button" id="openMisses">📝 Answers to check (${toDeva(nm2)})</button>` : ""}
         <p class="note" style="text-align:left;margin:0">Certificates: open 🏅 Stickers and tap a badge ${nm} has won.</p>`)}
-      ${grp(false, "⚙️", "Device &amp; app", "Sound, offline, save codes" + (NATIVE ? ", Family Pass" : ""),
+      ${grp(false, ic("gear", "⚙️"), "Device &amp; app", "Sound, offline, save codes" + (NATIVE ? ", Family Pass" : ""),
         `${NATIVE ? (hasPass() ? `<button class="chip" type="button" id="managePass">🌟 Family Pass: manage subscription</button>` : `<button class="chip" type="button" id="getPass" onclick="askForPass()">🌟 Get the Family Pass</button>`) + `<button class="chip" type="button" id="restorePass">↻ Restore purchases</button>` : ""}
         ${featureOn("calm-top") ? `<button class="chip" type="button" data-settings="1">⚙️ Settings: sound, chimes, offline, save codes</button>` : ""}
         <button class="chip" type="button" id="openGuide">ℹ️ About this app</button>`)}
@@ -4630,7 +4642,7 @@ function calHubHTML() {
       <button class="sheet-btn learn" type="button" id="openRitu">🌸 <span><b>Six seasons &amp; my Nepali birthday</b><small lang="ne">ऋतु र जन्मदिन</small></span></button>
       ${featureOn("fest-corner") ? `<button class="sheet-btn learn" type="button" id="openFest">🎉 <span><b>Festival corner</b><small lang="ne">चाडपर्व</small></span></button>` : ""}
     </div>
-    ${up.length ? `<h4 class="play-shelf">🗓️ Coming up</h4><div class="cal-up">${up.map(x => `<div class="fest-up-row"><span class="fu-ico" aria-hidden="true">${BIG_FEST[x.en] || "🎉"}</span><span class="fu-name"><b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}</span><span class="fu-days">${x.from <= d ? "Now!" : `${toDeva(days(x))} days`}</span></div>`).join("")}</div>` : ""}
+    ${up.length ? `<h4 class="play-shelf">🗓️ Coming up</h4><div class="cal-up">${up.map(x => `<div class="fest-up-row"><span class="fu-ico" aria-hidden="true">${festIc(x.en)}</span><span class="fu-name"><b lang="ne">${esc(x.ne)}</b> ${esc(x.en)}</span><span class="fu-days">${x.from <= d ? "Now!" : `${toDeva(days(x))} days`}</span></div>`).join("")}</div>` : ""}
   </div>`;
 }
 /* week-goals: what the child will be able to say at home this week (until Chapter 1 is finished) */
@@ -4641,7 +4653,7 @@ function weekGoalsHTML() {
   if (first.lessons.filter(id => orderedLessons().some(l => l.id === id)).every(id => P.stars[starKey(id)])) return "";
   const got = P.weekGoals || {};
   return `<section class="week-goals" aria-label="This week's goals"><h3>🎯 This week, ${esc(me().name)} will say…</h3>
-    <div class="wg-list">${WEEK_GOALS.map(([ne, rom, en, ic]) => `<button class="wg-row${got[ne] ? " got" : ""}" type="button" data-weekgoal="${esc(ne)}" data-say="${esc(K(ne))}"><span class="wg-ic" aria-hidden="true">${got[ne] ? "✓" : ic}</span><span><b lang="ne">${esc(ne)}</b><span class="rom">${esc(rom)}</span><small>${esc(en)}</small></span><i aria-hidden="true">🔊</i></button>`).join("")}</div></section>`;
+    <div class="wg-list">${WEEK_GOALS.map(([ne, rom, en, emo]) => `<button class="wg-row${got[ne] ? " got" : ""}" type="button" data-weekgoal="${esc(ne)}" data-say="${esc(K(ne))}"><span class="wg-ic" aria-hidden="true">${got[ne] ? "✓" : ic(emo === "🙏" ? "namaste" : emo === "🍽️" ? "feed" : "gift", emo)}</span><span><b lang="ne">${esc(ne)}</b><span class="rom">${esc(rom)}</span><small>${esc(en)}</small></span><i aria-hidden="true">🔊</i></button>`).join("")}</div></section>`;
 }
 /* play-fab: a thumb-reach "Play next" button once the map is scrolled down */
 function playFabHTML() {
@@ -4656,7 +4668,7 @@ function restStopHTML(i) {
     : i === 3 && window.RHYMES ? ['id="openRhymes"', "🎶", window.RHYMES_TITLE.ne, "Rhymes to sing together", "Rest stop: sing ताराबाजी लै लै"]
     : i === 5 && window.UKHAN ? ['id="openUkhan"', "🐸", window.UKHAN_TITLE.ne, "Funny Nepali sayings", "Comic break: a saying in 3 pictures"] : null;
   if (!stop) return "";
-  return `<button class="rest-stop" type="button" ${stop[0]}><span class="rs-ico" aria-hidden="true">${stop[1]}</span><span><small>${esc(stop[4])}</small><b><span lang="ne">${esc(stop[2])}</span> · ${esc(stop[3])}</b></span><i aria-hidden="true">→</i></button>`;
+  return `<button class="rest-stop" type="button" ${stop[0]}><span class="rs-ico" aria-hidden="true">${ic(i === 0 ? "family-tree" : i === 3 ? "rhymes" : "sayings", stop[1])}</span><span><small>${esc(stop[4])}</small><b><span lang="ne">${esc(stop[2])}</span> · ${esc(stop[3])}</b></span><i aria-hidden="true">→</i></button>`;
 }
 /* play-shelves: the Play drawer as a game of the day plus clear shelves, in an order that suits the level */
 const GOTD_POOL = ["openMemory", "openCount", "openMadalMatch", "openRiddleHunt", "openBlend", "openMadal", "openTalk", "openTrace"];
@@ -4700,15 +4712,15 @@ function play14HTML() {
     openUkhan: window.HUNT ? tile('id="openUkhan"', "tile-ukhan", "🐸", "Sayings", window.UKHAN_TITLE.ne, W.openUkhan) : "",
     openColoring: window.COLORING && Object.keys(window.COLORING).length ? tile('id="openColoring"', "color-tale-jackal-4", "🖍️", "Coloring pages", "रङ भरौँ") : "" };
   const shelf = (ico, ne, en, keys) => { const g = keys.map(k => T[k] || "").join(""); return g ? `<h4 class="play-shelf">${ico} <span lang="ne">${ne}</span> · ${en}</h4><div class="play-grid">${g}</div>` : ""; };
-  const S1 = shelf("🐼", "पाण्डुसँग", "With Pandu", ["openFeed", "openTalk", "openRoom", "openChiya"]);
-  const S2 = shelf("🎮", "द्रुत खेल", "Quick games", little ? ["openMemory", "openCount", "openMadalMatch", "openRiddleHunt", "openMadal", "openTrace", "openName", "openBlend"] : ["openBlend", "openRiddleHunt", "openMadalMatch", "openMemory", "openCount", "openTrace", "openName", "openMadal"]);
-  const S3 = shelf("👨‍👩‍👧", "सँगै खेलौँ", "Play together", little ? ["openCar", "openJar", "openTika"] : ["openCar", "openBagh", "openJar", "openTika"]);
-  const S4 = shelf("🔍", "परम्परा र अन्वेषण", "Explore & heritage", little ? ["scenes", "openHunt", "openFest", "openRitu", "openBagh"] : ["scenes", "openHunt", "openFest", "openRitu"]);
-  const S5 = shelf("📖", "कथा र चौतारी", "Stories, rhymes & sayings", ["stories", "openRhymes", "loris", "openUkhan", "openColoring"]);
-  const ft = featureOn("fast-tracks") && (window.FASTTRACKS || []).length ? `<h4 class="play-shelf">🧳 <span lang="ne">छिटो सिकौँ</span> · 3-minute fast-tracks for visits &amp; trips</h4>
+  const S1 = shelf(ic("pandu-friends", "🐼"), "पाण्डुसँग", "With Pandu", ["openFeed", "openTalk", "openRoom", "openChiya"]);
+  const S2 = shelf(ic("quick-games", "🎮"), "द्रुत खेल", "Quick games", little ? ["openMemory", "openCount", "openMadalMatch", "openRiddleHunt", "openMadal", "openTrace", "openName", "openBlend"] : ["openBlend", "openRiddleHunt", "openMadalMatch", "openMemory", "openCount", "openTrace", "openName", "openMadal"]);
+  const S3 = shelf(ic("together", "👨‍👩‍👧"), "सँगै खेलौँ", "Play together", little ? ["openCar", "openJar", "openTika"] : ["openCar", "openBagh", "openJar", "openTika"]);
+  const S4 = shelf(ic("explore", "🔍"), "परम्परा र अन्वेषण", "Explore & heritage", little ? ["scenes", "openHunt", "openFest", "openRitu", "openBagh"] : ["scenes", "openHunt", "openFest", "openRitu"]);
+  const S5 = shelf(ic("stories", "📖"), "कथा र चौतारी", "Stories, rhymes & sayings", ["stories", "openRhymes", "loris", "openUkhan", "openColoring"]);
+  const ft = featureOn("fast-tracks") && (window.FASTTRACKS || []).length ? `<h4 class="play-shelf">${ic("suitcase", "🧳")} <span lang="ne">छिटो सिकौँ</span> · 3-minute fast-tracks for visits &amp; trips</h4>
     <div class="play-grid">${window.FASTTRACKS.map(f => tile(`data-ft="${f.id}"`, f.art, f.pic, f.en, f.ne, (P.fast || {})[f.id])).join("")}</div>` : "";
   const g = gotdId(), gm = (T[g] || "").match(/<b>(.*?)<\/b>/), gn = gm ? gm[1].replace(/ <i.*$/, "") : "", done = P.gotdDay === today();
-  const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">🎯 <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
+  const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">${ic("target", "🎯")} <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
   return `<div class="sheet-back" id="playBack"></div><div class="sheet players play-sheet" id="playSheet" role="dialog" aria-modal="true" aria-label="Play">
     <button class="x sheet-x" type="button" id="playClose" aria-label="Close">✕</button>
     <div class="sheet-head"><div><strong>🎪 <span lang="ne">खेलौँ</span> · Play</strong></div></div>
@@ -5370,6 +5382,7 @@ render();
     b.className = "lp-echo lp-v2-only yay"; txt.innerHTML = `🎉 शाबास! Great job! <small>(tap to try again)</small>`; try { beep("good"); } catch (e) {}
     await wait(3500); if (live()) echoReset(); }
   const QUEST = featureOn("lp-quest");
+  if (featureOn("pic-icons")) root.querySelectorAll("[data-ic]").forEach(el => { const u = (window.IMG || {})["ic-" + el.dataset.ic]; if (u) el.innerHTML = `<img class="ic" src="${u}" alt="">`; });
   function questDraw() {
     const q = document.getElementById("lpQuest"), lab = document.getElementById("lpTapLabel"); if (!q) return;
     const on = QUEST && lv === "" && !q.dataset.won; q.hidden = !(on || q.dataset.won); if (lab) lab.hidden = on;

@@ -1,6 +1,6 @@
 """Turn the artwork in art/ into the small transparent pictures the game uses.
 Run: python3 scripts/build_images.py
-- Every art/<name>.(jpg|jpeg|png|webp) whose name starts with w-, li-, st-, av- or pandu- becomes public/img/<name>.webp
+- Every art/<name>.(jpg|jpeg|png|webp) whose name starts with w-, li-, st-, av-, pandu- or ic- (interface icons) becomes public/img/<name>.webp
   (skipped when the .webp is already newer than the original, so hand-tuned cut-outs are kept).
 - cast-* files are reference sheets for drawing and are not used in the game.
 - Writes public/img-manifest.js: window.IMG = { name: "img/name.webp?v=<hash>" } so updated pictures always reach phones,
@@ -10,7 +10,7 @@ import datetime, hashlib, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART, IMG = os.path.join(ROOT, "art"), os.path.join(ROOT, "public", "img")
-PREFIXES = ("w-", "li-", "st-", "av-", "pandu-", "story-", "scene-", "s-", "tale-", "tile-", "ritu-", "hdr-", "uk-")
+PREFIXES = ("w-", "li-", "st-", "av-", "pandu-", "story-", "scene-", "s-", "tale-", "tile-", "ritu-", "hdr-", "uk-", "ic-")
 os.makedirs(IMG, exist_ok=True)
 made = []
 for f in sorted(os.listdir(ART)):
@@ -23,7 +23,7 @@ for f in sorted(os.listdir(ART)):
     if name.startswith(("scene-", "hdr-", "uk-")):   # full-background scenes, screen headers and comic panels: no cut-out, just a sharp WebP
         from PIL import Image
         im = Image.open(src).convert("RGB"); im.thumbnail((1400, 1400) if not name.startswith("uk-") else (900, 900)); im.save(out, "WEBP", quality=84, method=6); made.append(name); continue
-    size = "512" if name.startswith("story-") else "384" if name.startswith(("st-", "av-", "pandu-", "s-")) else "320"
+    size = "512" if name.startswith("story-") else "384" if name.startswith(("st-", "av-", "pandu-", "s-")) else "192" if name.startswith("ic-") else "320"   # ic-: small interface icons
     # Pictures in the storybook style (from 2026-11-08) are round stickers: protect the circle.
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "cutout.py"), src, out, size, "disk=auto"], check=True, capture_output=True)
     made.append(name)
