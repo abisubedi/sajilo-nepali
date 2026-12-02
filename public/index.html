@@ -4570,6 +4570,31 @@ const festIc = en => ic("fest-" + slugOf(en), BIG_FEST[en] || "🎉");
 /* pic-icons offline: once the offline helper is running, quietly save every interface icon (about 1 MB) so none is missing in airplane mode */
 if (featureOn("pic-icons") && "serviceWorker" in navigator) addEventListener("load", () => setTimeout(() => { if (!navigator.serviceWorker.controller) return;
   Object.keys(window.IMG || {}).filter(k => k.startsWith("ic-")).forEach((k, i) => setTimeout(() => fetch(window.IMG[k]).catch(() => {}), i * 40)); }, 4000));
+/* pic-icons everywhere: any text on any screen that contains one of these emoji gets the drawn icon instead.
+   Runs on every change to the page, so drawers, sheets, toasts and games are covered too. Typing boxes and share text are left alone. */
+const IC_EMO = { "👨‍👩‍👧‍👦": "grownups", "🗺": "learn", "🎪": "play", "🏅": "stickers", "👨‍👩‍👧": "grownups", "🪔": "diyo", "⭐": "star", "⚙": "gear", "🌼": "garland", "🗣": "mission", "🍽": "feed", "☕": "chiya",
+  "🔎": "hunt", "📅": "calendar", "🎶": "lullaby", "🎉": "festival", "📮": "postcard", "🎯": "target", "🐼": "pandu-friends", "🎮": "quick-games", "🤝": "together", "🔍": "explore", "📖": "stories",
+  "🧳": "suitcase", "🏡": "room", "🖼": "pictures", "🎙": "voice", "📊": "progress", "🙏": "namaste", "🎁": "gift", "🌳": "family-tree", "🐸": "sayings", "👂": "listen", "📣": "shout", "✅": "check",
+  "🛡": "adfree", "🔒": "private", "📶": "offline", "💌": "postcard" };
+const IC_RE = new RegExp("(" + Object.keys(IC_EMO).sort((a, b) => b.length - a.length).map(e => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")️?", "gu");
+const IC_SKIP = "textarea, input, script, style, svg, canvas, .share-text, .no-ic, [contenteditable]";
+function icText(t) {
+  const el = t.parentElement; if (!el || el.closest(IC_SKIP)) return;
+  const v = t.nodeValue; IC_RE.lastIndex = 0; if (!IC_RE.test(v)) return; IC_RE.lastIndex = 0;
+  const I = window.IMG || {}, frag = document.createDocumentFragment(); let last = 0, m, changed = false;
+  while ((m = IC_RE.exec(v))) { const u = I["ic-" + IC_EMO[m[1]]]; if (!u) continue; changed = true;
+    if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+    const im = document.createElement("img"); im.className = "ic"; im.src = u; im.alt = ""; im.draggable = false; frag.appendChild(im); last = m.index + m[0].length; }
+  if (!changed) return; if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last))); t.replaceWith(frag);
+}
+function icWalk(root) {
+  if (root.nodeType === 3) return icText(root); if (root.nodeType !== 1 || root.closest && root.closest(IC_SKIP)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(icText);
+}
+if (featureOn("pic-icons")) {
+  const go = () => { icWalk(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(icWalk))).observe(document.body, { childList: true, subtree: true }); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
+}
 /* daily-grid: today's small jobs as a tidy 2-column grid of short tiles under Pandu's card */
 function dailyGridHTML() {
   const T = [], tile = (attr, ico, label, sub, cls = "") => T.push(`<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`);
