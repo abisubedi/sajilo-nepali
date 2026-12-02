@@ -2960,7 +2960,7 @@ async function buyPass(key) {
 }
 /* ---------- Everyday phrases for grown-ups: tap to hear, say it with your child ---------- */
 function renderPhrases() {
-  const all = window.LESSONS.flatMap(l => l.items || []), find = ph => all.find(it => typeof it.ne === "string" && K(it.ne) === K(ph));
+  const all = [...window.LESSONS.flatMap(l => l.items || []), ...(window.HOME_QUESTS || []), ...(window.MISSIONS || [])], find = ph => all.find(it => typeof it.ne === "string" && K(it.ne) === K(ph));
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">🗣️ Everyday phrases</h2></div>
     <p class="note" style="text-align:center;margin:6px 14px">For grown-ups: tap a phrase to hear it, then say it with your child at home. The spelling under each one shows how to say it.</p>
     ${(() => { const m = missionToday(); return m && AUDIO[K(m.ne)] ? `<div class="phrase-today"><p><b>🌟 Today's mission for ${esc(me().name)}</b><br><small>${esc(m.go || "")}</small></p>
