@@ -106,8 +106,12 @@ LOOK AND FEEL
     (Both are also in `LISTING.md`. The subtitle is under **App Information** in the left column; keywords are on the
     1.4 version page.)
 13. **Description:** paste the updated one from `LISTING.md` (two new "NEW" lines for 1.4).
-14. **Screenshots:** the old ones carry over. New ones showing the icons, tiles and Play drawer would help; ask Claude
-    for a 1.4 set (same sizes as before).
+14. **Screenshots:** under **App Previews and Screenshots**, remove the old pictures and upload the new 1.4 set from
+    `docs/app-store/screenshots-1.4/app-store/`, in number order (01 to 10):
+    - **iPhone 6.9" display:** the 10 `iphone-6.9-*.jpg` (1320 × 2868)
+    - **iPhone medium display (6.3"):** the 10 `iphone-6.3-*.jpg` (1206 × 2622); the `iphone-6.1-*.jpg` set
+      (1179 × 2556) also fits that slot if it asks for it
+    - **iPad 13" display:** the 10 `ipad-13-*.jpg` (2064 × 2752)
 15. Scroll to **Build**, click **+**, pick **1.4 (5)**. (If there's no + yet, the build is still processing: wait for
     the email.)
 16. **App Review Information → Notes:** keep the 1.3 notes, including the microphone line. Nothing new needs explaining.
