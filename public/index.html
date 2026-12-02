@@ -1655,7 +1655,7 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
 <script src="content-13.js"></script>
 <script src="img-manifest.js"></script>
 <script src="coloring-manifest.js"></script>
-<script>if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+<script>if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost" || /\.localhost$/.test(location.hostname) || location.hostname === "127.0.0.1")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 <script>
 /* Running inside the iPhone/iPad app (Capacitor) rather than in a browser: everything is bundled, so the web-only extras are hidden */
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -1766,6 +1766,9 @@ try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
 const canSay = key => !!AUDIO[key] || !!voice;
 let current = null, lastEl = null, player = null;
 /* iOS only lets audio start from a tap: unlock the chime engine and the voice player on the very first touch. */
+/* Silent switch: on iPhone the voice clips (<audio>) always play, but the chimes and drums (Web Audio) were silenced.
+   Safari 16.4+ lets a page say it is a "playback" app, so chimes follow the voices and ignore the switch. The iPhone app sets this natively. */
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
 document.addEventListener("pointerdown", function unlockAudio() {
   try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { actx = actx || new AC(); actx.resume && actx.resume(); const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(0); } } catch (e) {}
   try { if (!player) { player = new Audio(); player.muted = true; const pr = player.play(); if (pr) pr.catch(() => {}); player.pause(); player.muted = false; } } catch (e) {}
@@ -4564,6 +4567,9 @@ function play13HTML(tile, W) {
 /* pic-icons: interface icons drawn in the app's style (art/ic-<name>.png); until a picture exists the emoji shows, so nothing breaks */
 const ic = (name, emo) => { const u = featureOn("pic-icons") && (window.IMG || {})["ic-" + name]; return u ? `<img class="ic" src="${u}" alt="" draggable="false">` : emo; };
 const festIc = en => ic("fest-" + slugOf(en), BIG_FEST[en] || "🎉");
+/* pic-icons offline: once the offline helper is running, quietly save every interface icon (about 1 MB) so none is missing in airplane mode */
+if (featureOn("pic-icons") && "serviceWorker" in navigator) addEventListener("load", () => setTimeout(() => { if (!navigator.serviceWorker.controller) return;
+  Object.keys(window.IMG || {}).filter(k => k.startsWith("ic-")).forEach((k, i) => setTimeout(() => fetch(window.IMG[k]).catch(() => {}), i * 40)); }, 4000));
 /* daily-grid: today's small jobs as a tidy 2-column grid of short tiles under Pandu's card */
 function dailyGridHTML() {
   const T = [], tile = (attr, ico, label, sub, cls = "") => T.push(`<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`);
