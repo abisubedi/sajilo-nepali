@@ -1331,6 +1331,7 @@ html.ui-nav-split .bottom-nav { background: #1f2a44; background-image: none; bor
 html.ui-nav-split .nav-btn { color: #eef3ff; min-height: 62px; justify-content: center; }
 html.ui-nav-split .nav-btn.active { background: #fffdf8; color: #1d4f9e; }
 html.ui-nav-split .nav-label { font-size: 12.5px; }
+@media (max-width: 379px) { .nav-btn { min-width: 0; } .nav-label, html.ui-nav-split .nav-label { white-space: normal; font-size: 11px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; } }   /* very narrow phones: the four tab labels wrap instead of running off the screen */
 html.ui-nav-split .nav-space { height: calc(108px + env(safe-area-inset-bottom)); }
 .ch-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 12px; }
 .ch-hop { min-height: 48px; max-width: 100%; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--snow); background-image: var(--paper); color: var(--ink); font: 800 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
@@ -1347,6 +1348,19 @@ html.ui-level-scale body:not(.lv-big) .stone.next .disc { animation: discWiggle 
 html.ui-level-scale body:not(.lv-big) :is(.card-nav .chip.big, .card-nav .say, .say, .x) { min-height: 64px; min-width: 64px; }
 html.ui-level-scale body:not(.lv-big) .pick-grid .opt .big.has-art img, html.ui-level-scale body:not(.lv-big) .opt .wpic { width: 92px; height: 92px; }
 html.ui-level-scale body:not(.lv-big) .opt { min-height: 120px; }
+/* 1.5 little-grid: Little learners' three answers side by side (pictures on top), so every answer fits above the Check bar */
+html.ui-little-grid body:not(.lv-big) .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html.ui-little-grid body:not(.lv-big) .opts:has(> .opt:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.ui-little-grid body:not(.lv-big) .opts .opt { flex-direction: column; justify-content: center; gap: 4px; min-height: 0; padding: 10px 4px; font-size: 16px; line-height: 1.25; text-align: center; }
+html.ui-little-grid body:not(.lv-big) .opts .opt .wpic { width: 84px; height: 84px; }
+html.ui-little-grid body:not(.lv-big) .opts .opt .ne { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+html.ui-little-grid body:not(.lv-big) .opts .opt .rom { font-size: 12px; }
+@media (max-height: 720px) {   /* short phones (iPhone SE): a flatter question card, Listen and 🐢 side by side */
+  html.ui-little-grid body:not(.lv-big) .prompt { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; align-items: center; padding: 8px 10px; gap: 4px 8px; }
+  html.ui-little-grid body:not(.lv-big) .prompt > :not(.say), html.ui-little-grid body:not(.lv-big) .prompt > .say:not(:has(+ .slow-say)):not(.slow-say) { grid-column: 1 / -1; }
+  html.ui-little-grid body:not(.lv-big) .prompt .letter-big { font-size: 64px; }
+  html.ui-little-grid body:not(.lv-big) .prompt .has-art .wpic, html.ui-little-grid body:not(.lv-big) .prompt .wpic { width: 84px; height: 84px; } }
+@media (min-width: 700px) { html.ui-little-grid body:not(.lv-big) .opts .opt .wpic { width: 128px; height: 128px; } html.ui-little-grid body:not(.lv-big) .opts .opt { padding: 14px 8px; font-size: 18px; } html.ui-little-grid body:not(.lv-big) .opts .opt .ne { font-size: 28px; } }
 html.ui-level-scale body.kb-open .bottom-nav, html.ui-level-scale body.kb-open .map-nav { display: none; }
 html.ui-level-scale body.kb-open #app { padding-bottom: calc(var(--kb, 0px) + 24px); }
 html.ui-level-scale body.lv-big .answer { min-height: 64px; } html.ui-level-scale body.lv-big .tiles, html.ui-level-scale body.lv-big .bank { margin-bottom: 18px; }
@@ -1369,6 +1383,13 @@ html.eve body:not(.night) .lesson-top .kin-title { color: #f3ead6; }   /* screen
 /* daytime stories, rhymes and their quiz are drawn for a paper page: in the evening they get warm sepia paper, not the dark sky */
 html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) { background-color: #efe3c9; background-image: var(--paper); }
 html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) :is(.ask, .lesson-top .x, .lesson-top .hearts) { color: var(--ink) !important; }
+/* more text that sits straight on the twilight page: game hints, fast-track and chiya headers, section headings, scores */
+html.eve body:not(.night) #app > :is(.q-head, .kin-h, .feed-wallet), html.eve body:not(.night) #app > :is(.q-head, .kin-h, .feed-wallet) :not(.rom),
+html.eve body:not(.night) #app > :is(.mem, .count, .ritu-wrap, .trace-wrap, .grownups) > :is(.note, .tp-msg, label), html.eve body:not(.night) #app > :is(.mem, .count, .ritu-wrap, .trace-wrap, .grownups) > :is(.note, .tp-msg, label) *,
+html.eve body:not(.night) .lesson-top .car-score, html.eve body:not(.night) .lesson-top .car-score *, html.eve body:not(.night) .fest-badge small, html.eve body:not(.night) .tp .tp-msg, html.eve body:not(.night) .type-label { color: #f3ead6; }
+html.eve .prompt .ask { color: var(--ink) !important; }   /* a question line inside a light card (Morning chiya) keeps dark ink */
+/* ...but the paper-page screens (stories, rhymes, their quiz, coloring) keep dark ink on the warm paper */
+html.eve body:not(.night):is([data-screen="story"], [data-screen="rhymes"], [data-screen="talequiz"], [data-screen="coloring"]) :is(.lesson-top .kin-title, .lesson-top .kin-title *, #app > .note, #app > .kin-h, #app > .kin-h *, #app > .q-head, #app > .q-head :not(.rom)) { color: var(--ink); }
 html.eve body:not(.night) .rom { background: #e1d4b6; color: #183f80; }
 html.eve img.wpic, html.eve .disc img { filter: saturate(.9) brightness(.96); }
 html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stroke: #d6b98b; }
@@ -1548,6 +1569,7 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 .wg-row b { display: block; font: 800 19px var(--display); } .wg-row small { display: block; color: var(--muted); font-weight: 700; } .wg-row > i { margin-left: auto; font-style: normal; }
 .wg-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #eef4ff; font-size: 18px; } .wg-row.got .wg-ic { background: #2fa75a; color: #fff; font-weight: 800; }
 .play-fab { display: none; } html.ui-play-fab body[data-screen="map"].scrolled-down:not(.sheet-open) .play-fab { display: block; }
+html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab { display: none !important; }   /* 1.5 fab-quiet: no floating button over the grown-ups' cards */
 .play-fab { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 30; border: 0; border-radius: 999px; padding: 14px 20px; background: #2fa75a; color: #fff; font: 800 17px var(--display); box-shadow: 0 5px 0 #1e7a3f, 0 8px 18px rgba(0,0,0,.25); cursor: pointer; }
 .rest-stop { display: flex; align-items: center; gap: 12px; width: min(560px, 100%); margin: 6px auto 18px; padding: 10px 14px; border-radius: 18px; border: 2px dashed #d89f18; background: #fff8e1; color: #5c3d00; text-align: left; cursor: pointer; }
 .rest-stop .rs-ico { font-size: 30px; } .rest-stop small { display: block; font-weight: 800; color: #8a6200; } .rest-stop b { font: 800 17px var(--display); color: #1f2a44; } .rest-stop > i { margin-left: auto; font-style: normal; font-weight: 800; }
@@ -1669,10 +1691,12 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 const FEATURES_NOT_IN_APP_YET = [
   // for app 1.5. Everything listed for 1.3 and 1.4 shipped in those app versions and is now on everywhere.
   "voice-15",   // every line still in an older voice re-recorded in the new warm voice (window.AUDIO_15 in audio-15.js)
+  "little-grid",   // Little learners: the three picture answers side by side, so they all fit above the Check bar
+  "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section is on screen
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -2506,7 +2530,11 @@ function mapNav(dir, btn) {
 /* on phones the arrows wake up while the page moves (and for a few seconds at first), then fade so they never sit on words being read */
 let navNap = 0;
 function wakeMapNav(ms = 2200) { document.body.classList.add("nav-awake"); clearTimeout(navNap); navNap = setTimeout(() => document.body.classList.remove("nav-awake"), ms); }
-function updateMapNav() { document.body.classList.toggle("scrolled-down", scrollY > 320); wakeMapNav(); }
+function updateMapNav() {
+  document.body.classList.toggle("scrolled-down", scrollY > 320);
+  if (featureOn("fab-quiet")) { const g = S.screen === "map" && document.querySelector("#app section.grownups"); document.body.classList.toggle("grown-near", !!g && g.getBoundingClientRect().top < innerHeight - 40); }   // 1.5: the floating Play next button steps aside for the grown-ups' section
+  wakeMapNav();
+}
 window.addEventListener("scroll", updateMapNav, { passive: true });
 function renderMap() {
   dailyDrop();
@@ -3630,9 +3658,25 @@ const norm = t => {
   return s.split(" ").map(w => SPELL[w] || w).join(" ").replace(/^(a|an|the|my|to) /, "").trim();
 };
 const stem = s => s.split(" ").map(w => w.length <= 3 ? w : w.replace(/ies$/, "y").replace(/(ss|sh|ch|x|z)es$/, "$1").replace(/([^s])s$/, "$1")).join(" ").replace(/ph/g, "f").replace(/([a-z])\1/g, "$1");
+/* meanings written "A / B" also accept each side: "Home garden / Farm" → "farm", "I want / need this" → "I need this",
+   "Rupees (Rs. / NPR)" → "rs" */
+function answerForms(a) {
+  a = String(a); const out = [a];
+  const par = a.match(/\(([^)]*\/[^)]*)\)/); if (par) par[1].split("/").forEach(x => x.trim() && out.push(x));   // only brackets that list alternatives, never a hint like "(polite)"
+  const bare = a.replace(/\([^)]*\)/g, " ").trim();
+  if (bare.includes("/")) {
+    const parts = bare.split("/").map(x => x.trim()).filter(Boolean); out.push(...parts);
+    for (let i = 0; i + 1 < parts.length; i++) {
+      const L = parts[i].split(/\s+/), R = parts[i + 1].split(/\s+/);
+      if (L.length > 1) out.push([...L.slice(0, -1), ...R].join(" "));   // "I want / need this" → "I need this"
+      if (R.length > 1) out.push([...L, ...R.slice(1)].join(" "));       // → "I want this"
+    }
+  }
+  return out;
+}
 function typedOK(got, answers) {
   const g = norm(got), gs = stem(g);
-  return answers.map(norm).some(a => a === g || stem(a) === gs || (a.length > 4 && gs.length > 3 && lev(stem(a), gs) <= 1));
+  return answers.flatMap(answerForms).map(norm).filter(Boolean).some(a => a === g || stem(a) === gs || (a.length > 4 && gs.length > 3 && lev(stem(a), gs) <= 1));
 }
 function checkTyped() {
   const q = S.queue[0]; if (S.answered) return;
