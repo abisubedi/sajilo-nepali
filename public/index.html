@@ -396,6 +396,7 @@ html.locked .chapter.paid .chapter-banner { position: relative; }
 .guide-sec { background: #faf4e8; border-left: 5px solid var(--panda); border-radius: 12px; padding: 10px 12px; text-align: left; }
 .guide-sec h4 { margin: 0 0 6px; font-family: var(--display); font-size: 17px; color: #4a2e1b; } .guide-sec ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; } .guide-sec li { margin-bottom: 6px; }
 .play-next { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; font: inherit; text-align: left; color: #fff; background: var(--flag-blue); border: 0; border-radius: 18px; padding: 8px 12px; box-shadow: 0 4px 0 #1d4f9e; cursor: pointer; }
+.done .go.play-next { display: block; text-align: center; }   /* the finish button's label is one line of text, not side-by-side columns */
 .play-next .disc { width: 46px; height: 46px; flex: none; } .play-next b { display: block; font-family: var(--display); font-size: 19px; } .play-next span[lang] { font-family: var(--display); font-weight: 700; } .jump-pill .tick { color: #1f7a40; font-size: 13px; } .cert-explorer { margin: 4px 0; font-weight: 800; color: #8a5a00; } .bagh-ic img { width: 34px; height: 34px; display: block; }
 .answer.tape { background: repeating-linear-gradient(90deg, #5a3a22 0 6px, #6b4529 6px 12px); border-radius: 12px; border-bottom: 0; padding: 8px; justify-content: center; }
 .answer { min-height: 64px; border-bottom: 3px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 6px 0; }
@@ -1693,6 +1694,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "voice-15",   // every line still in an older voice re-recorded in the new warm voice (window.AUDIO_15 in audio-15.js)
   "little-grid",   // Little learners: the three picture answers side by side, so they all fit above the Check bar
   "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section is on screen
+  "done-first",   // lesson finish screen: "अर्को खेलौँ!" and "Back to the map" right after the stars and stickers, sharing below
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
@@ -3843,6 +3845,8 @@ function renderDone() {
   if (fresh.length) { P.seals = [...(P.seals || []), ...fresh.map(x => x[0])]; save(); }
   if (featureOn("share-card") && S.lesson && S.lesson.id) { P.lastWin = { kind: "lesson", id: S.lesson.id, day: today() }; save(); }
   const newSeal = fresh[fresh.length - 1];
+  const navFirst = featureOn("done-first");   // 1.5: the next-step buttons come straight after the stars and stickers; grown-up sharing moves below
+  const doneNav = `${nextLessonAfter(S.lesson) ? `<button class="go play-next" type="button" data-lesson="${nextLessonAfter(S.lesson).id}">▶ ${featureOn("first-start") ? `<span lang="ne">अर्को खेलौँ!</span> · ` : "Play next: "}${esc(nextLessonAfter(S.lesson).title)} →</button><button class="chip" type="button" id="home">🗺️ Back to the map</button>` : `<button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button>`}<button class="chip" type="button" id="again">Play again</button>`;
   $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>${neSpan(window.PHRASES.wellDone)}<br>Lesson complete!</h2>
     <div class="stars" aria-label="${S.earned} of 3 stars">${st}</div>
     <p><strong>+<span lang="ne">${toDeva(S.xpGain)}</span> points</strong> · 🪔 diyo lit <span lang="ne">${toDeva(liveStreak())}</span> day${liveStreak() === 1 ? "" : "s"} in a row<br>${S.mistakes === 0 ? "Perfect, no mistakes!" : toDeva(S.mistakes) + " mistake" + (S.mistakes > 1 ? "s" : "") + ". Those words will come back next time."}</p>
@@ -3850,11 +3854,12 @@ function renderDone() {
     ${S.newPic ? `<button class="sticker got new" type="button" data-picst="${S.newPic.name}"><span class="sticker-pic"><img class="art" src="${window.IMG[S.newPic.name]}" alt=""></span><b>🎁 New picture sticker: <span lang="ne">${esc(S.newPic.it.ne)}</span> (${esc(S.newPic.it.en)})</b></button>` : ""}
     ${S.newSticker ? `<button class="sticker got${S.newSticker.gold ? " gold" : ""} new" type="button" data-sticker="${S.newSticker.id}"><span class="sticker-pic">${stickerPic(S.newSticker)}</span><b>🎉 New sticker: ${esc(S.newSticker.name)}${S.newSticker.gold ? " (gold!)" : ""}</b></button>` : ""}
     ${newSeal ? `<div class="seal-new">${sealHTML(newSeal, true, words)}<p><b>🎖️ New ${newSeal[1].toLowerCase()} seal!</b><br>You know <b lang="ne">${toDeva(words)}</b> (${words}) Nepali words!</p></div>` : ""}
+    ${navFirst ? doneNav : ""}
     ${S.earned === 3 ? `<div class="share-card"><p><b>Share your score with Aama or Baba!</b></p><p class="share-text" id="shareText">${esc(shareText())}</p>
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
     ${featureOn("share-card") && S.lesson && S.lesson.id ? `<button class="chip primary sc-open" type="button" data-sharecard="l:${S.lesson.id}">📮 Make a “Today I learned” postcard</button>` : ""}
     ${missionHTML()}
-    ${nextLessonAfter(S.lesson) ? `<button class="go play-next" type="button" data-lesson="${nextLessonAfter(S.lesson).id}">▶ ${featureOn("first-start") ? `<span lang="ne">अर्को खेलौँ!</span> · ` : "Play next: "}${esc(nextLessonAfter(S.lesson).title)} →</button><button class="chip" type="button" id="home">🗺️ Back to the map</button>` : `<button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button>`}<button class="chip" type="button" id="again">Play again</button>${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
+    ${navFirst ? "" : doneNav}${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
   if (S.earned === 3 || newSeal) confetti(); beep("done"); famCheer();
   if (S.earned >= 2 && !FAM_CHEERS.some(c => FAM[K(c)])) praiseSoon(1100);
 }
@@ -4158,7 +4163,7 @@ function renderRitu() {
         <p style="margin:0;font-weight:700">${esc(r.line)}</p>${sayBtn(K(window.rituLine(r)))}</div>
       <div class="bday-box"><h3 style="margin:0;font-family:var(--display)">🎂 ${neSpan(window.BDAY.title)} · My Nepali birthday</h3>
         <label for="bdayIn" style="font-weight:700">When is your birthday?</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input type="date" id="bdayIn" min="1943-04-14" max="2034-04-12" value="${esc(P.bday || "")}"><button class="go" type="button" id="bdayGo">🎉 Show me!</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input type="date" id="bdayIn" aria-label="Your birthday" min="1943-04-14" max="2034-04-12" value="${esc(P.bday || "")}"><button class="go" type="button" id="bdayGo">🎉 Show me!</button></div>
         ${B ? `<p class="bday-out" lang="ne">${toDeva(B.d)} ${esc(window.BS_MONTHS[B.m].ne)} ${toDeva(B.y)}</p><span class="rom">${B.d} ${esc(window.BS_MONTHS[B.m].rom)} ${B.y} BS</span>
           <p class="ask" style="margin:0">${neSpan(window.BDAY.ne)}</p>
           <p style="margin:0;font-weight:700">You were born in ${rituOf(B.m).emo} <span lang="ne">${esc(rituOf(B.m).ne)}</span> (${esc(rituOf(B.m).en.toLowerCase())}). ${esc(window.BS_FEST[B.m])}</p>
