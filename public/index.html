@@ -12,8 +12,9 @@
 <script>/* New visitors see the landing page first; returning learners skip it and ?home links force it.
    The app, the test site and previews get the in-app version ("lp-app"): just the first page, nothing about downloading the app.
    It is a new app feature ("app-landing" in FEATURES_NOT_IN_APP_YET), so the real website keeps its own full landing page. */
-(function () { try { var nat = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(), app = nat || window.SN_TEST || window.SN_PREVIEW, force = /[?&#]home\b/.test(location.search + location.hash);
-  if (force || !(localStorage.getItem("sajilo-nepali-v1") || localStorage.getItem("sn-welcomed"))) { document.documentElement.classList.add("landing"); if (app) document.documentElement.classList.add("lp-app"); } } catch (e) {} })();</script>
+/* A ?story=moon or ?story=danphe link (the QR codes in the "Goodnight, Pandu" book) skips the landing page and opens that bedtime story. */
+(function () { try { var nat = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform(), app = nat || window.SN_TEST || window.SN_PREVIEW, force = /[?&#]home\b/.test(location.search + location.hash), story = /[?&]story=(moon|danphe|1|2)(&|$)/i.test(location.search);
+  if (!story && (force || !(localStorage.getItem("sajilo-nepali-v1") || localStorage.getItem("sn-welcomed")))) { document.documentElement.classList.add("landing"); if (app) document.documentElement.classList.add("lp-app"); } } catch (e) {} })();</script>
 <meta name="description" content="Easy Nepali for kids and beginners: learn everyday spoken Nepali with fun games, real audio pronunciation and letter tracing, with Pandu the red panda.">
 <link rel="canonical" href="https://sajilonepali.app/">
 <meta property="og:title" content="Sajilo Nepali · Easy Nepali for Kids &amp; Beginners">
@@ -5396,6 +5397,12 @@ document.addEventListener("click", e => {
   if (t.dataset.b != null) { S.built.splice(+t.dataset.b, 1); drawBuilt(); return; }
 });
 
+/* Direct story links, e.g. sajilonepali.app/?story=moon (the "Goodnight, Pandu" book's QR codes): moon or 1, danphe or 2.
+   The landing page is skipped for this visit (see the script at the top), and the link is cleaned from the address bar. */
+(() => { const m = /[?&]story=([a-z0-9-]+)/i.exec(location.search); if (!m) return;
+  const n = { moon: 0, "1": 0, danphe: 1, "2": 1 }[m[1].toLowerCase()];
+  if (n != null && stories()[n]) { S.story = n; S.branch = null; S.openedOnce = false; S.page = 0; S.screen = "story"; }
+  try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]story=[^&]*/i, "").replace(/^&/, "?") + location.hash); } catch (e) {} })();
 render();
 </script>
 <script>
