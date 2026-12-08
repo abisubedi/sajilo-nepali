@@ -27,3 +27,10 @@
 ## App Store search
 
 - Since 1.4 the subtitle is "Learn Nepali for Kids & Family" and the keywords are the ones in `docs/app-store/LISTING.md`.
+
+## Android (Google Play)
+
+- The Android app is the same Capacitor app, in `android/` (app id `app.sajilonepali`, target API 36). Release steps, the upload key, testers and Play Console answers: `docs/google-play/RELEASE-PLAY.md`; listing text and graphics: `docs/google-play/LISTING-PLAY.md`.
+- In the code, `ANDROID` is true in the Android app (`NATIVE` is true in both apps). Use `STORE` / `STORE_ACCOUNT` for store words ("Google Play" / "Google Account" vs "the App Store" / "Apple ID") and never show Apple-only text or links on Android. iCloud sync is iPhone/iPad only. Android's Back button is handled by `androidBack()`.
+- Google Play subscriptions use the same product ids as Apple with base plans `yearly` and `monthly`.
+- After code changes: `npx cap sync` (both apps). Raise `versionCode` in `android/app/build.gradle` before every Play upload.

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sajilo Nepali</string>
+    <string name="title_activity_main">Sajilo Nepali</string>
+    <string name="package_name">app.sajilonepali</string>
+    <string name="custom_url_scheme">app.sajilonepali</string>
+</resources>

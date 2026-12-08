@@ -139,7 +139,7 @@ button:focus-visible { outline: 3px solid var(--flag-blue); outline-offset: 3px;
 .jump.jump-big[hidden] { display: none; }   /* 1.5 first-focus: a brand-new learner sees the start button first */
 .jump.jump-big .jump-pill[data-jump] { flex: 0 0 calc((100% - (var(--cw, 6) - 1) * 8px) / var(--cw, 6)); }
 @media (max-width: 600px) { .jump.jump-big .jump-pill[data-jump] { flex-basis: calc((100% - (var(--cn, 5) - 1) * 5px) / var(--cn, 5)); } }
-.jump.jump-mini { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(-110%); transition: transform .2s ease; }
+.jump.jump-mini { position: fixed; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(-110%); transition: transform .2s ease; }
 body.show-mini .jump.jump-mini { transform: none; }
 section.chapter { scroll-margin-top: 62px; }   /* a jump lands just below the small sticky chapter bar */
 .jump-pill img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; margin: -5px 0 -5px -6px; transform: scale(1.12); }
@@ -280,8 +280,8 @@ body:not(.lv-big) .match .opt { flex-direction: column; gap: 2px; min-height: 0;
 .chapter.folded .chapter-banner { cursor: pointer; } .fold-hint { display: block; text-align: right; font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--flag-blue); }
 .chapter.folded { margin-bottom: 4px; } .chapter.later .chapter-banner { opacity: .55; filter: saturate(.6); } .chapter.later .fold-hint { color: var(--muted); } .ch-lessons { display: block; font-size: 12px; color: var(--muted); font-weight: 800; text-align: right; }
 body:not(.lv-big) .jump-pill[data-jump] { padding: 4px 8px; } body:not(.lv-big) .jump-pill[data-jump] img { width: 38px; height: 38px; }
-.nav-space { height: calc(96px + env(safe-area-inset-bottom)); }
-.bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(720px, 100%); display: flex; background: var(--snow); background-image: var(--paper); border-top: 3px solid var(--line); border-radius: 22px 22px 0 0; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); z-index: 6; box-shadow: 0 -4px 14px rgba(31,42,68,.1); }
+.nav-space { height: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
+.bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(720px, 100%); display: flex; background: var(--snow); background-image: var(--paper); border-top: 3px solid var(--line); border-radius: 22px 22px 0 0; padding: 4px 6px calc(4px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 6; box-shadow: 0 -4px 14px rgba(31,42,68,.1); }
 .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; background: none; border: 0; border-radius: 16px; padding: 6px 2px; font: inherit; color: var(--muted); cursor: pointer; }
 .nav-btn.active { background: #e6efff; color: #1d4f9e; } .nav-icon { font-size: 26px; line-height: 1.1; } .nav-label { font-family: var(--display); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .play-shelf { margin: 14px 2px 8px; font: 800 15px var(--display); color: var(--ink); } .play-shelf:first-of-type { margin-top: 4px; }
@@ -451,7 +451,7 @@ html.locked .chapter.paid .chapter-banner { position: relative; }
 .greet p { font-weight: 700; }
 .greet .ne { font-size: 20px; }
 .sheet-back { position: fixed; inset: 0; background: rgba(31,42,68,.45); z-index: 20; }
-.sheet { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(640px, 100%); background: var(--snow); border-radius: 26px 26px 0 0; padding: 20px 16px calc(24px + env(safe-area-inset-bottom)); z-index: 21; display: flex; flex-direction: column; gap: 12px; animation: up .2s ease-out; }
+.sheet { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(640px, 100%); background: var(--snow); border-radius: 26px 26px 0 0; padding: 20px 16px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 21; display: flex; flex-direction: column; gap: 12px; animation: up .2s ease-out; }
 @keyframes up { from { transform: translate(-50%, 40px); opacity: .4; } }
 .sheet-x { position: absolute; right: 10px; top: 8px; }
 .sheet-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
@@ -922,11 +922,11 @@ html { overflow-x: hidden; }   /* on html only: putting it on body too turns bod
 html, body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
 body { overflow-x: clip; }
 body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+  padding: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)) max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)); }
 input, textarea, .share-text, [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 .share-text { -webkit-user-select: all; user-select: all; }
-.jump { top: env(safe-area-inset-top, 0px); }
-.feedback { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.jump { top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); }
+.feedback { padding-bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
 /* Parental gate */
 .gate { text-align: center; }
 html.modal-open, html.modal-open body { overflow: hidden; }
@@ -1100,7 +1100,7 @@ html.landing body { overflow: hidden; } html.native:not(.lp-app) #landing { disp
 html.lp-app .lp-nav nav, html.lp-app .lp-get, html.lp-app .lp-pager, html.lp-app #landing .as-badge, html.lp-app .lp-note .lp-link, html.lp-app .lp-web-only { display: none !important; }
 html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .lp-app-only { display: none; }
 #landing * { box-sizing: border-box; min-width: 0; }
-.lp-nav { flex: none; z-index: 3; background: rgba(255, 250, 240, .94); backdrop-filter: blur(8px); border-bottom: 1px solid #f0e2c4; padding-top: env(safe-area-inset-top); }
+.lp-nav { flex: none; z-index: 3; background: rgba(255, 250, 240, .94); backdrop-filter: blur(8px); border-bottom: 1px solid #f0e2c4; padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); }
 .lp-nav .lp-in-nav { max-width: 1180px; margin: 0 auto; padding: 0 max(4vw, 16px); display: flex; align-items: center; gap: 18px; min-height: 64px; }
 .lp-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1f2a44; font: 800 21px var(--display); margin-right: auto; background: none; border: 0; padding: 0; cursor: pointer; }
 .lp-brand img { width: 44px; height: 44px; } .lp-brand b { color: #e8742a; }
@@ -1113,7 +1113,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-track { flex: 1; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
 .lp-track::-webkit-scrollbar { display: none; }
 .lp-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; position: relative; }
-.lp-inner { max-width: 1180px; min-height: 100%; margin: 0 auto; padding: clamp(24px, 5vh, 56px) max(4vw, 18px) calc(110px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; }
+.lp-inner { max-width: 1180px; min-height: 100%; margin: 0 auto; padding: clamp(24px, 5vh, 56px) max(4vw, 18px) calc(110px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; justify-content: center; }
 .lp-slide.s-hero { background: linear-gradient(#fffaf0 0 50%, #fdf0d6); }
 .lp-slide.s-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: url(img/hdr-ritu.webp) 50% 70% / cover no-repeat; opacity: .55; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
 .lp-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
@@ -1163,7 +1163,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .s-end .lp-ctas { justify-content: center; } .s-end .lp-try { background: #fff; color: #b9541a; box-shadow: 0 5px 0 #f3c9a7; }
 .lp-foot { margin-top: 28px; color: #fff4e6; font-weight: 700; font-size: 14px; } .lp-foot a { color: #fff; }
 /* the pager: which slide, and the way forward */
-.lp-pager { position: absolute; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 10px; background: rgba(31, 42, 68, .94); color: #fff; padding: 8px 8px 8px 16px; border-radius: 99px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+.lp-pager { position: absolute; left: 50%; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 10px; background: rgba(31, 42, 68, .94); color: #fff; padding: 8px 8px 8px 16px; border-radius: 99px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
 .lp-pager b { font: 800 14px var(--display); min-width: 7.5em; white-space: nowrap; }
 .lp-bars { display: flex; gap: 5px; } .lp-bars button { width: 18px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .lp-bars button::before { content: ""; width: 18px; height: 5px; border-radius: 9px; background: rgba(255, 255, 255, .35); transition: width .3s, background .3s; }
@@ -1175,7 +1175,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-swipe { display: none; } @media (hover: none) { .lp-swipe { display: inline; } }
 @media (max-width: 860px) { .lp-inner { justify-content: flex-start; padding-top: 18px; } .lp-who { margin: 14px 0 12px; } .lp-sub { font-size: 16px; }
   .lp-ctas { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 6px; } .lp-ctas .as-badge { justify-content: center; } .lp-try { padding: 0 12px; font-size: 16px; }
-  .lp-pager { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+  .lp-pager { bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); } }
 @media (max-width: 860px) and (max-height: 760px) { .s-hero h1 { font-size: 34px; } .lp-sub { font-size: 15px; } }
 /* slides 2-5: a realistic photo behind a strong tint, so the cards stay easy to read */
 .lp-slide.s-how { background: linear-gradient(rgba(20, 14, 10, .42), rgba(20, 14, 10, .62)), url(img/lp-how.webp) 50% 50% / cover, #3a2a1c; }
@@ -1251,9 +1251,9 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 @media (max-width: 860px) {
   .lp-copy .lp-eyebrow, .lp-copy h1, .lp-copy .lp-sub, .lp-playground, .lp-copy .lp-ctas { text-align: left; align-self: stretch; width: auto; max-width: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   .lp-playground { padding: 12px; }
-  .lp-copy .lp-ctas { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 5; display: block; margin-top: -4px; }
+  .lp-copy .lp-ctas { position: sticky; bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 5; display: block; margin-top: -4px; }
   .lp-copy .lp-ctas .as-badge { display: none; }
-  html:not(.lp-app) .lp-copy .lp-ctas { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html:not(.lp-app) .lp-copy .lp-ctas { bottom: calc(80px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
   .lp-try { display: block; text-align: center; white-space: nowrap; width: 100%; min-height: 54px; border-radius: 999px; font-size: 19px; box-shadow: 0 5px 0 #0f2a57, 0 10px 24px rgba(0, 0, 0, .45); }
   .lp-try .lp-long { display: inline; }
   .lp-copy .lp-note { text-align: center; margin: 0; font-size: 13px; }
@@ -1275,7 +1275,7 @@ html.lp-v2 .lp-card.lit { border-color: #f6b71c; box-shadow: 0 5px 0 #d89f18; ba
 .lp-echo:active { transform: scale(.97); } .lp-echo.go { border-style: solid; background: #fff8e1; border-color: #f6b71c; } .lp-echo.go .mic { background: #f6b71c; animation: lpAsk 1s ease-in-out infinite; }
 .lp-echo.yay { border-style: solid; border-color: #27ae60; background: #eafaf0; } .lp-echo.yay .mic { background: #27ae60; }
 .lp-echo .lp-count { display: inline-block; margin-left: 6px; vertical-align: -2px; font: 800 26px/1 var(--display); color: #b9541a; }
-.lp-float { position: absolute; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 5; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; background: #fffdf8; color: #1f2a44; border: 3px solid #1f2a44; border-radius: 999px; padding: 6px 6px 6px 18px; box-shadow: 0 5px 0 #1f2a44, 0 12px 30px rgba(0, 0, 0, .35); font: 800 15px var(--display); transition: opacity .3s, transform .3s; }
+.lp-float { position: absolute; left: 50%; bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 5; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; background: #fffdf8; color: #1f2a44; border: 3px solid #1f2a44; border-radius: 999px; padding: 6px 6px 6px 18px; box-shadow: 0 5px 0 #1f2a44, 0 12px 30px rgba(0, 0, 0, .35); font: 800 15px var(--display); transition: opacity .3s, transform .3s; }
 .lp-float button { border: 0; border-radius: 999px; background: #1d4f9e; color: #fff; font: 800 15px var(--display); padding: 10px 16px; cursor: pointer; box-shadow: 0 3px 0 #0f2a57; }
 #landing.past-hero .lp-float { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } html.lp-app .lp-float { display: none !important; }
 @media (max-width: 520px) { .lp-float span { display: none; } .lp-float { padding: 5px; } }
@@ -1291,7 +1291,7 @@ html.lp-v2 .lp-card.lit { border-color: #f6b71c; box-shadow: 0 5px 0 #d89f18; ba
 @keyframes spotPlay { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 @keyframes spotBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 /* the map's Top / Back / Next arrows */
-.map-nav { position: fixed; z-index: 5; right: max(10px, calc(50% - 360px + 10px)); bottom: calc(86px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; }
+.map-nav { position: fixed; z-index: 5; right: max(10px, calc(50% - 360px + 10px)); bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 8px; }
 .map-nav button { width: 56px; height: 56px; border-radius: 50%; border: 3px solid #1f2a44; background: #fffdf8; background-image: var(--paper); color: #1f2a44; box-shadow: 0 4px 0 #1f2a44; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; cursor: pointer; padding: 0; transition: transform .1s, box-shadow .1s, opacity .25s; -webkit-tap-highlight-color: transparent; }
 .map-nav button span { font-size: 18px; line-height: 1; } .map-nav button small { font: 800 10.5px/1.1 var(--display); letter-spacing: .02em; }
 .map-nav button[data-mapnav="up"] { background-color: #f6b71c; } .map-nav button[data-mapnav="next"] { background-color: #2f6fd6; color: #fff; }
@@ -1306,7 +1306,7 @@ html.modal-open .map-nav { display: none; }
 @media (prefers-reduced-motion: reduce) { .stone.first-spot, .stone.first-spot::after, .spot-hint, .map-nav button.hop span { animation: none; } }
 /* web: the parts beyond Chapter 1 live in the app */
 html.locked:not(.native) .chapter.paid .chapter-banner::after { content: "🔒 In the app"; }
-html.test-site body::after { content: "TEST VERSION"; position: fixed; top: calc(6px + env(safe-area-inset-top)); right: 6px; z-index: 9999; pointer-events: none; background: #7b3fe4; color: #fff; font: 800 11px var(--display); letter-spacing: .04em; padding: 3px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+html.test-site body::after { content: "TEST VERSION"; position: fixed; top: calc(6px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))); right: 6px; z-index: 9999; pointer-events: none; background: #7b3fe4; color: #fff; font: 800 11px var(--display); letter-spacing: .04em; padding: 3px 9px; border-radius: 99px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
 .web-app-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 18px 0 0; text-align: center; font-weight: 700; color: #3d4a66; }
 .web-pass .as-badge { margin: 6px auto; }
 
@@ -1364,18 +1364,18 @@ html.ui-contrast-aa .stone .label .stars span:not(.off) { -webkit-text-stroke: 1
 html.ui-contrast-aa .drop small, html.ui-contrast-aa [class*="drop"] small { color: #1d4f9e; }
 html.ui-contrast-aa .greet.night :is(.greet-wotd, .greet-drop) { color: var(--ink); }
 /* 4 · nav-split: a dedicated, high-contrast tab bar; chapter Back / Top / Next sit inside each chapter */
-html.ui-nav-split .bottom-nav { background: #1f2a44; background-image: none; border-top: 0; padding: 6px 8px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(31,42,68,.28); }
+html.ui-nav-split .bottom-nav { background: #1f2a44; background-image: none; border-top: 0; padding: 6px 8px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); box-shadow: 0 -6px 18px rgba(31,42,68,.28); }
 html.ui-nav-split .nav-btn { color: #eef3ff; min-height: 62px; justify-content: center; }
 html.ui-nav-split .nav-btn.active { background: #fffdf8; color: #1d4f9e; }
 html.ui-nav-split .nav-label { font-size: 12.5px; }
 @media (max-width: 379px) { .nav-btn { min-width: 0; } .nav-label, html.ui-nav-split .nav-label { white-space: normal; font-size: 11px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; } }   /* very narrow phones: the four tab labels wrap instead of running off the screen */
-html.ui-nav-split .nav-space { height: calc(108px + env(safe-area-inset-bottom)); }
+html.ui-nav-split .nav-space { height: calc(108px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
 @media (orientation: landscape) and (max-height: 500px) {   /* phone on its side: a slim tab bar (icon beside the label) leaves room for the page */
-  html.ui-nav-split .bottom-nav { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  html.ui-nav-split .bottom-nav { padding: 4px 8px calc(4px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
   .nav-btn, html.ui-nav-split .nav-btn { flex-direction: row; gap: 6px; min-height: 44px; padding: 4px 6px; }
   .nav-icon img.ic { width: 24px; height: 24px; } .nav-icon { font-size: 22px; }
-  .nav-space, html.ui-nav-split .nav-space { height: calc(62px + env(safe-area-inset-bottom)); }
-  .play-fab { bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .nav-space, html.ui-nav-split .nav-space { height: calc(62px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
+  .play-fab { bottom: calc(66px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
 }
 .ch-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 12px; }
 .ch-hop { min-height: 48px; max-width: 100%; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--snow); background-image: var(--paper); color: var(--ink); font: 800 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
@@ -1616,7 +1616,7 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 .wg-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #eef4ff; font-size: 18px; } .wg-row.got .wg-ic { background: #2fa75a; color: #fff; font-weight: 800; }
 .play-fab { display: none; } html.ui-play-fab body[data-screen="map"].scrolled-down:not(.sheet-open) .play-fab { display: block; }
 html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab, html.ui-fab-quiet body[data-screen="map"].foot-near .play-fab, html.ui-fab-quiet body[data-screen="map"].next-near .play-fab { display: none !important; }   /* 1.5 fab-quiet: no floating button over the grown-ups' cards */
-.play-fab { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 30; border: 0; border-radius: 999px; padding: 14px 20px; background: #2fa75a; color: #fff; font: 800 17px var(--display); box-shadow: 0 5px 0 #1e7a3f, 0 8px 18px rgba(0,0,0,.25); cursor: pointer; }
+.play-fab { position: fixed; right: max(14px, max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))); bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 30; border: 0; border-radius: 999px; padding: 14px 20px; background: #2fa75a; color: #fff; font: 800 17px var(--display); box-shadow: 0 5px 0 #1e7a3f, 0 8px 18px rgba(0,0,0,.25); cursor: pointer; }
 .rest-stop { display: flex; align-items: center; gap: 12px; width: min(560px, 100%); margin: 6px auto 18px; padding: 10px 14px; border-radius: 18px; border: 2px dashed #d89f18; background: #fff8e1; color: #5c3d00; text-align: left; cursor: pointer; }
 .rest-stop .rs-ico { font-size: 30px; } .rest-stop small { display: block; font-weight: 800; color: #8a6200; } .rest-stop b { font: 800 17px var(--display); color: #1f2a44; } .rest-stop > i { margin-left: auto; font-style: normal; font-weight: 800; }
 .gotd { display: block; width: 100%; text-align: left; margin: 4px 0 10px; padding: 12px 16px; border-radius: 18px; border: 3px solid #f6b71c; background: linear-gradient(135deg, #fff8e1, #ffe9a8); color: #1f2a44; cursor: pointer; }
@@ -1730,6 +1730,21 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
 /* Running inside the iPhone/iPad app (Capacitor) rather than in a browser: everything is bundled, so the web-only extras are hidden */
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 if (NATIVE) document.documentElement.classList.add("native");
+/* Android's Back button (and back gesture) steps back inside the app: it closes the parent check or an open sheet,
+   leaves a lesson, game or story for the map, and only on the map sends the app to the background (never mid-lesson). */
+function androidBack() {
+  const vis = e => e && e.offsetParent !== null;
+  const gate = document.getElementById("gate"); if (gate) { closeGate(); return; }
+  const close = [...document.querySelectorAll(".sheet .sheet-x, .sheet [id$='Close'], .sheet-back")].find(vis);
+  if (close) { close.click(); return; }
+  if (S.screen !== "map") { const q = [...document.querySelectorAll("#quit, #placeMap, .lesson-top .x")].find(vis); if (q) q.click(); else { S.screen = "map"; render(); } window.scrollTo(0, 0); return; }
+  if (scrollY > 400) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  try { window.Capacitor.Plugins.App.minimizeApp(); } catch (e) {}
+}
+/* Android (Google Play) build: the same app, with Google's store words and Google Play Billing instead of Apple's */
+const ANDROID = NATIVE && !!window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android";
+const STORE = ANDROID ? "Google Play" : "the App Store", STORE_ACCOUNT = ANDROID ? "Google Account" : "Apple ID";
+if (ANDROID) { document.documentElement.classList.add("android"); try { window.Capacitor.Plugins.App.addListener("backButton", () => androidBack()); } catch (e) {} }
 /* Chapters that are not in the App Store app yet. The public website hides them, so visitors never see a chapter they can't find after downloading the app.
    The app itself, the family test site (window.SN_TEST) and private previews still show them. When the app update with a chapter is out on the App Store, delete its id here. */
 const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
@@ -1780,7 +1795,7 @@ async function refreshPass() {
   const N = IAP(); if (!N) return;
   try {
     const { purchases } = await N.getPurchases({ productType: "subs" }), now = Date.now(); let until = 0, id = null;
-    for (const p of purchases || []) if (Object.values(PASS_IDS).includes(p.productIdentifier) && p.isActive !== false) {
+    for (const p of purchases || []) if (Object.values(PASS_IDS).includes(p.productIdentifier) && p.isActive !== false && !(ANDROID && p.purchaseState && String(p.purchaseState) !== "1")) {
       const ex = p.expirationDate ? Date.parse(p.expirationDate) : now + 864e5; if (ex > until) { until = ex; id = p.productIdentifier; } }
     const before = hasPass(); PASS = until > now ? { until, id } : null;
     if (PASS) localStorage.setItem("sn-pass", JSON.stringify(PASS)); else localStorage.removeItem("sn-pass");
@@ -2545,7 +2560,7 @@ async function saveReminder(on) {
   if (on) {
     let p = await L.checkPermissions().catch(() => ({}));
     if (p.display !== "granted") p = await L.requestPermissions().catch(() => ({}));
-    if (p.display !== "granted") { S.remMsg = "Notifications are off for Sajilo Nepali. Turn them on in the iPhone Settings app: Sajilo Nepali → Notifications, then try again."; render(); return; }
+    if (p.display !== "granted") { S.remMsg = ANDROID ? "Notifications are off for Sajilo Nepali. Turn them on in the phone's Settings: Apps → Sajilo Nepali → Notifications, then try again." : "Notifications are off for Sajilo Nepali. Turn them on in the iPhone Settings app: Sajilo Nepali → Notifications, then try again."; render(); return; }
     P.rem = { on: true, t: ($("#remTime") && $("#remTime").value) || "18:30" }; S.remMsg = `✓ Pandu will remind you at ${esc(remLabel(P.rem.t))}.`;
   } else { P.rem = { on: false, t: (P.rem && P.rem.t) || "18:30" }; S.remMsg = "Reminder turned off."; }
   save(); await scheduleReminders(); render();
@@ -2555,7 +2570,7 @@ if (featureOn("daily-reminder")) { setTimeout(scheduleReminders, 1500); document
    the small native plugin in native/icloud-sync), so it follows them to their other iPhone or iPad on the same Apple
    Account. Merging is per player: whichever copy has more progress (points plus starred lessons) wins. Nothing goes to
    us; without the iCloud capability or an iCloud sign-in it simply does nothing. */
-function icsPlugin() { return typeof NATIVE !== "undefined" && NATIVE && featureOn("icloud-sync") && window.Capacitor.Plugins && window.Capacitor.Plugins.ICloudSync; }
+function icsPlugin() { return typeof NATIVE !== "undefined" && NATIVE && !ANDROID && featureOn("icloud-sync") && window.Capacitor.Plugins && window.Capacitor.Plugins.ICloudSync; }
 function progressOf(raw) { try { const o = JSON.parse(raw || "{}"); return (o.xp || 0) + Object.keys(o.stars || {}).length; } catch (e) { return -1; } }
 async function icloudPull() {
   const I = icsPlugin(); if (!I) return false;
@@ -3087,7 +3102,7 @@ let passProducts = null, passMsg = "";
 async function loadPassProducts() {
   const N = IAP(); if (!N) return;
   try { const { products } = await N.getProducts({ productIdentifiers: Object.values(PASS_IDS), productType: "subs" });
-    passProducts = {}; for (const pr of products || []) passProducts[pr.identifier] = pr; } catch (e) { passProducts = {}; }
+    passProducts = {}; for (const pr of products || []) passProducts[ANDROID ? (pr.planIdentifier || pr.identifier) : pr.identifier] = pr; } catch (e) { passProducts = {}; }   // Google Play lists each base plan; planIdentifier holds its product id
   if (S.screen === "pass") render();
 }
 function renderPass() {
@@ -3114,20 +3129,23 @@ function renderPass() {
       ${hasPass() ? `<p class="pass-h">You have the Family Pass. Thank you! 💛</p>` : `<p class="pass-h">Unlock all of Sajilo Nepali</p>`}
       <ul class="pass-list"><li>📚 Every chapter and every lesson (Chapter 1 is free)</li><li>🌙 Bedtime stories, fables and rhymes (the Moon story is free)</li>
         <li>🎪 Every game: counting, matching, tracing, Bagh-chal and more</li><li>🖨️ Printable tracing sheets and coloring pages</li><li>👨‍👩‍👧 Every child on this device, no ads, ever</li></ul>
-      ${hasPass() ? "" : passProducts == null ? `<p class="note">Loading prices from the App Store…</p>` : ready ? `<div class="pass-plans">${plan("yearly", true)}${plan("monthly")}</div>`
-        : `<p class="note">The App Store can't be reached right now. Please check the internet connection.</p><button class="chip" type="button" id="passRetry">↻ Try again</button>`}
+      ${hasPass() ? "" : passProducts == null ? `<p class="note">Loading prices from ${STORE}…</p>` : ready ? `<div class="pass-plans">${plan("yearly", true)}${plan("monthly")}</div>`
+        : `<p class="note">${ANDROID ? "Google Play" : "The App Store"} can't be reached right now. Please check the internet connection.</p><button class="chip" type="button" id="passRetry">↻ Try again</button>`}
       <p class="pass-msg" id="passMsg" aria-live="polite">${esc(passMsg)}</p>
       <button class="chip" type="button" id="passRestore">Restore purchases</button>
-      <p class="pass-fine">The free trial lasts 7 days and is for new subscribers. Payment is charged to your Apple ID when the trial ends.
+      ${ANDROID ? `<p class="pass-fine">The free trial lasts 7 days and is for new subscribers. Payment is charged to your Google Account when the trial ends.
+        The subscription renews automatically until you cancel it. Manage or cancel any time in Google Play: Payments &amp; subscriptions → Subscriptions.</p>
+      <p class="pass-links"><a href="${SITE_URL}/privacy" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play terms</a></p>`
+      : `<p class="pass-fine">The free trial lasts 7 days and is for new subscribers. Payment is charged to your Apple ID when the trial ends.
         The subscription renews automatically unless it is turned off at least 24 hours before the end of the current period, and the account is
         charged for renewal within 24 hours before the period ends. Manage or cancel any time in your Apple ID's Subscriptions settings.</p>
-      <p class="pass-links"><a href="${SITE_URL}/privacy" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of use</a></p>
+      <p class="pass-links"><a href="${SITE_URL}/privacy" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of use</a></p>`}
     </section>`;
 }
 async function buyPass(key) {
   const N = IAP(), msg = t => { passMsg = t; const m = $("#passMsg"); if (m) m.textContent = t; };
-  if (!N) return; document.querySelectorAll("[data-buy]").forEach(b => b.disabled = true); msg("Opening the App Store…");
-  try { await N.purchaseProduct({ productIdentifier: PASS_IDS[key], productType: "subs" }); await refreshPass();
+  if (!N) return; document.querySelectorAll("[data-buy]").forEach(b => b.disabled = true); msg(`Opening ${STORE}…`);
+  try { await N.purchaseProduct(Object.assign({ productIdentifier: PASS_IDS[key], productType: "subs" }, ANDROID ? { planIdentifier: key } : {})); await refreshPass();   // Google Play base plans are named "yearly" and "monthly"
     if (hasPass()) { passMsg = ""; beep("done"); confetti(); toast("🌟 Welcome to the Family Pass!"); S.screen = "map"; render(); return; }
     msg("The purchase is waiting for approval. It will unlock as soon as it goes through.");
   } catch (e) { msg(/cancel/i.test(String(e && (e.message || e.code))) ? "" : "The purchase didn't go through. Please try again."); }
@@ -5357,12 +5375,12 @@ document.addEventListener("click", e => {
   if (t.id === "openPass") { S.play = false; S.sheet = null; passMsg = ""; S.screen = "pass"; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.buy) { buyPass(t.dataset.buy); return; }
   if (t.id === "passRetry") { passProducts = null; render(); return; }
-  if (t.id === "passRestore") { const N = IAP(); if (!N) return; passMsg = "Checking with the App Store…"; render();
-    N.restorePurchases().catch(() => {}).then(refreshPass).then(() => { passMsg = hasPass() ? "✓ Your Family Pass is restored." : "No Family Pass was found for this Apple ID."; if (hasPass()) { beep("good"); } render(); }); return; }
+  if (t.id === "passRestore") { const N = IAP(); if (!N) return; passMsg = `Checking with ${STORE}…`; render();
+    N.restorePurchases().catch(() => {}).then(refreshPass).then(() => { passMsg = hasPass() ? "✓ Your Family Pass is restored." : `No Family Pass was found for this ${STORE_ACCOUNT}.`; if (hasPass()) { beep("good"); } render(); }); return; }
   if (t.id === "openPrivacy" || t.id === "openTerms" || t.id === "openHelp") {   // opens in Safari (or a new tab on the web)
-    window.open({ openPrivacy: SITE_URL + "/privacy", openTerms: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", openHelp: SITE_URL + "/support" }[t.id], "_blank", "noopener"); return; }
-  if (t.id === "restorePass") { const N = IAP(); if (!N) return; toast("Checking with the App Store…");
-    N.restorePurchases().catch(() => {}).then(refreshPass).then(() => { toast(hasPass() ? "✓ Your Family Pass is restored." : "No Family Pass was found for this Apple ID."); if (hasPass()) beep("good"); }); return; }
+    window.open({ openPrivacy: SITE_URL + "/privacy", openTerms: ANDROID ? "https://play.google.com/about/play-terms/" : "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", openHelp: SITE_URL + "/support" }[t.id], "_blank", "noopener"); return; }
+  if (t.id === "restorePass") { const N = IAP(); if (!N) return; toast(`Checking with ${STORE}…`);
+    N.restorePurchases().catch(() => {}).then(refreshPass).then(() => { toast(hasPass() ? "✓ Your Family Pass is restored." : `No Family Pass was found for this ${STORE_ACCOUNT}.`); if (hasPass()) beep("good"); }); return; }
   if (t.id === "managePass") { const N = IAP(); if (N) N.manageSubscriptions().catch(() => {}); return; }
   if (t.id === "countNext") { if (S.count.round >= 5) { S.screen = "map"; S.play = true; render(); return; } newCountRound(); render(); setTimeout(() => S.screen === "count" && say(K(window.COUNT_ASK.ne)), 250); return; }
   if (t.id === "openColoring") { S.colorPick = null; S.screen = "coloring"; render(); window.scrollTo(0, 0); return; }
