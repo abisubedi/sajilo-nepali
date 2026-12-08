@@ -136,6 +136,7 @@ button:focus-visible { outline: 3px solid var(--flag-blue); outline-offset: 3px;
 .jp-prog.on { color: var(--ink, #1f2a44); }
 .jump.mini .jp-prog { display: none; }
 .jump.jump-big { position: static; display: flex; flex-wrap: wrap; justify-content: center; }   /* balanced rows; a short last row sits centred */
+.jump.jump-big[hidden] { display: none; }   /* 1.5 first-focus: a brand-new learner sees the start button first */
 .jump.jump-big .jump-pill[data-jump] { flex: 0 0 calc((100% - (var(--cw, 6) - 1) * 8px) / var(--cw, 6)); }
 @media (max-width: 600px) { .jump.jump-big .jump-pill[data-jump] { flex-basis: calc((100% - (var(--cn, 5) - 1) * 5px) / var(--cn, 5)); } }
 .jump.jump-mini { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(-110%); transition: transform .2s ease; }
@@ -741,6 +742,15 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
   .flashcard { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 16px; }
   .flashcard .ctx { flex-basis: 100%; text-align: center; }
 }
+/* 1.5 week-report */
+.wk-card { background: var(--snow); background-image: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.wk-card > b { font: 800 17px var(--display); } .wk-card p { margin: 0; } .wk-h { font-weight: 800; font-size: 14px; color: var(--muted); }
+.wk-words { display: flex; flex-wrap: wrap; gap: 6px; } .wk-words .chip small { color: var(--muted); font-weight: 700; }
+.wk-ask { background: #fff8e1; border: 2px dashed #f3d37a; border-radius: 12px; padding: 8px 10px; }
+/* 1.5 auto-go: the Continue button fills up while it waits to move on */
+.go.auto-go { background-image: linear-gradient(90deg, rgba(255,255,255,.28) 0 50%, transparent 50% 100%); background-size: 200% 100%; background-position: 100% 0; animation: autoFill 3.2s linear forwards; }
+@keyframes autoFill { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .go.auto-go { animation-duration: .01s; } }
 /* 1.5 side-lesson: phone turned sideways, a picking question sits beside its answers instead of above them */
 @media (orientation: landscape) and (max-height: 460px) {
   html.ui-side-lesson body[data-screen="lesson"] .app { max-width: 820px; }
@@ -1716,6 +1726,10 @@ const FEATURES_NOT_IN_APP_YET = [
   "voice-15",   // every line still in an older voice re-recorded in the new warm voice (window.AUDIO_15 in audio-15.js)
   "little-grid",   // Little learners: the three picture answers side by side, so they all fit above the Check bar
   "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section, a chapter's Top / next buttons or the next lesson itself is on screen
+  "tap-pick",   // Little learners: tapping a picture answer checks it at once; a card with its own sound plays it, and a second tap picks it
+  "auto-go",   // Little learners: after a right answer the lesson moves on by itself (Continue fills up like a timer; any other tap stops it)
+  "week-report",   // grown-ups' area: a "This week" card with lessons, days, the new words to tap and hear, and a question to ask at dinner
+  "first-focus",   // a brand-new learner's home: the chapter shortcut row waits until the first lesson is done, so the big start button shows first
   "side-lesson",   // phone turned sideways: the question on the left, the answers on the right, so they all show without scrolling
   "done-first",   // lesson finish screen: "अर्को खेलौँ!" and "Back to the map" right after the stars and stickers, sharing below
 ];
@@ -2636,7 +2650,7 @@ function renderMap() {
         <button class="icon-btn" type="button" id="tBeeps" aria-pressed="${P.beeps !== false}" title="Game chimes (voice clips stay on)" aria-label="Game chimes ${P.beeps !== false ? "on" : "off"}"><span aria-hidden="true">${P.beeps !== false ? "🎵" : "🔕"}</span><small>chimes ${P.beeps !== false ? "on" : "off"}</small></button>
       </div>`}
     </div>
-    <nav class="jump jump-big" aria-label="Jump to a chapter" style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>
+    <nav class="jump jump-big" aria-label="Jump to a chapter"${featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? " hidden" : ""} style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>
     <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. ${greetExtra() || streakLine()}</p>
       ${(() => { const fc = S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && orderedLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || orderedLessons().find(l => !P.stars[starKey(l.id)]); const fresh = featureOn("first-start") && !Object.keys(P.stars).some(k => P.stars[k]); return nx ? `<button class="play-next${fresh ? " first-go" : ""}" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>${fresh ? "▶ Start your first 2-minute lesson" : "▶ Play next"}</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}${fresh ? " →" : ""}</span></button>` : ""; })()}
@@ -3609,6 +3623,16 @@ function updateMeter() {
 }
 
 /* ---------- Answers ---------- */
+/* 1.5 auto-go: after a right answer a little learner moves on by itself once the word has been said; the Continue
+   button fills up like a timer so grown-ups see it coming, and tapping anything else on the page stops it */
+let autoT = 0;
+function autoGo() {
+  const nx = $("#next"); if (!nx) return; clearTimeout(autoT);
+  nx.classList.add("auto-go"); const q0 = S.queue[0];
+  const stop = e => { if (e && e.target.closest && e.target.closest("#next")) return; clearTimeout(autoT); nx.classList.remove("auto-go"); document.removeEventListener("pointerdown", stop, true); };
+  document.addEventListener("pointerdown", stop, true);
+  autoT = setTimeout(() => { document.removeEventListener("pointerdown", stop, true); if (document.body.contains(nx) && S.queue[0] === q0 && S.screen === "lesson") nx.click(); }, 3200);
+}
 function setFeedback(good, solutionHTML, sayKey) {
   const ex = S.lastItem && S.lastItem.ex; S.lastItem = null;
   if (ex && solutionHTML) solutionHTML += `<span class="fb-ex">🗣️ ${neHTML(ex.ne.replace(/।$/, ""), ex.rom, K(ex.ne))} <small>${esc(ex.en)}</small></span>`;
@@ -3619,6 +3643,7 @@ function setFeedback(good, solutionHTML, sayKey) {
     ? `<div class="fb-row">${pandu(panduSrc("cheer") ? "cheer" : "wave", "fb-pandu pop")}<div><p>🎉 ${neSpan(ch[0])} <span class="rom">${ch[1]}</span> ${ch[2]}</p>${solutionHTML ? `<div class="sol">${solutionHTML}</div>` : ""}</div></div><button class="go" type="button" id="next"><span lang="ne">हुन्छ!</span> · Continue</button>`
     : `<div class="fb-row">${pandu("oops", `fb-pandu pop${featureOn("pandu-tilt") ? " tilt" : ""}`)}<div><p>Almost! Let\'s hear it together:</p><div class="sol">${solutionHTML}</div></div></div><button class="go" type="button" id="next"><span lang="ne">ठीक छ</span> · Got it</button>`;
   $("#next").focus({ preventScroll: true });
+  if (good && featureOn("auto-go") && P.level !== "big" && S.screen === "lesson") autoGo();
   const keepVisible = () => {
     const drawer = fb.getBoundingClientRect(), pick = document.querySelector(".opt.right") || document.querySelector(".opt.wrong");
     if (!pick || pick.getBoundingClientRect().bottom <= drawer.top - 8) return;
@@ -3869,6 +3894,7 @@ function renderDone() {
   const words = knownWordCount(), fresh = SEALS.filter(x => words >= x[0] && !(P.seals || []).includes(x[0]));
   if (fresh.length) { P.seals = [...(P.seals || []), ...fresh.map(x => x[0])]; save(); }
   if (featureOn("share-card") && S.lesson && S.lesson.id) { P.lastWin = { kind: "lesson", id: S.lesson.id, day: today() }; save(); }
+  if (featureOn("week-report") && S.lesson && S.lesson.id && !S.lesson.team) { P.wk = P.wk || {}; const d = P.wk[today()] = P.wk[today()] || []; if (!d.includes(S.lesson.id)) { d.push(S.lesson.id); Object.keys(P.wk).forEach(k => { if (new Date(k.replace(/-/g, "/")) < Date.now() - 15 * 864e5) delete P.wk[k]; }); save(); } }   // 1.5 week-report: which lessons were finished on which day
   const newSeal = fresh[fresh.length - 1];
   const navFirst = featureOn("done-first");   // 1.5: the next-step buttons come straight after the stars and stickers; grown-up sharing moves below
   const doneNav = `${nextLessonAfter(S.lesson) ? `<button class="go play-next" type="button" data-lesson="${nextLessonAfter(S.lesson).id}">▶ ${featureOn("first-start") ? `<span lang="ne">अर्को खेलौँ!</span> · ` : "Play next: "}${esc(nextLessonAfter(S.lesson).title)} →</button><button class="chip" type="button" id="home">🗺️ Back to the map</button>` : `<button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button>`}<button class="chip" type="button" id="again">Play again</button>`;
@@ -4700,12 +4726,27 @@ function stickers14HTML() {
     ${storyStickersHTML()}
     ${sealsHTML()}`;
 }
+/* 1.5 week-report: a "This week" snapshot at the top of the grown-ups' area: lessons, days played, the new words
+   (tap to hear) and one question to ask at dinner, so a busy parent sees progress without opening anything */
+function weekHTML() {
+  const nm = esc(me().name), wk = P.wk || {}, days = [];
+  for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); if (wk[k] && wk[k].length) days.push(k); }
+  const ids = [...new Set(days.flatMap(k => wk[k]))], ls = ids.map(id => window.LESSONS.find(l => l.id === id)).filter(Boolean);
+  if (!ls.length) return `<div class="wk-card"><b>📅 This week</b><p>No lessons yet this week. One 2-minute lesson a day is plenty: tap <b>▶ Play next</b> on the map together.</p></div>`;
+  const seen = new Set(), words = ls.slice().reverse().flatMap(l => (l.letters ? [] : (l.items || [])).filter(it => it && it.ne && it.en && !seen.has(it.ne) && seen.add(it.ne)).slice(0, Math.max(2, Math.ceil(8 / ls.length)))).slice(0, 8);   // a few from each lesson, newest first
+  const ask = words.length ? words[(dayNum() + words.length) % words.length] : null;
+  return `<div class="wk-card"><b>📅 This week</b>
+    <p><b>${ls.length}</b> lesson${ls.length === 1 ? "" : "s"} on <b>${days.length}</b> day${days.length === 1 ? "" : "s"} · 🪔 ${liveStreak()} day${liveStreak() === 1 ? "" : "s"} in a row</p>
+    ${words.length ? `<p class="wk-h">New words ${nm} met (tap to hear):</p><div class="wk-words">${words.map(it => `<span class="chip" role="button" tabindex="0" data-say="${esc(K(it.ne))}"><span lang="ne">${esc(it.ne)}</span> <small>${esc(it.en)}</small></span>`).join("")}</div>` : ""}
+    ${ask ? `<p class="wk-ask">🍽️ At dinner, ask ${nm}: <i>“How do you say ‘${esc(ask.en)}’ in Nepali?”</i> (<span lang="ne">${esc(ask.ne)}</span>)</p>` : ""}</div>`;
+}
 /* grown-groups: the grown-ups' area in three groups (family & voice, progress, device & app) */
 function grown14HTML() {
   const nm = esc(me().name), nf = Object.keys(FAM).length, nm2 = (P.misses || []).length;
   const grp = (open, ico, title, sub, body) => `<details class="gg"${open ? " open" : ""}><summary><span class="gg-ico" aria-hidden="true">${ico}</span><span><b>${title}</b><small>${sub}</small></span><i aria-hidden="true">▾</i></summary><div class="settings">${body}</div></details>`;
   return `<section class="grownups gg-wrap" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
+      ${featureOn("week-report") ? weekHTML() : ""}
       ${grp(true, ic("voice", "🎙️"), "Family &amp; voice", "Grandparents' cheers and everyday phrases",
         `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
@@ -5407,7 +5448,10 @@ document.addEventListener("click", e => {
     $("#check").disabled = S.picked.length !== q.want.length; return;
   }
   if (t.dataset.i != null) {
+    const kidTap = featureOn("tap-pick") && littleGuide(S.queue[0]) && !t.closest(".team");   // 1.5 tap-pick: little learners pick by tapping, no Check button hunt
+    if (kidTap && S.sel === +t.dataset.i && !S.answered) { checkChoice(); return; }   // a card with its own sound: tap it again to pick it
     S.sel = +t.dataset.i;
+    if (kidTap && !t.dataset.optsay && t.classList.contains("opt")) { document.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === t)); beep("tap"); const q0 = S.queue[0], i0 = S.sel; setTimeout(() => { if (S.queue[0] === q0 && S.sel === i0 && !S.answered) checkChoice(); }, 300); return; }   // a picture card: tapping it is the answer
     document.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === t));
     $("#check").disabled = false;
     if (t.dataset.optsay) say(t.dataset.optsay, t); else beep("tap");
