@@ -741,6 +741,17 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
   .flashcard { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 16px; }
   .flashcard .ctx { flex-basis: 100%; text-align: center; }
 }
+/* 1.5 side-lesson: phone turned sideways, a picking question sits beside its answers instead of above them */
+@media (orientation: landscape) and (max-height: 460px) {
+  html.ui-side-lesson body[data-screen="lesson"] .app { max-width: 820px; }
+  html.ui-side-lesson body[data-screen="lesson"] .lesson-top .x { width: 44px; height: 44px; }
+  html.ui-side-lesson section.q:has(> .prompt + .opts) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px 14px; align-items: start; }
+  html.ui-side-lesson section.q:has(> .prompt + .opts) > .ask { grid-column: 1 / -1; margin: 0; }
+  html.ui-side-lesson section.q:has(> .prompt + .opts) > .prompt { grid-column: 1; }
+  html.ui-side-lesson section.q:has(> .prompt + .opts) > :not(.ask):not(.prompt) { grid-column: 2; }
+  html.ui-side-lesson section.q:has(> .prompt + .opts) > .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.ui-side-lesson body:not(.lv-big) section.q:has(> .prompt + .opts) > .opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 /* iPads: use the extra room for bigger pictures */
 @media (min-width: 700px) and (min-height: 900px) {
   .app { max-width: 760px; }
@@ -1335,8 +1346,16 @@ html.ui-nav-split .nav-btn.active { background: #fffdf8; color: #1d4f9e; }
 html.ui-nav-split .nav-label { font-size: 12.5px; }
 @media (max-width: 379px) { .nav-btn { min-width: 0; } .nav-label, html.ui-nav-split .nav-label { white-space: normal; font-size: 11px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; } }   /* very narrow phones: the four tab labels wrap instead of running off the screen */
 html.ui-nav-split .nav-space { height: calc(108px + env(safe-area-inset-bottom)); }
+@media (orientation: landscape) and (max-height: 500px) {   /* phone on its side: a slim tab bar (icon beside the label) leaves room for the page */
+  html.ui-nav-split .bottom-nav { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  .nav-btn, html.ui-nav-split .nav-btn { flex-direction: row; gap: 6px; min-height: 44px; padding: 4px 6px; }
+  .nav-icon img.ic { width: 24px; height: 24px; } .nav-icon { font-size: 22px; }
+  .nav-space, html.ui-nav-split .nav-space { height: calc(62px + env(safe-area-inset-bottom)); }
+  .play-fab { bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
 .ch-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 12px; }
 .ch-hop { min-height: 48px; max-width: 100%; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--snow); background-image: var(--paper); color: var(--ink); font: 800 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.ch-hop:not(.ch-top) { display: inline-flex; align-items: center; gap: 4px; } .hop-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* a long chapter name shortens, the arrow stays */
 .ch-foot > :first-child { justify-self: start; } .ch-foot > :last-child { justify-self: end; }
 .ch-hop.ch-top { background: #f6b71c; border-color: #c8951a; box-shadow: 0 3px 0 #c8951a; color: #1f2a44; }
 /* 5 · level-scale: Little learners get bigger pictures and taps, fewer words; Big learners keep the question in view above the keyboard */
@@ -1471,6 +1490,7 @@ html.eve .tp-ground { stroke: #4a4f6c; opacity: .9; } html.eve .tp-stones { stro
 @keyframes festPulse { 50% { box-shadow: 0 0 0 5px rgba(226, 69, 60, .18); } }
 @media (prefers-reduced-motion: reduce) { .fest-count-chip.soon { animation: none; } }
 @media (max-width: 400px) { .fest-count-chip small { font-size: 12px; } .fest-count-chip { padding: 4px 9px; } }
+@media (max-width: 359px) { html.ui-calm-top .stats .fest-count-chip b { display: none; } }   /* no room for the name: icon and days only (the name is in its label) */
 .fest-up { display: flex; flex-direction: column; gap: 6px; }
 .fest-up-row { display: flex; align-items: center; gap: 10px; background: var(--snow); border: 2px solid var(--line); border-radius: 16px; padding: 8px 12px; }
 .fest-up-row.now { border-color: #f6b71c; background: #fff6d6; } .fu-ico { font-size: 26px; } .fu-name { flex: 1; } .fu-name b { font: 800 18px/1.4 var(--display); } .fu-name small { display: block; color: var(--muted); font-weight: 700; }
@@ -1571,7 +1591,7 @@ html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite
 .wg-row b { display: block; font: 800 19px var(--display); } .wg-row small { display: block; color: var(--muted); font-weight: 700; } .wg-row > i { margin-left: auto; font-style: normal; }
 .wg-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #eef4ff; font-size: 18px; } .wg-row.got .wg-ic { background: #2fa75a; color: #fff; font-weight: 800; }
 .play-fab { display: none; } html.ui-play-fab body[data-screen="map"].scrolled-down:not(.sheet-open) .play-fab { display: block; }
-html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab { display: none !important; }   /* 1.5 fab-quiet: no floating button over the grown-ups' cards */
+html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab, html.ui-fab-quiet body[data-screen="map"].foot-near .play-fab, html.ui-fab-quiet body[data-screen="map"].next-near .play-fab { display: none !important; }   /* 1.5 fab-quiet: no floating button over the grown-ups' cards */
 .play-fab { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 30; border: 0; border-radius: 999px; padding: 14px 20px; background: #2fa75a; color: #fff; font: 800 17px var(--display); box-shadow: 0 5px 0 #1e7a3f, 0 8px 18px rgba(0,0,0,.25); cursor: pointer; }
 .rest-stop { display: flex; align-items: center; gap: 12px; width: min(560px, 100%); margin: 6px auto 18px; padding: 10px 14px; border-radius: 18px; border: 2px dashed #d89f18; background: #fff8e1; color: #5c3d00; text-align: left; cursor: pointer; }
 .rest-stop .rs-ico { font-size: 30px; } .rest-stop small { display: block; font-weight: 800; color: #8a6200; } .rest-stop b { font: 800 17px var(--display); color: #1f2a44; } .rest-stop > i { margin-left: auto; font-style: normal; font-weight: 800; }
@@ -1594,7 +1614,8 @@ html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab { display: none !
 .dg-tile.warm { background: #fff3d6; border-color: #f0b95a; box-shadow: 0 3px 0 #f0b95a; } .dg-tile.blue { background: #2f6fd6; border-color: #2f6fd6; box-shadow: 0 3px 0 #1d4f9e; } .dg-tile.blue b, .dg-tile.blue small { color: #fff; }
 html.eve .dg-tile:not(.warm):not(.blue) { background: rgba(255,255,255,.08); color: #f1ead8; border-color: rgba(255,255,255,.2); box-shadow: none; } html.eve .dg-tile:not(.warm):not(.blue) small { color: #c9c2b0; }
 html.eve .dg-tile.warm b, html.eve .dg-tile.warm small { color: #5c3d00; }
-.chapter.folded .fold-hint { max-width: 118px; margin-left: auto; white-space: normal; line-height: 1.25; }
+.chapter.folded .chapter-banner { flex-wrap: wrap; row-gap: 2px; }
+.chapter.folded .chapter-banner .fold-hint { flex: 1 0 100%; text-align: right; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.25; }   /* its own line under the stars, not squeezed into a narrow column */
 /* stats row: the ⚙️ button always fits on the screen; the festival chip shrinks first */
 html.ui-calm-top .stats { min-width: 0; max-width: 100%; }
 html.ui-calm-top .stats .stat { flex: none; }
@@ -1694,12 +1715,13 @@ const FEATURES_NOT_IN_APP_YET = [
   // for app 1.5. Everything listed for 1.3 and 1.4 shipped in those app versions and is now on everywhere.
   "voice-15",   // every line still in an older voice re-recorded in the new warm voice (window.AUDIO_15 in audio-15.js)
   "little-grid",   // Little learners: the three picture answers side by side, so they all fit above the Check bar
-  "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section is on screen
+  "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section, a chapter's Top / next buttons or the next lesson itself is on screen
+  "side-lesson",   // phone turned sideways: the question on the left, the answers on the right, so they all show without scrolling
   "done-first",   // lesson finish screen: "अर्को खेलौँ!" and "Back to the map" right after the stars and stickers, sharing below
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -2294,7 +2316,7 @@ function playHTML() {
       ${window.STORY ? tile('data-story="1"', "story-2", "🌙", "Moon story", window.STORY.ne) : ""}
       ${window.STORY2 ? tile('data-story="2"', "story-danphe-2", "🐦", "Danphe story", window.STORY2.ne) : ""}
       ${window.RHYMES ? tile('id="openRhymes"', "scene-rhyme-tara", "🎵", "Rhymes", window.RHYMES_TITLE.ne, W.openRhymes) : ""}
-      ${featureOn("lullaby") ? (window.LORIS || []).map(L => tile(`data-lori="${L.id}"`, "pandu-sleep", "🎶", "Lullaby", L.ne)).join("") : ""}
+      ${featureOn("lullaby") ? (window.LORIS || []).map(L => tile(`data-lori="${L.id}"`, "pandu-sleep", "🎶", L.en ? `Lullaby: ${L.en}` : "Lullaby", L.ne)).join("") : ""}
     </div>
     ${tales().length ? `<h4 class="play-shelf">🦊 <span lang="ne">रमाइलो कथा</span> · Daytime stories</h4>
     <div class="play-grid">
@@ -2535,7 +2557,9 @@ let navNap = 0;
 function wakeMapNav(ms = 2200) { document.body.classList.add("nav-awake"); clearTimeout(navNap); navNap = setTimeout(() => document.body.classList.remove("nav-awake"), ms); }
 function updateMapNav() {
   document.body.classList.toggle("scrolled-down", scrollY > 320);
-  if (featureOn("fab-quiet")) { const g = S.screen === "map" && document.querySelector("#app section.grownups"); document.body.classList.toggle("grown-near", !!g && g.getBoundingClientRect().top < innerHeight - 40); }   // 1.5: the floating Play next button steps aside for the grown-ups' section
+  if (featureOn("fab-quiet")) { const g = S.screen === "map" && document.querySelector("#app section.grownups"); document.body.classList.toggle("grown-near", !!g && g.getBoundingClientRect().top < innerHeight - 40);
+    const nb = document.querySelector(".bottom-nav"), fb = nb ? nb.getBoundingClientRect().top : innerHeight - 90, ft = fb - 90; document.body.classList.toggle("foot-near", S.screen === "map" && [...document.querySelectorAll("#app .ch-foot")].some(f => { const r = f.getBoundingClientRect(); return r.bottom > ft && r.top < fb; }));
+    const nx = S.screen === "map" && [...document.querySelectorAll("#app .stone.next, #app .play-next")]; document.body.classList.toggle("next-near", !!nx && nx.some(e => { const r = e.getBoundingClientRect(); return r.bottom > 60 && r.top < fb; })); }   // ...and while the "Next up!" lesson itself is on screen   // ...and for a chapter's Top / next-chapter buttons when they pass behind it   // 1.5: the floating Play next button steps aside for the grown-ups' section
   wakeMapNav();
 }
 window.addEventListener("scroll", updateMapNav, { passive: true });
@@ -2566,11 +2590,11 @@ function renderMap() {
     if (featureOn("fold-done") && nDone === ls.length && c.id !== S.openCh)   // 1.3: a finished chapter shrinks to a small gold medal; tap it to open the chapter again
       return { ms: true, html: `<section class="chapter milestone" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}, finished"><button class="ms-badge" type="button" data-opench="${c.id}" style="--c:${c.color}" aria-label="Chapter ${chNum(c)}, ${esc(c.en)}: finished. Open it again"><span class="ms-medal" aria-hidden="true">🏅</span><span class="ms-txt"><small>${chNum(c)} · ${esc(c.en)}</small>${neSpan(c.ne)}</span><span class="ms-stars" aria-hidden="true">★ <span lang="ne">${toDeva(got)}</span></span></button></section>` };
     const vi = visCh.indexOf(c), prevC = visCh[vi - 1], nextC = visCh[vi + 1];
-    const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> ${esc(prevC.en)}</button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}">${esc(nextC.en)} <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
+    const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> <span class="hop-name">${esc(prevC.en)}</span></button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}"><span class="hop-name">${esc(nextC.en)}</span> <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em></span>
-        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}</span>
+        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
@@ -4792,7 +4816,7 @@ function play14HTML() {
       window.STORY2 ? tile('data-story="2"', "story-danphe-2", "🐦", "Danphe story", window.STORY2.ne) : "",
       ...tales().map(tl => tile(`data-story="${allStories().indexOf(tl) + 1}"`, tl.art, tl.pic, tl.en, tl.ne, (P.worlds || {})["tale-" + tl.id]))].join(""),
     openRhymes: window.RHYMES ? tile('id="openRhymes"', "scene-rhyme-tara", "🎵", "Rhymes", window.RHYMES_TITLE.ne, W.openRhymes) : "",
-    loris: featureOn("lullaby") ? (window.LORIS || []).map(L => tile(`data-lori="${L.id}"`, "pandu-sleep", "🎶", "Lullaby", L.ne)).join("") : "",
+    loris: featureOn("lullaby") ? (window.LORIS || []).map(L => tile(`data-lori="${L.id}"`, "pandu-sleep", "🎶", L.en ? `Lullaby: ${L.en}` : "Lullaby", L.ne)).join("") : "",
     openUkhan: window.HUNT ? tile('id="openUkhan"', "tile-ukhan", "🐸", "Sayings", window.UKHAN_TITLE.ne, W.openUkhan) : "",
     openColoring: window.COLORING && Object.keys(window.COLORING).length ? tile('id="openColoring"', "color-tale-jackal-4", "🖍️", "Coloring pages", "रङ भरौँ") : "" };
   const shelf = (ico, ne, en, keys) => { const g = keys.map(k => T[k] || "").join(""); return g ? `<h4 class="play-shelf">${ico} <span lang="ne">${ne}</span> · ${en}</h4><div class="play-grid">${g}</div>` : ""; };
