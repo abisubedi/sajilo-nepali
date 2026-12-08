@@ -742,6 +742,15 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
   .flashcard { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 16px; }
   .flashcard .ctx { flex-basis: 100%; text-align: center; }
 }
+/* 1.5 new-month */
+.play-tile .nw-ico { width: 64px; height: 64px; display: grid; place-items: center; font-size: 36px; } .play-tile .nw-ico .li-art { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+/* 1.5 place-check */
+.place-chip { align-self: stretch; text-align: left; white-space: normal; border-color: #9fbef0; background: #e3eeff; color: #1d4f9e; font-weight: 800; }
+.place-done p { max-width: 520px; margin-left: auto; margin-right: auto; }
+/* 1.5 review-ask */
+.rv-card { background: #fff8e1; border: 2px solid #f3d37a; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; } .rv-card p { margin: 0; }
+/* 1.5 ask-name */
+.player-form .ask-pandu { width: 56px; height: 56px; vertical-align: middle; margin-right: 6px; }
 /* 1.5 daily-reminder */
 .rem-panel { flex-basis: 100%; background: var(--snow); border: 2px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .rem-panel p { margin: 0; } .rem-panel small { color: var(--muted); } .rem-time { display: flex; align-items: center; gap: 10px; font-weight: 800; }
@@ -1733,6 +1742,11 @@ const FEATURES_NOT_IN_APP_YET = [
   "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section, a chapter's Top / next buttons or the next lesson itself is on screen
   "tap-pick",   // Little learners: tapping a picture answer checks it at once; a card with its own sound plays it, and a second tap picks it
   "auto-go",   // Little learners: after a right answer the lesson moves on by itself (Continue fills up like a timer; any other tap stops it)
+  "icloud-sync",   // app only: every player's progress kept in the family's iCloud, so it follows them to their other iPhone or iPad
+  "review-ask",   // app only: after 5 finished lessons, an "Enjoying Sajilo Nepali?" card in the grown-ups' area opens Apple's rating popup
+  "ask-name",   // after picking Little or Big learners, Pandu asks the child's name (skippable), used in praise, certificates, reminders
+  "place-check",   // Big learners: a 1-minute "What do you already know?" round that lets them skip lessons they already know
+  "new-month",   // a "New this month" shelf at the top of Play
   "daily-reminder",   // app only: a daily phone reminder at a time the grown-up picks (Settings > For grown-ups), skipped on days already played
   "week-report",   // grown-ups' area: a "This week" card with lessons, days, the new words to tap and hear, and a question to ask at dinner
   "first-focus",   // a brand-new learner's home: the chapter shortcut row waits until the first lesson is done, so the big start button shows first
@@ -1802,7 +1816,7 @@ const LEVELS = {
 };
 const LV = () => LEVELS[P.level];
 const romOn = () => !!P.romBy[P.level];
-function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} icloudPush(); }
 const starKey = id => P.level + ":" + id;
 const dayKey = d => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 const today = () => dayKey(new Date());
@@ -2165,6 +2179,7 @@ function render() {
   else if (S.screen === "story") renderStory();
   else if (S.screen === "car") renderCar();
   else if (S.screen === "scene") renderScene();
+  else if (S.screen === "place") renderPlace();
   else if (S.screen === "room") renderRoom();
   else if (S.screen === "cert") renderCert();
   else if (S.screen === "mbadge") renderMBadge();
@@ -2420,10 +2435,10 @@ function playersHTML() {
   const cur = ed && ed !== "new" ? PL.list.find(x => x.id === ed) : null;
   const pick = ed ? (S.pickAvatar || (cur ? cur.avatar : AVATARS.find(a => !PL.list.some(x => x.avatar === a)) || AVATARS[0])) : "";
   const form = ed ? `<div class="player-form">
-      <label for="playerName"><b>${ed === "new" ? "New player" : "Edit player"}</b></label>
-      <input id="playerName" maxlength="14" autocomplete="off" placeholder="Name" value="${esc(cur ? cur.name : "")}">
+      <label for="playerName"><b>${S.askName ? `${pandu("wave", "ask-pandu")} Hi, I'm Pandu! What's your name? <span lang="ne">तपाईंको नाम के हो?</span>` : ed === "new" ? "New player" : "Edit player"}</b></label>
+      <input id="playerName" maxlength="14" autocomplete="off" placeholder="${S.askName ? "Your first name" : "Name"}" value="${esc(cur && !(S.askName && cur.name === "Player 1") ? cur.name : "")}">
       <div class="avatar-row" role="group" aria-label="Choose an animal">${AVATARS.map(a => `<button type="button" class="avatar${a === pick ? " on" : ""}" data-avatar="${a}" aria-pressed="${a === pick}">${avatarHTML(a)}</button>`).join("")}</div>
-      <div class="share-btns"><button class="chip primary" type="button" id="playerSave">Save</button><button class="chip" type="button" id="playerCancel">Cancel</button>
+      <div class="share-btns"><button class="chip primary" type="button" id="playerSave">Save</button><button class="chip" type="button" id="playerCancel">${S.askName ? "Skip" : "Cancel"}</button>
       ${cur && cur.id !== "p1" ? `<button class="chip" type="button" id="playerDelete" data-id="${cur.id}">Remove</button>` : ""}</div></div>` : "";
   return `<div class="sheet-back" id="playersBack"></div><div class="sheet players" role="dialog" aria-modal="true" aria-label="Who is playing?">
     <button class="x sheet-x" type="button" id="playersClose" aria-label="Close">✕</button>
@@ -2536,6 +2551,42 @@ async function saveReminder(on) {
   save(); await scheduleReminders(); render();
 }
 if (featureOn("daily-reminder")) { setTimeout(scheduleReminders, 1500); document.addEventListener("visibilitychange", () => { if (document.hidden) scheduleReminders(); }); }
+/* 1.5 icloud-sync: in the app, every player's progress is kept in the family's own iCloud (key-value storage, through
+   the small native plugin in native/icloud-sync), so it follows them to their other iPhone or iPad on the same Apple
+   Account. Merging is per player: whichever copy has more progress (points plus starred lessons) wins. Nothing goes to
+   us; without the iCloud capability or an iCloud sign-in it simply does nothing. */
+function icsPlugin() { return typeof NATIVE !== "undefined" && NATIVE && featureOn("icloud-sync") && window.Capacitor.Plugins && window.Capacitor.Plugins.ICloudSync; }
+function progressOf(raw) { try { const o = JSON.parse(raw || "{}"); return (o.xp || 0) + Object.keys(o.stars || {}).length; } catch (e) { return -1; } }
+async function icloudPull() {
+  const I = icsPlugin(); if (!I) return false;
+  try {
+    const r = await I.get({ key: "save" }); if (!r || !r.value) return false;
+    const o = JSON.parse(r.value); if (!o || !o.players || !Array.isArray(o.players.list) || !o.data) return false;
+    try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
+    let changed = false;
+    o.players.list.forEach(x => {
+      if (!x || !/^p\d+$/.test(x.id) || typeof o.data[x.id] !== "string") return;
+      const theirs = o.data[x.id], mine = localStorage.getItem(keyFor(x.id)), local = PL.list.find(y => y.id === x.id);
+      if (!local) { PL.list.push({ id: x.id, name: x.name, avatar: x.avatar }); changed = true; }
+      if (progressOf(theirs) > progressOf(mine)) { localStorage.setItem(keyFor(x.id), theirs); if (local) { local.name = x.name || local.name; local.avatar = x.avatar || local.avatar; } changed = true; }
+    });
+    if (changed) { savePlayers(); P = load(); if (S && S.screen === "map") render(); }
+    return changed;
+  } catch (e) { return false; }
+}
+let icT = 0;
+function icloudPush() {
+  if (!icsPlugin()) return;
+  clearTimeout(icT);
+  icT = setTimeout(async () => { const I = icsPlugin(); if (!I) return;
+    try { await icloudPull(); const data = {}; PL.list.forEach(x => { data[x.id] = localStorage.getItem(keyFor(x.id)) || "{}"; });
+      await I.set({ key: "save", value: JSON.stringify({ players: PL, data, at: Date.now() }) }); } catch (e) {} }, 4000);
+}
+if (icsPlugin()) {
+  setTimeout(icloudPull, 600);
+  try { icsPlugin().addListener("changed", () => { if (S.screen !== "lesson") icloudPull(); }); } catch (e) {}
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && S.screen !== "lesson") icloudPull(); });
+}
 const offlineUrls = () => [...new Set([...Object.values(AUDIO), ...Object.values(window.IMG || {}), ...Object.values(window.COLORING || {})])];
 async function saveSoundsOffline(btn) {
   if (!navigator.serviceWorker.controller) { btn.textContent = "Reload the page once, then try again"; return; }
@@ -2705,6 +2756,7 @@ function renderMap() {
     <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. ${greetExtra() || streakLine()}</p>
       ${(() => { const fc = S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && orderedLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || orderedLessons().find(l => !P.stars[starKey(l.id)]); const fresh = featureOn("first-start") && !Object.keys(P.stars).some(k => P.stars[k]); return nx ? `<button class="play-next${fresh ? " first-go" : ""}" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>${fresh ? "▶ Start your first 2-minute lesson" : "▶ Play next"}</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}${fresh ? " →" : ""}</span></button>` : ""; })()}
+      ${placeChipHTML()}
       ${featureOn("daily-grid") ? `<div class="daily-grid">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}${littleDailyHTML()}` : `${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
       ${S.showMission ? missionHTML() : ""}
       ${littleDailyHTML()}
@@ -4792,6 +4844,78 @@ function weekHTML() {
     ${words.length ? `<p class="wk-h">New words ${nm} met (tap to hear):</p><div class="wk-words">${words.map(it => `<span class="chip" role="button" tabindex="0" data-say="${esc(K(it.ne))}"><span lang="ne">${esc(it.ne)}</span> <small>${esc(it.en)}</small></span>`).join("")}</div>` : ""}
     ${ask ? `<p class="wk-ask">🍽️ At dinner, ask ${nm}: <i>“How do you say ‘${esc(ask.en)}’ in Nepali?”</i> (<span lang="ne">${esc(ask.ne)}</span>)</p>` : ""}</div>`;
 }
+/* 1.5 new-month: a "✨ New this month" shelf at the top of Play. Add a line to NEW_STUFF whenever something new goes in
+   (the date it was added and the lesson id); each one shows for 45 days, and the shelf hides when
+   nothing is new. Lessons a learner's level can't see are left out. */
+const NEW_STUFF = [
+  { added: "2026-11-27", lesson: "first-greetings" }, { added: "2026-11-27", lesson: "first-food" }, { added: "2026-11-27", lesson: "first-market" },
+  { added: "2026-11-27", lesson: "first-transport" }, { added: "2026-11-27", lesson: "first-safety" }, { added: "2026-11-27", lesson: "first-grammar" },
+];
+function newStuff() { const cut = Date.now() - 45 * 864e5, vis = new Set(visibleLessons().map(l => l.id)); return NEW_STUFF.filter(x => new Date(x.added + "T12:00:00") >= cut && (!x.lesson || vis.has(x.lesson))); }
+function newShelfHTML() {
+  const items = newStuff().map(x => { if (x.lesson) { const l = window.LESSONS.find(y => y.id === x.lesson); if (!l) return ""; const got = P.stars[starKey(l.id)];
+      return `<button class="play-tile" type="button" data-newlesson="${l.id}"><span class="nw-ico">${iconHTML(l)}</span><b>${esc(l.title)}${got ? ` <i class="tick">✓</i>` : ""}</b><small lang="ne">${esc(l.ne)}</small></button>`; } return ""; }).join("");
+  return items ? `<h4 class="play-shelf">✨ <span lang="ne">नयाँ</span> · New this month</h4><div class="play-grid">${items}</div>` : "";
+}
+/* 1.5 place-check: Big learners who already understand some Nepali take a 1-minute check (2 words from each of the
+   first chapters, tap the meaning or "I don't know"). A chapter with both right gets 1 star on each lesson, so
+   "Play next" moves past it; they can still replay those lessons for 3 stars. Offered once, before any Big stars. */
+function placeChipHTML() {
+  if (!featureOn("place-check") || P.level !== "big" || P.placeDone || Object.keys(P.stars).some(k => k.startsWith("big:") && P.stars[k])) return "";
+  return `<button class="chip place-chip" type="button" id="openPlace">🧭 Already know some Nepali? Take the 1-minute check →</button>`;
+}
+function startPlace() {
+  const vis = new Set(visibleLessons().map(l => l.id)), out = [];
+  for (const c of window.CHAPTERS) {
+    const ls = c.lessons.filter(id => vis.has(id)).map(id => window.LESSONS.find(l => l.id === id)).filter(l => l && !l.letters && (l.items || []).length >= 4);
+    if (!ls.length) continue;
+    const pool = ls.flatMap(l => l.items.filter(it => it.ne && it.en)); if (pool.length < 4) continue;
+    const pick = pool.slice().sort(() => Math.random() - .5).slice(0, 2);
+    pick.forEach(it => { const wrong = pool.filter(x => x.en !== it.en).sort(() => Math.random() - .5).slice(0, 3); out.push({ ch: c.id, item: it, opts: [it, ...wrong].sort(() => Math.random() - .5) }); });
+    if (out.length >= 12) break;
+  }
+  S.place = { qs: out, i: 0, right: {}, asked: {} }; S.screen = "place"; render(); window.scrollTo(0, 0);
+}
+function renderPlace() {
+  const R = S.place, q = R.qs[R.i];
+  if (!q) {
+    const passed = Object.keys(R.asked).filter(c => R.right[c] === R.asked[c]), names = [];
+    passed.forEach(cid => { const c = window.CHAPTERS.find(x => x.id === cid); if (!c) return; names.push(c.en); c.lessons.forEach(id => { if (!P.stars[starKey(id)]) P.stars[starKey(id)] = 1; }); });
+    P.placeDone = true; save();
+    const nx = orderedLessons().find(l => !P.stars[starKey(l.id)]);
+    $("#app").innerHTML = `<section class="done place-done">${pandu(passed.length ? "cheer" : "wave", "pop")}<h2>${passed.length ? "Wow, you already know a lot!" : "Let's start from the beginning!"}</h2>
+      <p>${passed.length ? `You already know <b>${names.map(esc).join(", ")}</b>. Those lessons now have ★ so you can move on (play them again any time for ★★★).` : "That's fine: the first lessons are quick, and you'll fly through them."}</p>
+      ${nx ? `<button class="go play-next" type="button" data-lesson="${nx.id}">▶ Start: ${esc(nx.title)}</button>` : ""}<button class="chip" type="button" id="placeMap">Back to the map</button></section>`;
+    if (passed.length) { confetti(); beep("done"); }
+    return;
+  }
+  $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="placeMap" aria-label="Stop the check">✕</button><div class="bar"><i style="width:${Math.round(R.i / R.qs.length * 100)}%"></i></div><span lang="ne">${toDeva(R.i + 1)}/${toDeva(R.qs.length)}</span></div>
+    <section class="q"><p class="ask">🧭 What does this mean?</p>
+    <div class="prompt">${neSpan(q.item.ne, "ne big-ne", K(q.item.ne))}${q.item.rom ? `<span class="rom">${esc(q.item.rom)}</span>` : ""}${sayBtn(K(q.item.ne))}</div>
+    <div class="opts">${q.opts.map((o, j) => `<button class="opt" type="button" data-placeopt="${j}"><span class="en">${esc(o.en)}</span></button>`).join("")}</div>
+    <button class="chip" type="button" data-placeopt="-1">🤷 I don't know</button></section>`;
+  say(K(q.item.ne));
+}
+function placeAnswer(j) {
+  const R = S.place, q = R.qs[R.i]; if (!q || R.busy) return;
+  const good = j >= 0 && q.opts[j] === q.item;
+  R.asked[q.ch] = (R.asked[q.ch] || 0) + 1; if (good) R.right[q.ch] = (R.right[q.ch] || 0) + 1;
+  R.busy = true; beep(good ? "good" : "tap");
+  document.querySelectorAll("[data-placeopt]").forEach(b => { b.disabled = true; const k = +b.dataset.placeopt; if (k >= 0 && q.opts[k] === q.item) b.classList.add("right"); else if (k === j && !good) b.classList.add("wrong"); });
+  setTimeout(() => { R.busy = false; R.i++; renderPlace(); }, good ? 600 : 1100);
+}
+/* 1.5 review-ask: once a family has finished 5 lessons, a small card in the grown-ups' area (never on a child's screen)
+   asks for a rating; "Rate it" sits behind the parent check and opens Apple's own rating popup. "Not now" waits 30 days. */
+function reviewOK() {
+  if (!featureOn("review-ask") || !NATIVE || !(window.Capacitor.Plugins && window.Capacitor.Plugins.InAppReview)) return false;
+  let r = {}; try { r = JSON.parse(localStorage.getItem("sn-review") || "{}"); } catch (e) {}
+  return !r.done && !(r.later && Date.now() < r.later) && Object.values(P.stars || {}).filter(Boolean).length >= 5;
+}
+function reviewHTML() {
+  if (!reviewOK()) return "";
+  return `<div class="rv-card"><p>⭐ <b>Enjoying Sajilo Nepali?</b> A quick rating helps other Nepali families find Pandu.</p>
+    <div class="rem-btns"><button class="go" type="button" id="reviewAsk">⭐ Rate it</button><button class="chip" type="button" id="reviewLater">Not now</button></div></div>`;
+}
 /* grown-groups: the grown-ups' area in three groups (family & voice, progress, device & app) */
 function grown14HTML() {
   const nm = esc(me().name), nf = Object.keys(FAM).length, nm2 = (P.misses || []).length;
@@ -4799,6 +4923,7 @@ function grown14HTML() {
   return `<section class="grownups gg-wrap" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
       ${featureOn("week-report") ? weekHTML() : ""}
+      ${reviewHTML()}
       ${grp(true, ic("voice", "🎙️"), "Family &amp; voice", "Grandparents' cheers and everyday phrases",
         `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
@@ -4920,12 +5045,13 @@ function play14HTML() {
   const S5 = shelf(ic("stories", "📖"), "कथा र चौतारी", "Stories, rhymes & sayings", ["stories", "openRhymes", "loris", "openUkhan", "openColoring"]);
   const ft = featureOn("fast-tracks") && (window.FASTTRACKS || []).length ? `<h4 class="play-shelf">${ic("suitcase", "🧳")} <span lang="ne">छिटो सिकौँ</span> · 3-minute fast-tracks for visits &amp; trips</h4>
     <div class="play-grid">${window.FASTTRACKS.map(f => tile(`data-ft="${f.id}"`, f.art, f.pic, f.en, f.ne, (P.fast || {})[f.id])).join("")}</div>` : "";
+  const nw = featureOn("new-month") ? newShelfHTML() : "";
   const g = gotdId(), gm = (T[g] || "").match(/<b>(.*?)<\/b>/), gn = gm ? gm[1].replace(/ <i.*$/, "") : "", done = P.gotdDay === today();
   const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">${ic("target", "🎯")} <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
   return `<div class="sheet-back" id="playBack"></div><div class="sheet players play-sheet" id="playSheet" role="dialog" aria-modal="true" aria-label="Play">
     <button class="x sheet-x" type="button" id="playClose" aria-label="Close">✕</button>
     <div class="sheet-head"><div><strong>🎪 <span lang="ne">खेलौँ</span> · Play</strong></div></div>
-    ${gotd}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}</div>`;
+    ${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}</div>`;
 }
 const carQuick = () => featureOn("car-pace") && P.carPace === "quick";
 function click14(t) {
@@ -5117,7 +5243,7 @@ function click13(t) {
 document.addEventListener("click", e => { const g = e.target.closest && e.target.closest("[data-rgring]"); if (g && S.screen === "rangoli") rgRing(g.dataset.rgring); });
 
 /* ---------- Events ---------- */
-const GATED = new Set(["openReminder", "openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
+const GATED = new Set(["reviewAsk", "openReminder", "openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
 /* Which taps need the Family Pass (app only): any lesson outside Chapter 1, and every activity in the Play drawer and beyond */
 const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi", "openTalk", "openMadalMatch"]);
 function needsPass(el) {
@@ -5165,7 +5291,7 @@ document.addEventListener("click", e => {
   if (e.target.id === "sheetBack") { S.sheet = null; render(); return; }
   if (e.target.id === "stickBack") { S.stickers = false; render(); return; }
   if (e.target.id === "grownBack") { S.grown = null; render(); return; }
-  if (e.target.id === "playersBack") { S.players = false; S.playerEdit = null; render(); return; }
+  if (e.target.id === "playersBack") { S.players = false; S.playerEdit = null; S.askName = false; render(); return; }
   let t = e.target.closest("[data-opench]") || e.target.closest("button, [data-say], [data-ritu]"); if (!t) return;   // a folded chapter opens wherever you tap it
   // Nepali text inside a button belongs to that button (lesson stones, answer options, tiles, cards).
   if (t.matches("span[data-say]") && t.closest("button")) t = t.closest("button");
@@ -5403,6 +5529,12 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.id === "saveCode") { S.grown = "save"; render(); return; }
+  if (t.id === "openPlace") { startPlace(); return; }
+  if (t.dataset.newlesson) { const l = window.LESSONS.find(x => x.id === t.dataset.newlesson); if (!l) return; say(K(l.ne)); S.play = false; S.sheet = l.id; render(); return; }
+  if (t.dataset.placeopt != null) { placeAnswer(+t.dataset.placeopt); return; }
+  if (t.id === "placeMap") { S.place = null; S.screen = "map"; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "reviewAsk") { try { localStorage.setItem("sn-review", JSON.stringify({ done: Date.now() })); window.Capacitor.Plugins.InAppReview.requestReview(); } catch (e) {} render(); return; }
+  if (t.id === "reviewLater") { try { localStorage.setItem("sn-review", JSON.stringify({ later: Date.now() + 30 * 864e5 })); } catch (e) {} render(); return; }
   if (t.id === "openReminder") { S.remPanel = !S.remPanel; S.remMsg = ""; render(); return; }
   if (t.id === "remSave") { saveReminder(true); return; }
   if (t.id === "remOff") { saveReminder(false); return; }
@@ -5432,7 +5564,7 @@ document.addEventListener("click", e => {
   }
   if (t.dataset.dismiss) { P.misses.splice(+t.dataset.dismiss, 1); save(); if (!P.misses.length) S.grown = null; render(); return; }
   if (t.id === "openPlayers") { S.players = true; S.playerEdit = null; beep("tap"); render(); return; }
-  if (t.id === "playersClose") { S.players = false; S.playerEdit = null; render(); return; }
+  if (t.id === "playersClose") { S.players = false; S.playerEdit = null; S.askName = false; render(); return; }
   if (t.dataset.player) { if (t.dataset.player === PL.current) { S.players = false; render(); } else { beep("good"); switchPlayer(t.dataset.player); } return; }
   if (t.id === "playerAdd") { S.playerEdit = "new"; S.pickAvatar = null; render(); setTimeout(() => $("#playerName") && $("#playerName").focus(), 50); return; }
   if (t.dataset.editPlayer) { S.playerEdit = t.dataset.editPlayer; S.pickAvatar = null; render(); return; }
@@ -5441,7 +5573,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll(".avatar").forEach(a => { const on = a === t; a.classList.toggle("on", on); a.setAttribute("aria-pressed", on); });
     beep("tap"); return;
   }
-  if (t.id === "playerCancel") { S.playerEdit = null; render(); return; }
+  if (t.id === "playerCancel") { S.playerEdit = null; if (S.askName) { S.askName = false; S.players = false; } render(); return; }
   if (t.id === "playerSave") {
     const av = $(".avatar.on").dataset.avatar;
     let name = $("#playerName").value.trim().slice(0, 14);
@@ -5449,7 +5581,7 @@ document.addEventListener("click", e => {
       let n = 2; while (PL.list.some(x => x.id === "p" + n)) n++;
       const id = "p" + n; PL.list.push({ id, name: name || "Player " + n, avatar: av }); savePlayers(); beep("good"); switchPlayer(id);
     } else {
-      const x = PL.list.find(x => x.id === S.playerEdit); if (name && name !== x.name) delete x.deva;   /* a new name gets a fresh Nepali spelling */ x.name = name || x.name; x.avatar = av; savePlayers(); S.playerEdit = null; render();
+      const x = PL.list.find(x => x.id === S.playerEdit); if (name && name !== x.name) delete x.deva;   /* a new name gets a fresh Nepali spelling */ x.name = name || x.name; x.avatar = av; savePlayers(); S.playerEdit = null; if (S.askName) { S.askName = false; S.players = false; if (name) { beep("good"); toast(`नमस्ते, ${name}! 🐼`); } } render();
     }
     return;
   }
@@ -5645,6 +5777,9 @@ render();
     try { localStorage.setItem("sn-welcomed", "1"); } catch (e) {}
     if (/[?&#]home\b/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
     S.screen = "map"; render(); window.scrollTo(0, 0);
+    // 1.5 ask-name: the first time in, Pandu asks the child's name (one tap to skip)
+    let named = true; try { named = !!localStorage.getItem("sn-named"); localStorage.setItem("sn-named", "1"); } catch (e) {}
+    if (featureOn("ask-name") && !named && me().name === "Player 1") { S.players = true; S.playerEdit = PL.current; S.askName = true; render(); setTimeout(() => say(K("तपाईंको नाम के हो?")), 400); }
   }
   root.addEventListener("click", e => {
     const t = e.target.closest("button, a"); if (!t) return;

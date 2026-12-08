@@ -1,0 +1,9 @@
+{
+  "name": "sajilo-icloud-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sajilo Nepali's own tiny Capacitor plugin: keeps progress in the family's iCloud (key-value storage) so it follows them to their other iPhone or iPad.",
+  "capacitor": { "ios": { "src": "ios" } },
+  "files": ["ios/Sources", "Package.swift"],
+  "peerDependencies": { "@capacitor/core": ">=8.0.0" }
+}
