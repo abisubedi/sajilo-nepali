@@ -742,6 +742,11 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
   .flashcard { flex-direction: row; flex-wrap: wrap; justify-content: center; column-gap: 16px; }
   .flashcard .ctx { flex-basis: 100%; text-align: center; }
 }
+/* 1.5 daily-reminder */
+.rem-panel { flex-basis: 100%; background: var(--snow); border: 2px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.rem-panel p { margin: 0; } .rem-panel small { color: var(--muted); } .rem-time { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.rem-time input { font: 800 20px var(--display); padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+.rem-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .rem-btns .go { flex: 1; } .rem-msg { font-weight: 700; }
 /* 1.5 week-report */
 .wk-card { background: var(--snow); background-image: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .wk-card > b { font: 800 17px var(--display); } .wk-card p { margin: 0; } .wk-h { font-weight: 800; font-size: 14px; color: var(--muted); }
@@ -1728,6 +1733,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section, a chapter's Top / next buttons or the next lesson itself is on screen
   "tap-pick",   // Little learners: tapping a picture answer checks it at once; a card with its own sound plays it, and a second tap picks it
   "auto-go",   // Little learners: after a right answer the lesson moves on by itself (Continue fills up like a timer; any other tap stops it)
+  "daily-reminder",   // app only: a daily phone reminder at a time the grown-up picks (Settings > For grown-ups), skipped on days already played
   "week-report",   // grown-ups' area: a "This week" card with lessons, days, the new words to tap and hear, and a question to ask at dinner
   "first-focus",   // a brand-new learner's home: the chapter shortcut row waits until the first lesson is done, so the big start button shows first
   "side-lesson",   // phone turned sideways: the question on the left, the answers on the right, so they all show without scrolling
@@ -2480,11 +2486,56 @@ function settingsHTML() {
     </div>
     <h4 class="set-h">For grown-ups</h4>
     <div class="settings">
+      ${remOK() ? `<button class="chip" type="button" id="openReminder">⏰ Daily reminder: ${P.rem && P.rem.on ? esc(remLabel(P.rem.t)) : "Off"}</button>${S.remPanel ? remPanelHTML() : ""}` : ""}
       <button class="chip" type="button" id="offlineAudio">📶 Save sounds and pictures for offline</button>
       <button class="chip" type="button" id="saveCode">📤 Save code</button>
       <button class="chip" type="button" id="loadCode">📥 Load save code</button>
     </div>`;
 }
+/* 1.5 daily-reminder: a phone notification at a time the grown-up picks ("Pandu is waiting! 2 minutes of Nepali?").
+   App only (local notifications, nothing leaves the device). The next 7 days are scheduled one by one, so a day
+   already played gets no reminder, and if nobody opens the app for a week the reminders stop by themselves. */
+const LN = () => NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+const remOK = () => featureOn("daily-reminder") && !!LN();
+const remLabel = t => { const [h, m] = (t || "18:30").split(":").map(Number); return `${(h % 12) || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+const REM_IDS = [501, 502, 503, 504, 505, 506, 507];
+function remPanelHTML() {
+  const r = P.rem || {};
+  return `<div class="rem-panel"><p><b>⏰ Daily reminder</b><br><small>One gentle note a day on this phone. No reminder on days ${esc(me().name)} has already played.</small></p>
+    <label class="rem-time">Time <input type="time" id="remTime" value="${esc(r.t || "18:30")}"></label>
+    <div class="rem-btns"><button class="go" type="button" id="remSave">${r.on ? "Save time" : "Turn on"}</button>${r.on ? `<button class="chip" type="button" id="remOff">Turn off</button>` : ""}</div>
+    ${S.remMsg ? `<p class="rem-msg">${S.remMsg}</p>` : ""}</div>`;
+}
+function remText(i, h) {
+  const n = me().name && me().name !== "Player 1" ? me().name : "your little one";
+  const T = [`🐼 Pandu is waiting! 2 minutes of Nepali with ${n}?`, `🪔 Keep ${n}'s diyo glowing: one short Nepali lesson today.`,
+    "☕ Chiya time with Pandu? A 2-minute Nepali lesson.", `👵 Hajuraama would love to hear ${n} say नमस्ते today!`,
+    "⭐ 2 minutes, 1 lesson, lots of स्याबास!", h >= 17 ? "🌙 One Nepali word before bed? Pandu has one ready." : h < 12 ? "🌅 Good morning! One Nepali word with breakfast?" : "🎒 After-school Nepali? Pandu has 2 minutes of fun ready.", `🎶 Pandu learned a new word. Can ${n} beat him to it?`];
+  return T[(dayNum() + i) % T.length];
+}
+async function scheduleReminders() {
+  const L = LN(); if (!featureOn("daily-reminder") || !L) return;
+  try {
+    await L.cancel({ notifications: REM_IDS.map(id => ({ id })) });
+    const r = P.rem; if (!r || !r.on) return;
+    const [h, m] = (r.t || "18:30").split(":").map(Number), now = Date.now(), played = P.lastDay === today(), list = [];
+    for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); d.setHours(h, m, 0, 0);
+      if (d.getTime() <= now + 60e3 || (i === 0 && played)) continue;
+      list.push({ id: REM_IDS[i], title: "Sajilo Nepali", body: remText(i, h), schedule: { at: d, allowWhileIdle: true } }); }
+    if (list.length) await L.schedule({ notifications: list });
+  } catch (e) {}
+}
+async function saveReminder(on) {
+  const L = LN(); if (!L) return;
+  if (on) {
+    let p = await L.checkPermissions().catch(() => ({}));
+    if (p.display !== "granted") p = await L.requestPermissions().catch(() => ({}));
+    if (p.display !== "granted") { S.remMsg = "Notifications are off for Sajilo Nepali. Turn them on in the iPhone Settings app: Sajilo Nepali → Notifications, then try again."; render(); return; }
+    P.rem = { on: true, t: ($("#remTime") && $("#remTime").value) || "18:30" }; S.remMsg = `✓ Pandu will remind you at ${esc(remLabel(P.rem.t))}.`;
+  } else { P.rem = { on: false, t: (P.rem && P.rem.t) || "18:30" }; S.remMsg = "Reminder turned off."; }
+  save(); await scheduleReminders(); render();
+}
+if (featureOn("daily-reminder")) { setTimeout(scheduleReminders, 1500); document.addEventListener("visibilitychange", () => { if (document.hidden) scheduleReminders(); }); }
 const offlineUrls = () => [...new Set([...Object.values(AUDIO), ...Object.values(window.IMG || {}), ...Object.values(window.COLORING || {})])];
 async function saveSoundsOffline(btn) {
   if (!navigator.serviceWorker.controller) { btn.textContent = "Reload the page once, then try again"; return; }
@@ -3894,6 +3945,7 @@ function renderDone() {
   const words = knownWordCount(), fresh = SEALS.filter(x => words >= x[0] && !(P.seals || []).includes(x[0]));
   if (fresh.length) { P.seals = [...(P.seals || []), ...fresh.map(x => x[0])]; save(); }
   if (featureOn("share-card") && S.lesson && S.lesson.id) { P.lastWin = { kind: "lesson", id: S.lesson.id, day: today() }; save(); }
+  if (featureOn("daily-reminder")) scheduleReminders();   // played today: today's reminder is dropped
   if (featureOn("week-report") && S.lesson && S.lesson.id && !S.lesson.team) { P.wk = P.wk || {}; const d = P.wk[today()] = P.wk[today()] || []; if (!d.includes(S.lesson.id)) { d.push(S.lesson.id); Object.keys(P.wk).forEach(k => { if (new Date(k.replace(/-/g, "/")) < Date.now() - 15 * 864e5) delete P.wk[k]; }); save(); } }   // 1.5 week-report: which lessons were finished on which day
   const newSeal = fresh[fresh.length - 1];
   const navFirst = featureOn("done-first");   // 1.5: the next-step buttons come straight after the stars and stickers; grown-up sharing moves below
@@ -5065,7 +5117,7 @@ function click13(t) {
 document.addEventListener("click", e => { const g = e.target.closest && e.target.closest("[data-rgring]"); if (g && S.screen === "rangoli") rgRing(g.dataset.rgring); });
 
 /* ---------- Events ---------- */
-const GATED = new Set(["openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
+const GATED = new Set(["openReminder", "openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
 /* Which taps need the Family Pass (app only): any lesson outside Chapter 1, and every activity in the Play drawer and beyond */
 const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi", "openTalk", "openMadalMatch"]);
 function needsPass(el) {
@@ -5351,6 +5403,9 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.id === "saveCode") { S.grown = "save"; render(); return; }
+  if (t.id === "openReminder") { S.remPanel = !S.remPanel; S.remMsg = ""; render(); return; }
+  if (t.id === "remSave") { saveReminder(true); return; }
+  if (t.id === "remOff") { saveReminder(false); return; }
   if (t.id === "loadCode") { S.grown = "load"; render(); setTimeout(() => $("#codeBox") && $("#codeBox").focus(), 50); return; }
   if (t.id === "openMisses") { S.grown = "misses"; render(); return; }
   if (t.id === "grownClose") { S.grown = null; render(); return; }
