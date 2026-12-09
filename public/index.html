@@ -747,6 +747,8 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
 /* 1.5 place-check */
 .place-chip { align-self: stretch; text-align: left; white-space: normal; border-color: #9fbef0; background: #e3eeff; color: #1d4f9e; font-weight: 800; }
 .place-done p { max-width: 520px; margin-left: auto; margin-right: auto; }
+.code-box { display: flex; gap: 8px; justify-content: center; } .code-box input { font: 800 18px var(--display); padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; width: 11em; text-transform: uppercase; }
+.link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; padding: 6px; }
 /* 1.5 review-ask */
 .rv-card { background: #fff8e1; border: 2px solid #f3d37a; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; } .rv-card p { margin: 0; }
 /* 1.5 ask-name */
@@ -1783,7 +1785,15 @@ if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
 const PASS_IDS = { yearly: "app.sajilonepali.pass.yearly", monthly: "app.sajilonepali.pass.monthly" };
 const FREE_CHAPTERS = ["home"];
 let PASS = (() => { try { return JSON.parse(localStorage.getItem("sn-pass") || "null"); } catch (e) { return null; } })();
-const hasPass = () => NATIVE ? !!(PASS && Date.now() < PASS.until + 3 * 864e5) : !!window.SN_TEST;   // the test site is fully unlocked
+/* Store reviewers can't buy or start trials, so a reviewer code (given only in the store's review notes) unlocks the
+   Family Pass on that device for 90 days. Only a SHA-256 hash of the code is kept here. */
+const REVIEW_HASH = "79513e6ea6cb626b2edad9416dbf75d0020d5201a9ab84cf3d6161d2473ac6fa";
+const reviewPass = () => { try { return Date.now() < +(localStorage.getItem("sn-review-pass") || 0); } catch (e) { return false; } };
+async function tryReviewCode(code) {
+  try { const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(code).trim().toUpperCase())))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (h !== REVIEW_HASH) return false; localStorage.setItem("sn-review-pass", String(Date.now() + 90 * 864e5)); syncLock(); return true; } catch (e) { return false; }
+}
+const hasPass = () => NATIVE ? !!(PASS && Date.now() < PASS.until + 3 * 864e5) || reviewPass() : !!window.SN_TEST;   // the test site is fully unlocked
 const APP_STORE = "https://apps.apple.com/us/app/sajilo-nepali/id6834950092";
 /* this site's own address: the test copy never points to the real site in shares, prints or links */
 const SITE = window.SN_TEST ? location.host : "sajilonepali.app", SITE_URL = "https://" + SITE;
@@ -3133,6 +3143,7 @@ function renderPass() {
         : `<p class="note">${ANDROID ? "Google Play" : "The App Store"} can't be reached right now. Please check the internet connection.</p><button class="chip" type="button" id="passRetry">↻ Try again</button>`}
       <p class="pass-msg" id="passMsg" aria-live="polite">${esc(passMsg)}</p>
       <button class="chip" type="button" id="passRestore">Restore purchases</button>
+      ${hasPass() ? "" : S.codeOpen ? `<div class="code-box"><input id="reviewCode" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Reviewer code"><button class="chip" type="button" id="codeGo">Unlock</button></div>` : `<button class="link-btn" type="button" id="codeOpen">Have a reviewer code?</button>`}
       ${ANDROID ? `<p class="pass-fine">The free trial lasts 7 days and is for new subscribers. Payment is charged to your Google Account when the trial ends.
         The subscription renews automatically until you cancel it. Manage or cancel any time in Google Play: Payments &amp; subscriptions → Subscriptions.</p>
       <p class="pass-links"><a href="${SITE_URL}/privacy" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play terms</a></p>`
@@ -5375,6 +5386,8 @@ document.addEventListener("click", e => {
   if (t.id === "openPass") { S.play = false; S.sheet = null; passMsg = ""; S.screen = "pass"; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.buy) { buyPass(t.dataset.buy); return; }
   if (t.id === "passRetry") { passProducts = null; render(); return; }
+  if (t.id === "codeOpen") { S.codeOpen = true; render(); setTimeout(() => $("#reviewCode") && $("#reviewCode").focus(), 50); return; }
+  if (t.id === "codeGo") { const c = ($("#reviewCode") || {}).value || ""; tryReviewCode(c).then(ok => { passMsg = ok ? "✓ Unlocked for review." : "That code didn't work."; if (ok) { beep("good"); S.codeOpen = false; } render(); }); return; }
   if (t.id === "passRestore") { const N = IAP(); if (!N) return; passMsg = `Checking with ${STORE}…`; render();
     N.restorePurchases().catch(() => {}).then(refreshPass).then(() => { passMsg = hasPass() ? "✓ Your Family Pass is restored." : `No Family Pass was found for this ${STORE_ACCOUNT}.`; if (hasPass()) { beep("good"); } render(); }); return; }
   if (t.id === "openPrivacy" || t.id === "openTerms" || t.id === "openHelp") {   // opens in Safari (or a new tab on the web)

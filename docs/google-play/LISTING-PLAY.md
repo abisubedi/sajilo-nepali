@@ -62,9 +62,12 @@ Privacy policy: https://sajilonepali.app/privacy
 ## App content answers (Policy → App content)
 - **Privacy policy:** the link above.
 - **Ads:** No, the app does not contain ads.
-- **App access:** All functionality is available without special access. Add this note: "Chapter 1 is free. Locked parts need the
-  Family Pass subscription (7-day free trial). Tap any lesson with a lock, answer the grown-ups' multiplication question, and the
-  Family Pass screen opens."
+- **Sign in details (was "App access"):** choose **Yes** (subscriptions make part of the app restricted), then **Add instructions**:
+  - Name: `Family Pass (reviewer code)`. Username / password: leave empty, and tick "No other information is required" only if asked.
+  - Instructions: "No account or sign-in. Chapter 1 is free. To open everything without buying: tap any lesson with a lock,
+    answer the grown-ups' multiplication question, and on the Family Pass screen tap 'Have a reviewer code?', enter
+    <REVIEWER CODE> and tap Unlock. All content unlocks on that device for 90 days."
+  - The code itself is not kept in this repository (only its SHA-256 hash, `REVIEW_HASH` in `public/index.html`); the owner has it.
 - **Content rating (IARC questionnaire):** category "Reference, News, or Educational"/education. Violence, fear, sexuality,
   language, drugs, gambling: all **No**. Users interact or exchange content: **No**. Shares location: **No**.
   Digital purchases: **Yes**. Expected result: Everyone / PEGI 3.
