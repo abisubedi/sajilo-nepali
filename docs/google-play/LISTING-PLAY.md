@@ -92,5 +92,5 @@ Create two subscriptions. The app looks for exactly these ids:
 | `app.sajilonepali.pass.yearly` | Sajilo Family Pass (yearly) | `yearly` | 1 year, auto-renewing | Free trial 7 days, new customers |
 | `app.sajilonepali.pass.monthly` | Sajilo Family Pass (monthly) | `monthly` | 1 month, auto-renewing | Free trial 7 days, new customers |
 
-Set prices ($19.99 a year, $2.99 a month, the same as the App Store) and let Google convert them for other countries.
+Set prices ($14.99 a year, $1.99 a month, the same as the App Store) and let Google convert them for other countries.
 Activate each base plan and the trial offer. A payments profile must be set up first (Setup → Payments profile).

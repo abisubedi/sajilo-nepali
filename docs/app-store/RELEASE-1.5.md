@@ -4,9 +4,10 @@ Version **1.5**, build **6** (already set in the Xcode project).
 The app build shows every 1.5 feature automatically. The website (sajilonepali.app) catches up once 1.5 is live on the
 App Store (Part E).
 
-**Price change that goes with 1.5:** the yearly Family Pass becomes **$19.99** (was $24.99). Monthly stays **$2.99**.
-The app shows whatever price Apple sends, so the app itself needs no change for this; you change it in App Store Connect
-(Part A). The support page and the listing text already say $19.99.
+**Price change that goes with 1.5:** the Family Pass becomes **$1.99 a month** (was $2.99) and **$14.99 a year**
+(was $24.99), on both iPhone/iPad and Android. The app shows whatever price Apple or Google sends, so the app itself
+needs no change for this; you change it in App Store Connect (Part A) and in the Play Console. The support page and the
+listing text already say the new prices.
 
 ## What's new since 1.4
 
@@ -63,14 +64,16 @@ ALSO NEW
 
 ## Step by step (on your Mac)
 
-### Part A: change the yearly price (any time, no review needed)
+### Part A: change both prices (any time, no review needed)
 
 1. appstoreconnect.apple.com → **Apps → Sajilo Nepali** → left column **Monetization → Subscriptions** → your group →
-   **Family Pass Yearly** (`app.sajilonepali.pass.yearly`).
-2. **Subscription Prices** → **+** (or **Edit Subscription Price**) → **United States: USD 19.99** → **Next** → let Apple
-   set the other countries → choose a start date (today) → **Confirm**.
-   Existing subscribers get the lower price at their next renewal automatically.
-3. Leave **Family Pass Monthly** at $2.99.
+   **Family Pass Monthly** (`app.sajilonepali.pass.monthly`).
+2. **Subscription Prices** → **+** (or **Edit Subscription Price**) → **United States: USD 1.99** → **Next** → let Apple
+   set the other countries → start date **today** → **Confirm**.
+3. Back to the group → **Family Pass Yearly** (`app.sajilonepali.pass.yearly`) → the same → **USD 14.99** → **Confirm**.
+4. Existing subscribers get the lower price at their next renewal automatically; nothing for them to do.
+5. If App Store Connect shows the subscriptions' **"Review screenshot"** or asks for one, use
+   `docs/app-store/screenshots/review-family-pass.jpg` (shows $14.99 a year and $1.99 a month).
 
 ### Part B: make the build (about 30 minutes)
 
@@ -107,14 +110,14 @@ ALSO NEW
       2 minutes ahead → allow notifications → close the app → the reminder arrives.
     - **iCloud:** with the same Apple Account on iPhone and iPad, finish a lesson on one; open the app on the other
       (give it a minute) and the stars appear.
-    - **Family Pass:** locked items still ask for the pass; the yearly price shows **$19.99** once Part A is done; Restore works.
+    - **Family Pass:** locked items still ask for the pass; the prices show **$14.99 a year** and **$1.99 a month** once Part A is done; Restore works.
     - **Mute switch on:** words still play.
 
 ### Part D: send 1.5 to Apple
 
 11. App Store Connect → the app → next to **iOS App** click **+** → **1.5**.
 12. **What's New:** paste the text above.
-13. **Description:** paste the updated one from `LISTING.md` (new "NEW" lines and **$19.99 a year**).
+13. **Description:** paste the updated one from `LISTING.md` (new "NEW" lines and **$1.99 a month or $14.99 a year**).
 14. **Screenshots:** the 1.4 set can stay. (Optional: new pictures of tap-to-answer and the "This week" card later.)
 15. **Build:** click **+** → **1.5 (6)**.
 16. **App Review Information → Notes:** keep the 1.4 notes and add:
@@ -122,7 +125,7 @@ ALSO NEW
     grown-ups' check); progress syncs through the user's own iCloud key-value storage; a rating card in the grown-ups'
     area uses Apple's standard review prompt. No data is collected."
 17. **Subscriptions review screenshot** (only if App Store Connect asks for it on the yearly price change):
-    `docs/app-store/screenshots/review-family-pass.jpg` (now shows $19.99).
+    `docs/app-store/screenshots/review-family-pass.jpg` (shows $14.99 a year and $1.99 a month).
 18. **App Privacy** stays **Data Not Collected** (iCloud data lives in the family's own Apple account; we never see it).
 19. **Save → Add for Review → Submit for Review.**
 

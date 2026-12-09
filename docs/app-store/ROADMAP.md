@@ -33,13 +33,13 @@ the website-only buttons (save for offline, share the website) are hidden, and R
 
 ## Step 2b: the Family Pass subscription [Claude] ✅ built (needs step 4 before real purchases work)
 Decided: **Chapter 1 is free.** Everything else needs the **Sajilo Family Pass**, which starts with a **7-day free trial**, then
-**$2.99 a month** or **$19.99 a year**. The website stays free.
+**$1.99 a month** or **$14.99 a year**. The website stays free.
 - The purchase screen in the app: Pandu, what's included, both prices with the trial, **Restore purchases**, and links to the
   privacy policy and Apple's standard terms (Apple requires all of these for subscriptions). It opens only after the grown-ups' check.
 - Purchases go straight to Apple (StoreKit); no other company is involved, which keeps the app within the Kids category rules.
 - Locked chapters and activities show a small lock; tapping one opens the grown-ups' check and then the purchase screen.
 - In App Store Connect (step 4) you'll create a subscription group **Sajilo Family Pass** with two products:
-  `app.sajilonepali.pass.monthly` ($2.99) and `app.sajilonepali.pass.yearly` ($19.99), each with a 7-day free trial
+  `app.sajilonepali.pass.monthly` ($1.99) and `app.sajilonepali.pass.yearly` ($14.99), each with a 7-day free trial
   (an "introductory offer"). You'll also need to accept the **Paid Apps agreement** and add bank and tax details.
 
 ### Built (step 2b)
@@ -55,8 +55,8 @@ Decided: **Chapter 1 is free.** Everything else needs the **Sajilo Family Pass**
 1. **Business** (top menu): accept the **Paid Apps** agreement, add bank account and tax forms. Subscriptions can't be sold until this is done.
 2. Your app, then **Monetization, then Subscriptions**: create a subscription group named **Sajilo Family Pass**.
 3. In that group, create two subscriptions:
-   - Reference name "Family Pass Yearly", product ID `app.sajilonepali.pass.yearly`, duration 1 year, price $19.99.
-   - Reference name "Family Pass Monthly", product ID `app.sajilonepali.pass.monthly`, duration 1 month, price $2.99.
+   - Reference name "Family Pass Yearly", product ID `app.sajilonepali.pass.yearly`, duration 1 year, price $14.99.
+   - Reference name "Family Pass Monthly", product ID `app.sajilonepali.pass.monthly`, duration 1 month, price $1.99.
    Put the yearly one at level 1 (top) so a family can switch between them.
 4. For each one: **Subscription Prices, then Introductory Offers, then +**: type **Free trial**, duration **1 week**, all countries.
 5. For each one: add a display name ("Sajilo Family Pass, yearly" / "monthly"), a short description, and the review screenshot
@@ -97,7 +97,7 @@ Apple reviews Kids apps strictly (guidelines 1.3 and 5.1.4):
 3. Pick the build on the app's version page, then **Add for Review**, then **Submit**. Review usually takes 1 to 3 days.
 
 ## Step 8: price ✅ decided
-Free download. Chapter 1 free; the Sajilo Family Pass unlocks everything: 7-day free trial, then $2.99 a month or $19.99 a year
+Free download. Chapter 1 free; the Sajilo Family Pass unlocks everything: 7-day free trial, then $1.99 a month or $14.99 a year
 (see step 2b). The website stays free.
 
 ---
