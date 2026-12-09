@@ -64,7 +64,7 @@ SAFE FOR CHILDREN
 
 SAJILO FAMILY PASS
 Chapter 1 is free. The Sajilo Family Pass unlocks every chapter, story, rhyme and game for everyone on the device.
-• Start with a 7-day free trial, then $2.99 a month or $24.99 a year (prices may vary by country)
+• Start with a 7-day free trial, then $2.99 a month or $19.99 a year (prices may vary by country)
 • Payment is charged to your Apple ID when the trial ends. The subscription renews automatically unless it is turned off
   at least 24 hours before the end of the current period. Manage or cancel any time in your Apple ID's Subscriptions settings.
 
