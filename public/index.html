@@ -1785,7 +1785,8 @@ if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
 const PASS_IDS = { yearly: "app.sajilonepali.pass.yearly", monthly: "app.sajilonepali.pass.monthly" };
 const FREE_CHAPTERS = ["home"];
 let PASS = (() => { try { return JSON.parse(localStorage.getItem("sn-pass") || "null"); } catch (e) { return null; } })();
-/* Store reviewers can't buy or start trials, so a reviewer code (given only in the store's review notes) unlocks the
+/* Google Play's reviewers can't buy or start trials, so a reviewer code (Android app only: Apple does not allow codes
+   that unlock paid content outside in-app purchase; Apple's reviewers use sandbox purchases instead) (given only in the store's review notes) unlocks the
    Family Pass on that device for 90 days. Only a SHA-256 hash of the code is kept here. */
 const REVIEW_HASH = "79513e6ea6cb626b2edad9416dbf75d0020d5201a9ab84cf3d6161d2473ac6fa";
 const reviewPass = () => { try { return Date.now() < +(localStorage.getItem("sn-review-pass") || 0); } catch (e) { return false; } };
@@ -3143,7 +3144,7 @@ function renderPass() {
         : `<p class="note">${ANDROID ? "Google Play" : "The App Store"} can't be reached right now. Please check the internet connection.</p><button class="chip" type="button" id="passRetry">↻ Try again</button>`}
       <p class="pass-msg" id="passMsg" aria-live="polite">${esc(passMsg)}</p>
       <button class="chip" type="button" id="passRestore">Restore purchases</button>
-      ${hasPass() ? "" : S.codeOpen ? `<div class="code-box"><input id="reviewCode" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Reviewer code"><button class="chip" type="button" id="codeGo">Unlock</button></div>` : `<button class="link-btn" type="button" id="codeOpen">Have a reviewer code?</button>`}
+      ${hasPass() || !ANDROID ? "" : S.codeOpen ? `<div class="code-box"><input id="reviewCode" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Reviewer code"><button class="chip" type="button" id="codeGo">Unlock</button></div>` : `<button class="link-btn" type="button" id="codeOpen">Have a reviewer code?</button>`}
       ${ANDROID ? `<p class="pass-fine">The free trial lasts 7 days and is for new subscribers. Payment is charged to your Google Account when the trial ends.
         The subscription renews automatically until you cancel it. Manage or cancel any time in Google Play: Payments &amp; subscriptions → Subscriptions.</p>
       <p class="pass-links"><a href="${SITE_URL}/privacy" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play terms</a></p>`

@@ -40,8 +40,11 @@ brushing up their own Nepali, partners joining a Nepali family, and anyone start
 
 WHAT'S INSIDE
 • Up to 12 chapters of picture lessons: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
-• NEW: A Game of the day, a tidy Play room with shelves, and spoken cheers from Pandu as you learn
-• NEW: A Nepali calendar with the six seasons, your Nepali birthday and the next big festivals
+• NEW: Every line in one warm Nepali voice, and little learners just tap a picture to answer
+• NEW: For grown-ups: a "This week" card with the new words, an optional daily reminder, and progress that follows your family to your other iPhone or iPad through your own iCloud
+• NEW: Big learners who already know some Nepali can take a 1-minute check and skip ahead
+• A Game of the day, a tidy Play room with shelves, and spoken cheers from Pandu as you learn
+• A Nepali calendar with the six seasons, your Nepali birthday and the next big festivals
 • Pandu friends: feed Pandu Nepali snacks with your stars, chat with him, and play Madal match on the drum beat
 • Send to Hajuraama: turn a phrase into a postcard with your own voice for grandparents (after a grown-ups' check)
 • A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and a countdown to the next big festival
@@ -58,7 +61,7 @@ WHAT'S INSIDE
 • Everyone on the device gets their own progress, so kids and grown-ups can learn side by side
 
 SAFE FOR CHILDREN
-• No ads, ever. No accounts, no tracking, and nothing is collected: progress stays on your device
+• No ads, ever. No accounts, no tracking, and nothing is collected: progress stays on your device (and in your own iCloud, if you use it)
 • Works offline: every picture, sound and story is inside the app
 • Buying and settings are behind a grown-ups' check
 
