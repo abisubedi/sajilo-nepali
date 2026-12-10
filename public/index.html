@@ -1753,22 +1753,8 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 /* New features that are not in the App Store app yet: same rule as chapters. They show in the app build, on the test site and in previews, never on the public website.
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
-  // for app 1.5. Everything listed for 1.3 and 1.4 shipped in those app versions and is now on everywhere.
-  "voice-15",   // every line still in an older voice re-recorded in the new warm voice (window.AUDIO_15 in audio-15.js)
-  "little-grid",   // Little learners: the three picture answers side by side, so they all fit above the Check bar
-  "fab-quiet",   // the floating "Play next" button hides once the grown-ups' section, a chapter's Top / next buttons or the next lesson itself is on screen
-  "tap-pick",   // Little learners: tapping a picture answer checks it at once; a card with its own sound plays it, and a second tap picks it
-  "auto-go",   // Little learners: after a right answer the lesson moves on by itself (Continue fills up like a timer; any other tap stops it)
-  "icloud-sync",   // app only: every player's progress kept in the family's iCloud, so it follows them to their other iPhone or iPad
-  "review-ask",   // app only: after 5 finished lessons, an "Enjoying Sajilo Nepali?" card in the grown-ups' area opens Apple's rating popup
-  "ask-name",   // after picking Little or Big learners, Pandu asks the child's name (skippable), used in praise, certificates, reminders
-  "place-check",   // Big learners: a 1-minute "What do you already know?" round that lets them skip lessons they already know
-  "new-month",   // a "New this month" shelf at the top of Play
-  "daily-reminder",   // app only: a daily phone reminder at a time the grown-up picks (Settings > For grown-ups), skipped on days already played
-  "week-report",   // grown-ups' area: a "This week" card with lessons, days, the new words to tap and hear, and a question to ask at dinner
-  "first-focus",   // a brand-new learner's home: the chapter shortcut row waits until the first lesson is done, so the big start button shows first
-  "side-lesson",   // phone turned sideways: the question on the left, the answers on the right, so they all show without scrolling
-  "done-first",   // lesson finish screen: "अर्को खेलौँ!" and "Back to the map" right after the stars and stickers, sharing below
+  // (empty) App 1.5 is live: everything listed for 1.3, 1.4 and 1.5 shipped in those app versions and is now on everywhere.
+  // New app features for 1.6 go here.
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
