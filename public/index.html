@@ -758,6 +758,10 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
 .rem-panel p { margin: 0; } .rem-panel small { color: var(--muted); } .rem-time { display: flex; align-items: center; gap: 10px; font-weight: 800; }
 .rem-time input { font: 800 20px var(--display); padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
 .rem-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .rem-btns .go { flex: 1; } .rem-msg { font-weight: 700; }
+/* 1.6 more-16 */
+.label .new-tag { display: inline-block; font: 800 11px var(--display); letter-spacing: .04em; background: #fff1c1; color: #8a5a00; border: 1.5px solid #f3d37a; border-radius: 999px; padding: 1px 8px; margin-bottom: 2px; font-style: normal; }
+.chapter-banner .ch-new { display: inline-block; margin-top: 3px; font: 800 12px var(--display); color: #8a5a00; background: #fff1c1; border-radius: 999px; padding: 1px 9px; }
+.sf-h { margin: 8px 0 4px; font-weight: 800; } .sf-list { display: flex; flex-direction: column; gap: 6px; }
 /* 1.5 week-report */
 .wk-card { background: var(--snow); background-image: var(--paper); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
 .wk-card > b { font: 800 17px var(--display); } .wk-card p { margin: 0; } .wk-h { font-weight: 800; font-size: 14px; color: var(--muted); }
@@ -1725,6 +1729,8 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
 <script src="audio-13.js"></script>
 <script src="audio-15.js"></script>
 <script src="content-13.js"></script>
+<script src="content-16.js"></script>
+<script src="audio-16.js"></script>
 <script src="img-manifest.js"></script>
 <script src="coloring-manifest.js"></script>
 <script>if ("serviceWorker" in navigator && !window.Capacitor && (location.protocol === "https:" || location.hostname === "localhost" || /\.localhost$/.test(location.hostname) || location.hostname === "127.0.0.1")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
@@ -1755,10 +1761,18 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 const FEATURES_NOT_IN_APP_YET = [
   // (empty) App 1.5 is live: everything listed for 1.3, 1.4 and 1.5 shipped in those app versions and is now on everywhere.
   // New app features for 1.6 go here.
+  "more-16",   // 13 new phrase lessons inside the existing chapters (content-16.js), new missions, Pandu lines, NEW tags and a grown-ups' safety card
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
 ["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+/* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
+const NEW16 = new Set();
+if (featureOn("more-16")) {
+  (window.LESSONS_16 || []).forEach(({ chapter, lesson }) => { const c = window.CHAPTERS.find(x => x.id === chapter); if (!c || window.LESSONS.some(l => l.id === lesson.id)) return;
+    window.LESSONS.push(lesson); c.lessons.push(lesson.id); NEW16.add(lesson.id); });
+  if (window.MISSIONS) window.MISSIONS.push(...(window.MISSIONS_16 || []));
+}
 if (!NATIVE && !window.SN_TEST && !window.SN_PREVIEW) {
   const hide = new Set(window.CHAPTERS.filter(c => NOT_IN_APP_YET.includes(c.id)).flatMap(c => c.lessons));
   window.CHAPTERS = window.CHAPTERS.filter(c => !NOT_IN_APP_YET.includes(c.id));
@@ -1852,7 +1866,8 @@ const AUDIO = window.AUDIO || {};
 if (featureOn("letter-voice")) Object.assign(AUDIO, window.AUDIO_13 || {});   // 1.3: letters, हलो and टर्रो re-recorded in Abi's voice
 if (featureOn("car-voice")) Object.assign(AUDIO, window.AUDIO_13_CAR || {});
 if (featureOn("lullaby")) Object.assign(AUDIO, window.AUDIO_13_NEW || {});   // 1.3: new lines (lullabies, riddles, Deusi-Bhailo, family cheers)   // 1.3: Car ride questions, intro and cheers re-recorded in Abi's voice
-if (featureOn("voice-15")) Object.assign(AUDIO, window.AUDIO_15 || {});   // 1.5: the remaining older-voice lines in the new warm voice
+if (featureOn("voice-15")) Object.assign(AUDIO, window.AUDIO_15 || {});
+if (featureOn("more-16")) Object.assign(AUDIO, window.AUDIO_16 || {});   // 1.6: the new phrases, in the same warm voice   // 1.5: the remaining older-voice lines in the new warm voice
 const SPEECH = {};   // key -> text for the device voice
 let voice = null;
 function pickVoice() {
@@ -2703,7 +2718,7 @@ function renderMap() {
     const spot = isNext && !anyStars && featureOn("first-card-spotlight") && !featureOn("first-start");   // brand-new learner: gently spotlight the one card to tap first
     return `<button class="stone${isNext ? " next" : ""}${spot ? " first-spot" : ""}${st ? " earned" : ""}" type="button" data-lesson="${l.id}" aria-label="${esc(l.title)}${isNext ? " (start here)" : ""}">${spot ? `<span class="spot-hint" aria-hidden="true">👇 Tap here first!</span>` : ""}
       <span class="disc" style="--c:${l.color}">${iconHTML(l)}</span>${isNext && featureOn("pandu-stone") && panduSrc("wave") ? `<img class="stone-pandu" src="${panduSrc("wave")}" alt="" aria-hidden="true" draggable="false">` : ""}
-      <span class="label">${isNext ? `<em class="next-tag">${anyStars ? "Next up!" : "Start here"}</em>` : ""}<strong>${esc(l.title)}</strong>${neSpan(l.ne)}${l.rom ? ` <span class="rom">${esc(l.rom)}</span>` : ""}<div class="stars">${starHTML}</div></span>
+      <span class="label">${isNext ? `<em class="next-tag">${anyStars ? "Next up!" : "Start here"}</em>` : NEW16.has(l.id) && !st ? `<em class="new-tag">✨ NEW</em>` : ""}<strong>${esc(l.title)}</strong>${neSpan(l.ne)}${l.rom ? ` <span class="rom">${esc(l.rom)}</span>` : ""}<div class="stars">${starHTML}</div></span>
     </button>`;
   };
   const vis = new Set(ordered.map(l => l.id));
@@ -2721,7 +2736,7 @@ function renderMap() {
     const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> <span class="hop-name">${esc(prevC.en)}</span></button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}"><span class="hop-name">${esc(nextC.en)}</span> <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
-        <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em></span>
+        <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em>${(() => { const n = ls.filter(l => NEW16.has(l.id) && !P.stars[starKey(l.id)]).length; return n ? `<b class="ch-new">✨ ${n} new lesson${n > 1 ? "s" : ""}</b>` : ""; })()}</span>
         <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
@@ -4865,9 +4880,11 @@ function weekHTML() {
    nothing is new. Lessons a learner's level can't see are left out. */
 const NEW_STUFF = [
   { added: "2026-11-27", lesson: "first-greetings" }, { added: "2026-11-27", lesson: "first-food" }, { added: "2026-11-27", lesson: "first-market" },
-  { added: "2026-11-27", lesson: "first-transport" }, { added: "2026-11-27", lesson: "first-safety" }, { added: "2026-11-27", lesson: "first-grammar" },
+  { added: "2026-11-27", lesson: "first-transport" },
+  // 1.6 (more-16): new phrase lessons in the existing chapters; only listed where the lesson exists (the app, the test site, previews)
+  ...["cozy-home", "weather-today", "how-i-feel", "fun-words", "time-plans", "how-many", "real-reactions", "health-help", "joining-words", "mood-words", "trek-trails", "tea-time-talk", "first-quick-wins"].map(lesson => ({ added: "2026-12-10", lesson })), { added: "2026-11-27", lesson: "first-safety" }, { added: "2026-11-27", lesson: "first-grammar" },
 ];
-function newStuff() { const cut = Date.now() - 45 * 864e5, vis = new Set(visibleLessons().map(l => l.id)); return NEW_STUFF.filter(x => new Date(x.added + "T12:00:00") >= cut && (!x.lesson || vis.has(x.lesson))); }
+function newStuff() { const cut = Date.now() - 45 * 864e5, vis = new Set(visibleLessons().map(l => l.id)); return NEW_STUFF.filter(x => new Date(x.added + "T12:00:00") >= cut && (!x.lesson || vis.has(x.lesson))).sort((a, b) => (b.added > a.added) - (b.added < a.added)); }   // newest first
 function newShelfHTML() {
   const items = newStuff().map(x => { if (x.lesson) { const l = window.LESSONS.find(y => y.id === x.lesson); if (!l) return ""; const got = P.stars[starKey(l.id)];
       return `<button class="play-tile" type="button" data-newlesson="${l.id}"><span class="nw-ico">${iconHTML(l)}</span><b>${esc(l.title)}${got ? ` <i class="tick">✓</i>` : ""}</b><small lang="ne">${esc(l.ne)}</small></button>`; } return ""; }).join("");
@@ -4932,6 +4949,13 @@ function reviewHTML() {
   return `<div class="rv-card"><p>⭐ <b>Enjoying Sajilo Nepali?</b> A quick rating helps other Nepali families find Pandu.</p>
     <div class="rem-btns"><button class="go" type="button" id="reviewAsk">⭐ Rate it</button><button class="chip" type="button" id="reviewLater">Not now</button></div></div>`;
 }
+/* 1.6 more-16: a quick reference of health, help and trail phrases for families travelling or visiting Nepal */
+function safetyHTML() {
+  const all = window.LESSONS.flatMap(l => l.items || []), find = ne => all.find(it => K(it.ne) === K(ne));
+  return window.SAFETY_16.map(g => `<p class="sf-h">${esc(g.h)}</p><div class="sf-list">${g.ids.map(ne => { const it = find(ne) || { ne, rom: "", en: "" };
+    return `<button class="phrase sf-row" type="button" data-say="${esc(K(it.ne))}"><span class="ne" lang="ne">${esc(it.ne)}</span><span class="rom">${esc(it.rom)}</span><small>${esc(it.en)}</small><span class="phrase-spk" aria-hidden="true">🔊</span></button>`; }).join("")}</div>`).join("")
+    + `<p class="note" style="text-align:left;margin:6px 0 0">In an emergency in Nepal, call 100 (police) or 102 (ambulance).</p>`;
+}
 /* grown-groups: the grown-ups' area in three groups (family & voice, progress, device & app) */
 function grown14HTML() {
   const nm = esc(me().name), nf = Object.keys(FAM).length, nm2 = (P.misses || []).length;
@@ -4944,6 +4968,7 @@ function grown14HTML() {
         `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>`)}
+      ${featureOn("more-16") && window.SAFETY_16 ? grp(false, "🆘", "Health &amp; safety phrases", "Tap to hear: feeling unwell, getting help, on the trail", safetyHTML()) : ""}
       ${grp(false, ic("progress", "📊"), "Progress", `What ${nm} can say, and answers to check`,
         `<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
         ${nm2 ? `<button class="chip" type="button" id="openMisses">📝 Answers to check (${toDeva(nm2)})</button>` : ""}
@@ -5116,11 +5141,11 @@ function renderFeed() {
 }
 function feedGive(i) {
   const f = window.PANDU_FOODS[i]; if (!f || fedToday() >= FEED_MAX) return;
-  if (starsToSpend() < f.cost) { S.feedMsg = `Pandu would love ${f.en}! Earn ${f.cost - starsToSpend()} more ⭐ in a lesson first.`; beep("bad"); render(); return; }
+  if (starsToSpend() < f.cost) { S.feedMsg = `Pandu would love ${f.en}! Earn ${f.cost - starsToSpend()} more ⭐ in a lesson first.`; beep("bad"); render(); if (featureOn("more-16") && window.PANDU_16) say(K(window.PANDU_16.noStars.ne)); return; }
   S.feedMsg = ""; P.spent = (P.spent || 0) + f.cost; P.feed = { day: today(), n: fedToday() + 1 }; P.fedFoods = P.fedFoods || {}; P.fedFoods[f.en] = (P.fedFoods[f.en] || 0) + 1; save();
   S.feedAnim = f; S.feedStage = reduced() ? "eat" : "fly"; render(); beep("good");
   if (S.feedStage === "fly") setTimeout(() => { if (S.screen === "feed" && S.feedAnim === f) { S.feedStage = "eat"; render(); } }, 750);
-  (async () => { await sayAndWait(K(f.ne)); if (S.screen !== "feed") return; await sayAndWait(K(window.PANDU_FEED.yum.ne)); if (S.screen !== "feed") return;
+  (async () => { await sayAndWait(K(f.ne)); if (S.screen !== "feed") return; await sayAndWait(K((featureOn("more-16") && window.PANDU_16 && Math.random() < .5 ? window.PANDU_16.yum : window.PANDU_FEED.yum).ne)); if (S.screen !== "feed") return;
     S.feedAnim = null; render(); if (fedToday() >= FEED_MAX) { if (!reduced()) confetti(); say(K(window.PANDU_FEED.full.ne)); } })();
 }
 function feedDrag() {   // drag a snack onto Pandu (tapping works too)
@@ -5410,7 +5435,7 @@ document.addEventListener("click", e => {
     if (tk.tikaOn && tk.jamaraOn) { tk.step = 3; setTimeout(() => playSeq([K("आशीर्वाद"), K(window.TIKA_BLESSING.ne)]), 800); } renderTika(); return; }
   if (t.id === "tikaThanks") { say(K("धन्यवाद")); if (P.tikaDay !== today()) { P.tikaDay = today(); P.xp += 10; save(); } beep("done"); confetti(); setTimeout(() => { S.screen = "map"; render(); }, 900); return; }
   if (t.matches(".hunt-idea, .hunt-letter, .ritu-months .chip")) { say(t.dataset.say, t); return; }
-  if (t.id === "openHunt") { S.huntI = null; S.huntWin = false; S.screen = "hunt"; render(); window.scrollTo(0, 0); const h = window.HUNT[dayNum() % window.HUNT.length]; setTimeout(() => S.screen === "hunt" && say(K(window.huntLine(h.l))), 400); return; }
+  if (t.id === "openHunt") { S.huntI = null; S.huntWin = false; S.screen = "hunt"; render(); window.scrollTo(0, 0); const h = window.HUNT[dayNum() % window.HUNT.length]; setTimeout(async () => { if (S.screen !== "hunt") return; if (featureOn("more-16") && window.PANDU_16) { await sayAndWait(K(window.PANDU_16.huntAsk.ne)); if (S.screen !== "hunt") return; } say(K(window.huntLine(h.l))); }, 400); return; }
   if (t.dataset.huntpick != null) { S.huntI = +t.dataset.huntpick; S.huntWin = false; beep("tap"); renderHunt(); say(K(window.huntLine(window.HUNT[S.huntI].l))); return; }
   if (t.id === "huntFound") { const H = window.HUNT, h = H[((S.huntI ?? dayNum()) % H.length + H.length) % H.length]; P.hunt = P.hunt || {}; P.hunt[h.l] = today();
     if (P.huntDay !== today()) { P.huntDay = today(); P.xp += 5; toast("🏅 Letter stamp! +५ ⭐"); } save(); S.huntWin = true; beep("done"); confetti(); renderHunt(); say(K(window.PHRASES.wellDone)); return; }

@@ -3,7 +3,7 @@
    - Audio clips and pictures: cached the first time they are used (their URLs change when the file changes).
    - Safari asks for audio in byte ranges, so cached clips are answered with the requested slice. */
 const SHELL = "sn-shell-v1", MEDIA = "sn-media-v1";
-const CORE = ["/", "/lessons.js", "/audio-manifest.js", "/audio-13.js", "/audio-15.js", "/content-13.js", "/img-manifest.js", "/coloring-manifest.js", "/fonts/baloo2-devanagari-e3e5fc.woff2", "/fonts/baloo2-latin-983902.woff2", "/fonts/baloo2-latin-ext-b5a7e4.woff2", "/fonts/fonts.css", "/fonts/nunito-latin-57f464.woff2", "/fonts/nunito-latin-ext-2a3013.woff2", "/manifest.webmanifest", "/icon-192.png", "/apple-touch-icon.png"];
+const CORE = ["/", "/lessons.js", "/audio-manifest.js", "/audio-13.js", "/audio-15.js", "/content-13.js", "/content-16.js", "/audio-16.js", "/img-manifest.js", "/coloring-manifest.js", "/fonts/baloo2-devanagari-e3e5fc.woff2", "/fonts/baloo2-latin-983902.woff2", "/fonts/baloo2-latin-ext-b5a7e4.woff2", "/fonts/fonts.css", "/fonts/nunito-latin-57f464.woff2", "/fonts/nunito-latin-ext-2a3013.woff2", "/manifest.webmanifest", "/icon-192.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
