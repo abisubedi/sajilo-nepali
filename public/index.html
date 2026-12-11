@@ -1352,6 +1352,17 @@ html.ui-mini-jump .jump.mini::-webkit-scrollbar { display: none; }
 html.ui-mini-jump .jump.mini .jump-pill[data-jump] { flex: 0 0 40px; width: 40px; height: 40px; padding: 2px; border-radius: 50%; justify-content: center; align-items: center; }
 html.ui-mini-jump .jump.mini .jump-pill[data-jump] img { max-width: 32px; }
 html.ui-mini-jump.ui-calm-top .jump.mini .mini-me { position: sticky; left: 0; z-index: 2; box-shadow: 6px 0 6px -2px var(--sky, #e8f4ff); }
+/* 1.6 play-page: the trail steps aside (it stays rendered, so its place is kept) and Play has the page */
+body.play-on #app > :not(.play-page):not(.bottom-nav):not(.sheet):not(.sheet-back) { display: none !important; }
+body.play-on .jump.jump-mini { display: none !important; }
+.play-page { padding: 0 2px calc(110px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
+.pp-top { position: sticky; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); z-index: 6; margin: 0 -2px; padding: 10px 2px 8px; background: var(--sky, #e8f4ff); }
+.pp-back { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 18px; border: 2px solid var(--line); border-radius: 999px; background: var(--snow); color: var(--ink); font: 800 16px var(--display); box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.pp-back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.pp-title { margin: 6px 0 12px; font: 800 26px/1.2 var(--display); color: var(--ink); }
+html.eve .pp-top { background: #262e46; } html.eve .pp-back { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .pp-title { color: #eef2fa; }
+/* 1.6 grown-badge */
+.nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
 .fs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0 2px; padding: 5px; background: var(--snow); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 3px 0 var(--line); }
 .fs-tabs button { border: 0; border-radius: 13px; padding: 9px 6px; min-height: 48px; background: none; font: 800 16px/1.15 var(--display); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1788,6 +1799,7 @@ function androidBack() {
   const close = [...document.querySelectorAll(".sheet .sheet-x, .sheet [id$='Close'], .sheet-back")].find(vis);
   if (close) { close.click(); return; }
   if (S.screen !== "map") { const q = [...document.querySelectorAll("#quit, #placeMap, .lesson-top .x")].find(vis); if (q) q.click(); else { S.screen = "map"; render(); } window.scrollTo(0, 0); return; }
+  if (playPageOn() && S.play) { closePlayPage(); return; }   // 1.6 play-page: back to the chapters
   if (scrollY > 400) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   try { window.Capacitor.Plugins.App.minimizeApp(); } catch (e) {}
 }
@@ -1807,11 +1819,13 @@ const FEATURES_NOT_IN_APP_YET = [
   "fs-tab",    // Big learners: a "Chapter trail | First Steps" switch above the trail; First Steps gets its own view (Little learners unchanged)
   "home-fit",  // Pandu's card with Play next sits above the chapter grid; on short phones the extra greeting line folds away so Start clears the tab bar
   "rate-16",   // ratings: the grown-ups' card also comes after a finished chapter; a quiet "Ask a grown-up to rate" note at the foot of the chapter-finished screen (behind the grown-ups' check); asked once, then a plain Rate button in Device & app
+  "play-page", // 🎪 Play opens as its own page (tab bar stays, sticky "← Back to chapters" bar, back gesture/button returns to the trail at the same spot) instead of a drawer over the map
+  "grown-badge", // a count bubble on the Grown-ups tab while typed answers wait in 📝 Answers to check; that group opens by itself
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 /* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
 const NEW16 = new Set();
 if (featureOn("more-16")) {
@@ -2231,7 +2245,8 @@ document.addEventListener("visibilitychange", async () => {
 function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
-  document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || S.play));
+  document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || (S.play && !playPageOn())));
+  document.body.classList.toggle("play-on", !!(S.play && playPageOn() && S.screen === "map"));
   document.body.classList.toggle("night", (S.screen === "story" && !isTale(curStory())) || S.screen === "goodnight" || S.screen === "lori");
   if (S.screen !== "car" && S.car) stopCar();
   // leaving a screen that talks or sings (rhymes, stories, letters, rooms): stop its voice so it never plays over the next one
@@ -2675,6 +2690,18 @@ function switchPlayer(id) {
   if (!P.romBy) P.romBy = { little: true, big: false };
   S.players = false; S.playerEdit = null; S.sheet = null; S.stickers = false; S.screen = "map"; render(); window.scrollTo(0, 0);
 }
+/* 1.6 play-page: Play is a page of its own, not a drawer. Opening it remembers the place on the trail and adds a #play
+   history step, so the phone's back gesture, the browser's Back and Android's Back button all return to the chapters there. */
+const playPageOn = () => featureOn("play-page");
+function openPlayPage() { S.learnY = scrollY; S.stickers = false; S.play = true; render(); window.scrollTo(0, 0); try { if (location.hash !== "#play") history.pushState({ snPlay: 1 }, "", "#play"); } catch (e) {} }
+function closePlayPage(fromPop) {
+  S.fromPlay = false;
+  if (!fromPop && history.state && history.state.snPlay) { history.back(); return; }   // the popstate below does the rest
+  S.play = false; render(); const y = S.learnY || 0; requestAnimationFrame(() => window.scrollTo(0, y));
+  if (!fromPop && location.hash === "#play") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+window.addEventListener("popstate", () => { if (playPageOn() && S.play && S.screen === "map" && location.hash !== "#play") closePlayPage(true); });
+if (location.hash === "#play") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 /* 1.6 fs-tab: Big learners keep First Steps (phrases for adult beginners) in its own tab, apart from the chapter trail */
 const FS_CH = "first-steps";
 const fsLessonSet = () => new Set((window.CHAPTERS.find(c => c.id === FS_CH) || {}).lessons || []);
@@ -2877,7 +2904,7 @@ function renderMap() {
       <button type="button" class="nav-btn${S.play || S.stickers ? "" : " active"}" id="navLearn"><span class="nav-icon">${ic("learn", "🗺️")}</span><span class="nav-label"><span lang="ne">सिकौँ</span> · Learn</span></button>
       <button type="button" class="nav-btn${S.play ? " active" : ""}" id="navPlay"><span class="nav-icon">${ic("play", "🎪")}</span><span class="nav-label"><span lang="ne">खेलौँ</span> · Play</span></button>
       <button type="button" class="nav-btn${S.stickers ? " active" : ""}" id="navStickers"><span class="nav-icon">${ic("stickers", "🏅")}</span><span class="nav-label"><span lang="ne">स्टिकर</span> · Stickers</span></button>
-      <button type="button" class="nav-btn" id="navGrown"><span class="nav-icon">${ic("grownups", "👨‍👩‍👧")}</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
+      <button type="button" class="nav-btn" id="navGrown"${featureOn("grown-badge") && (P.misses || []).length ? ` aria-label="Grown-ups: ${(P.misses || []).length} answers to check"` : ""}><span class="nav-icon">${ic("grownups", "👨‍👩‍👧")}${featureOn("grown-badge") && (P.misses || []).length ? `<b class="nav-badge" aria-hidden="true">${Math.min(99, (P.misses || []).length)}</b>` : ""}</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
     </nav>
     ${S.play ? playHTML() : ""}
     ${S.stickers ? stickersHTML() : ""}
@@ -5043,7 +5070,7 @@ function grown14HTML() {
         <button class="chip" type="button" id="openVoices">🎙️ Family voices</button>
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>`)}
       ${featureOn("more-16") && window.SAFETY_16 ? grp(false, "🆘", "Health &amp; safety phrases", "Tap to hear: feeling unwell, getting help, on the trail", safetyHTML()) : ""}
-      ${grp(false, ic("progress", "📊"), "Progress", `What ${nm} can say, and answers to check`,
+      ${grp(featureOn("grown-badge") && nm2 > 0, ic("progress", "📊"), "Progress", featureOn("grown-badge") && nm2 ? `📝 ${nm2} answer${nm2 === 1 ? "" : "s"} waiting for you to check` : `What ${nm} can say, and answers to check`,
         `<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
         ${nm2 ? `<button class="chip" type="button" id="openMisses">📝 Answers to check (${toDeva(nm2)})</button>` : ""}
         <p class="note" style="text-align:left;margin:0">Certificates: open 🏅 Stickers and tap a badge ${nm} has won.</p>`)}
@@ -5164,10 +5191,13 @@ function play14HTML() {
   const nw = featureOn("new-month") ? newShelfHTML() : "";
   const g = gotdId(), gm = (T[g] || "").match(/<b>(.*?)<\/b>/), gn = gm ? gm[1].replace(/ <i.*$/, "") : "", done = P.gotdDay === today();
   const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">${ic("target", "🎯")} <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
+  const body = `${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}`;
+  if (playPageOn()) return `<section class="play-page" id="playPage" aria-labelledby="ppTitle"><div class="pp-top"><button class="pp-back" type="button" id="playToLearn"><span aria-hidden="true">←</span> <span lang="ne">सिकौँ</span> · Back to chapters</button></div>
+    <h2 class="pp-title" id="ppTitle">🎪 <span lang="ne">खेलौँ</span> · Play Room</h2>${body}</section>`;
   return `<div class="sheet-back" id="playBack"></div><div class="sheet players play-sheet" id="playSheet" role="dialog" aria-modal="true" aria-label="Play">
     <button class="x sheet-x" type="button" id="playClose" aria-label="Close">✕</button>
     <div class="sheet-head"><div><strong>🎪 <span lang="ne">खेलौँ</span> · Play</strong></div></div>
-    ${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}</div>`;
+    ${body}</div>`;
 }
 const carQuick = () => featureOn("car-pace") && P.carPace === "quick";
 function click14(t) {
@@ -5401,7 +5431,7 @@ document.addEventListener("click", e => {
   if (!hasPass()) { const lk = e.target.closest && e.target.closest("button, [data-lesson]"); if (lk && needsPass(lk)) { e.stopImmediatePropagation(); beep("tap"); askForPass(); return; } }
   if (e.target.id === "playBack") { S.play = false; render(); return; }
   if (e.target.id === "calBack") { S.calHub = false; render(); return; }
-  if (S.play && e.target.closest && e.target.closest(".play-tile")) S.play = false;   // picking a tile closes the drawer
+  if (S.play && e.target.closest && e.target.closest(".play-tile")) { S.play = false; S.fromPlay = playPageOn(); }   // 1.6 play-page: a game's ✕ comes back to Play   // picking a tile closes the drawer
   // Read to me: any tap during a story (a word, 🔁, ◀) cancels the page turn that was about to happen
   if (S.screen === "story" && S.autoTimer) { clearTimeout(S.autoTimer); S.autoTimer = null; }
   if (e.target.id === "sheetBack") { S.sheet = null; render(); return; }
@@ -5607,10 +5637,12 @@ document.addEventListener("click", e => {
   if (t.id === "goPrint") { S.lesson = window.LESSONS.find(l => l.id === S.sheet); S.sheet = null; S.screen = "print"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "printNow") { try { window.print(); } catch (err) {} return; }
   if (t.id === "playClose") { S.play = false; render(); return; }
+  if (t.id === "playToLearn" || (t.id === "navLearn" && playPageOn() && S.play)) { S.stickers = false; beep("tap"); closePlayPage(); return; }
   if (t.id === "navLearn") { S.play = false; S.stickers = false; beep("tap"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (t.id === "navPlay" && playPageOn()) { beep("tap"); if (S.play) window.scrollTo({ top: 0, behavior: "smooth" }); else openPlayPage(); return; }
   if (t.id === "navPlay") { S.stickers = false; S.play = !S.play; beep("tap"); render(); return; }
-  if (t.id === "navStickers") { S.play = false; S.stickers = !S.stickers; beep("tap"); render(); return; }
-  if (t.id === "navGrown") { S.play = false; S.stickers = false; render(); const g = document.querySelector(".grownups"); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  if (t.id === "navStickers") { if (playPageOn() && S.play && history.state && history.state.snPlay) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} S.play = false; S.stickers = !S.stickers; beep("tap"); render(); return; }
+  if (t.id === "navGrown") { if (playPageOn() && S.play && history.state && history.state.snPlay) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} S.play = false; S.stickers = false; render(); const g = document.querySelector(".grownups"); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (t.id === "openStickers") { S.stickers = true; beep("tap"); render(); return; }
   if (t.id === "stickClose") { S.stickers = false; render(); return; }
   if (t.dataset.stickplay) { const l = window.LESSONS.find(x => x.id === t.dataset.stickplay); S.stickers = false; say(K(l.ne)); startLesson(l.id); return; }
@@ -5734,7 +5766,8 @@ document.addEventListener("click", e => {
     else { t.dataset.confirm = "1"; t.textContent = "Tap again to erase all stars"; }
     return;
   }
-  if (t.id === "quit" || t.id === "home") { S.screen = "map"; render(); window.scrollTo(0, 0); return; }
+  if ((t.id === "quit" || t.id === "home") && S.fromPlay && playPageOn() && !["lesson", "done"].includes(S.screen)) { S.fromPlay = false; S.screen = "map"; S.play = true; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "quit" || t.id === "home") { S.fromPlay = false; S.screen = "map"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "again") { startLesson(S.lesson.id); return; }
   if (t.id === "next") { if (S.queue[0] && S.queue[0].type === "learn" && !S.answered) { S.queue.shift(); S.done++; } nextStep(); return; }
   if (t.id === "check") { const ty = S.queue[0].type; ty === "build" || ty === "cassette" || ty === "sequence" ? checkBuild() : ty === "order" ? checkOrder() : ty === "trace" ? checkTrace() : ty === "typeMeaning" ? checkTyped() : checkChoice(); return; }
