@@ -1156,10 +1156,11 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-how b { display: block; font: 800 22px var(--display); margin: 6px 0 4px; } .lp-how p { margin: 0; color: #3d4a66; line-height: 1.5; }
 .lp-how .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e8742a; color: #fff; font: 800 17px var(--display); float: right; }
 .s-in { background: #1f2a44; color: #fff; } .s-in .lp-lead { color: #cfd8ea; }
-.lp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lp-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lp-tiles div { background: #fffaf0; color: #1f2a44; border-radius: 20px; padding: 14px; text-align: center; box-shadow: 0 6px 0 #0d1424; }
 .lp-tiles img { width: 100%; max-width: 140px; aspect-ratio: 1; object-fit: contain; } .lp-tiles b { display: block; font: 800 17px var(--display); margin-top: 6px; }
 .lp-tiles small { display: block; color: #5d6b86; font-weight: 700; } .lp-tiles .free { display: inline-block; margin-top: 6px; background: #2fa75a; color: #fff; border-radius: 99px; padding: 1px 10px; font: 800 12px var(--display); }
+@media (max-width: 860px) { .lp-tiles { gap: 10px; } .lp-tiles div { padding: 10px 8px; border-radius: 16px; } .lp-tiles img { max-width: 76px; } .lp-tiles b { font-size: 15px; margin-top: 2px; } .lp-tiles small { font-size: 12px; line-height: 1.3; } }
 .s-safe ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } @media (max-width: 760px) { .s-safe ul { grid-template-columns: 1fr; } }
 .s-safe li { background: #fff; border-radius: 20px; padding: 18px 20px; border: 3px solid #f0e2c4; box-shadow: 0 6px 0 #f0e2c4; font-weight: 700; line-height: 1.45; } .s-safe li b { display: block; font: 800 19px var(--display); }
 .s-safe .lp-family { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; } .s-safe .lp-family img { width: 110px; height: 110px; flex: none; }
@@ -1178,6 +1179,21 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-arrow:active { transform: translateY(2px); } .lp-arrow[disabled] { opacity: .35; cursor: default; }
 .lp-arrow.back { background: rgba(255, 255, 255, .15); box-shadow: none; }
 @media (max-width: 420px) { .lp-pager b { display: none; } .lp-pager { padding-left: 8px; } }
+/* one bottom bar only: the slide bar carries the Start button, so it never stacks with a floating Start pill (phones: ‹ Start free ›) */
+.lp-pager-go { display: block; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #1d4f9e; color: #fff; font: 800 15px var(--display); cursor: pointer; white-space: nowrap; box-shadow: 0 3px 0 #0f2a57; }
+html.lp-app .lp-pager-go, html:not(.lp-app) .lp-float { display: none !important; }
+@media (max-width: 860px) {
+  html:not(.lp-app) .lp-pager { left: 12px; right: 12px; transform: none; gap: 8px; padding: 7px; }
+  html:not(.lp-app) .lp-pager b, html:not(.lp-app) .lp-bars { display: none; }
+  html:not(.lp-app) .lp-pager-go { flex: 1; min-height: 46px; font-size: 18px; }
+  html:not(.lp-app) .lp-pager-go:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f2a57; }
+  html:not(.lp-app) .lp-copy .lp-ctas { position: static; }
+}
+/* phones: Pandu's door challenge and the four word cards straight under his greeting, so a first tap and the first stars come within seconds; the learner switch follows */
+@media (max-width: 860px) {
+  .lp-playground { display: flex; flex-direction: column; }
+  .lp-playground > .lp-pandu-hi { order: 1; } .lp-playground > .lp-tap-label { order: 2; margin-top: 12px; } .lp-playground > .lp-quest { order: 3; margin-top: 12px; } .lp-playground > .lp-words { order: 4; margin-top: 10px; }
+  .lp-playground > .lp-who { order: 5; margin: 16px 0 4px; } .lp-playground > .lp-mode-chip { order: 6; } .lp-playground > .lp-echo { order: 7; } }
 .lp-swipe { display: none; } @media (hover: none) { .lp-swipe { display: inline; } }
 @media (max-width: 860px) { .lp-inner { justify-content: flex-start; padding-top: 18px; } .lp-who { margin: 14px 0 12px; } .lp-sub { font-size: 16px; }
   .lp-ctas { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 6px; } .lp-ctas .as-badge { justify-content: center; } .lp-try { padding: 0 12px; font-size: 16px; }
@@ -1229,6 +1245,11 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-bubble small { transition: opacity .4s; } .lp-pandu-hi:not(.typed) .lp-bubble small { opacity: 0; }
 .lp-pandu-hi .lp-ask { position: absolute; left: 50px; top: -6px; background: #f6b71c; border: 2px solid #1f2a44; border-radius: 50%; width: 30px; height: 30px; display: none; align-items: center; justify-content: center; font-size: 15px; animation: lpAsk 1.2s ease-in-out infinite; }
 .lp-pandu-hi { position: relative; } .lp-pandu-hi.ask .lp-ask { display: flex; }
+/* one speaker pill on the right of Pandu's bubble; a ring ripples out of it while he talks */
+.lp-pandu-hi .lp-ask { display: flex; left: auto; right: 8px; top: 50%; margin-top: -15px; width: 30px; height: 30px; z-index: 1; animation: none; }
+.lp-pandu-hi.ask .lp-ask { animation: lpAsk 1.2s ease-in-out infinite; } .lp-pandu-hi .lp-bubble { padding-right: 44px; }
+.lp-pandu-hi .lp-ask::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 3px solid #f6b71c; opacity: 0; pointer-events: none; }
+.lp-pandu-hi.talk .lp-ask::after { animation: lpRing .9s ease-out infinite; } .lp-pandu-hi:active .lp-ask { transform: scale(.9); }
 @keyframes lpAsk { 50% { transform: scale(1.18); box-shadow: 0 0 0 7px rgba(246,183,28,.35); } }
 .lp-bubble { position: relative; flex: 1; background: #fff; border: 3px solid #1f2a44; border-radius: 18px; padding: 8px 12px; box-shadow: 0 3px 0 #1f2a44; }
 .lp-bubble::before { content: ""; position: absolute; left: -11px; top: 50%; margin-top: -8px; border: 8px solid transparent; border-right: 10px solid #1f2a44; border-left: 0; }
@@ -1606,7 +1627,9 @@ html.ui-pandu-tilt .fb-pandu.tilt { transform-origin: 50% 90%; animation: headTi
 .lpq-won { display: block; text-align: center; font-weight: 800; color: #1e6b3a; margin-bottom: 8px; } .lpq-go { width: 100%; animation: lpqPulse 1.4s ease-in-out infinite; }
 .lp-plus { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font: 800 22px var(--display); color: #b07c0c; pointer-events: none; animation: lpPlus 1.6s ease-out forwards; }
 @keyframes lpPlus { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, -6px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -60px) scale(1); } }
-.lp-gp-li { display: none !important; } html.ui-gp-bridge .lp-gp-li { display: flex !important; } .lp-gp-li .lp-link { display: inline; padding: 0; margin-left: 2px; }
+.lp-gp-li { display: none !important; } html.ui-gp-bridge .lp-gp-li { display: grid !important; }
+@media (min-width: 861px) { .lp-trust { grid-auto-rows: 1fr; } html.ui-gp-bridge .lp-gp-li { grid-column: 1 / -1; order: 9; } }
+@media (max-width: 860px) { html.ui-gp-bridge .lp-gp-li { display: inline-flex !important; } } .lp-gp-li .lp-link { display: inline; padding: 0; margin-left: 2px; }
 html.ui-first-start .play-next.first-go { background: #2fa75a; border-color: #1e7a3f; color: #fff; box-shadow: 0 5px 0 #1e7a3f; animation: firstGo 1.6s ease-in-out infinite; }
 html.ui-first-start .play-next.first-go b, html.ui-first-start .play-next.first-go span { color: #fff; }
 @keyframes firstGo { 50% { transform: scale(1.03); } }
@@ -1668,8 +1691,8 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         <p class="lp-eyebrow">🇳🇵 SPOKEN NEPALI FOR FAMILIES &amp; BEGINNERS</p>
         <h1>Everyday Nepali, <span>starting from English.</span></h1>
         <p class="lp-sub" id="lpSub">No scary grammar drills. Tap real everyday words, hear them in a warm Nepali voice, and start talking with grandparents and friends from day one.</p>
-        <div class="lp-ctas"><button type="button" class="lp-try" data-lpstart>🚀 Start free<span class="lp-long"> · no sign-up</span></button><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
-        <p class="lp-note"><span class="lp-web-only">Chapter 1 is free in your browser and in the app. No sign-up.</span><span class="lp-app-only">No sign-up and no account: tap Start and play.</span> <button type="button" class="lp-link" data-lpslide="2">📖 See all 600+ words &amp; phrases →</button></p>
+        <div class="lp-ctas"><button type="button" class="lp-try" data-lpstart>🚀 Start free<span class="lp-long"> · no sign-up</span></button><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a></div>
+        <p class="lp-note"><span class="lp-web-only">Chapter 1 is free in your browser and in the app. No sign-up, no account—tap Start and play.</span><span class="lp-app-only">Chapter 1 is free. No sign-up, no account—tap Start and play.</span> <button type="button" class="lp-link" data-lpslide="2">📖 See all 700+ words &amp; phrases →</button></p>
         <ul class="lp-trust">
           <li><span data-ic="adfree">🛡️</span><b>100% ad-free</b><small>No pop-ups, no ads, ever</small></li>
           <li><span data-ic="private">🔒</span><b>No tracking</b><small>No account; progress stays on your device</small></li>
@@ -1679,7 +1702,7 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         </ul>
       </div>
       <div class="lp-playground">
-        <button type="button" class="lp-pandu-hi" id="lpHi" data-lphi><img id="lpHiImg" src="img/pandu-wave.webp" alt=""><span class="lp-ask" aria-hidden="true">🔊</span><span class="lp-bubble"><b lang="ne" id="lpHiNe">नमस्ते!</b> <em id="lpHiEn">(Hello!)</em><small>I'm Pandu · tap me to hear it 🔊</small></span></button>
+        <button type="button" class="lp-pandu-hi" id="lpHi" data-lphi><img id="lpHiImg" src="img/pandu-wave.webp" alt=""><span class="lp-ask" aria-hidden="true">🔊</span><span class="lp-bubble"><b lang="ne" id="lpHiNe">नमस्ते!</b> <em id="lpHiEn">(Hello!)</em><small>I'm Pandu · tap me to hear it</small></span></button>
         <div class="lp-who"><span class="lp-who-label">WHO'S LEARNING?</span>
         <div class="lp-seg" data-lv="" role="radiogroup" aria-label="Who is learning">
           <button type="button" role="radio" aria-checked="false" data-lplevel="little"><span class="ic">🧒</span><span><b>Little learners</b><small>listen &amp; tap · ages 4–7</small></span></button>
@@ -1698,27 +1721,29 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         <div><span class="n">2</span><img src="img/pandu-think.webp" alt=""><b>🔤 Connect English to Devanagari</b><p>Clear English-letter spellings (<i>paani</i>, <i>dhoka</i>) bridge straight into Nepali script, with no confusing grammar rules.</p></div>
         <div><span class="n">3</span><img src="img/pandu-namaste.webp" alt=""><b>🗣️ Talk at the dinner table</b><p>Games, say-it-aloud practice and a daily mission get learners speaking out loud with family.</p></div></div></div></section>
     <section class="lp-slide s-in" data-name="What's inside"><div class="lp-inner"><p class="lp-eyebrow" style="color:#f6b71c">THE COURSE</p><h2>What's inside</h2>
-      <p class="lp-lead">Up to 11 chapters, folk tales, rhymes, games and the Nepali alphabet. Chapter 1 and the Moon bedtime story are free; the app unlocks everything with a 7-day free trial.</p>
+      <p class="lp-lead">Up to 12 chapters, including First Steps for everyday travel and conversation, plus folk tales, rhymes, games and the Nepali alphabet. Chapter 1 and the Moon bedtime story are free; the app unlocks everything with a 7-day free trial.</p>
       <div class="lp-tiles">
         <div><img src="img/li-greet.webp" alt=""><b>Picture lessons</b><small>Home, family, food, festivals…</small><span class="free">Chapter 1 free</span></div>
         <div><img src="img/story-2.webp" alt=""><b>Bedtime stories</b><small>Read to me, word by word</small><span class="free">Moon story free</span></div>
         <div><img src="img/scene-rhyme-tara.webp" alt=""><b>Classic rhymes</b><small>ताराबाजी लै लै and more</small></div>
         <div><img src="img/li-cons1.webp" alt=""><b>The alphabet</b><small>Trace every letter</small></div>
         <div><img src="img/tile-hunt.webp" alt=""><b>Treasure hunt</b><small>A letter a day, at home</small></div>
-        <div><img src="img/tile-ukhan.webp" alt=""><b>Sayings</b><small>Nepali proverbs as comics</small></div>
-        <div><img src="img/tile-ritu.webp" alt=""><b>Six seasons</b><small>And your Nepali birthday</small></div>
         <div><img src="img/li-family-bagh.webp" alt=""><b>Games</b><small>Bagh-chal, matching, counting</small></div>
+        <div><img src="img/li-first-food.webp" alt=""><b>First Steps</b><small>Tea stalls, taxis and everyday talk</small></div>
+        <div><img src="img/pandu-eat.webp" alt=""><b>Pandu Friends</b><small>Feed Pandu, chat, Madal Match</small></div>
+        <div><img src="img/li-phone-grandparents.webp" alt=""><b>Send to Hajuraama</b><small>Voice postcards for family</small></div>
+        <div><img src="img/w-tika.webp" alt=""><b>Festival corner</b><small>Dashain tika, Tihar rangoli</small></div>
       </div></div></section>
     <section class="lp-slide s-safe" data-name="Who it's for"><div class="lp-inner"><p class="lp-eyebrow">WHO IT'S FOR</p>
       <div class="lp-family"><img src="img/pandu-cheer.webp" alt=""><div><h2>For kids, families and beginners</h2><p class="lp-lead" style="margin:0">Children growing up away from Nepal, parents brushing up, partners joining a Nepali family, travellers and curious beginners of any age: everyone starts from नमस्ते.</p></div></div>
       <ul><li><b>🧒 Little learners, ages 4–7</b>Listen and tap the pictures. No reading needed, and Pandu cheers every try.</li><li><b>🧑‍🎓 Big learners and beginners, 8 to adult</b>Read Devanagari, type meanings and build real sentences for everyday conversations.</li>
         <li><b>👨‍👩‍👧 Learn side by side</b>Everyone on the device gets their own progress, so kids and grown-ups can learn together.</li><li><b>🚫 Safe and private</b>No ads and no tracking, it works offline, and buying sits behind a grown-ups' check.</li></ul></div></section>
     <section class="lp-slide s-end" data-name="Get the app"><div class="lp-inner"><img class="lp-end-pandu" src="img/pandu-wave.webp" alt=""><h2>Start with नमस्ते today</h2><p>Chapter 1 is free. Get the app for iPhone and iPad to unlock everything.</p>
-      <div class="lp-ctas"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><button type="button" class="lp-try" data-lpstart>Try Chapter 1 free →</button></div>
+      <div class="lp-ctas"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a><button type="button" class="lp-try" data-lpstart>Try Chapter 1 free →</button></div>
       <p class="lp-foot"><a href="privacy">Privacy</a> · <a href="support">Help</a> · Sajilo Nepali, easy Nepali for kids &amp; beginners</p></div></section>
   </div>
   <div class="lp-pager" aria-label="Slides"><b id="lpName">Start</b><div class="lp-bars" id="lpBars"></div>
-    <button type="button" class="lp-arrow back" data-lpstep="-1" aria-label="Previous">‹</button><button type="button" class="lp-arrow" data-lpstep="1" aria-label="Next">›</button></div>
+    <button type="button" class="lp-arrow back" data-lpstep="-1" aria-label="Previous">‹</button><button type="button" class="lp-pager-go" data-lpstart>🚀 Start free</button><button type="button" class="lp-arrow" data-lpstep="1" aria-label="Next">›</button></div>
   <div class="lp-float lp-v2-only" id="lpFloat"><span>Ready to try with your family?</span><button type="button" data-lpstart>Start Chapter 1 free →</button></div>
 </div>
 <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -2806,7 +2831,7 @@ function renderMap() {
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>
       </div>
     </section>`}
-    ${NATIVE || window.SN_TEST ? "" : `<div class="web-app-cta"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a href="?home" style="color:#1d4f9e">About Sajilo Nepali</a></div>`}
+    ${NATIVE || window.SN_TEST ? "" : `<div class="web-app-cta"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a><a href="?home" style="color:#1d4f9e">About Sajilo Nepali</a></div>`}
     <div class="nav-space"></div>
     ${featureOn("map-arrows") && !featureOn("nav-split") ? `<div class="map-nav" role="group" aria-label="Move around the page">
       <button type="button" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span><small>Top</small></button>
@@ -3123,7 +3148,7 @@ function renderPass() {
       <section class="pass web-pass">${pandu("cheer", "pass-pandu")}<p class="pass-h">This part is in the Sajilo Nepali app</p>
         <p style="margin:0;font-weight:700">Chapter 1 and the Moon story are free here in your browser. Download the app for iPhone and iPad to unlock all of Sajilo Nepali with the Family Pass, starting with a 7-day free trial.</p>
         <ul class="pass-list"><li>📚 Every chapter and every lesson</li><li>🌙 Bedtime stories, folk tales and rhymes</li><li>🎪 Every game, the treasure hunt, sayings and seasons</li><li>🖨️ Printable tracing sheets and coloring pages</li><li>👨‍👩‍👧 Every child on the device, no ads, ever</li></ul>
-        <a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+        <a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a>
         <p class="note">On a computer? Open ${SITE} on your iPhone or iPad, or search “Sajilo Nepali” in the App Store.</p>
       </section>`;
     return;
@@ -5712,12 +5737,8 @@ render();
   if (V2) { document.documentElement.classList.add("lp-v2");
     // one clean line each (the hidden alternative is removed, not just hidden)
     const note = root.querySelector(".lp-note"), off = root.querySelector(".lp-trust li:last-child");
-    note.querySelectorAll(".lp-web-only, .lp-app-only").forEach(e => e.remove());
-    note.insertAdjacentHTML("afterbegin", APPV ? "Chapter 1 is 100% free. No sign-up or credit card required. " : "Chapter 1 is 100% free in your browser or app. No sign-up or credit card required. ");
-    off.querySelectorAll("small").forEach(e => e.remove());
-    off.insertAdjacentHTML("beforeend", APPV ? "<small>Practice anywhere, even on flights and road trips</small>" : "<small>Download once, practice anywhere on flights and road trips</small>");
-    const lead = root.querySelector(".s-in .lp-lead"); if (lead) lead.textContent = "Up to 12 chapters, including First Steps for everyday travel and conversation, plus folk tales, rhymes, games and the Nepali alphabet. Chapter 1 and the Moon bedtime story are free; the app unlocks everything with a 7-day free trial.";
-    const all = root.querySelector(".lp-note .lp-link"); if (all) all.textContent = "📖 See all 700+ words & phrases →"; }
+    note.querySelectorAll(APPV ? ".lp-web-only" : ".lp-app-only").forEach(e => e.remove());
+    off.querySelectorAll(APPV ? ".lp-web-only" : ".lp-app-only").forEach(e => e.remove()); }
   const slides = [...track.children], bars = document.getElementById("lpBars"), nameEl = document.getElementById("lpName");
   let lv = "", cur = 0, wheelLock = 0;
   // the four cards for each choice: [Nepali, English letters, English, picture or emoji, a short note for beginners]
