@@ -1821,6 +1821,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "rate-16",   // ratings: the grown-ups' card also comes after a finished chapter; a quiet "Ask a grown-up to rate" note at the foot of the chapter-finished screen (behind the grown-ups' check); asked once, then a plain Rate button in Device & app
   "play-page", // 🎪 Play opens as its own page (tab bar stays, sticky "← Back to chapters" bar, back gesture/button returns to the trail at the same spot) instead of a drawer over the map
   "grown-badge", // a count bubble on the Grown-ups tab while typed answers wait in 📝 Answers to check; that group opens by itself
+  "lv-sync",   // the landing page's "Who's learning?" opens on the level already chosen (in the app's switch or an earlier visit), so both switches agree
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -5756,7 +5757,7 @@ document.addEventListener("click", e => {
     if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     beep("tap"); return;
   }
-  if (t.dataset.level) { P.level = t.dataset.level; save(); beep("tap"); render(); return; }
+  if (t.dataset.level) { P.level = t.dataset.level; P.lvPicked = true; save(); beep("tap"); render(); return; }
   if (t.id === "tRom") { P.romBy[P.level] = !romOn(); save(); render(); return; }
   if (t.id === "tBeeps") { P.beeps = P.beeps === false; save(); render(); beep("tap"); return; }
   if (t.id === "tSound") { P.sound = !P.sound; save(); render(); return; }
@@ -5920,7 +5921,7 @@ render();
   root.addEventListener("pointerdown", e => { if (hiWaiting && !e.target.closest("[data-lpword], [data-lphi], [data-lpstart], [data-lplevel]")) hiSpeak(); }, true);
   if (document.documentElement.classList.contains("landing")) hiIntro(); else { hiNe.textContent = HI[0]; hiEn.textContent = "(" + HI[1] + ")"; hiBtn.classList.add("typed"); }
   function start() {
-    if (lv === "little" || lv === "big") { P.level = lv; try { save(); } catch (e) {} }   // the "Who's learning?" pick opens the matching level in the app
+    if (lv === "little" || lv === "big") { P.level = lv; P.lvPicked = true; try { save(); } catch (e) {} }   // the "Who's learning?" pick opens the matching level in the app
     document.documentElement.classList.remove("landing");
     try { localStorage.setItem("sn-welcomed", "1"); } catch (e) {}
     if (/[?&#]home\b/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
@@ -5934,9 +5935,7 @@ render();
     if (t.matches("[data-lpstart]")) { start(); return; }
     if (t.dataset.lpslide != null) { go(+t.dataset.lpslide); return; }
     if (t.dataset.lpstep) { go(cur + +t.dataset.lpstep); return; }
-    if (t.dataset.lplevel) { lv = t.dataset.lplevel; const seg = t.closest(".lp-seg"); seg.dataset.lv = lv;
-      seg.querySelectorAll("button").forEach(b => { const on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
-      document.getElementById("lpSub").textContent = SUBS[lv]; try { beep("tap"); } catch (er) {} draw(); return; }
+    if (t.dataset.lplevel) { pickLv(t); try { beep("tap"); } catch (er) {} draw(); return; }
     if (t.matches("[data-lphi]")) { hiSpeak(); return; }
     if (t.matches("[data-lpecho]")) { echo(); return; }
     if (t.matches("[data-lpqsay]")) { hear("ढोका कहाँ छ?", t); return; }
@@ -5944,6 +5943,11 @@ render();
     if (t.dataset.lpword != null && QUEST && lv === "" && SETS[lv][+t.dataset.lpword][0] === "ढोका") { hear("ढोका", t); t.classList.add("lit"); lpQuestWin(t); return; }
     if (t.dataset.lpword != null) { hear(SETS[lv][+t.dataset.lpword][0], V2 ? t : null); t.classList.add("lit"); t.classList.remove("ring"); void t.offsetWidth; t.classList.add("ring"); return; }
   });
+  function pickLv(t) { lv = t.dataset.lplevel; const seg = t.closest(".lp-seg"); seg.dataset.lv = lv;
+    seg.querySelectorAll("button").forEach(b => { const on = b === t; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+    document.getElementById("lpSub").textContent = SUBS[lv]; }
+  // 1.6 lv-sync: a level already chosen (in the app's switch or an earlier visit) is the one picked here, quietly
+  if (featureOn("lv-sync") && P.lvPicked && (P.level === "little" || P.level === "big")) { const b = root.querySelector(`[data-lplevel="${P.level}"]`); if (b) pickLv(b); }
   draw(); mark();
 }
 </script>
