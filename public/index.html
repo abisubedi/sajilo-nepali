@@ -749,7 +749,9 @@ canvas.wiped { transition: opacity .6s .2s, filter .6s; opacity: .25; filter: bl
 .place-done p { max-width: 520px; margin-left: auto; margin-right: auto; }
 .code-box { display: flex; gap: 8px; justify-content: center; } .code-box input { font: 800 18px var(--display); padding: 8px 12px; border: 2px solid var(--line); border-radius: 12px; width: 11em; text-transform: uppercase; }
 .link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 14px; cursor: pointer; padding: 6px; }
-/* 1.5 review-ask */
+/* 1.5 review-ask; 1.6 rate-16: a quiet version at the foot of the chapter-finished screen */
+.done .rv-quiet, .done .rv-web { margin-top: 18px; background: #fffdf6; border-style: dashed; font-size: 14.5px; } .done .rv-quiet .chip, .done .rv-web .chip { font-size: 14px; }
+.done .rv-quiet .rem-btns, .done .rv-web .rem-btns { flex-wrap: wrap; align-items: center; } .done .rv-web a.go { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 46px; margin: 0; padding: 0 18px; white-space: nowrap; font-size: 16px; text-decoration: none; }
 .rv-card { background: #fff8e1; border: 2px solid #f3d37a; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; } .rv-card p { margin: 0; }
 /* 1.5 ask-name */
 .player-form .ask-pandu { width: 56px; height: 56px; vertical-align: middle; margin-right: 6px; }
@@ -1804,6 +1806,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "more-16",   // 13 new phrase lessons inside the existing chapters (content-16.js), new missions, Pandu lines, NEW tags and a grown-ups' safety card
   "fs-tab",    // Big learners: a "Chapter trail | First Steps" switch above the trail; First Steps gets its own view (Little learners unchanged)
   "home-fit",  // Pandu's card with Play next sits above the chapter grid; on short phones the extra greeting line folds away so Start clears the tab bar
+  "rate-16",   // ratings: the grown-ups' card also comes after a finished chapter; a quiet "Ask a grown-up to rate" note at the foot of the chapter-finished screen (behind the grown-ups' check); asked once, then a plain Rate button in Device & app
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -4102,7 +4105,8 @@ function renderDone() {
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
     ${featureOn("share-card") && S.lesson && S.lesson.id ? `<button class="chip primary sc-open" type="button" data-sharecard="l:${S.lesson.id}">📮 Make a “Today I learned” postcard</button>` : ""}
     ${missionHTML()}
-    ${navFirst ? "" : doneNav}${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}</section>`;
+    ${navFirst ? "" : doneNav}${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}
+    ${chapterFootHTML()}</section>`;
   if (S.earned === 3 || newSeal) confetti(); beep("done"); famCheer();
   if (S.earned >= 2 && !FAM_CHEERS.some(c => FAM[K(c)])) praiseSoon(1100);
 }
@@ -4999,7 +5003,20 @@ function placeAnswer(j) {
 function reviewOK() {
   if (!featureOn("review-ask") || !NATIVE || !(window.Capacitor.Plugins && window.Capacitor.Plugins.InAppReview)) return false;
   let r = {}; try { r = JSON.parse(localStorage.getItem("sn-review") || "{}"); } catch (e) {}
-  return !r.done && !(r.later && Date.now() < r.later) && Object.values(P.stars || {}).filter(Boolean).length >= 5;
+  const enough = Object.values(P.stars || {}).filter(Boolean).length >= 5 || (featureOn("rate-16") && stickerState().some(x => x.got && window.CHAPTERS.some(c => c.id === x.id)));   // 1.6: or a whole chapter done
+  return !r.done && !r.no && !(r.later && Date.now() < r.later) && enough;
+}
+const reviewCan = () => featureOn("review-ask") && NATIVE && !!(window.Capacitor.Plugins && window.Capacitor.Plugins.InAppReview);
+/* 1.6 rate-16: the foot of the finish screen when a chapter has just been finished. Nothing pops up over the celebration:
+   in the apps a quiet note for grown-ups (its button goes through the grown-ups' check); on the website, after Chapter 1,
+   a "get the full app" card (never on the test site) and a share button for another family. */
+function chapterFootHTML() {
+  const ch = S.newSticker && window.CHAPTERS.find(c => c.id === S.newSticker.id); if (!ch) return "";
+  if (NATIVE) return featureOn("rate-16") && reviewOK() ? `<div class="rv-card rv-quiet"><p>👨‍👩‍👧 <b>For grown-ups:</b> enjoying Sajilo Nepali? A quick rating helps other Nepali families find Pandu.</p>
+    <div class="rem-btns"><button class="chip" type="button" id="reviewAsk">⭐ Ask a grown-up to rate</button><button class="link-btn" type="button" id="reviewLater">Maybe later</button></div></div>` : "";
+  if (ch.id !== FREE_CHAPTERS[0]) return "";
+  return `<div class="rv-card rv-web"><p>💛 <b>Loved Chapter 1?</b> ${window.SN_TEST ? "Tell another Nepali family about Pandu." : "Get the full app for every chapter, stories and games. Chapter 1 stays free."}</p>
+    <div class="rem-btns">${window.SN_TEST ? "" : `<a class="go" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener">Get the full app</a>`}<button class="chip" type="button" id="shareApp">💌 Share with another family</button></div></div>`;
 }
 function reviewHTML() {
   if (!reviewOK()) return "";
@@ -5033,7 +5050,8 @@ function grown14HTML() {
       ${grp(false, ic("gear", "⚙️"), "Device &amp; app", "Sound, offline, save codes" + (NATIVE ? ", Family Pass" : ""),
         `${NATIVE ? (hasPass() ? `<button class="chip" type="button" id="managePass">🌟 Family Pass: manage subscription</button>` : `<button class="chip" type="button" id="getPass" onclick="askForPass()">🌟 Get the Family Pass</button>`) + `<button class="chip" type="button" id="restorePass">↻ Restore purchases</button>` : ""}
         ${featureOn("calm-top") ? `<button class="chip" type="button" data-settings="1">⚙️ Settings: sound, chimes, offline, save codes</button>` : ""}
-        <button class="chip" type="button" id="openGuide">ℹ️ About this app</button>`)}
+        <button class="chip" type="button" id="openGuide">ℹ️ About this app</button>
+        ${featureOn("rate-16") && reviewCan() && !reviewOK() ? `<button class="chip" type="button" id="rateAgain">⭐ Rate Sajilo Nepali on ${STORE}</button>` : ""}`)}
     </section>`;
 }
 /* ================= 1.4 (each behind its own featureOn flag; test site, app build and previews only) ================= */
@@ -5341,7 +5359,7 @@ function click13(t) {
 document.addEventListener("click", e => { const g = e.target.closest && e.target.closest("[data-rgring]"); if (g && S.screen === "rangoli") rgRing(g.dataset.rgring); });
 
 /* ---------- Events ---------- */
-const GATED = new Set(["reviewAsk", "openReminder", "openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
+const GATED = new Set(["reviewAsk", "rateAgain", "openReminder", "openPass", "managePass", "restorePass", "openPrivacy", "openTerms", "openHelp", "openPride", "sendPostcard", "openVoices", "shareApp", "saveCode", "loadCode", "offlineAudio", "openMisses", "tReset", "shareNow", "copyShare", "shareCert", "scShare", "scWhatsApp", "scViber", "scFacebook", "scCopy"]);
 /* Which taps need the Family Pass (app only): any lesson outside Chapter 1, and every activity in the Play drawer and beyond */
 const PAID_IDS = new Set(["openRhymes", "openCount", "openMemory", "openTrace", "openBlend", "openName", "openMadal", "openTika", "openJar", "openBagh", "openRoom", "openCar", "openColoring", "wotdChal", "openPhrases", "openStory", "openTeam", "openHunt", "openUkhan", "openRitu", "openRiddleHunt", "openFest", "openRangoli", "openDeusi", "openTalk", "openMadalMatch"]);
 function needsPass(el) {
@@ -5634,7 +5652,8 @@ document.addEventListener("click", e => {
   if (t.dataset.placeopt != null) { placeAnswer(+t.dataset.placeopt); return; }
   if (t.id === "placeMap") { S.place = null; S.screen = "map"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "reviewAsk") { try { localStorage.setItem("sn-review", JSON.stringify({ done: Date.now() })); window.Capacitor.Plugins.InAppReview.requestReview(); } catch (e) {} render(); return; }
-  if (t.id === "reviewLater") { try { localStorage.setItem("sn-review", JSON.stringify({ later: Date.now() + 30 * 864e5 })); } catch (e) {} render(); return; }
+  if (t.id === "reviewLater") { try { localStorage.setItem("sn-review", JSON.stringify(featureOn("rate-16") ? { no: Date.now() } : { later: Date.now() + 30 * 864e5 })); } catch (e) {} render(); return; }   // 1.6: asked once
+  if (t.id === "rateAgain") { try { localStorage.setItem("sn-review", JSON.stringify({ done: Date.now() })); window.Capacitor.Plugins.InAppReview.requestReview(); } catch (e) {} return; }
   if (t.id === "openReminder") { S.remPanel = !S.remPanel; S.remMsg = ""; render(); return; }
   if (t.id === "remSave") { saveReminder(true); return; }
   if (t.id === "remOff") { saveReminder(false); return; }
