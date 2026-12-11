@@ -5208,7 +5208,7 @@ function click14(t) {
   if (t.dataset.weekgoal) { P.weekGoals = P.weekGoals || {}; if (!P.weekGoals[t.dataset.weekgoal]) { P.weekGoals[t.dataset.weekgoal] = today(); save(); } say(t.dataset.say, t);
     const ic = t.querySelector(".wg-ic"); if (ic) ic.textContent = "✓"; t.classList.add("got"); return true; }
   if (t.dataset.gotd) {   // the game of the day: open it through its own tile (so the usual checks run), then +5 ⭐ once a day
-    const tileBtn = document.querySelector(`#playSheet #${t.dataset.gotd}`); if (!tileBtn) return true;
+    const tileBtn = document.querySelector(`#playSheet #${t.dataset.gotd}, #playPage #${t.dataset.gotd}`); if (!tileBtn) return true;
     const before = S.screen; tileBtn.click();
     setTimeout(() => { if (S.screen !== before && S.screen !== "pass" && P.gotdDay !== today()) { P.gotdDay = today(); P.xp += 5; save(); toast && toast("🎯 Game of the day: +5 ⭐"); } }, 60);
     return true; }
