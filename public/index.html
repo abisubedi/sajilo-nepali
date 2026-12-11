@@ -1285,7 +1285,7 @@ html.lp-app .lp-pager-go, html:not(.lp-app) .lp-float { display: none !important
   .lp-try .lp-long { display: inline; }
   .lp-copy .lp-note { text-align: center; margin: 0; font-size: 13px; }
   .lp-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: none; }
-  .lp-trust li { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 8px; border-radius: 999px; }
+  .lp-trust li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border-radius: 999px; }
   .lp-trust span { font-size: 15px; grid-row: auto; } .lp-trust b { font-size: 13px; white-space: nowrap; } .lp-trust small { display: none !important; }
 }
 /* landing v2 (feature "landing-v2"): deeper-pressing word cards with a gold soundwave, a mode chip, the Echo preview and a floating Start pill */
@@ -1708,13 +1708,13 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         <h1>Everyday Nepali, <span>starting from English.</span></h1>
         <p class="lp-sub" id="lpSub">No scary grammar drills. Tap real everyday words, hear them in a warm Nepali voice, and start talking with grandparents and friends from day one.</p>
         <div class="lp-ctas"><button type="button" class="lp-try" data-lpstart>🚀 Start free<span class="lp-long"> · no sign-up</span></button><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a></div>
-        <p class="lp-note"><span class="lp-web-only">Chapter 1 is free in your browser and in the app. No sign-up, no account—tap Start and play.</span><span class="lp-app-only">Chapter 1 is free. No sign-up, no account—tap Start and play.</span> <button type="button" class="lp-link" data-lpslide="2">📖 See all 700+ words &amp; phrases →</button></p>
+        <p class="lp-note"><span class="lp-web-only" data-app-text="Chapter 1 is free. No sign-up, no account—tap Start and play.">Chapter 1 is free in your browser and in the app. No sign-up, no account—tap Start and play.</span> <button type="button" class="lp-link" data-lpslide="2">📖 See all 700+ words &amp; phrases →</button></p>
         <ul class="lp-trust">
           <li><span data-ic="adfree">🛡️</span><b>100% ad-free</b><small>No pop-ups, no ads, ever</small></li>
           <li><span data-ic="private">🔒</span><b>No tracking</b><small>No account; progress stays on your device</small></li>
           <li><span data-ic="voice">🎙️</span><b>Warm Nepali voice</b><small>Clear, natural pronunciation for every word</small></li>
           <li class="lp-gp-li"><span data-ic="heart">❤️</span><b>The Grandparent Bridge</b><small>Record Hajurba &amp; Hajuraama's cheers, and your child hears them for every right answer. <button type="button" class="lp-link" data-lpgp>🔊 Hear a cheer: स्याबास नानी!</button></small></li>
-          <li><span data-ic="offline">📶</span><b>Works offline</b><small class="lp-web-only">In the app, for flights and road trips</small><small class="lp-app-only">Learn anywhere, even on flights and road trips</small></li>
+          <li><span data-ic="offline">📶</span><b>Works offline</b><small class="lp-web-only" data-app-text="Learn anywhere, even on flights and road trips">In the app, for flights and road trips</small></li>
         </ul>
       </div>
       <div class="lp-playground">
@@ -1726,9 +1726,9 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         </div></div>
         <p class="lp-mode-chip lp-v2-only" id="lpModeChip" hidden></p>
         <p class="lp-tap-label" id="lpTapLabel">👇 TAP A WORD TO HEAR IT</p>
-        <div class="lp-quest" id="lpQuest" hidden></div>
-        <div class="lp-words" id="lpWords"></div>
-        <button type="button" class="lp-echo lp-v2-only" id="lpEcho" data-lpecho><span class="mic" aria-hidden="true">🎙️</span><span class="txt" id="lpEchoTxt"></span></button>
+        <div class="lp-quest" id="lpQuest"><button type="button" class="lpq-ask" data-lpqsay>🎯 Pandu asks: <b lang="ne">ढोका कहाँ छ?</b> <span>Can you find the <b>door</b>? Tap it!</span> <i aria-hidden="true">🔊</i></button></div>
+        <div class="lp-words" id="lpWords"><button type="button" class="lp-card" data-lpword="0" aria-label="Hear बत्ती, light"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-light.webp" alt=""><span class="ne" lang="ne">बत्ती</span><span class="rom">batti</span><span class="en">light</span></button><button type="button" class="lp-card" data-lpword="1" aria-label="Hear ढोका, door"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-door.webp" alt=""><span class="ne" lang="ne">ढोका</span><span class="rom">dhokaa</span><span class="en">door</span></button><button type="button" class="lp-card" data-lpword="2" aria-label="Hear सोफा, sofa"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="em">🛋️</span><span class="ne" lang="ne">सोफा</span><span class="rom">sofaa</span><span class="en">sofa</span></button><button type="button" class="lp-card" data-lpword="3" aria-label="Hear खाना, food / rice"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-rice.webp" alt=""><span class="ne" lang="ne">खाना</span><span class="rom">khaanaa</span><span class="en">food / rice</span></button></div>
+        <button type="button" class="lp-echo lp-v2-only" id="lpEcho" data-lpecho><span class="mic" aria-hidden="true">🎙️</span><span class="txt" id="lpEchoTxt">Tap to practice saying: <b lang="ne">बत्ती</b> (batti)</span></button>
       </div>
     </div></div></section>
     <section class="lp-slide s-how" data-name="How it works"><div class="lp-inner"><p class="lp-eyebrow">HOW IT WORKS</p><h2>From English to the dinner table</h2>
@@ -1760,7 +1760,6 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
   </div>
   <div class="lp-pager" aria-label="Slides"><b id="lpName">Start</b><div class="lp-bars" id="lpBars"></div>
     <button type="button" class="lp-arrow back" data-lpstep="-1" aria-label="Previous">‹</button><button type="button" class="lp-pager-go" data-lpstart>🚀 Start free</button><button type="button" class="lp-arrow" data-lpstep="1" aria-label="Next">›</button></div>
-  <div class="lp-float lp-v2-only" id="lpFloat"><span>Ready to try with your family?</span><button type="button" data-lpstart>Start Chapter 1 free →</button></div>
 </div>
 <div class="flags" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <main class="app" id="app"></main>
@@ -5769,10 +5768,9 @@ render();
   if (document.documentElement.classList.contains("lp-app") && featureOn("app-landing")) [...track.children].slice(1).forEach(sl => sl.remove());
   const V2 = featureOn("landing-v2"), APPV = document.documentElement.classList.contains("lp-app");
   if (V2) { document.documentElement.classList.add("lp-v2");
-    // one clean line each (the hidden alternative is removed, not just hidden)
-    const note = root.querySelector(".lp-note"), off = root.querySelector(".lp-trust li:last-child");
-    note.querySelectorAll(APPV ? ".lp-web-only" : ".lp-app-only").forEach(e => e.remove());
-    off.querySelectorAll(APPV ? ".lp-web-only" : ".lp-app-only").forEach(e => e.remove()); }
+  }
+  // the HTML carries the website's wording only (what search engines and link previews read); the app and test site swap in theirs
+  if (APPV) root.querySelectorAll("[data-app-text]").forEach(e => { e.textContent = e.dataset.appText; e.classList.remove("lp-web-only"); });
   const slides = [...track.children], bars = document.getElementById("lpBars"), nameEl = document.getElementById("lpName");
   let lv = "", cur = 0, wheelLock = 0;
   // the four cards for each choice: [Nepali, English letters, English, picture or emoji, a short note for beginners]
