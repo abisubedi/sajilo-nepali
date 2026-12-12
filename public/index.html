@@ -2312,6 +2312,7 @@ document.addEventListener("visibilitychange", async () => {
 });
 function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
+  if (document.documentElement.classList.contains("landing") && !document.documentElement.classList.contains("native") && S.screen === "map") { $("#app").innerHTML = ""; return; }   // nothing behind the landing page (no second "Sajilo Nepali" header); Start draws the app
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
   document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || S.safety || S.chSheet || (S.play && !playPageOn())));
   document.body.classList.toggle("play-on", !!(S.play && playPageOn() && S.screen === "map"));
