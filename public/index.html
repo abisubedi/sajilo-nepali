@@ -1422,6 +1422,27 @@ section.chapter.folded .nw-prop { width: 38px; height: 38px; } section.chapter.f
 html.eve .nw-scene { filter: brightness(.82) saturate(.9); border-color: #3d4766; } html.eve .nw-road { background-image: radial-gradient(circle, #8a7650 0 4px, transparent 5px); }
 @keyframes nwBob { 50% { transform: translateY(-4px) rotate(-2deg); } } @keyframes nwHop { 40% { transform: translateY(-10px) scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .nw-pandu, .nw-prop.hop { animation: none; } }
+/* 1.6 couch-mode: two halves, one screen */
+.couch { position: fixed; inset: 0; z-index: 30; display: grid; grid-template-rows: 1fr auto 1fr; background: var(--sky, #e8f4ff); padding: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) 12px max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)); }
+.cz-half { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 10px 6px; border-radius: 24px; margin: 6px 0; transition: background .3s; }
+.cz-top { background: #eef3ff; } .cz-bot { background: #fff6e3; } .cz-half.done { background: #e4f6e9; }
+.couch.flip .cz-top { transform: rotate(180deg); }
+.cz-who { margin: 0; font: 800 15px var(--display); color: #4f5d78; display: flex; align-items: center; gap: 8px; } .cz-ask { margin: 0; font: 700 20px var(--body, inherit); color: var(--ink); } .cz-ask b { font-family: var(--display); }
+.cz-opts { display: grid; gap: 10px; width: 100%; max-width: 560px; } .cz-opts.big { grid-template-columns: 1fr 1fr; } .cz-opts.little { grid-template-columns: repeat(3, 1fr); }
+.cz-opt { min-height: 60px; border: 3px solid var(--line); border-radius: 18px; background: var(--snow); color: var(--ink); font: 800 26px var(--display); box-shadow: 0 4px 0 var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cz-opt.pic { min-height: 0; aspect-ratio: 1; padding: 6px; display: grid; place-items: center; } .cz-opt.pic img { width: 100%; height: 100%; object-fit: contain; } .cz-opt.pic span { font-size: 54px; }
+.cz-opt:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); } .cz-opt.nope { animation: czNope .4s ease; }
+.cz-half.done .cz-opt { opacity: .45; pointer-events: none; } .cz-wait { margin: 0; font: 800 17px var(--display); color: #1e7a3f; }
+.cz-hear { border: 0; background: #f6b71c; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; box-shadow: 0 3px 0 #c78f0c; }
+.cz-mid { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px; } .cz-mid .x { position: static; }
+.cz-dots { display: flex; gap: 6px; } .cz-dots i { width: 12px; height: 12px; border-radius: 50%; background: #c9d6e6; } .cz-dots i.on { background: #f6b71c; } .cz-dots i.got { background: #2fa75a; }
+.cz-flip { border: 2px solid var(--line); background: var(--snow); border-radius: 999px; padding: 6px 12px; font: 800 14px var(--display); color: var(--ink); cursor: pointer; } .cz-flip[aria-pressed="true"] { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.cz-star { position: absolute; left: 50%; top: 50%; font-size: 120px; transform: translate(-50%, -50%); animation: czStar 1.2s ease-out forwards; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.2)); }
+@keyframes czNope { 25% { transform: translateX(-7px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+@keyframes czStar { 0% { transform: translate(-50%, -50%) scale(.2) rotate(-30deg); opacity: 0; } 35% { transform: translate(-50%, -50%) scale(1.25) rotate(8deg); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1) rotate(0); opacity: 0; } }
+.sheet-btn.team.quiet { background: #9d86d8; box-shadow: 0 4px 0 #6a55a8; }
+@media (prefers-reduced-motion: reduce) { .cz-opt.nope, .cz-star { animation: none; } }
+html.eve .couch { background: #1d2540; } html.eve .cz-top { background: #2a3354; } html.eve .cz-bot { background: #3a3145; } html.eve .cz-half.done { background: #24453a; } html.eve .cz-ask, html.eve .cz-who { color: #eef2fa; }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1890,6 +1911,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "calm-home", // a calmer home: one Today tile (+ N more), the Little/Big switch folds into a tag once chosen, the chapter grid behind 📚 All chapters, a short greeting, the week's phrases only on Mondays and the first days, Little learners without text tiles
   "open-scene", // a calm 2-second opening each time the app opens, five that take turns (chiya & singing bowl, lighting the diyo, the namaste door, mountain mist, who's playing); a tap skips it; silent when sound is off
   "nepal-walk", // the chapter trail as a walk through Nepal: each chapter gets a scenery strip with its landmark, tap spots that say words from it, Pandu at the chapter you're on, and a painted path joining them (paintings scn-<chapter> when added, soft colour scenes until then)
+  "couch-mode", // Family couch mode: Team round with both players at once on one screen, big learner reads and picks the Nepali (top), little learner listens and taps the picture (bottom), shared Team Star when both are right; 🔄 table mode turns the top half round for face-to-face play
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -2353,6 +2375,7 @@ function render() {
   else if (S.screen === "traceprint") renderTracePrint();
   else if (S.screen === "count") renderCount();
   else if (S.screen === "memory") renderMemory();
+  else if (S.screen === "couch" && S.couch) renderCouch();
   else if (S.screen === "phrases") renderPhrases();
   else if (S.screen === "coloring") renderColoring();
   else if (S.screen === "nameprint") renderNamePrint();
@@ -3010,7 +3033,8 @@ function renderMap() {
           <div><strong>${esc(sheetL.title)}</strong>${neSpan(sheetL.ne)}${sheetL.rom ? ` <span class="rom">${esc(sheetL.rom)}</span>` : ""}</div></div>
         <button class="sheet-btn learn" type="button" id="goCards">📖 <span><b>Flashcards</b><small>Learn and listen at your own pace</small></span></button>
         <button class="sheet-btn play" type="button" id="goPlay">🎮 <span><b>Play game</b><small>Answer questions and earn ★★★</small></span></button>
-        ${sheetL && sheetL.items && !sheetL.letters ? `<button class="sheet-btn team" type="button" id="goTeam">🤝 <span><b>Team round (2 players)</b><small>Big kid reads, little kid listens. Win the Team Star!</small></span></button>` : ""}
+        ${sheetL && sheetL.items && !sheetL.letters && featureOn("couch-mode") ? `<button class="sheet-btn team" type="button" id="goCouch">🛋️ <span><b>Couch mode · 2 players at once</b><small>Big kid reads, little kid listens, on one screen. Win the Team Star!</small></span></button>` : ""}
+        ${sheetL && sheetL.items && !sheetL.letters ? `<button class="sheet-btn team${featureOn("couch-mode") ? " quiet" : ""}" type="button" id="goTeam">🤝 <span><b>Team round${featureOn("couch-mode") ? ": take turns" : " (2 players)"}</b><small>Big kid reads, little kid listens. Win the Team Star!</small></span></button>` : ""}
         ${(() => { const sid = { "kitchen-tummy": "kitchen", "rooms-house": "living-room", "house-objects": "living-room" }[S.sheet], s = sid && (window.SCENES || {})[sid];
           return s && sceneReady(s) ? `<button class="sheet-btn kin" type="button" data-scene="${sid}">🔍 <span><b>Explore the ${esc(s.en.toLowerCase())}</b><small>Find <span lang="ne">${toDeva(s.spots.length)}</span> things and hear their names</small></span></button>` : ""; })()}
         ${S.sheet === "respect-family" ? `<button class="sheet-btn kin" type="button" id="goKin">🌳 <span><b>Who's who in our family</b><small>Kaka, Mama, Phupu… tap to hear</small></span></button>` : ""}
@@ -3668,6 +3692,47 @@ function startTeam(id) {
   }
   S.lesson = { ...l, team: true }; S.queue = q; S.total = q.length; S.done = 0; S.hearts = Infinity; S.mistakes = 0; S.answered = false; S.newPic = null;
   S.screen = "lesson"; beep("tap"); render(); window.scrollTo(0, 0);
+}
+/* 1.6 couch-mode: both players at once. Top half: the big learner reads the English and picks the Nepali (4 choices).
+   Bottom half: the little learner hears the word and taps the picture (3 choices). When both are right, a shared Team Star
+   bursts and the next word comes; a wrong tap only wiggles. 🔄 table mode turns the top half round for face-to-face play. */
+function couchLesson() {   // for the Play Room tile: a lesson the children already know, else the next one
+  const ok = l => (l.items || []).filter(x => typeof x.ne === "string" && x.en && canSay(K(x.ne)) && (artFor(x) || x.pic)).length >= 4;
+  const known = orderedLessons().filter(l => P.stars[starKey(l.id)] && ok(l));
+  return (known.length ? known[Math.floor(Math.random() * known.length)] : orderedLessons().find(ok) || {}).id;
+}
+function startCouch(id) {
+  const l = window.LESSONS.find(x => x.id === id); if (!l) return;
+  const pool = (l.items || []).filter(x => typeof x.ne === "string" && x.en && canSay(K(x.ne)) && !/^Say /.test(x.en) && (artFor(x) || x.pic));
+  const rounds = pickN(pool, Math.min(5, pool.length)).map(it => { const rest = pool.filter(x => x !== it && x.en !== it.en && x.ne !== it.ne);
+    return { it, big: shuffle([it, ...pickN(rest, 3)]), little: shuffle([it, ...pickN(rest, 2)]) }; });
+  S.couch = { l, rounds, i: 0, b: false, li: false, flip: !!P.couchFlip, busy: false };
+  S.screen = "couch"; beep("tap"); render(); window.scrollTo(0, 0); couchSay(600);
+}
+function couchSay(ms = 0) { const C = S.couch; setTimeout(() => { if (S.screen === "couch" && S.couch === C) say(K(C.rounds[C.i].it.ne)); }, ms); }
+function renderCouch() {
+  const C = S.couch, R = C.rounds[C.i], n = C.rounds.length;
+  const dots = C.rounds.map((_, k) => `<i class="${k < C.i ? "got" : k === C.i ? "on" : ""}"></i>`).join("");
+  $("#app").innerHTML = `<section class="couch${C.flip ? " flip" : ""}" aria-label="Couch mode">
+    <div class="cz-half cz-top${C.b ? " done" : ""}"><p class="cz-who">🧑 Big learner · <span lang="ne">पढ र छान</span></p><p class="cz-ask">Which is “<b>${esc(R.it.en)}</b>”?</p>
+      <div class="cz-opts big">${R.big.map((o, k) => `<button class="cz-opt" type="button" data-cz="b:${k}" lang="ne">${esc(o.ne)}</button>`).join("")}</div>${C.b ? `<p class="cz-wait">✓ <span lang="ne">स्याबास!</span> Waiting for your partner…</p>` : ""}</div>
+    <div class="cz-mid"><button class="x" type="button" id="quit" aria-label="Stop couch mode">✕</button><span class="cz-dots" aria-label="Word ${C.i + 1} of ${n}">${dots}</span>
+      <button class="cz-flip" type="button" id="czFlip" aria-pressed="${C.flip}" title="Table mode: turn the top half round">🔄 <span>Table</span></button></div>
+    <div class="cz-half cz-bot${C.li ? " done" : ""}"><p class="cz-who">🧒 Little learner · listen &amp; tap <button class="cz-hear" type="button" id="czHear" aria-label="Hear the word again">🔊</button></p>
+      <div class="cz-opts little">${R.little.map((o, k) => `<button class="cz-opt pic" type="button" data-cz="l:${k}" aria-label="${esc(o.en)}">${picHTML(o, 96)}</button>`).join("")}</div>${C.li ? `<p class="cz-wait">✓ <span lang="ne">स्याबास!</span></p>` : ""}</div>
+    ${C.b && C.li ? `<div class="cz-star" aria-hidden="true">⭐</div>` : ""}</section>`;
+}
+function couchTap(side, k, btn) {
+  const C = S.couch; if (!C || C.busy) return; const R = C.rounds[C.i], o = (side === "b" ? R.big : R.little)[k];
+  if ((side === "b" && C.b) || (side === "l" && C.li)) return;
+  if (o !== R.it) { beep("bad"); btn.classList.remove("nope"); void btn.offsetWidth; btn.classList.add("nope"); if (side === "l") couchSay(350); return; }
+  if (side === "b") C.b = true; else C.li = true; beep("good");
+  if (!(C.b && C.li)) { render(); return; }
+  C.busy = true; render(); say(K(R.it.ne)); try { confetti(); } catch (e) {}
+  setTimeout(() => { if (S.couch !== C) return; C.busy = false; C.i++; C.b = C.li = false;
+    if (C.i < C.rounds.length) { render(); couchSay(400); return; }
+    PL.team = (PL.team || 0) + 1; savePlayers(); bumpStreak(); P.xp += 15; save();   // same reward as a Team round
+    S.lesson = { ...C.l, team: true }; S.couch = null; S.screen = "done"; render(); }, 1700);
 }
 function startChallenge() {
   const w = wordOfDay(); if (!w) return;
@@ -5273,6 +5338,7 @@ function play14HTML() {
     openJar: tile('id="openJar"', "li-family-jar", "🏺", "Story jar", "कथाको भाँडो", W.openJar),
     openTika: tile('id="openTika"', "w-tika", "🪔", "Tika", "टीका", W.openTika),
     openBagh: tile('id="openBagh"', "li-family-bagh", "🐐", "Bagh-chal", "बाघचाल", W.openBagh),
+    openCouch: featureOn("couch-mode") ? tile('id="openCouch"', "w-let-s-play-again", "🛋️", "Couch mode (2 at once)", "सँगै खेल") : "",
     scenes: [sceneReady(SC["living-room"]) ? tile('data-scene="living-room"', "w-living-room", "🛋️", "Explore the living room", SC["living-room"].title) : "",
       sceneReady(SC.kitchen) ? tile('data-scene="kitchen"', "w-kitchen", "🍳", "Explore the kitchen", SC.kitchen.title) : "",
       sceneReady(SC["village-kitchen"]) ? tile('data-scene="village-kitchen"', "scene-village-kitchen", "🔥", "Hajuraama's kitchen", SC["village-kitchen"].title) : ""].join(""),
@@ -5289,7 +5355,7 @@ function play14HTML() {
   const shelf = (ico, ne, en, keys) => { const g = keys.map(k => T[k] || "").join(""); return g ? `<h4 class="play-shelf">${ico} <span lang="ne">${ne}</span> · ${en}</h4><div class="play-grid">${g}</div>` : ""; };
   const S1 = shelf(ic("pandu-friends", "🐼"), "पाण्डुसँग", "With Pandu", ["openFeed", "openTalk", "openRoom", "openChiya"]);
   const S2 = shelf(ic("quick-games", "🎮"), "द्रुत खेल", "Quick games", little ? ["openMemory", "openCount", "openMadalMatch", "openRiddleHunt", "openMadal", "openTrace", "openName", "openBlend"] : ["openBlend", "openRiddleHunt", "openMadalMatch", "openMemory", "openCount", "openTrace", "openName", "openMadal"]);
-  const S3 = shelf(ic("together", "👨‍👩‍👧"), "सँगै खेलौँ", "Play together", little ? ["openCar", "openJar", "openTika"] : ["openCar", "openBagh", "openJar", "openTika"]);
+  const S3 = shelf(ic("together", "👨‍👩‍👧"), "सँगै खेलौँ", "Play together", little ? ["openCouch", "openCar", "openJar", "openTika"] : ["openCouch", "openCar", "openBagh", "openJar", "openTika"]);
   const S4 = shelf(ic("explore", "🔍"), "परम्परा र अन्वेषण", "Explore & heritage", little ? ["scenes", "openHunt", "openFest", "openRitu", "openBagh"] : ["scenes", "openHunt", "openFest", "openRitu"]);
   const S5 = shelf(ic("stories", "📖"), "कथा र चौतारी", "Stories, rhymes & sayings", ["stories", "openRhymes", "loris", "openUkhan", "openColoring"]);
   const ft = featureOn("fast-tracks") && (window.FASTTRACKS || []).length ? `<h4 class="play-shelf">${ic("suitcase", "🧳")} <span lang="ne">छिटो सिकौँ</span> · 3-minute fast-tracks for visits &amp; trips</h4>
@@ -5747,6 +5813,11 @@ document.addEventListener("click", e => {
   if (t.id === "printNow") { try { window.print(); } catch (err) {} return; }
   if (t.id === "playClose") { S.play = false; render(); return; }
   // 1.6 calm-home
+  if (t.dataset.cz) { const [side, k] = t.dataset.cz.split(":"); couchTap(side, +k, t); return; }   // 1.6 couch-mode
+  if (t.id === "czFlip") { S.couch.flip = !S.couch.flip; P.couchFlip = S.couch.flip; save(); beep("tap"); render(); return; }
+  if (t.id === "czHear") { couchSay(0); return; }
+  if (t.id === "goCouch") { const id = S.sheet; S.sheet = null; startCouch(id); return; }
+  if (t.id === "openCouch") { const id = couchLesson(); if (id) startCouch(id); return; }
   if (t.dataset.nwsay) { say(t.dataset.nwsay, t); t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop"); return; }   // 1.6 nepal-walk tap spot
   if (t.id === "openSafety") { S.safety = true; beep("tap"); render(); return; }
   if (t.id === "safetyClose") { S.safety = false; render(); return; }
