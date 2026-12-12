@@ -1362,6 +1362,7 @@ body.play-on .jump.jump-mini { display: none !important; }
 .pp-title { margin: 6px 0 12px; font: 800 26px/1.2 var(--display); color: var(--ink); }
 html.eve .pp-top { background: #262e46; } html.eve .pp-back { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .pp-title { color: #eef2fa; }
 /* 1.6 calm-home */
+html.ui-calm-home .greet .play-next:not(.first-go)::after { content: "→"; margin-left: auto; padding-left: 8px; font: 800 26px var(--display); }
 .daily-grid.calm { grid-template-columns: 1fr; } .daily-grid.calm .dg-tile { min-height: 0; } .daily-grid.calm .dg-tile .wpic { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 .dg-more { justify-self: start; border: 0; background: none; padding: 6px 4px; font: 800 15px var(--display); color: #1d4f9e; cursor: pointer; }
 html.eve .dg-more { color: #9cc1ff; }
@@ -1738,6 +1739,8 @@ html.ui-fab-quiet body[data-screen="map"].grown-near .play-fab, html.ui-fab-quie
 .rest-stop { display: flex; align-items: center; gap: 12px; width: min(560px, 100%); margin: 6px auto 18px; padding: 10px 14px; border-radius: 18px; border: 2px dashed #d89f18; background: #fff8e1; color: #5c3d00; text-align: left; cursor: pointer; }
 .rest-stop .rs-ico { font-size: 30px; } .rest-stop small { display: block; font-weight: 800; color: #8a6200; } .rest-stop b { font: 800 17px var(--display); color: #1f2a44; } .rest-stop > i { margin-left: auto; font-style: normal; font-weight: 800; }
 .gotd { display: block; width: 100%; text-align: left; margin: 4px 0 10px; padding: 12px 16px; border-radius: 18px; border: 3px solid #f6b71c; background: linear-gradient(135deg, #fff8e1, #ffe9a8); color: #1f2a44; cursor: pointer; }
+.gotd { position: relative; padding-right: 96px; } .gotd::after { content: "▶ Play"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: #1d4f9e; color: #fff; font: 800 15px var(--display); padding: 9px 14px; border-radius: 999px; box-shadow: 0 3px 0 #0f2a57; }
+.gotd.done::after { content: "▶ Again"; background: #2fa75a; box-shadow: 0 3px 0 #1e7a3f; }
 .gotd .gotd-k { display: block; font-weight: 800; color: #8a6200; } .gotd b { display: block; font: 800 22px var(--display); } .gotd small { font-weight: 700; color: #5c3d00; } .gotd.done { border-color: #2fa75a; background: #eafaf0; }
 .cr-pace { display: inline-flex; gap: 6px; margin-top: 10px; } .cr-pace button { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; color: #1f2a44; } .cr-pace button[aria-pressed="true"] { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .lpq-ask, .lpq-go, .lp-plus, html.ui-first-start .play-next.first-go, .go.play-next { animation: none; } }
@@ -2938,7 +2941,7 @@ function renderMap() {
       ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">${ic("gear", "⚙️")}</span></button>` : ""}
       </div>
     </div>
-    ${calmOn() && P.lvPicked ? `<button class="lv-tag" type="button" id="lvTag" aria-expanded="${!!S.showLevels}" aria-label="Level: ${P.level === "big" ? "Big" : "Little"} learners. Change level"><span aria-hidden="true">${P.level === "big" ? "🧑‍🎓" : "🧒"}</span> ${P.level === "big" ? "Big learners" : "Little learners"} <span aria-hidden="true">${S.showLevels ? "▴" : "▾"}</span></button>` : ""}
+    ${calmOn() && P.lvPicked && !S.showLevels ? `<button class="lv-tag" type="button" id="lvTag" aria-expanded="${!!S.showLevels}" aria-label="Level: ${P.level === "big" ? "Big" : "Little"} learners. Change level"><span aria-hidden="true">${P.level === "big" ? "🧑‍🎓" : "🧒"}</span> ${P.level === "big" ? "Big learners" : "Little learners"} <span aria-hidden="true">${S.showLevels ? "▴" : "▾"}</span></button>` : ""}
     <div class="levels-row"${calmOn() && P.lvPicked && !S.showLevels ? " hidden" : ""}>
       <div class="levels" role="group" aria-label="Choose a level">
         <button type="button" data-level="little" aria-pressed="${P.level === "little"}">Little learners<small>Listen &amp; tap · ages 4–7</small></button>
@@ -5072,9 +5075,12 @@ const NEW_STUFF = [
   ...["cozy-home", "weather-today", "how-i-feel", "fun-words", "time-plans", "how-many", "real-reactions", "health-help", "joining-words", "mood-words", "trek-trails", "tea-time-talk", "first-quick-wins"].map(lesson => ({ added: "2026-12-10", lesson })), { added: "2026-11-27", lesson: "first-safety" }, { added: "2026-11-27", lesson: "first-grammar" },
 ];
 function newStuff() { const cut = Date.now() - 45 * 864e5, vis = new Set(visibleLessons().map(l => l.id)); return NEW_STUFF.filter(x => new Date(x.added + "T12:00:00") >= cut && (!x.lesson || vis.has(x.lesson))).sort((a, b) => (b.added > a.added) - (b.added < a.added)); }   // newest first
+const NEW_ART = { "cozy-home": "w-don-t-forget-us-keep-in-touch", "weather-today": "w-it-is-raining", "how-i-feel": "w-i-m-excited", "fun-words": "w-fun", "time-plans": "w-clock",
+  "how-many": "w-a-lot-many", "real-reactions": "w-wow-really", "health-help": "w-doctor", "joining-words": "w-and-then", "mood-words": "w-how-what-a", "trek-trails": "w-the-path-goes-uphill",
+  "tea-time-talk": "w-milk-tea", "first-quick-wins": "w-everything-is-fine" };   // New this month: a picture of each lesson's subject, so the cards don't all look alike
 function newShelfHTML() {
-  const items = newStuff().map(x => { if (x.lesson) { const l = window.LESSONS.find(y => y.id === x.lesson); if (!l) return ""; const got = P.stars[starKey(l.id)];
-      return `<button class="play-tile" type="button" data-newlesson="${l.id}"><span class="nw-ico">${iconHTML(l)}</span><b>${esc(l.title)}${got ? ` <i class="tick">✓</i>` : ""}</b><small lang="ne">${esc(l.ne)}</small></button>`; } return ""; }).join("");
+  const items = newStuff().map(x => { if (x.lesson) { const l = window.LESSONS.find(y => y.id === x.lesson); if (!l) return ""; const got = P.stars[starKey(l.id)], na = (window.IMG || {})[NEW_ART[l.id]];
+      return `<button class="play-tile" type="button" data-newlesson="${l.id}"><span class="nw-ico">${na ? `<img src="${na}" alt="" draggable="false">` : iconHTML(l)}</span><b>${esc(l.title)}${got ? ` <i class="tick">✓</i>` : ""}</b><small lang="ne">${esc(l.ne)}</small></button>`; } return ""; }).join("");
   return items ? `<h4 class="play-shelf">✨ <span lang="ne">नयाँ</span> · New this month</h4><div class="play-grid">${items}</div>` : "";
 }
 /* 1.5 place-check: Big learners who already understand some Nepali take a 1-minute check (2 words from each of the
@@ -5291,7 +5297,8 @@ function play14HTML() {
   const nw = featureOn("new-month") ? newShelfHTML() : "";
   const g = gotdId(), gm = (T[g] || "").match(/<b>(.*?)<\/b>/), gn = gm ? gm[1].replace(/ <i.*$/, "") : "", done = P.gotdDay === today();
   const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">${ic("target", "🎯")} <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
-  const body = `${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}`;
+  const sf = featureOn("more-16") && window.SAFETY_16 ? `<button class="sf-quick" type="button" id="openSafety"><span class="sf-q-ico" aria-hidden="true">🆘</span><span><b>Health &amp; safety phrases</b><small>Hospital, getting help, "I'm lost" · tap to hear</small></span><span aria-hidden="true">›</span></button>` : "";
+  const body = `${little ? "" : sf}${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}${little ? sf : ""}`;
   if (playPageOn()) return `<section class="play-page" id="playPage" aria-labelledby="ppTitle"><div class="pp-top"><button class="pp-back" type="button" id="playToLearn"><span aria-hidden="true">←</span> <span lang="ne">सिकौँ</span> · Back to chapters</button></div>
     <h2 class="pp-title" id="ppTitle">🎪 <span lang="ne">खेलौँ</span> · Play Room</h2>${body}</section>`;
   return `<div class="sheet-back" id="playBack"></div><div class="sheet players play-sheet" id="playSheet" role="dialog" aria-modal="true" aria-label="Play">
