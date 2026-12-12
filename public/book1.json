@@ -249,9 +249,11 @@
    "lines": [
     {
      "ne": "बस",
-     "rom": "bas",
+     "rom": "basa",
      "en": "Sit down",
-     "art": "w-please-sit"
+     "art": "w-please-sit",
+     "audio": "audio/b1-basa-b9b1bc5bed.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66): बस said as basa, \"sit\". The app's own बस clip means bus and stays as it is."
     },
     {
      "ne": "राम्रो",
@@ -582,5 +584,5 @@
   }
  ],
  "_layout": "32 pages. Printed order: 1 title, 2 grown-ups, 3-28 these pages (the story is 23-28), 29 The End, 30 keep playing (free lessons), 31 book friends' bonus, 32 about Sajilo Nepali. A line with its own art is shown as its own picture card. Line ids for the web page and audio files: p06a, p06b, ...",
- "_audio_notes": "पानी खाऊ and खाना खाऊ are not recorded yet: the book uses पानी (water) and खाना खाऊ अनि खेल (eat, then play), which are. बस (sit) uses the app's बस clip (same sound as bus). म थाकेँ uses the 1.6 recording in audio-16.js."
+ "_audio_notes": "पानी खाऊ and खाना खाऊ are not recorded yet: the book uses पानी (water) and खाना खाऊ अनि खेल (eat, then play), which are. बस (sit, said basa) has its own book-only recording in the line's \"audio\" field. म थाकेँ uses the 1.6 recording in audio-16.js."
 }

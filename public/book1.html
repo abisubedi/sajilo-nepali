@@ -168,6 +168,7 @@ footer a { color: var(--soft); }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const B = await fetch("book1.json").then(r => r.json());
   const P = B.pages, test = window.SN_TEST;
+  P.forEach(p => p.lines.forEach(l => { if (l.audio) A["book1:" + l.ne] = l.audio; }));   // a few lines have their own book-only recording (e.g. बस said as basa, "sit")
   if (test) { $("#getApp").remove(); }   // the test site never links the App Store
   $("#tNe").textContent = B.title.ne; $("#tEn").textContent = B.title.en; $("#hdrPandu").src = IMG["pandu-wave"] || "";
   $("#ansLabel").textContent = B.check.q;
@@ -207,7 +208,7 @@ footer a { color: var(--soft); }
     if (p.letter) slate(p.letter);
     if (!opts.keepHash) history.replaceState(null, "", "#p" + p.p);
   }
-  const keysOf = p => p.lines.map(l => K(l.ne));
+  const keysOf = p => p.lines.map(l => l.audio ? "book1:" + l.ne : K(l.ne));
   const lineId = (p, j) => "p" + p.p.padStart(2, "0") + "abcdefgh"[j];   // p06a, p06b … (the same names as the audio files)
 
   /* a small chalk slate: a dotted guide letter to trace over */
