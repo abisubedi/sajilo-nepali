@@ -83,10 +83,10 @@ def content(p):
                        for l, n in zip(p["lines"], p["count"]))
         page(f'''<div class="col gap counting"><p class="kicker">{kicker}</p>{rows}{f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     elif any(l.get("art") for l in p["lines"]):   # picture cards: each word with its own picture (2 side by side, or 4 in a 2 x 2 grid)
-        withart = [l for l in p["lines"] if l.get("art")]; four = len(withart) > 2; size = "2.25in" if four else "3.0in"
-        cells = "".join(f'<div class="person"><img class="disc" style="width:{size};height:{size}" src="{disc(l["art"])}">{line(l, "xs" if four else "sm")}</div>' for l in withart)
-        head = "".join(line(l, "sm head") for l in p["lines"] if not l.get("art"))
-        page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{head}<div class="{"grid4" if four else "row center"}" style="gap:{"0.18in 0.6in" if four else "0.55in"};align-items:flex-start;margin-top:0.06in">{cells}</div>
+        withart = [l for l in p["lines"] if l.get("art")]; four = len(withart) > 2; size = "2.0in" if four else "2.9in"
+        cells = "".join(f'<div class="person"><img class="disc" style="width:{size};height:{size}" src="{disc(l["art"])}">{line(l, "card")}</div>' for l in withart)
+        head = "".join(line(l, "card head") for l in p["lines"] if not l.get("art"))
+        page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{head}<div class="{"grid4" if four else "row center"}" style="gap:{"0.32in 0.7in" if four else "0.55in"};align-items:flex-start;margin-top:0.06in">{cells}</div>
           {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     else:
         n = len(p["lines"]); size = "4.6in" if n == 1 else "3.9in" if n == 2 else "3.4in"
@@ -111,14 +111,14 @@ def bonus():
 for p in B["pages"]: content(p)
 # 29 · The End, a quiet page straight after the story
 page(f'''<div class="col center gap"><img class="disc" style="width:4.2in;height:4.2in" src="{disc("w-moon")}">
-  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="say">शुभ रात्रि, Pandu. Good night.</p></div>''')
+  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="ne gn">शुभ रात्रि</p><p class="end gn-en">Good night</p></div>''')
 keep_playing(); bonus()   # 30, 31
 # 32 · about Sajilo Nepali
 page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height:2.6in" src="{disc("pandu-wave")}">
   <div class="about"><h3>About Sajilo Nepali</h3><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words, in a real Nepali voice.</p>
-  <p class="pillars">No ads · No tracking · Made for families</p></div>
+  <p class="pillars">No ads. No tracking. Made for families.</p></div>
   <div class="row center stores"><div class="store">{qr("ios", "1.05in")}<small>App Store</small></div><div class="store">{qr("android", "1.05in")}<small>Google Play</small></div></div>
-  <p class="meta">sajilonepali.app · YouTube @sajilonepaliapp</p></div>''')
+  <p class="meta">sajilonepali.app<br>YouTube: @sajilonepaliapp</p></div>''')
 assert len(pages) == 32, len(pages)
 assert [str(i) for i in range(3, 29)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
 
@@ -150,7 +150,8 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .kicker {{ font-size: 13pt; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: {ACC}; }}
 .ln .ne {{ font-size: 34pt; line-height: 1.2; }} .ln .rom {{ font-size: 15pt; font-style: italic; color: {SOFT}; }} .ln .en {{ font-size: 18pt; font-weight: 800; }}
 .ln.lg .ne {{ font-size: 46pt; }} .ln.lg .rom {{ font-size: 17pt; }} .ln.lg .en {{ font-size: 21pt; }}
-.ln.sm .ne {{ font-size: 32pt; }} .ln.xs .ne {{ font-size: 26pt; }} .ln.xs .rom {{ font-size: 13pt; }} .ln.xs .en {{ font-size: 15pt; }}
+.ln.sm .ne {{ font-size: 32pt; }} .ln.card .ne {{ font-size: 30pt; line-height: 1.15; }} .ln.card .rom {{ font-size: 14pt; }} .ln.card .en {{ font-size: 16pt; }} .person .ln {{ display: flex; flex-direction: column; gap: 0.02in; }}
+.gn {{ font-size: 30pt; margin-top: 0.1in; }} .gn-en {{ margin-top: -0.06in; }}
 .grid4 {{ display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }} .pillars {{ font-weight: 900; font-size: 14pt !important; margin-top: 0.08in; color: {ACC}; }} .ln.head {{ margin-bottom: 0.05in; }}
 .lines {{ display: flex; flex-direction: column; gap: 0.1in; }} .lines.n3 {{ flex-direction: row; gap: 0.22in; margin-top: 0.1in; }} .lines.n3 .ln {{ background: #f6efe2; border-radius: 0.2in; padding: 0.14in 0.22in; min-width: 1.6in; }} .lines.n3 .ne {{ font-size: 32pt; }} .lines.n3 .en {{ font-size: 14pt; max-width: 2.2in; }}
 .note {{ font-size: 12.5pt; color: {SOFT}; font-weight: 700; max-width: 6in; }}
@@ -187,7 +188,7 @@ cover_css = FONT_CSS + f"""
 .spine {{ position: absolute; left: {0.125 + 8.5}in; top: 0; width: {spine}in; height: 8.75in; background: {SAND}; }}
 .front {{ position: absolute; left: {0.125 + 8.5 + spine}in; top: 0.125in; width: 8.5in; height: 8.5in; display: flex; flex-direction: column; align-items: center; padding-top: 0.55in; text-align: center; }}
 .front .ne {{ font-size: 50pt; line-height: 1.1; }} .front h1 {{ font-size: 36pt; font-weight: 900; }} .front .sub {{ font-size: 15pt; color: {SOFT}; font-weight: 800; margin-top: 0.04in; }}
-.front img {{ width: 4.9in; height: 4.9in; margin-top: 0.2in; }} .front .by {{ position: absolute; bottom: 0.45in; font-size: 15pt; font-weight: 900; }}
+.frontart {{ position: absolute; left: {0.125 + 8.5 + spine}in; top: 0; width: 8.625in; height: 8.75in; object-fit: cover; object-position: 50% 50%; }} .front .by {{ position: absolute; bottom: 0.45in; font-size: 15pt; font-weight: 900; }}
 """
 cover = f"""<div class="cover"><div class="back">
   <p class="ne big">नमस्ते! I'm Pandu.</p>
@@ -196,8 +197,7 @@ cover = f"""<div class="cover"><div class="back">
   <div class="qrrow">{qr("book", "1.2in")}<p><b>Scan to hear every page read aloud.</b></p></div>
   <p class="meta">Ages 2–7 · Bilingual Nepali–English · sajilonepali.app</p></div>
   <div class="spine"></div>
-  <div class="front"><p class="ne">{e(B["title"]["ne"])}</p><h1>{e(B["title"]["en"])}</h1><p class="sub">{e(B["subtitle"])} · Nepali and English</p>
-  <img src="{disc("pandu-namaste")}"><p class="by">Abi Subedi</p></div></div>"""
+  <img class="frontart" src="{(pathlib.Path(__file__).parent / "cover-front.jpg").as_uri()}" alt=""></div>"""
 (OUT / "cover.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{cover_css}</style></head><body>{cover}</body></html>')
 
 for name, pdf in (("interior", "First Steps with Pandu - interior DRAFT.pdf"), ("cover", "First Steps with Pandu - cover DRAFT.pdf")):
