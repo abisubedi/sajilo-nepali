@@ -10,6 +10,15 @@
 - If the session can't reach that Mac folder (for example a cloud session with no shared computer folder), say so, and don't hand the files over as a zip without asking first.
 - Nepali audio: use the clips the website plays (`public/audio-manifest.js`).
 
+## Video tools (Remotion, HyperFrames, ffmpeg)
+
+- For making videos (social reels, App Store / Google Play preview videos, animated title cards), not for the app itself. They live in `video/` with their own `package.json`, so nothing from them ships in the website (`public/`) or the apps. Run `npm install` in `video/` first.
+- Remotion (React → video): starter composition `PanduHello` in `video/remotion/` (assets in `video/public/`). Render from `video/`: `npx remotion render remotion/index.jsx PanduHello out/hello.mp4`. In a cloud session add `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`. Remotion is free for individuals and companies of up to 3 people; bigger teams need a company licence.
+- HyperFrames (HTML → video, by HeyGen): `npx hyperframes init <name> --non-interactive --skip-skills`, then `npx hyperframes render`. Use local copies of scripts such as GSAP (`video/node_modules/gsap/dist/gsap.min.js`) rather than CDNs. In a cloud session set `PUPPETEER_EXECUTABLE_PATH` to the Chromium path above.
+- ffmpeg must be installed on the machine (on a Mac: `brew install ffmpeg`).
+- Agent skills for both are in `.agents/skills/` (linked from `.claude/skills/`, locked in `skills-lock.json`): start with `remotion-best-practices` or `hyperframes`. Update with `npx skills update` (or `npx hyperframes skills update`).
+- Finished social videos still go only to `~/Downloads/Sajilo Nepali` on the owner's Mac (see below).
+
 ## Test site (testpage.sajilonepali.app)
 
 - It is a private test copy for the owner's family: everything unlocked, the in-app landing page (see below) instead of the website's, its own progress, hidden from search engines, with a "TEST VERSION" tag. It is switched on by `window.SN_TEST` in `public/index.html` (hostname `testpage.*` or `*.workers.dev`) and the `testpage.sajilonepali.app` route in `wrangler.jsonc`.

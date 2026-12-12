@@ -1,0 +1,19 @@
+{
+  "name": "sajilo-nepali-video",
+  "private": true,
+  "description": "Video tools for Sajilo Nepali (social reels, App Store preview videos): Remotion and HyperFrames. Kept apart from the app so none of it ships in the website or the apps.",
+  "type": "module",
+  "scripts": {
+    "remotion:studio": "remotion studio",
+    "remotion:render": "remotion render",
+    "hyperframes": "hyperframes"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.39",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  }
+}

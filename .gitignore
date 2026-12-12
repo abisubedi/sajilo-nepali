@@ -3,3 +3,7 @@
 node_modules/
 dist/
 .bundle-cache/
+
+# video tool output (Remotion / HyperFrames renders)
+video/out/
+video/renders/
