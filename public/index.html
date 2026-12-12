@@ -2886,7 +2886,7 @@ function renderMap() {
   }).join("");
   const sheetL = S.sheet && window.LESSONS.find(l => l.id === S.sheet);
   const JB0 = `<nav class="jump jump-big" aria-label="Jump to a chapter"${featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? " hidden" : ""} style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>`;
-  const JB = !calmOn() ? JB0 : (featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? "" : `<button class="all-ch" type="button" id="allChapters"><span aria-hidden="true">📚</span> All chapters <small>${toDeva(visCh.length)}</small></button>`);
+  const JB = !calmOn() ? JB0 : JB0.replace(' hidden style=', ' style=');   // calm-home: the chapter grid stays on the home screen for every learner, below Pandu's card (so Start is always in view)
   $("#app").innerHTML = `
     <div class="top">
       <div class="brand">${pandu("wave", "brand-pandu")}<h1>Sajilo Nepali<small>${neSpan(window.PHRASES.brand, "", K(window.PHRASES.brand))} · easy Nepali</small></h1></div>
