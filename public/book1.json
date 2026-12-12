@@ -1,61 +1,431 @@
 {
-  "_about": "Book 1, First Steps with Pandu: the page-by-page content shared by the printed book (scripts/book1/build_book1.py) and its web companion (public/book1.html, sajilonepali.app/book1 and /b/1). Every Nepali line here already has a recording in the app (audio-manifest.js, audio-13.js, audio-15.js): keep it that way, or record new lines first.",
-  "title": { "ne": "पाण्डुसँग पहिलो पाइला", "rom": "paandusanga pahilo paaila", "en": "First Steps with Pandu" },
-  "subtitle": "My first Nepali words",
-  "code": "PANDU-BOOK1",
-  "check": { "q": "What does Pandu light in the story on page 19?", "answers": ["diyo", "dio", "diya", "lamp", "oil lamp", "दियो"] },
-  "pages": [
-    { "p": "3", "id": "meet", "short": "Hello", "en": "Meet Pandu", "ne": "पाण्डुलाई भेटौँ", "art": "pandu-wave",
-      "lines": [ { "ne": "नमस्ते!", "rom": "namaste!", "en": "Hello!" }, { "ne": "मेरो नाम पाण्डु हो।", "rom": "mero naam paandu ho.", "en": "My name is Pandu." } ],
-      "note": "Pandu is a red panda from the forests of Nepal.", "lesson": "greet" },
-    { "p": "4", "id": "namaste", "short": "नमस्ते", "en": "Namaste", "ne": "नमस्ते", "art": "pandu-namaste",
-      "lines": [ { "ne": "नमस्ते", "rom": "namaste", "en": "Hello (hands pressed together)" } ],
-      "note": "Press your hands together, bow a little and say it with Pandu.", "lesson": "greet" },
-    { "p": "5", "id": "how-are-you", "short": "सञ्चै", "en": "How are you?", "ne": "सञ्चै हुनुहुन्छ?", "art": "w-grandma-how-are-you",
-      "lines": [ { "ne": "हजुरआमा, सञ्चै हुनुहुन्छ?", "rom": "hajuraamaa, sanchai hunuhunchha?", "en": "Grandma, how are you?" }, { "ne": "सञ्चै छु।", "rom": "sanchai chhu.", "en": "I am fine." } ],
-      "note": "हुनुहुन्छ is the respectful way to ask a grown-up.", "lesson": "greet" },
-    { "p": "6", "id": "yes-no", "short": "हजुर", "en": "Yes and no", "ne": "हजुर, हो, होइन", "art": "w-yes-polite",
-      "lines": [ { "ne": "हजुर", "rom": "hajur", "en": "Yes? (polite, when a grown-up calls you)" }, { "ne": "हो", "rom": "ho", "en": "Yes" }, { "ne": "होइन", "rom": "hoina", "en": "No" } ],
-      "note": "When Hajuraama calls your name, answer हजुर, the polite yes.", "lesson": "greet" },
-    { "p": "7", "id": "thank-you", "short": "धन्यवाद", "en": "Thank you", "ne": "धन्यवाद", "art": "w-thank-you",
-      "lines": [ { "ne": "धन्यवाद", "rom": "dhanyabaad", "en": "Thank you" } ],
-      "note": "Say it when someone gives you something.", "lesson": "greet" },
-    { "p": "8", "id": "parents", "short": "आमा बाबा", "en": "My family", "ne": "परिवार", "art": "w-family", "people": ["w-mom", "w-dad"],
-      "lines": [ { "ne": "परिवार", "rom": "pariwaar", "en": "Family" }, { "ne": "आमा", "rom": "aamaa", "en": "Mom" }, { "ne": "बाबा", "rom": "baabaa", "en": "Dad" } ],
-      "lesson": "respect-family" },
-    { "p": "9", "id": "grandparents", "short": "हजुरबा", "en": "Grandparents", "ne": "हजुरबा, हजुरआमा", "art": "w-grandma", "people": ["w-grandpa", "w-grandma"],
-      "lines": [ { "ne": "हजुरबा", "rom": "hajurbaa", "en": "Grandpa" }, { "ne": "हजुरआमा", "rom": "hajuraamaa", "en": "Grandma" } ],
-      "lesson": "respect-family" },
-    { "p": "10", "id": "older", "short": "दाइ दिदी", "en": "Big brother, big sister", "ne": "दाइ, दिदी", "art": "w-older-sister", "people": ["w-older-brother", "w-older-sister"],
-      "lines": [ { "ne": "दाइ", "rom": "daai", "en": "Older brother" }, { "ne": "दिदी", "rom": "didi", "en": "Older sister" } ],
-      "note": "Nepali has different words for older and younger brothers and sisters.", "lesson": "respect-family" },
-    { "p": "11", "id": "younger", "short": "भाइ बहिनी", "en": "Little brother, little sister", "ne": "भाइ, बहिनी", "art": "w-younger-sister", "people": ["w-younger-brother", "w-younger-sister"],
-      "lines": [ { "ne": "भाइ", "rom": "bhaai", "en": "Younger brother" }, { "ne": "बहिनी", "rom": "bahini", "en": "Younger sister" } ],
-      "lesson": "respect-family" },
-    { "p": "12", "id": "letter-a", "short": "अ", "en": "The letter अ", "ne": "अ", "art": "w-gooseberry", "letter": "अ", "letterRom": "a",
-      "lines": [ { "ne": "अमला", "rom": "amalaa", "en": "Gooseberry" } ] },
-    { "p": "13", "id": "letter-aa", "short": "आ", "en": "The letter आ", "ne": "आ", "art": "w-mom", "letter": "आ", "letterRom": "aa",
-      "lines": [ { "ne": "आमा", "rom": "aamaa", "en": "Mom" } ] },
-    { "p": "14", "id": "letter-ka", "short": "क", "en": "The letter क", "ne": "क", "art": "w-lotus", "letter": "क", "letterRom": "ka",
-      "lines": [ { "ne": "कमल", "rom": "kamal", "en": "Lotus" } ] },
-    { "p": "15", "id": "letter-ma", "short": "म", "en": "The letter म", "ne": "म", "art": "w-fish", "letter": "म", "letterRom": "ma",
-      "lines": [ { "ne": "माछा", "rom": "maachhaa", "en": "Fish" } ] },
-    { "p": "16", "id": "count-1", "short": "१ २ ३", "en": "Count to three", "ne": "एक, दुई, तीन", "art": "w-flower", "count": [1, 2, 3],
-      "lines": [ { "ne": "एक", "rom": "ek", "en": "One", "digit": "१" }, { "ne": "दुई", "rom": "dui", "en": "Two", "digit": "२" }, { "ne": "तीन", "rom": "tin", "en": "Three", "digit": "३" } ],
-      "note": "Point at each flower (फूल, phool) as you count." },
-    { "p": "17", "id": "count-2", "short": "४ ५", "en": "Four and five", "ne": "चार, पाँच", "art": "w-flower", "count": [4, 5],
-      "lines": [ { "ne": "चार", "rom": "chaar", "en": "Four", "digit": "४" }, { "ne": "पाँच", "rom": "paanch", "en": "Five", "digit": "५" } ] },
-    { "p": "18", "id": "story-1", "short": "🪔 Story", "story": true, "en": "Pandu's Diyo", "ne": "पाण्डुको दियो", "art": "w-evening",
-      "lines": [ { "ne": "साँझमा दियो बाल।", "rom": "saanjhmaa diyo baal.", "en": "Light the diyo in the evening." } ],
-      "say": "The sun goes down over the village. Aama calls to Pandu:" },
-    { "p": "19", "id": "story-2", "short": "🪔", "story": true, "en": "Pandu's Diyo", "ne": "पाण्डुको दियो", "art": "w-oil-lamp",
-      "lines": [ { "ne": "शुभ साँझ!", "rom": "shubha saanjh!", "en": "Good evening!" } ],
-      "say": "Pandu lights the little diyo. It glows warm and gold." },
-    { "p": "20", "id": "story-3", "short": "🪔", "story": true, "en": "Pandu's Diyo", "ne": "पाण्डुको दियो", "art": "w-sleepy",
-      "lines": [ { "ne": "मलाई निद्रा लाग्यो।", "rom": "malaai nidraa laagyo.", "en": "I'm sleepy." } ],
-      "say": "Didi yawns a big yawn." },
-    { "p": "21", "id": "story-4", "short": "🌙", "story": true, "en": "Pandu's Diyo", "ne": "पाण्डुको दियो", "art": "pandu-sleep",
-      "lines": [ { "ne": "शुभ रात्रि, मीठो सपना।", "rom": "shubha raatri, mitho sapanaa.", "en": "Good night, sweet dreams." } ],
-      "say": "Pandu curls up on his cushion by the diyo." }
+ "_about": "Book 1, First Steps with Pandu: the page-by-page content shared by the printed book (scripts/book1/build_book1.py) and its web companion (public/book1.html, sajilonepali.app/book1 and /b/1). Every Nepali line here already has a recording in the app (audio-manifest.js, audio-13.js, audio-15.js): keep it that way, or record new lines first.",
+ "title": {
+  "ne": "पाण्डुसँग पहिलो पाइला",
+  "rom": "paandusanga pahilo paaila",
+  "en": "First Steps with Pandu"
+ },
+ "subtitle": "My first Nepali words",
+ "code": "PANDU-BOOK1",
+ "check": {
+  "q": "What does Pandu light in the story on page 21?",
+  "answers": [
+   "diyo",
+   "dio",
+   "diya",
+   "lamp",
+   "oil lamp",
+   "दियो"
   ]
+ },
+ "pages": [
+  {
+   "p": "3",
+   "id": "meet",
+   "short": "Hello",
+   "en": "Meet Pandu",
+   "ne": "पाण्डुलाई भेटौँ",
+   "art": "pandu-wave",
+   "lines": [
+    {
+     "ne": "नमस्ते!",
+     "rom": "namaste!",
+     "en": "Hello!"
+    },
+    {
+     "ne": "मेरो नाम पाण्डु हो।",
+     "rom": "mero naam paandu ho.",
+     "en": "My name is Pandu."
+    }
+   ],
+   "note": "Pandu is a red panda from the forests of Nepal.",
+   "lesson": "greet"
+  },
+  {
+   "p": "4",
+   "id": "namaste",
+   "short": "नमस्ते",
+   "en": "Namaste",
+   "ne": "नमस्ते",
+   "art": "pandu-namaste",
+   "lines": [
+    {
+     "ne": "नमस्ते",
+     "rom": "namaste",
+     "en": "Hello (hands pressed together)"
+    }
+   ],
+   "note": "Press your hands together, bow a little and say it with Pandu.",
+   "lesson": "greet"
+  },
+  {
+   "p": "5",
+   "id": "how-are-you",
+   "short": "सञ्चै",
+   "en": "How are you?",
+   "ne": "सञ्चै हुनुहुन्छ?",
+   "art": "w-grandma-how-are-you",
+   "lines": [
+    {
+     "ne": "हजुरआमा, सञ्चै हुनुहुन्छ?",
+     "rom": "hajuraamaa, sanchai hunuhunchha?",
+     "en": "Grandma, how are you?"
+    },
+    {
+     "ne": "सञ्चै छु।",
+     "rom": "sanchai chhu.",
+     "en": "I am fine."
+    }
+   ],
+   "note": "हुनुहुन्छ is the respectful way to ask a grown-up.",
+   "lesson": "greet"
+  },
+  {
+   "p": "6",
+   "id": "yes-no",
+   "short": "हजुर",
+   "en": "Yes and no",
+   "ne": "हजुर, हो, होइन",
+   "art": "w-yes-polite",
+   "lines": [
+    {
+     "ne": "हजुर",
+     "rom": "hajur",
+     "en": "Yes? (polite, when a grown-up calls you)"
+    },
+    {
+     "ne": "हो",
+     "rom": "ho",
+     "en": "Yes"
+    },
+    {
+     "ne": "होइन",
+     "rom": "hoina",
+     "en": "No"
+    }
+   ],
+   "note": "When Hajuraama calls your name, answer हजुर, the polite yes.",
+   "lesson": "greet"
+  },
+  {
+   "p": "7",
+   "id": "thank-you",
+   "short": "धन्यवाद",
+   "en": "Thank you",
+   "ne": "धन्यवाद",
+   "art": "w-thank-you",
+   "lines": [
+    {
+     "ne": "धन्यवाद",
+     "rom": "dhanyabaad",
+     "en": "Thank you"
+    }
+   ],
+   "note": "Say it when someone gives you something.",
+   "lesson": "greet"
+  },
+  {
+   "p": "8",
+   "id": "parents",
+   "short": "आमा बाबा",
+   "en": "My family",
+   "ne": "परिवार",
+   "art": "w-family",
+   "people": [
+    "w-mom",
+    "w-dad"
+   ],
+   "lines": [
+    {
+     "ne": "परिवार",
+     "rom": "pariwaar",
+     "en": "Family"
+    },
+    {
+     "ne": "आमा",
+     "rom": "aamaa",
+     "en": "Mom"
+    },
+    {
+     "ne": "बाबा",
+     "rom": "baabaa",
+     "en": "Dad"
+    }
+   ],
+   "lesson": "respect-family"
+  },
+  {
+   "p": "9",
+   "id": "grandparents",
+   "short": "हजुरबा",
+   "en": "Grandparents",
+   "ne": "हजुरबा, हजुरआमा",
+   "art": "w-grandma",
+   "people": [
+    "w-grandpa",
+    "w-grandma"
+   ],
+   "lines": [
+    {
+     "ne": "हजुरबा",
+     "rom": "hajurbaa",
+     "en": "Grandpa"
+    },
+    {
+     "ne": "हजुरआमा",
+     "rom": "hajuraamaa",
+     "en": "Grandma"
+    }
+   ],
+   "lesson": "respect-family"
+  },
+  {
+   "p": "10",
+   "id": "older",
+   "short": "दाइ दिदी",
+   "en": "Big brother, big sister",
+   "ne": "दाइ, दिदी",
+   "art": "w-older-sister",
+   "people": [
+    "w-older-brother",
+    "w-older-sister"
+   ],
+   "lines": [
+    {
+     "ne": "दाइ",
+     "rom": "daai",
+     "en": "Older brother"
+    },
+    {
+     "ne": "दिदी",
+     "rom": "didi",
+     "en": "Older sister"
+    }
+   ],
+   "note": "Nepali has different words for older and younger brothers and sisters.",
+   "lesson": "respect-family"
+  },
+  {
+   "p": "11",
+   "id": "younger",
+   "short": "भाइ बहिनी",
+   "en": "Little brother, little sister",
+   "ne": "भाइ, बहिनी",
+   "art": "w-younger-sister",
+   "people": [
+    "w-younger-brother",
+    "w-younger-sister"
+   ],
+   "lines": [
+    {
+     "ne": "भाइ",
+     "rom": "bhaai",
+     "en": "Younger brother"
+    },
+    {
+     "ne": "बहिनी",
+     "rom": "bahini",
+     "en": "Younger sister"
+    }
+   ],
+   "lesson": "respect-family"
+  },
+  {
+   "p": "12",
+   "id": "letter-a",
+   "short": "अ",
+   "en": "The letter अ",
+   "ne": "अ",
+   "art": "w-gooseberry",
+   "letter": "अ",
+   "letterRom": "a",
+   "lines": [
+    {
+     "ne": "अमला",
+     "rom": "amalaa",
+     "en": "Gooseberry"
+    }
+   ]
+  },
+  {
+   "p": "13",
+   "id": "letter-aa",
+   "short": "आ",
+   "en": "The letter आ",
+   "ne": "आ",
+   "art": "w-mom",
+   "letter": "आ",
+   "letterRom": "aa",
+   "lines": [
+    {
+     "ne": "आमा",
+     "rom": "aamaa",
+     "en": "Mom"
+    }
+   ]
+  },
+  {
+   "p": "14",
+   "id": "letter-ka",
+   "short": "क",
+   "en": "The letter क",
+   "ne": "क",
+   "art": "w-lotus",
+   "letter": "क",
+   "letterRom": "ka",
+   "lines": [
+    {
+     "ne": "कमल",
+     "rom": "kamal",
+     "en": "Lotus"
+    }
+   ]
+  },
+  {
+   "p": "15",
+   "id": "letter-ma",
+   "short": "म",
+   "en": "The letter म",
+   "ne": "म",
+   "art": "w-fish",
+   "letter": "म",
+   "letterRom": "ma",
+   "lines": [
+    {
+     "ne": "माछा",
+     "rom": "maachhaa",
+     "en": "Fish"
+    }
+   ]
+  },
+  {
+   "p": "16",
+   "id": "count-1",
+   "short": "१ २ ३",
+   "en": "Count to three",
+   "ne": "एक, दुई, तीन",
+   "art": "w-flower",
+   "count": [
+    1,
+    2,
+    3
+   ],
+   "lines": [
+    {
+     "ne": "एक",
+     "rom": "ek",
+     "en": "One",
+     "digit": "१"
+    },
+    {
+     "ne": "दुई",
+     "rom": "dui",
+     "en": "Two",
+     "digit": "२"
+    },
+    {
+     "ne": "तीन",
+     "rom": "tin",
+     "en": "Three",
+     "digit": "३"
+    }
+   ],
+   "note": "Point at each flower (फूल, phool) as you count."
+  },
+  {
+   "p": "17",
+   "id": "count-2",
+   "short": "४ ५",
+   "en": "Four and five",
+   "ne": "चार, पाँच",
+   "art": "w-flower",
+   "count": [
+    4,
+    5
+   ],
+   "lines": [
+    {
+     "ne": "चार",
+     "rom": "chaar",
+     "en": "Four",
+     "digit": "४"
+    },
+    {
+     "ne": "पाँच",
+     "rom": "paanch",
+     "en": "Five",
+     "digit": "५"
+    }
+   ]
+  },
+  {
+   "p": "20",
+   "id": "story-1",
+   "short": "🪔 Story",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-evening",
+   "lines": [
+    {
+     "ne": "साँझमा दियो बाल।",
+     "rom": "saanjhmaa diyo baal.",
+     "en": "Light the diyo in the evening."
+    }
+   ],
+   "say": "The sun goes down over the village. Aama calls to Pandu:"
+  },
+  {
+   "p": "21",
+   "id": "story-2",
+   "short": "🪔",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-oil-lamp",
+   "lines": [
+    {
+     "ne": "शुभ साँझ!",
+     "rom": "shubha saanjh!",
+     "en": "Good evening!"
+    }
+   ],
+   "say": "Pandu lights the little diyo. It glows warm and gold."
+  },
+  {
+   "p": "22",
+   "id": "story-3",
+   "short": "🪔",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-sleepy",
+   "lines": [
+    {
+     "ne": "मलाई निद्रा लाग्यो।",
+     "rom": "malaai nidraa laagyo.",
+     "en": "I'm sleepy."
+    }
+   ],
+   "say": "Didi yawns a big yawn."
+  },
+  {
+   "p": "23",
+   "id": "story-4",
+   "short": "🌙",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "pandu-sleep",
+   "lines": [
+    {
+     "ne": "शुभ रात्रि, मीठो सपना।",
+     "rom": "shubha raatri, mitho sapanaa.",
+     "en": "Good night, sweet dreams."
+    }
+   ],
+   "say": "Pandu curls up on his cushion by the diyo."
+  }
+ ],
+ "_layout": "Printed order: 1 title, 2 grown-ups, 3-17 these pages, 18 keep playing (free lessons), 19 book friends' bonus, 20-23 the bedtime story, 24 The End. The story comes last so the book ends calmly."
 }

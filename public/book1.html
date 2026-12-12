@@ -126,7 +126,7 @@ footer a { color: var(--soft); }
 
   <section class="card extra unlock" id="unlock">
     <h2>🎁 Book friends' bonus</h2>
-    <p class="note" style="margin-top:0">Find the code on page 23 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
+    <p class="note" style="margin-top:0">Find the code on page 19 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
     <label for="code">Book code</label>
     <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PANDU-…">
     <label for="ans" id="ansLabel"></label>
@@ -241,7 +241,7 @@ footer a { color: var(--soft); }
   $("#unlockBtn").onclick = () => {
     const okCode = norm($("#code").value) === norm(B.code), okAns = B.check.answers.some(a => norm($("#ans").value) === norm(a));
     if (okCode && okAns) { try { localStorage.setItem("sn-book1", "1"); } catch (e) {} opened(); play(K("स्याबास!")); toast("🎉 स्याबास!"); return; }
-    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 23 of the book." : "Not quite! Look at the story again.";
+    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 19 of the book." : "Not quite! Look at the story again.";
   };
   $("#printBtn").onclick = () => {
     const letters = P.filter(p => p.letter).map(p => p.letter), nums = ["१", "२", "३", "४", "५"], name = $("#kid").value.trim();
