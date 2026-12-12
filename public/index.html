@@ -1406,6 +1406,21 @@ html.eve .all-ch { background: #2d3654; border-color: #3d4766; color: #eef2fa; }
 .sf-quick { display: flex; align-items: center; gap: 10px; width: 100%; margin: 8px 0 4px; padding: 10px 14px; min-height: 56px; border: 2px solid #f0b9b4; border-radius: 16px; background: #fff3f1; color: #1f2a44; text-align: left; font: inherit; box-shadow: 0 3px 0 #f0b9b4; cursor: pointer; }
 .sf-quick b { display: block; font: 800 16px var(--display); } .sf-quick small { display: block; color: #6b4f4c; font-weight: 700; } .sf-quick > span:last-child { margin-left: auto; font: 800 22px var(--display); } .sf-q-ico { font-size: 26px; }
 html.eve .sf-quick { background: #3a2c3a; border-color: #6b4553; color: #f3ead8; } html.eve .sf-quick small { color: #e3c9c5; }
+/* 1.6 nepal-walk: scenery strips, tap spots and the path between chapters */
+.nw-scene { position: relative; height: 118px; margin: 0 0 8px; border-radius: 20px; overflow: hidden; border: 2px solid var(--line); background-image: var(--paper), radial-gradient(120% 70% at 30% 115%, var(--s3) 0 45%, transparent 46%), radial-gradient(110% 60% at 85% 120%, var(--s2) 0 50%, transparent 51%), linear-gradient(var(--s1), var(--s1)); }
+.nw-scene.painted { background-image: var(--art); background-size: cover; background-position: center; }
+section.chapter.folded .nw-scene { height: 88px; opacity: .92; } section.chapter.later .nw-scene { filter: saturate(.55); }
+.nw-land { position: absolute; left: 50%; bottom: 8px; width: 82px; height: 82px; margin-left: -41px; border-radius: 50%; box-shadow: 0 4px 0 rgba(31,42,68,.18); }
+section.chapter.folded .nw-land { width: 64px; height: 64px; margin-left: -32px; }
+.nw-pandu { position: absolute; left: calc(50% + 34px); bottom: 4px; width: 62px; height: auto; animation: nwBob 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.nw-prop { position: absolute; width: 46px; height: 46px; padding: 0; border: 2px solid rgba(31,42,68,.55); border-radius: 50%; background: #fffdf6; cursor: pointer; overflow: hidden; box-shadow: 0 3px 0 rgba(31,42,68,.25); -webkit-tap-highlight-color: transparent; }
+.nw-prop img { width: 100%; height: 100%; object-fit: cover; } .nw-prop.p0 { left: 6%; bottom: 14px; } .nw-prop.p1 { left: 22%; top: 12px; } .nw-prop.p2 { right: 7%; bottom: 18px; }
+section.chapter.folded .nw-prop { width: 38px; height: 38px; } section.chapter.folded .nw-prop.p1 { top: 8px; }
+.nw-prop.hop { animation: nwHop .5s ease; } .nw-prop:active { transform: scale(.94); }
+.nw-road { height: 34px; margin: -6px auto 2px; width: 60%; background: radial-gradient(circle, #c9a86a 0 4px, transparent 5px) 0 0 / 22px 17px; opacity: .8; transform: skewX(-24deg); border-radius: 20px; }
+html.eve .nw-scene { filter: brightness(.82) saturate(.9); border-color: #3d4766; } html.eve .nw-road { background-image: radial-gradient(circle, #8a7650 0 4px, transparent 5px); }
+@keyframes nwBob { 50% { transform: translateY(-4px) rotate(-2deg); } } @keyframes nwHop { 40% { transform: translateY(-10px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .nw-pandu, .nw-prop.hop { animation: none; } }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1871,11 +1886,12 @@ const FEATURES_NOT_IN_APP_YET = [
   "lv-sync",   // the landing page's "Who's learning?" opens on the level already chosen (in the app's switch or an earlier visit), so both switches agree
   "calm-home", // a calmer home: one Today tile (+ N more), the Little/Big switch folds into a tag once chosen, the chapter grid behind 📚 All chapters, a short greeting, the week's phrases only on Mondays and the first days, Little learners without text tiles
   "open-scene", // a calm 2-second opening each time the app opens, five that take turns (chiya & singing bowl, lighting the diyo, the namaste door, mountain mist, who's playing); a tap skips it; silent when sound is off
+  "nepal-walk", // the chapter trail as a walk through Nepal: each chapter gets a scenery strip with its landmark, tap spots that say words from it, Pandu at the chapter you're on, and a painted path joining them (paintings scn-<chapter> when added, soft colour scenes until then)
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home", "nepal-walk"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 /* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
 const NEW16 = new Set();
 if (featureOn("more-16")) {
@@ -2742,6 +2758,21 @@ function switchPlayer(id) {
   if (!P.romBy) P.romBy = { little: true, big: false };
   S.players = false; S.playerEdit = null; S.sheet = null; S.stickers = false; S.screen = "map"; render(); window.scrollTo(0, 0);
 }
+/* 1.6 nepal-walk: the trail as one walk through Nepal. Each chapter's scenery strip shows its landmark (the chapter sticker),
+   three tap spots taken from its own words (each says the word), Pandu where the learner is, and a path joining it to the last one.
+   A painting named scn-<chapter id> (art/scn-<id>.png → IMG) replaces the soft colour scene as soon as it exists. */
+const NW_SCENE = { home: ["#f8e6c8", "#e8c38f", "#c9894f"], nature: ["#cfe8ff", "#9fd18b", "#5fae5a"], me: ["#ffeccc", "#f6c99a", "#e39b6b"], play: ["#d6f0ff", "#b8e08a", "#78bf5a"],
+  culture: ["#ffe3c2", "#f5a35c", "#d8613c"], school: ["#e3edff", "#b9cdf3", "#7f9fd9"], talk: ["#fbe9dc", "#e7bfa3", "#c48d6b"], letters: ["#efe8ff", "#cbbcf0", "#9a84d6"],
+  words: ["#fff4cc", "#f2d77a", "#d9b23c"], toys: ["#ffe1e1", "#ffb3b3", "#f08080"], "nepal-geo": ["#dceeff", "#c9dbe9", "#8fb2cc"], "kitchen-sci": ["#ffe8d9", "#f4b183", "#d9774a"], "first-steps": ["#fff0dd", "#f5c48b", "#dc8f3e"] };
+function nwSceneHTML(c, ls, vi, here) {
+  const pal = NW_SCENE[c.id] || ["#e8f4ff", "#cfe3f7", "#9cbfe0"], art = (window.IMG || {})["scn-" + c.id];
+  const items = ls.flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && artFor(it)));
+  const pick = items.length ? [...new Set([0, Math.floor(items.length / 2), items.length - 1])].map(i => items[i]) : [];
+  const land = c.sticker && c.sticker.img && (window.IMG || {})[c.sticker.img.replace(/^img\/|\.webp$/g, "")];
+  return `${vi > 0 ? `<div class="nw-road" aria-hidden="true"></div>` : ""}<div class="nw-scene${here ? " here" : ""}${art ? " painted" : ""}" style="--s1:${pal[0]};--s2:${pal[1]};--s3:${pal[2]};${art ? `--art:url('${art}');` : ""}">
+    ${land ? `<img class="nw-land" src="${land}" alt="" draggable="false">` : ""}${here && panduSrc("wave") ? `<img class="nw-pandu" src="${panduSrc("wave")}" alt="" draggable="false">` : ""}
+    ${pick.map((it, i) => `<button class="nw-prop p${i}" type="button" data-nwsay="${esc(K(it.ne))}" aria-label="${esc(it.en)}: ${esc(it.ne)}"><img src="${artFor(it)}" alt="" draggable="false"></button>`).join("")}</div>`;
+}
 /* 1.6 play-page: Play is a page of its own, not a drawer. Opening it remembers the place on the trail and adds a #play
    history step, so the phone's back gesture, the browser's Back and Android's Back button all return to the chapters there. */
 const playPageOn = () => featureOn("play-page");
@@ -2869,7 +2900,7 @@ function renderMap() {
       return { ms: true, html: `<section class="chapter milestone" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}, finished"><button class="ms-badge" type="button" data-opench="${c.id}" style="--c:${c.color}" aria-label="Chapter ${chNum(c)}, ${esc(c.en)}: finished. Open it again"><span class="ms-medal" aria-hidden="true">🏅</span><span class="ms-txt"><small>${chNum(c)} · ${esc(c.en)}</small>${neSpan(c.ne)}</span><span class="ms-stars" aria-hidden="true">★ <span lang="ne">${toDeva(got)}</span></span></button></section>` };
     const vi = visCh.indexOf(c), prevC = visCh[vi - 1], nextC = visCh[vi + 1];
     const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> <span class="hop-name">${esc(prevC.en)}</span></button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}"><span class="hop-name">${esc(nextC.en)}</span> <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
-    return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
+    return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">${featureOn("nepal-walk") ? nwSceneHTML(c, ls, vi, ls.some(l => l.id === nextId)) : ""}
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em>${(() => { const n = ls.filter(l => NEW16.has(l.id) && !P.stars[starKey(l.id)]).length; return n ? `<b class="ch-new">✨ ${n} new lesson${n > 1 ? "s" : ""}</b>` : ""; })()}</span>
         <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"}</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"})` : "Later ▾") : "▾ Open"}</small>` : ""}
@@ -5708,6 +5739,7 @@ document.addEventListener("click", e => {
   if (t.id === "printNow") { try { window.print(); } catch (err) {} return; }
   if (t.id === "playClose") { S.play = false; render(); return; }
   // 1.6 calm-home
+  if (t.dataset.nwsay) { say(t.dataset.nwsay, t); t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop"); return; }   // 1.6 nepal-walk tap spot
   if (t.id === "openSafety") { S.safety = true; beep("tap"); render(); return; }
   if (t.id === "safetyClose") { S.safety = false; render(); return; }
   if (t.id === "dailyMore") { S.dailyMore = !S.dailyMore; beep("tap"); render(); return; }
