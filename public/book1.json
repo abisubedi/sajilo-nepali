@@ -8,7 +8,7 @@
  "subtitle": "My first Nepali words",
  "code": "PANDU-BOOK1",
  "check": {
-  "q": "What does Pandu light in the story on page 21?",
+  "q": "What does Pandu light in the story on page 24?",
   "answers": [
    "diyo",
    "dio",
@@ -82,59 +82,34 @@
   },
   {
    "p": "6",
-   "id": "yes-no",
+   "id": "manners",
    "short": "हजुर",
-   "en": "Yes and no",
-   "ne": "हजुर, हो, होइन",
-   "art": "w-yes-polite",
+   "en": "Polite words",
+   "ne": "हजुर, धन्यवाद",
+   "lesson": "greet",
    "lines": [
     {
      "ne": "हजुर",
      "rom": "hajur",
-     "en": "Yes? (polite, when a grown-up calls you)"
+     "en": "Yes? (polite, when a grown-up calls you)",
+     "art": "w-yes-polite"
     },
-    {
-     "ne": "हो",
-     "rom": "ho",
-     "en": "Yes"
-    },
-    {
-     "ne": "होइन",
-     "rom": "hoina",
-     "en": "No"
-    }
-   ],
-   "note": "When Hajuraama calls your name, answer हजुर, the polite yes.",
-   "lesson": "greet"
-  },
-  {
-   "p": "7",
-   "id": "thank-you",
-   "short": "धन्यवाद",
-   "en": "Thank you",
-   "ne": "धन्यवाद",
-   "art": "w-thank-you",
-   "lines": [
     {
      "ne": "धन्यवाद",
      "rom": "dhanyabaad",
-     "en": "Thank you"
+     "en": "Thank you",
+     "art": "w-thank-you"
     }
    ],
-   "note": "Say it when someone gives you something.",
-   "lesson": "greet"
+   "note": "When Hajuraama calls your name, answer हजुर, the polite yes."
   },
   {
-   "p": "8",
+   "p": "7",
    "id": "parents",
    "short": "आमा बाबा",
    "en": "My family",
    "ne": "परिवार",
-   "art": "w-family",
-   "people": [
-    "w-mom",
-    "w-dad"
-   ],
+   "lesson": "respect-family",
    "lines": [
     {
      "ne": "परिवार",
@@ -144,94 +119,239 @@
     {
      "ne": "आमा",
      "rom": "aamaa",
-     "en": "Mom"
+     "en": "Mom",
+     "art": "w-mom"
     },
     {
      "ne": "बाबा",
      "rom": "baabaa",
-     "en": "Dad"
+     "en": "Dad",
+     "art": "w-dad"
     }
-   ],
-   "lesson": "respect-family"
+   ]
   },
   {
-   "p": "9",
+   "p": "8",
    "id": "grandparents",
    "short": "हजुरबा",
    "en": "Grandparents",
    "ne": "हजुरबा, हजुरआमा",
-   "art": "w-grandma",
-   "people": [
-    "w-grandpa",
-    "w-grandma"
-   ],
+   "lesson": "respect-family",
    "lines": [
     {
      "ne": "हजुरबा",
      "rom": "hajurbaa",
-     "en": "Grandpa"
+     "en": "Grandpa",
+     "art": "w-grandpa"
     },
     {
      "ne": "हजुरआमा",
      "rom": "hajuraamaa",
-     "en": "Grandma"
+     "en": "Grandma",
+     "art": "w-grandma"
     }
-   ],
-   "lesson": "respect-family"
+   ]
   },
   {
-   "p": "10",
+   "p": "9",
    "id": "older",
    "short": "दाइ दिदी",
    "en": "Big brother, big sister",
    "ne": "दाइ, दिदी",
-   "art": "w-older-sister",
-   "people": [
-    "w-older-brother",
-    "w-older-sister"
-   ],
+   "lesson": "respect-family",
    "lines": [
     {
      "ne": "दाइ",
      "rom": "daai",
-     "en": "Older brother"
+     "en": "Older brother",
+     "art": "w-older-brother"
     },
     {
      "ne": "दिदी",
      "rom": "didi",
-     "en": "Older sister"
+     "en": "Older sister",
+     "art": "w-older-sister"
     }
    ],
-   "note": "Nepali has different words for older and younger brothers and sisters.",
-   "lesson": "respect-family"
+   "note": "Nepali has different words for older and younger brothers and sisters."
   },
   {
-   "p": "11",
+   "p": "10",
    "id": "younger",
    "short": "भाइ बहिनी",
    "en": "Little brother, little sister",
    "ne": "भाइ, बहिनी",
-   "art": "w-younger-sister",
-   "people": [
-    "w-younger-brother",
-    "w-younger-sister"
-   ],
+   "lesson": "respect-family",
    "lines": [
     {
      "ne": "भाइ",
      "rom": "bhaai",
-     "en": "Younger brother"
+     "en": "Younger brother",
+     "art": "w-younger-brother"
     },
     {
      "ne": "बहिनी",
      "rom": "bahini",
-     "en": "Younger sister"
+     "en": "Younger sister",
+     "art": "w-younger-sister"
+    }
+   ]
+  },
+  {
+   "p": "11",
+   "id": "home-1",
+   "short": "यता आऊ",
+   "en": "At home",
+   "ne": "घरमा",
+   "lines": [
+    {
+     "ne": "यता आऊ",
+     "rom": "yataa aau",
+     "en": "Come here",
+     "art": "w-come-here"
+    },
+    {
+     "ne": "हात धोऊ",
+     "rom": "haat dhou",
+     "en": "Wash your hands",
+     "art": "w-wash-hands"
     }
    ],
-   "lesson": "respect-family"
+   "note": "Say these every day at home: little ones learn the words they hear most."
   },
   {
    "p": "12",
+   "id": "home-2",
+   "short": "खाना",
+   "en": "Mealtime",
+   "ne": "खाना खाने बेला",
+   "lines": [
+    {
+     "ne": "खाना खाऊ अनि खेल",
+     "rom": "khaanaa khaau ani khel",
+     "en": "Eat your food, then play",
+     "art": "w-food-yummy"
+    },
+    {
+     "ne": "पानी",
+     "rom": "paani",
+     "en": "Water",
+     "art": "w-water"
+    }
+   ]
+  },
+  {
+   "p": "13",
+   "id": "praise-1",
+   "short": "बस",
+   "en": "Sit and smile",
+   "ne": "बस, राम्रो",
+   "lines": [
+    {
+     "ne": "बस",
+     "rom": "bas",
+     "en": "Sit down",
+     "art": "w-please-sit"
+    },
+    {
+     "ne": "राम्रो",
+     "rom": "raamro",
+     "en": "Good! Nice!",
+     "art": "w-good-nice-beautiful"
+    }
+   ]
+  },
+  {
+   "p": "14",
+   "id": "praise-2",
+   "short": "स्याबास",
+   "en": "Well done!",
+   "ne": "स्याबास, माया",
+   "lines": [
+    {
+     "ne": "स्याबास!",
+     "rom": "syaabaas!",
+     "en": "Well done!",
+     "art": "w-good-child"
+    },
+    {
+     "ne": "माया",
+     "rom": "maayaa",
+     "en": "Love",
+     "art": "w-love-care"
+    }
+   ],
+   "note": "Use स्याबास every time your child tries a Nepali word."
+  },
+  {
+   "p": "15",
+   "id": "body",
+   "short": "आँखा",
+   "en": "My body",
+   "ne": "मेरो शरीर",
+   "lines": [
+    {
+     "ne": "आँखा",
+     "rom": "aankhaa",
+     "en": "Eyes",
+     "art": "w-eyes"
+    },
+    {
+     "ne": "कान",
+     "rom": "kaan",
+     "en": "Ear",
+     "art": "w-ear"
+    },
+    {
+     "ne": "नाक",
+     "rom": "naak",
+     "en": "Nose",
+     "art": "w-nose"
+    },
+    {
+     "ne": "मुख",
+     "rom": "mukh",
+     "en": "Mouth",
+     "art": "w-mouth"
+    }
+   ],
+   "note": "Point to your own eyes, ears, nose and mouth as you say them."
+  },
+  {
+   "p": "16",
+   "id": "feelings",
+   "short": "खुसी",
+   "en": "How I feel",
+   "ne": "मलाई कस्तो लाग्छ",
+   "lines": [
+    {
+     "ne": "म खुसी छु",
+     "rom": "ma khusi chhu",
+     "en": "I'm happy",
+     "art": "w-happy"
+    },
+    {
+     "ne": "म थाकेँ",
+     "rom": "ma thaaken",
+     "en": "I'm tired",
+     "art": "w-i-m-tired"
+    },
+    {
+     "ne": "मलाई भोक लाग्यो",
+     "rom": "malaai bhok laagyo",
+     "en": "I'm hungry",
+     "art": "w-hunger"
+    },
+    {
+     "ne": "निद्रा लाग्यो",
+     "rom": "nidraa laagyo",
+     "en": "I'm sleepy",
+     "art": "w-sleepy"
+    }
+   ]
+  },
+  {
+   "p": "17",
    "id": "letter-a",
    "short": "अ",
    "en": "The letter अ",
@@ -248,7 +368,7 @@
    ]
   },
   {
-   "p": "13",
+   "p": "18",
    "id": "letter-aa",
    "short": "आ",
    "en": "The letter आ",
@@ -265,7 +385,7 @@
    ]
   },
   {
-   "p": "14",
+   "p": "19",
    "id": "letter-ka",
    "short": "क",
    "en": "The letter क",
@@ -282,7 +402,7 @@
    ]
   },
   {
-   "p": "15",
+   "p": "20",
    "id": "letter-ma",
    "short": "म",
    "en": "The letter म",
@@ -299,7 +419,7 @@
    ]
   },
   {
-   "p": "16",
+   "p": "21",
    "id": "count-1",
    "short": "१ २ ३",
    "en": "Count to three",
@@ -333,7 +453,7 @@
    "note": "Point at each flower (फूल, phool) as you count."
   },
   {
-   "p": "17",
+   "p": "22",
    "id": "count-2",
    "short": "४ ५",
    "en": "Four and five",
@@ -359,7 +479,7 @@
    ]
   },
   {
-   "p": "20",
+   "p": "23",
    "id": "story-1",
    "short": "🪔 Story",
    "story": true,
@@ -376,7 +496,7 @@
    "say": "The sun goes down over the village. Aama calls to Pandu:"
   },
   {
-   "p": "21",
+   "p": "24",
    "id": "story-2",
    "short": "🪔",
    "story": true,
@@ -393,9 +513,26 @@
    "say": "Pandu lights the little diyo. It glows warm and gold."
   },
   {
-   "p": "22",
+   "p": "25",
    "id": "story-3",
-   "short": "🪔",
+   "short": "🌙",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-night",
+   "lines": [
+    {
+     "ne": "शुभ रात्रि, अब सुत्ने बेला भयो।",
+     "rom": "shubha raatri, aba sutne belaa bhayo.",
+     "en": "Good night! It's time to sleep now."
+    }
+   ],
+   "say": "The stars come out. Aama tucks the blankets in."
+  },
+  {
+   "p": "26",
+   "id": "story-4",
+   "short": "😴",
    "story": true,
    "en": "Pandu's Diyo",
    "ne": "पाण्डुको दियो",
@@ -410,8 +547,25 @@
    "say": "Didi yawns a big yawn."
   },
   {
-   "p": "23",
-   "id": "story-4",
+   "p": "27",
+   "id": "story-5",
+   "short": "👋",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-good-night",
+   "lines": [
+    {
+     "ne": "शुभ रात्रि!",
+     "rom": "shubha raatri!",
+     "en": "Good night!"
+    }
+   ],
+   "say": "Didi waves good night at the window."
+  },
+  {
+   "p": "28",
+   "id": "story-6",
    "short": "🌙",
    "story": true,
    "en": "Pandu's Diyo",
@@ -427,5 +581,6 @@
    "say": "Pandu curls up on his cushion by the diyo."
   }
  ],
- "_layout": "Printed order: 1 title, 2 grown-ups, 3-17 these pages, 18 keep playing (free lessons), 19 book friends' bonus, 20-23 the bedtime story, 24 The End. The story comes last so the book ends calmly."
+ "_layout": "32 pages. Printed order: 1 title, 2 grown-ups, 3-28 these pages (the story is 23-28), 29 The End, 30 keep playing (free lessons), 31 book friends' bonus, 32 about Sajilo Nepali. A line with its own art is shown as its own picture card. Line ids for the web page and audio files: p06a, p06b, ...",
+ "_audio_notes": "पानी खाऊ and खाना खाऊ are not recorded yet: the book uses पानी (water) and खाना खाऊ अनि खेल (eat, then play), which are. बस (sit) uses the app's बस clip (same sound as bus). म थाकेँ uses the 1.6 recording in audio-16.js."
 }

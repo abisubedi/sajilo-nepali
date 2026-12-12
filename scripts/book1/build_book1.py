@@ -69,7 +69,7 @@ page(f'''<div class="col gap small">
   <div class="legal"><p><b>{e(B["title"]["en"])}</b> · {e(B["title"]["ne"])}</p>
   <p>Text © 2026 Abi Subedi. Illustrations from the Sajilo Nepali app. All rights reserved. No part of this book may be copied without permission, except short quotes in reviews.</p>
   <p>ISBN: <span class="todo">[add ISBN]</span> · First edition</p></div></div>''')
-# 3–17 · word pages, then 18–19 activities, then 20–23 the bedtime story (last, so the book ends calmly)
+# 3–28 · the word pages and the bedtime story (23–28), from book1.json
 def content(p):
     kicker = "Story · कथा · " + e(p["ne"]) if p.get("story") else e(p["en"])
     if p.get("letter"):
@@ -82,11 +82,11 @@ def content(p):
         rows = "".join(f'''<div class="crow">{line(l, "cnt")}<div class="flowers">{"".join(f'<img src="{disc("w-flower")}">' for _ in range(n))}</div></div>'''
                        for l, n in zip(p["lines"], p["count"]))
         page(f'''<div class="col gap counting"><p class="kicker">{kicker}</p>{rows}{f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
-    elif p.get("people"):
-        cells = "".join(f'<div class="person"><img class="disc" style="width:3.0in;height:3.0in" src="{disc(a)}">{line(l, "sm")}</div>'
-                        for a, l in zip(p["people"], p["lines"][-2:]))
-        head = line(p["lines"][0], "sm head") if len(p["lines"]) > 2 else ""
-        page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{head}<div class="row center" style="gap:0.55in;align-items:flex-start;margin-top:0.1in">{cells}</div>
+    elif any(l.get("art") for l in p["lines"]):   # picture cards: each word with its own picture (2 side by side, or 4 in a 2 x 2 grid)
+        withart = [l for l in p["lines"] if l.get("art")]; four = len(withart) > 2; size = "2.25in" if four else "3.0in"
+        cells = "".join(f'<div class="person"><img class="disc" style="width:{size};height:{size}" src="{disc(l["art"])}">{line(l, "xs" if four else "sm")}</div>' for l in withart)
+        head = "".join(line(l, "sm head") for l in p["lines"] if not l.get("art"))
+        page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{head}<div class="{"grid4" if four else "row center"}" style="gap:{"0.18in 0.6in" if four else "0.55in"};align-items:flex-start;margin-top:0.06in">{cells}</div>
           {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     else:
         n = len(p["lines"]); size = "4.6in" if n == 1 else "3.9in" if n == 2 else "3.4in"
@@ -108,16 +108,19 @@ def bonus():
   <div class="codebox"><small>Your book code</small><b>{e(B["code"])}</b></div>
   <p class="body"><b>Pandu's question:</b> {e(B["check"]["q"])}</p>
   <div class="row center qrrow">{qr("unlock", "1.3in")}<p class="body left">Scan, or go to<br><span class="url">sajilonepali.app/book1</span></p></div></div>''')
-for p in [x for x in B["pages"] if not x.get("story")]: content(p)
-keep_playing(); bonus()
-for p in [x for x in B["pages"] if x.get("story")]: content(p)
-# 24 · The End
-page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height:2.6in" src="{disc("pandu-sleep")}">
-  <p class="ne t1" style="font-size:44pt">समाप्त</p><p class="end">The End</p>
-  <div class="about"><h3>About Sajilo Nepali</h3><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words. No ads · no tracking · made for families.</p></div>
-  <p class="meta">Find Sajilo Nepali on the App Store and Google Play, or play at sajilonepali.app.<br>YouTube: @sajilonepaliapp</p></div>''')
-assert len(pages) == 24, len(pages)
-assert [str(i) for i in range(3, 18)] + [str(i) for i in range(20, 24)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
+for p in B["pages"]: content(p)
+# 29 · The End, a quiet page straight after the story
+page(f'''<div class="col center gap"><img class="disc" style="width:4.2in;height:4.2in" src="{disc("w-moon")}">
+  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="say">शुभ रात्रि, Pandu. Good night.</p></div>''')
+keep_playing(); bonus()   # 30, 31
+# 32 · about Sajilo Nepali
+page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height:2.6in" src="{disc("pandu-wave")}">
+  <div class="about"><h3>About Sajilo Nepali</h3><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words, in a real Nepali voice.</p>
+  <p class="pillars">No ads · No tracking · Made for families</p></div>
+  <div class="row center stores"><div class="store">{qr("ios", "1.05in")}<small>App Store</small></div><div class="store">{qr("android", "1.05in")}<small>Google Play</small></div></div>
+  <p class="meta">sajilonepali.app · YouTube @sajilonepaliapp</p></div>''')
+assert len(pages) == 32, len(pages)
+assert [str(i) for i in range(3, 29)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
 
 FONT_CSS = f"""
 @font-face {{ font-family: 'Baloo 2'; font-weight: 500 800; src: url({FONTS}/baloo2-devanagari-e3e5fc.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }}
@@ -147,7 +150,8 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .kicker {{ font-size: 13pt; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: {ACC}; }}
 .ln .ne {{ font-size: 34pt; line-height: 1.2; }} .ln .rom {{ font-size: 15pt; font-style: italic; color: {SOFT}; }} .ln .en {{ font-size: 18pt; font-weight: 800; }}
 .ln.lg .ne {{ font-size: 46pt; }} .ln.lg .rom {{ font-size: 17pt; }} .ln.lg .en {{ font-size: 21pt; }}
-.ln.sm .ne {{ font-size: 32pt; }} .ln.head {{ margin-bottom: 0.05in; }}
+.ln.sm .ne {{ font-size: 32pt; }} .ln.xs .ne {{ font-size: 26pt; }} .ln.xs .rom {{ font-size: 13pt; }} .ln.xs .en {{ font-size: 15pt; }}
+.grid4 {{ display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }} .pillars {{ font-weight: 900; font-size: 14pt !important; margin-top: 0.08in; color: {ACC}; }} .ln.head {{ margin-bottom: 0.05in; }}
 .lines {{ display: flex; flex-direction: column; gap: 0.1in; }} .lines.n3 {{ flex-direction: row; gap: 0.22in; margin-top: 0.1in; }} .lines.n3 .ln {{ background: #f6efe2; border-radius: 0.2in; padding: 0.14in 0.22in; min-width: 1.6in; }} .lines.n3 .ne {{ font-size: 32pt; }} .lines.n3 .en {{ font-size: 14pt; max-width: 2.2in; }}
 .note {{ font-size: 12.5pt; color: {SOFT}; font-weight: 700; max-width: 6in; }}
 .say {{ font-size: 16pt; font-style: italic; color: {SOFT}; max-width: 6.2in; }}
@@ -169,7 +173,7 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .page.right .folio {{ right: 0.6in; }} .page.left .folio {{ left: 0.6in; }}
 .meta {{ font-size: 11.5pt; line-height: 1.5; font-weight: 800; color: {SOFT}; }}
 """
-body = "".join(f'<section class="page {"right" if i % 2 else "left"} {cls}"><div class="safe">{b}</div>{f'<span class="folio">{i}</span>' if 3 <= i <= 23 else ""}</section>' for i, (cls, b) in enumerate(pages, 1))
+body = "".join(f'<section class="page {"right" if i % 2 else "left"} {cls}"><div class="safe">{b}</div>{f'<span class="folio">{i}</span>' if 3 <= i <= 31 else ""}</section>' for i, (cls, b) in enumerate(pages, 1))
 (OUT / "interior.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>')
 
 # cover: bleed 0.125 + back 8.5 + spine + front 8.5 + bleed 0.125, 8.75 tall; spine = pages x 0.002347 in (premium colour)
@@ -187,7 +191,7 @@ cover_css = FONT_CSS + f"""
 """
 cover = f"""<div class="cover"><div class="back">
   <p class="ne big">नमस्ते! I'm Pandu.</p>
-  <p>Say hello, meet the family, trace your first letters, count to five and light the evening diyo with Pandu the red panda.</p>
+  <p>Say hello, meet the family, wash hands for dinner, name your eyes and nose, trace your first letters, count to five and light the evening diyo with Pandu the red panda.</p>
   <p><b>Nepali, how to say it, and English</b> on every page. You don't need to speak Nepali to share it.</p>
   <div class="qrrow">{qr("book", "1.2in")}<p><b>Scan to hear every page read aloud.</b></p></div>
   <p class="meta">Ages 2–7 · Bilingual Nepali–English · sajilonepali.app</p></div>

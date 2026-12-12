@@ -20,6 +20,7 @@ if (window.SN_TEST) { document.write('<meta name="robots" content="noindex">'); 
 <script src="audio-manifest.js"></script>
 <script src="audio-13.js"></script>
 <script src="audio-15.js"></script>
+<script src="audio-16.js"></script>
 <script src="img-manifest.js"></script>
 <style>
 * { box-sizing: border-box; }
@@ -59,6 +60,10 @@ nav.pages .strip::-webkit-scrollbar { display: none; }
 .line .t i { font-size: 16px; color: var(--soft); }
 .line .t b { font-size: 17px; }
 .line.on { border-color: var(--green); background: #effaf2; }
+.lines.cards { grid-template-columns: 1fr 1fr; } .lines.cards .line:not(.pic) { grid-column: 1 / -1; }
+.line.pic { flex-wrap: wrap; justify-content: center; text-align: center; padding: 10px; }
+.line.pic .li { width: 100%; max-width: 180px; aspect-ratio: 1; object-fit: contain; }
+.line.pic .t { align-items: center; width: 100%; } .line.pic .t .ne { font-size: 26px; } .line.pic .play { width: 38px; height: 38px; font-size: 15px; }
 .line.on .play { animation: pulse .8s ease-in-out infinite alternate; }
 @keyframes pulse { to { transform: scale(1.12); } }
 .note { margin: 12px 0 0; font-size: 16px; color: var(--soft); }
@@ -126,7 +131,7 @@ footer a { color: var(--soft); }
 
   <section class="card extra unlock" id="unlock">
     <h2>🎁 Book friends' bonus</h2>
-    <p class="note" style="margin-top:0">Find the code on page 19 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
+    <p class="note" style="margin-top:0">Find the code on page 31 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
     <label for="code">Book code</label>
     <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PANDU-…">
     <label for="ans" id="ansLabel"></label>
@@ -158,7 +163,7 @@ footer a { color: var(--soft); }
 
 <script>
 (async () => {
-  const A = Object.assign({}, window.AUDIO || {}, window.AUDIO_13 || {}, window.AUDIO_13_NEW || {}, window.AUDIO_13_CAR || {}, window.AUDIO_15 || {});
+  const A = Object.assign({}, window.AUDIO || {}, window.AUDIO_13 || {}, window.AUDIO_13_NEW || {}, window.AUDIO_13_CAR || {}, window.AUDIO_15 || {}, window.AUDIO_16 || {});   // only for playing the book's own lines
   const IMG = window.IMG || {}, K = t => window.audioKey(t), $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const B = await fetch("book1.json").then(r => r.json());
@@ -187,13 +192,12 @@ footer a { color: var(--soft); }
     stop(); cur = Math.max(0, Math.min(P.length - 1, i)); const p = P[cur];
     document.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === cur)));
     const pill = document.querySelector(`.pill[data-i="${cur}"]`); pill && pill.scrollIntoView({ inline: "center", block: "nearest", behavior: opts.instant ? "auto" : "smooth" });
-    const pics = p.people ? p.people : [p.art];
     const count = p.count ? `<div class="count" aria-hidden="true">${p.count.map(n => Array.from({ length: n }, () => `<img src="${IMG["w-flower"]}" alt="">`).join("")).join('<span style="width:14px"></span>')}</div>` : "";
     $("#page").innerHTML = `<div class="pgno">Page ${p.p}${p.story ? " · Story" : ""}</div>
       <h2>${esc(p.en)}<span class="ne" lang="ne">${esc(p.ne)}</span></h2>
       ${p.say ? `<p class="say">${esc(p.say)}</p>` : ""}
-      ${p.count ? count : `<div class="art${pics.length > 1 ? " two" : ""}">${pics.map(a => IMG[a] ? `<img src="${IMG[a]}" alt="">` : "").join("")}</div>`}
-      <div class="lines">${p.lines.map((l, j) => `<button class="line" type="button" data-j="${j}"><span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span></button>`).join("")}</div>
+      ${p.count ? count : p.art && IMG[p.art] ? `<div class="art"><img src="${IMG[p.art]}" alt=""></div>` : ""}
+      <div class="lines${p.lines.some(l => l.art) ? " cards" : ""}">${p.lines.map((l, j) => `<button class="line${l.art ? " pic" : ""}" type="button" data-j="${j}" id="${lineId(p, j)}">${l.art && IMG[l.art] ? `<img class="li" src="${IMG[l.art]}" alt="">` : ""}<span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span></button>`).join("")}</div>
       ${p.note ? `<p class="note">💡 ${esc(p.note)}</p>` : ""}
       <div class="bar"><button class="btn main" type="button" id="playAll">▶ Play this page</button><button class="btn" type="button" id="slow" aria-pressed="${slow}">🐢 Slow</button></div>
       ${p.letter ? `<div class="trace"><h3>Trace <span lang="ne" class="ne">${esc(p.letter)}</span> (${esc(p.letterRom)}) with your finger</h3>
@@ -204,6 +208,7 @@ footer a { color: var(--soft); }
     if (!opts.keepHash) history.replaceState(null, "", "#p" + p.p);
   }
   const keysOf = p => p.lines.map(l => K(l.ne));
+  const lineId = (p, j) => "p" + p.p.padStart(2, "0") + "abcdefgh"[j];   // p06a, p06b … (the same names as the audio files)
 
   /* a small chalk slate: a dotted guide letter to trace over */
   function slate(letter) {
@@ -228,8 +233,9 @@ footer a { color: var(--soft); }
     if (t.id === "prev" || t.id === "next") { show(cur + (t.id === "next" ? 1 : -1)); window.scrollTo({ top: $("#page").offsetTop - 80, behavior: "smooth" }); return; }
   });
 
-  const fromHash = () => { const m = /^#p(\d+)/.exec(location.hash); const i = m ? P.findIndex(p => p.p === m[1]) : -1; return i; };
+  const fromHash = () => { const m = /^#p0*(\d+)/.exec(location.hash); const i = m ? P.findIndex(p => p.p === m[1]) : -1; return i; };
   const h = fromHash(); show(h >= 0 ? h : 0, { instant: true, keepHash: h < 0 });
+  { const m = /^#(p\d+[a-h])$/.exec(location.hash), el = m && document.getElementById(m[1]); if (el) { history.replaceState(null, "", "#" + m[1]); setTimeout(() => { el.scrollIntoView({ block: "center" }); el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1500); }, 200); } }
   window.addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== cur) show(i); });
   if (location.hash === "#unlock") setTimeout(() => $("#unlock").scrollIntoView({ behavior: "smooth" }), 200);   // the QR code on page 23
 
@@ -241,7 +247,7 @@ footer a { color: var(--soft); }
   $("#unlockBtn").onclick = () => {
     const okCode = norm($("#code").value) === norm(B.code), okAns = B.check.answers.some(a => norm($("#ans").value) === norm(a));
     if (okCode && okAns) { try { localStorage.setItem("sn-book1", "1"); } catch (e) {} opened(); play(K("स्याबास!")); toast("🎉 स्याबास!"); return; }
-    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 19 of the book." : "Not quite! Look at the story again.";
+    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 31 of the book." : "Not quite! Look at the story again.";
   };
   $("#printBtn").onclick = () => {
     const letters = P.filter(p => p.letter).map(p => p.letter), nums = ["१", "२", "३", "४", "५"], name = $("#kid").value.trim();
