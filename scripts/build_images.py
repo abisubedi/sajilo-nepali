@@ -22,7 +22,7 @@ for f in sorted(os.listdir(ART)):
         continue
     if name.startswith(("scene-", "hdr-", "uk-", "scn-")):   # full-background scenes, screen headers, comic panels and 1.6 walk-through-Nepal scenery (scn-): no cut-out, just a sharp WebP
         from PIL import Image
-        im = Image.open(src).convert("RGB"); im.thumbnail((1400, 1400) if not name.startswith("uk-") else (900, 900)); im.save(out, "WEBP", quality=84, method=6); made.append(name); continue
+        im = Image.open(src).convert("RGB"); im.thumbnail((900, 900) if name.startswith("uk-") else (1000, 1000) if name.startswith("scn-") else (1400, 1400)); im.save(out, "WEBP", quality=80 if name.startswith("scn-") else 84, method=6); made.append(name); continue
     size = "512" if name.startswith("story-") else "384" if name.startswith(("st-", "av-", "pandu-", "s-")) else "192" if name.startswith("ic-") else "320"   # ic-: small interface icons
     # Pictures in the storybook style (from 2026-11-08) are round stickers: protect the circle.
     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "cutout.py"), src, out, size, "disk=auto"], check=True, capture_output=True)
