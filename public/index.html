@@ -1361,6 +1361,17 @@ body.play-on .jump.jump-mini { display: none !important; }
 .pp-back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .pp-title { margin: 6px 0 12px; font: 800 26px/1.2 var(--display); color: var(--ink); }
 html.eve .pp-top { background: #262e46; } html.eve .pp-back { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .pp-title { color: #eef2fa; }
+/* 1.6 calm-home */
+.daily-grid.calm { grid-template-columns: 1fr; } .daily-grid.calm .dg-tile { min-height: 0; } .daily-grid.calm .dg-tile .wpic { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.dg-more { justify-self: start; border: 0; background: none; padding: 6px 4px; font: 800 15px var(--display); color: #1d4f9e; cursor: pointer; }
+html.eve .dg-more { color: #9cc1ff; }
+.lv-tag { display: inline-flex; align-self: flex-start; justify-self: start; width: max-content; align-items: center; gap: 6px; margin: 4px 0 0; padding: 5px 12px; min-height: 36px; border: 2px solid var(--line); border-radius: 999px; background: var(--snow); color: var(--ink); font: 800 14px var(--display); cursor: pointer; }
+html.eve .lv-tag { background: #2d3654; border-color: #3d4766; color: #eef2fa; }
+.levels-row[hidden] { display: none !important; }
+.all-ch { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin: 10px 0 2px; border: 2px solid var(--line); border-radius: 16px; background: var(--snow); color: var(--ink); font: 800 17px var(--display); box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.all-ch small { font: 800 13px var(--display); background: #eef3fb; border-radius: 999px; padding: 1px 9px; color: #4f5d78; }
+html.eve .all-ch { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .all-ch small { background: #3d4766; color: #d5ddec; }
+.ch-sheet .jump.jump-big.in-sheet { position: static; margin: 4px 0 0; background: none; }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1822,11 +1833,12 @@ const FEATURES_NOT_IN_APP_YET = [
   "play-page", // 🎪 Play opens as its own page (tab bar stays, sticky "← Back to chapters" bar, back gesture/button returns to the trail at the same spot) instead of a drawer over the map
   "grown-badge", // a count bubble on the Grown-ups tab while typed answers wait in 📝 Answers to check; that group opens by itself
   "lv-sync",   // the landing page's "Who's learning?" opens on the level already chosen (in the app's switch or an earlier visit), so both switches agree
+  "calm-home", // a calmer home: one Today tile (+ N more), the Little/Big switch folds into a tag once chosen, the chapter grid behind 📚 All chapters, a short greeting, the week's phrases only on Mondays and the first days, Little learners without text tiles
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 /* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
 const NEW16 = new Set();
 if (featureOn("more-16")) {
@@ -2731,7 +2743,7 @@ function watchChapters() {
   }, { rootMargin: "-20% 0px -65% 0px" });
   document.querySelectorAll("section.chapter").forEach(s => chapterObserver.observe(s));
 }
-function updateMiniBar() { const big = document.querySelector(".jump-big"), on = !!big && big.getBoundingClientRect().bottom < 0, was = document.body.classList.contains("show-mini"); document.body.classList.toggle("show-mini", on); if (on && !was) miniToHere(); }
+function updateMiniBar() { const big = document.querySelector(".jump-big:not(.in-sheet)") || document.querySelector("#allChapters") || document.querySelector(".greet"), on = !!big && big.getBoundingClientRect().bottom < 0, was = document.body.classList.contains("show-mini"); document.body.classList.toggle("show-mini", on); if (on && !was) miniToHere(); }
 function miniToHere() { if (!featureOn("mini-jump")) return; const bar = document.querySelector(".jump-mini"), h = bar && bar.querySelector(".jump-pill.here"); if (h) bar.scrollLeft = h.offsetLeft - bar.clientWidth / 2 + h.offsetWidth / 2; }   // 1.6 mini-jump: the current chapter sits in the middle   // small chapter bar slides in once the big one has scrolled away (no layout shift)
 window.addEventListener("scroll", updateMiniBar, { passive: true });
 /* 1.3 "trail-path": a winding path of stepping stones joins the lessons, so a child who can't read yet can still follow the way */
@@ -2840,7 +2852,8 @@ function renderMap() {
     return `<button class="jump-pill${done ? " finished" : ""}${here ? " here" : ""}" type="button" data-jump="${c.id}" title="${esc(c.en)}" style="--c:${c.color}"><i class="jp-ico">${art ? `<img src="${art}" alt="" draggable="false">` : `<span aria-hidden="true" lang="ne">${esc(c.sticker.pic)}</span>`}${done ? `<em class="jp-done" aria-hidden="true">✓</em>` : ""}${c.id === "culture" && festBadge() ? `<em class="jp-fest" title="${esc(festivalToday().en)} is on now!">${festBadge()}</em>` : ""}</i><b class="jp-name" lang="en">${esc(c.en)}</b><small class="jp-prog${started ? " on" : ""}" aria-label="${started} of ${ls.length} lessons played"><i><b style="width:${Math.round(started / ls.length * 100)}%"></b></i><span lang="ne">${toDeva(started)}/${toDeva(ls.length)}</span>${numLatin(started, ls.length)}</small></button>`;
   }).join("");
   const sheetL = S.sheet && window.LESSONS.find(l => l.id === S.sheet);
-  const JB = `<nav class="jump jump-big" aria-label="Jump to a chapter"${featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? " hidden" : ""} style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>`;
+  const JB0 = `<nav class="jump jump-big" aria-label="Jump to a chapter"${featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? " hidden" : ""} style="${(() => { const n = (jump.match(/data-jump=/g) || []).length, cols = m => Math.ceil(n / Math.ceil(n / m)); return `--cw:${cols(6)};--cn:${cols(5)}`; })()}">${jump}</nav>`;
+  const JB = !calmOn() ? JB0 : (featureOn("first-focus") && !Object.values(P.stars || {}).some(Boolean) ? "" : `<button class="all-ch" type="button" id="allChapters"><span aria-hidden="true">📚</span> All chapters <small>${toDeva(visCh.length)}</small></button>`);
   $("#app").innerHTML = `
     <div class="top">
       <div class="brand">${pandu("wave", "brand-pandu")}<h1>Sajilo Nepali<small>${neSpan(window.PHRASES.brand, "", K(window.PHRASES.brand))} · easy Nepali</small></h1></div>
@@ -2854,7 +2867,8 @@ function renderMap() {
       ${featureOn("calm-top") ? `<button class="gear-btn" type="button" id="openSettings" title="Settings" aria-label="Settings: sound, chimes and more (for grown-ups)"><span aria-hidden="true">${ic("gear", "⚙️")}</span></button>` : ""}
       </div>
     </div>
-    <div class="levels-row">
+    ${calmOn() && P.lvPicked ? `<button class="lv-tag" type="button" id="lvTag" aria-expanded="${!!S.showLevels}" aria-label="Level: ${P.level === "big" ? "Big" : "Little"} learners. Change level"><span aria-hidden="true">${P.level === "big" ? "🧑‍🎓" : "🧒"}</span> ${P.level === "big" ? "Big learners" : "Little learners"} <span aria-hidden="true">${S.showLevels ? "▴" : "▾"}</span></button>` : ""}
+    <div class="levels-row"${calmOn() && P.lvPicked && !S.showLevels ? " hidden" : ""}>
       <div class="levels" role="group" aria-label="Choose a level">
         <button type="button" data-level="little" aria-pressed="${P.level === "little"}">Little learners<small>Listen &amp; tap · ages 4–7</small></button>
         <button type="button" data-level="big" aria-pressed="${P.level === "big"}">Big learners<small>Read &amp; type · ages 8+</small></button>
@@ -2868,18 +2882,18 @@ function renderMap() {
     ${fsT ? fsTabsHTML() : ""}
     ${featureOn("home-fit") || fsV ? "" : JB}
     <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
-    <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu. <span class="g-extra">${greetExtra() || streakLine()}</span></p>
+    <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu.${calmOn() ? "" : ` <span class="g-extra">${greetExtra() || streakLine()}</span>`}</p>
       ${(() => { const fc = !fsV && S.focusCh && window.CHAPTERS.find(c => c.id === S.focusCh), nx = (fc && homeLessons().find(l => fc.lessons.includes(l.id) && !P.stars[starKey(l.id)])) || homeLessons().find(l => !P.stars[starKey(l.id)]); const fresh = featureOn("first-start") && !Object.keys(P.stars).some(k => P.stars[k]); return nx ? `<button class="play-next${fresh ? " first-go" : ""}" type="button" data-playnext="${nx.id}"><span class="disc" style="--c:${nx.color}">${iconHTML(nx)}</span><span><b>${fresh ? "▶ Start your first 2-minute lesson" : "▶ Play next"}</b><span lang="ne">${esc(nx.ne)}</span> · ${esc(nx.title)}${fresh ? " →" : ""}</span></button>` : ""; })()}
       ${placeChipHTML()}
-      ${featureOn("daily-grid") ? `<div class="daily-grid">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}${littleDailyHTML()}` : `${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
+      ${featureOn("daily-grid") ? (calmOn() ? (P.level === "big" ? `<div class="daily-grid calm">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}` : "") : `<div class="daily-grid">${dailyGridHTML()}</div>${S.showMission ? missionHTML() : ""}${littleDailyHTML()}`) : `${missionToday() ? `<button class="chip mission-chip" type="button" id="toggleMission">🗣️ ${S.showMission ? "Hide" : "Today's"} mission</button>` : ""}
       ${S.showMission ? missionHTML() : ""}
       ${littleDailyHTML()}
       ${routine13HTML()}
       ${home14HTML()}`}
       ${window.STORY && storyTime() ? `<button class="greet-story" type="button" id="openStory">🌙 Read tonight's bedtime story →</button>` : ""}</div></div>
     ${featureOn("home-fit") && !fsV ? JB : ""}
-    ${dailyHTML()}
-    ${weekGoalsHTML()}
+    ${calmOn() ? "" : dailyHTML()}
+    ${calmOn() && (P.level !== "big" || !weekGoalsDay()) ? "" : weekGoalsHTML()}
     ${chapters}
     ${playFabHTML()}
     ${featureOn("grown-groups") ? grown14HTML() : `    <section class="grownups" aria-label="For grown-ups">
@@ -2912,6 +2926,7 @@ function renderMap() {
     ${S.players ? playersHTML() : ""}
     ${S.grown ? grownHTML() : ""}
     ${S.calHub && featureOn("cal-hub") ? calHubHTML() : ""}
+    ${S.chSheet && calmOn() ? `<div class="sheet-back" id="chSheetBack"></div><div class="sheet players ch-sheet" role="dialog" aria-modal="true" aria-label="All chapters"><button class="x sheet-x" type="button" id="chSheetClose" aria-label="Close">✕</button><div class="sheet-head"><div><strong>📚 All chapters</strong></div></div>${JB0.replace('class="jump jump-big"', 'class="jump jump-big in-sheet"').replace(' hidden', '')}</div>` : ""}
     ${sheetL ? `<div class="sheet-back" id="sheetBack"></div>
       <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(sheetL.title)}">
         <button class="x sheet-x" type="button" id="sheetClose" aria-label="Close">✕</button>
@@ -4923,18 +4938,28 @@ if (featureOn("pic-icons")) {
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go();
 }
 /* daily-grid: today's small jobs as a tidy 2-column grid of short tiles under Pandu's card */
+const calmOn = () => featureOn("calm-home");
 function dailyGridHTML() {
-  const T = [], tile = (attr, ico, label, sub, cls = "") => T.push(`<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>`);
-  if (missionToday()) tile('id="toggleMission"', ic("mission", "🗣️"), S.showMission ? "Hide mission" : "Today's mission", "Say it at home");
-  const e = emberCount(); if (e) tile('id="openRekindle"', ic("diyo", "🪔"), "Relight your diyo", "30 seconds", " warm");
-  if (featureOn("feed-pandu") && fedToday() < 1) tile('id="openFeed"', ic("feed", "🍽️"), "Feed Pandu", `<span lang="ne">भोक लाग्यो!</span>`, " warm");
-  if (featureOn("morning-chiya") && isMorning()) { const done = P.chiyaDay === today(); tile('id="openChiya"', ic("chiya", "☕"), "Morning chiya", done ? "✓ Done today" : "2-minute review", done ? "" : " blue"); }
-  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) tile(`data-lori="${L.id}"`, ic("lullaby", "🎶"), "Tonight's lullaby", `<span lang="ne">${esc(L.ne)}</span>`); }
-  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) tile('id="openFest"', ic("festival", "🎉"), `${esc(festivalToday().en)} is here!`, "Festival corner", " warm");
-  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) tile('data-sharecard=""', ic("postcard", "📮"), "Today's postcard", "Send it to the family");
-  if (featureOn("day-cards") && !isEvening() && window.HUNT && window.HUNT.length) { const x = window.HUNT[dayNum() % window.HUNT.length]; tile('id="openHunt"', ic("hunt", "🔎"), "Treasure hunt", `Find a <b lang="ne">${esc(x.l)}</b> at home`); }
-  if (featureOn("cal-hub")) { const bs = bsMonth(); if (bs) tile('data-calhub="1"', ic("calendar", "📅"), "Calendar", `<span lang="ne">${esc(bs.ne)} ${toDeva(bs.year)}</span>`); }
-  return T.join("");
+  const T = [], calm = calmOn(), tile = (attr, ico, label, sub, cls = "", pri = 50) => T.push({ pri, h: `<button class="dg-tile${cls}" type="button" ${attr}><span class="dg-ico" aria-hidden="true">${ico}</span><span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></button>` });
+  if (missionToday()) tile('id="toggleMission"', ic("mission", "🗣️"), S.showMission ? "Hide mission" : "Today's mission", "Say it at home", "", 8);
+  const e = emberCount(); if (e) tile('id="openRekindle"', ic("diyo", "🪔"), "Relight your diyo", "30 seconds", " warm", 1);
+  if (featureOn("feed-pandu") && fedToday() < 1) tile('id="openFeed"', ic("feed", "🍽️"), "Feed Pandu", `<span lang="ne">भोक लाग्यो!</span>`, " warm", 5);
+  if (featureOn("morning-chiya") && isMorning()) { const done = P.chiyaDay === today(); tile('id="openChiya"', ic("chiya", "☕"), "Morning chiya", done ? "✓ Done today" : "2-minute review", done ? "" : " blue", done ? 12 : 4); }
+  if (featureOn("lullaby") && isEvening()) { const L = loriTonight(); if (L) tile(`data-lori="${L.id}"`, ic("lullaby", "🎶"), "Tonight's lullaby", `<span lang="ne">${esc(L.ne)}</span>`, "", 3); }
+  const fn = featureOn("fest-corner") && festNow(); if (fn && fn.length) tile('id="openFest"', ic("festival", "🎉"), `${esc(festivalToday().en)} is here!`, "Festival corner", " warm", 2);
+  if (featureOn("share-card") && P.lastWin && P.lastWin.day === today()) tile('data-sharecard=""', ic("postcard", "📮"), "Today's postcard", "Send it to the family", "", 9);
+  if (featureOn("day-cards") && !isEvening() && window.HUNT && window.HUNT.length) { const x = window.HUNT[dayNum() % window.HUNT.length]; tile('id="openHunt"', ic("hunt", "🔎"), "Treasure hunt", `Find a <b lang="ne">${esc(x.l)}</b> at home`, "", 10); }
+  if (featureOn("cal-hub")) { const bs = bsMonth(); if (bs) tile('data-calhub="1"', ic("calendar", "📅"), "Calendar", `<span lang="ne">${esc(bs.ne)} ${toDeva(bs.year)}</span>`, "", 11); }
+  if (!calm) return T.map(x => x.h).join("");
+  // calm-home: the picture drop and the word of the day join the list instead of being blocks of their own
+  const x = !P.dropSeen && P.dropName && picByName(P.dropName);
+  if (x) tile(`id="openDrop" data-say="${esc(K(x.it.ne))}"`, `<img class="wpic" src="${window.IMG[x.name]}" alt="" draggable="false">`, "Today's sticker", `<span lang="ne">${esc(x.it.ne)}</span> · ${esc(x.it.en)}`, "", 6);
+  const w = wordOfDay(); if (w) { const heard = P.wotdDay === today(); tile(`id="wotdPlay" data-say="${esc(K(w.it.ne))}"`, artFor(w.it) ? `<img class="wpic" src="${artFor(w.it)}" alt="">` : "💡", "Word of the day", `<span lang="ne">${esc(w.it.ne)}</span> · ${esc(w.it.en)}${heard ? " ✓" : " +5 ⭐"}`, "", heard ? 13 : 7); }
+  T.sort((a, b) => a.pri - b.pri);
+  if (!T.length) return "";
+  const more = T.length - 1;
+  return T[0].h.replace('class="dg-tile', 'class="dg-tile dg-first') + (S.dailyMore ? T.slice(1).map(t => t.h).join("") : "")
+    + (more ? `<button class="dg-more" type="button" id="dailyMore" aria-expanded="${!!S.dailyMore}">${S.dailyMore ? "Show less ▴" : `＋ ${more} more for today ▾`}</button>` : "");
 }
 /* sticker-order: the Stickers drawer in three clear parts: Pandu's room, my picture stickers, badges & certificates */
 function stickers14HTML() {
@@ -5072,7 +5097,7 @@ function grown14HTML() {
         <button class="chip" type="button" id="openPhrases">🗣️ Everyday phrases</button>`)}
       ${featureOn("more-16") && window.SAFETY_16 ? grp(false, "🆘", "Health &amp; safety phrases", "Tap to hear: feeling unwell, getting help, on the trail", safetyHTML()) : ""}
       ${grp(featureOn("grown-badge") && nm2 > 0, ic("progress", "📊"), "Progress", featureOn("grown-badge") && nm2 ? `📝 ${nm2} answer${nm2 === 1 ? "" : "s"} waiting for you to check` : `What ${nm} can say, and answers to check`,
-        `<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
+        `${calmOn() ? weekGoalsHTML() : ""}<button class="chip" type="button" id="openPride">📊 What ${nm} can say</button>
         ${nm2 ? `<button class="chip" type="button" id="openMisses">📝 Answers to check (${toDeva(nm2)})</button>` : ""}
         <p class="note" style="text-align:left;margin:0">Certificates: open 🏅 Stickers and tap a badge ${nm} has won.</p>`)}
       ${grp(false, ic("gear", "⚙️"), "Device &amp; app", "Sound, offline, save codes" + (NATIVE ? ", Family Pass" : ""),
@@ -5117,6 +5142,7 @@ function calHubHTML() {
 }
 /* week-goals: what the child will be able to say at home this week (until Chapter 1 is finished) */
 const WEEK_GOALS = [["नमस्ते, हजुरबुबा!", "namaste, hajurbubaa!", "Greet the family", "🙏"], ["खाना धेरै मिठो छ!", "khaanaa dherai mitho chha!", "Say it at dinner", "🍽️"], ["धन्यवाद!", "dhanyabaad!", "Say thank you", "🎁"]];
+function weekGoalsDay() { const days = Object.values(P.weekGoals || {}); return new Date().getDay() === 1 || !days.some(d => d && d !== today()); }   // calm-home: until a phrase was tapped on an earlier day, then on Mondays
 function weekGoalsHTML() {
   if (!featureOn("week-goals")) return "";
   const first = window.CHAPTERS.find(c => c.lessons.some(id => orderedLessons().some(l => l.id === id))); if (!first) return "";
@@ -5431,6 +5457,7 @@ document.addEventListener("click", e => {
   { const g = e.target.closest && e.target.closest("button"); if (g && GATED.has(g.id) && Date.now() > gateUntil) { e.stopImmediatePropagation(); openGate(g.id); return; } }
   if (!hasPass()) { const lk = e.target.closest && e.target.closest("button, [data-lesson]"); if (lk && needsPass(lk)) { e.stopImmediatePropagation(); beep("tap"); askForPass(); return; } }
   if (e.target.id === "playBack") { S.play = false; render(); return; }
+  if (e.target.id === "chSheetBack") { S.chSheet = false; render(); return; }
   if (e.target.id === "calBack") { S.calHub = false; render(); return; }
   if (S.play && e.target.closest && e.target.closest(".play-tile")) { S.play = false; S.fromPlay = playPageOn(); }   // 1.6 play-page: a game's ✕ comes back to Play   // picking a tile closes the drawer
   // Read to me: any tap during a story (a word, 🔁, ◀) cancels the page turn that was about to happen
@@ -5638,6 +5665,11 @@ document.addEventListener("click", e => {
   if (t.id === "goPrint") { S.lesson = window.LESSONS.find(l => l.id === S.sheet); S.sheet = null; S.screen = "print"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "printNow") { try { window.print(); } catch (err) {} return; }
   if (t.id === "playClose") { S.play = false; render(); return; }
+  // 1.6 calm-home
+  if (t.id === "dailyMore") { S.dailyMore = !S.dailyMore; beep("tap"); render(); return; }
+  if (t.id === "lvTag") { S.showLevels = !S.showLevels; beep("tap"); render(); return; }
+  if (t.id === "allChapters") { S.chSheet = true; beep("tap"); render(); return; }
+  if (t.id === "chSheetClose") { S.chSheet = false; render(); return; }
   if (t.id === "playToLearn" || (t.id === "navLearn" && playPageOn() && S.play)) { S.stickers = false; beep("tap"); closePlayPage(); return; }
   if (t.id === "navLearn") { S.play = false; S.stickers = false; beep("tap"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (t.id === "navPlay" && playPageOn()) { beep("tap"); if (S.play) window.scrollTo({ top: 0, behavior: "smooth" }); else openPlayPage(); return; }
@@ -5749,7 +5781,7 @@ document.addEventListener("click", e => {
   if (t.dataset.mapnav) { mapNav(t.dataset.mapnav, t); return; }
   if (t.dataset.opench) { S.openCh = t.dataset.opench; const ch = window.CHAPTERS.find(c => c.id === S.openCh); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne)); render(); const el = document.getElementById("ch-" + S.openCh); if (el) el.scrollIntoView({ block: "start" }); return; }
   if (t.dataset.fstab) { P.fsView = t.dataset.fstab === "first"; S.openCh = null; S.focusCh = null; save(); render(); const tb = document.querySelector(".fs-tabs"); if (tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: "start" }); return; }
-  if (t.dataset.jump) { S.focusCh = t.dataset.jump; render(); document.querySelectorAll(".jump-pill[data-jump]").forEach(p => p.classList.toggle("here", p.dataset.jump === S.focusCh)); }
+  if (t.dataset.jump) { S.focusCh = t.dataset.jump; S.chSheet = false; render(); document.querySelectorAll(".jump-pill[data-jump]").forEach(p => p.classList.toggle("here", p.dataset.jump === S.focusCh)); }
   if (t.dataset.jump && (P.level !== "big" || featureOn("fold-done") || featureOn("big-trail"))) { S.openCh = t.dataset.jump; render(); }
   if (t.dataset.jump) {
     const ch = window.CHAPTERS.find(c => c.id === t.dataset.jump); if (ch && AUDIO[K(ch.ne)]) say(K(ch.ne));
@@ -5757,7 +5789,7 @@ document.addEventListener("click", e => {
     if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     beep("tap"); return;
   }
-  if (t.dataset.level) { P.level = t.dataset.level; P.lvPicked = true; save(); beep("tap"); render(); return; }
+  if (t.dataset.level) { P.level = t.dataset.level; P.lvPicked = true; S.showLevels = false; save(); beep("tap"); render(); return; }
   if (t.id === "tRom") { P.romBy[P.level] = !romOn(); save(); render(); return; }
   if (t.id === "tBeeps") { P.beeps = P.beeps === false; save(); render(); beep("tap"); return; }
   if (t.id === "tSound") { P.sound = !P.sound; save(); render(); return; }
