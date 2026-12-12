@@ -40,12 +40,15 @@ async function media(req) {
 
 async function networkFirst(req) {
   const cache = await caches.open(SHELL);
+  // Only the app's own page is kept as "/" (so ?story= and other links work offline); other pages (privacy, support,
+  // /book1) are kept under their own address, so opening them never replaces the app's offline copy.
+  const p = new URL(req.url).pathname, app = req.mode === "navigate" && (p === "/" || p === "/index.html");
   try {
     const res = await fetch(req);
-    if (res.ok) cache.put(req.mode === "navigate" ? "/" : req, res.clone());
+    if (res.ok && !res.redirected) cache.put(app ? "/" : req, res.clone());
     return res;
   } catch (err) {
-    return (await cache.match(req.mode === "navigate" ? "/" : req, { ignoreSearch: true })) || (await cache.match("/")) || Response.error();
+    return (await cache.match(app ? "/" : req, { ignoreSearch: true })) || (req.mode === "navigate" && !app ? null : await cache.match("/")) || Response.error();
   }
 }
 

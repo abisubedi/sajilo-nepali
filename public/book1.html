@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Steps with Pandu · Listen along · Sajilo Nepali</title>
+<meta name="description" content="The listen-along companion to the picture book First Steps with Pandu: hear every Nepali word in the book, trace the letters and count with Pandu.">
+<link rel="canonical" href="https://sajilonepali.app/book1">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f2a44">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>
+/* sajilonepali.app/book1 (also /b/1, the printed QR code): the web companion to Book 1, "First Steps with Pandu".
+   Content: book1.json (shared with the print build). Audio: the app's own clips. The test site never links the App Store or the real site. */
+window.SN_TEST = /^testpage\.|\.workers\.dev$/.test(location.hostname);
+if (window.SN_TEST) { document.write('<meta name="robots" content="noindex">'); }
+</script>
+<script src="lessons.js"></script>
+<script src="audio-manifest.js"></script>
+<script src="audio-13.js"></script>
+<script src="audio-15.js"></script>
+<script src="img-manifest.js"></script>
+<style>
+* { box-sizing: border-box; }
+:root { --ink: #1f2a44; --soft: #5a6780; --paper: #fffaf0; --card: #fff; --accent: #c0392b; --gold: #e67e22; --green: #1e8449; --line: #eadfca; }
+html, body { margin: 0; }
+body { font-family: "Nunito", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-tap-highlight-color: transparent; }
+[lang="ne"], .ne { font-family: "Baloo 2", "Nunito", sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 48px; }
+header.top { display: flex; align-items: center; gap: 12px; padding: 18px 0 10px; }
+header.top img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+header.top h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+header.top h1 small { display: block; font-size: 15px; font-weight: 700; color: var(--soft); }
+header.top h1 .ne { display: block; font-size: 24px; font-weight: 700; }
+.lead { margin: 0 0 6px; color: var(--soft); font-size: 15px; }
+nav.pages { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 10px 0; margin: 0 -16px; border-bottom: 1px solid var(--line); }
+nav.pages .strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px; scroll-snap-type: x proximity; scrollbar-width: none; }
+nav.pages .strip::-webkit-scrollbar { display: none; }
+.pill { flex: none; scroll-snap-align: center; min-height: 48px; min-width: 56px; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font-weight: 800; font-size: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.pill small { font-size: 13px; font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 700; color: var(--soft); }
+.pill[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pill[aria-current="true"] small { color: #d6deee; }
+.card { background: var(--card); border-radius: 22px; box-shadow: 0 2px 12px rgba(31,42,68,.08); padding: 18px; margin-top: 16px; }
+.pgno { font-size: 13px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .06em; }
+.card h2 { margin: 2px 0 2px; font-size: 24px; }
+.card h2 .ne { font-weight: 700; margin-left: 6px; color: var(--accent); }
+.say { margin: 4px 0 0; font-size: 17px; font-style: italic; color: var(--soft); }
+.art { display: flex; justify-content: center; gap: 10px; margin: 14px 0 6px; }
+.art img { width: min(72vw, 300px); height: min(72vw, 300px); object-fit: contain; }
+.art.two img { width: min(42vw, 200px); height: min(42vw, 200px); }
+.lines { display: grid; gap: 10px; margin-top: 10px; }
+.line { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 2px solid var(--line); background: #fffdf8; border-radius: 18px; padding: 12px 14px; min-height: 64px; }
+.line .play { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 18px; }
+.line .t { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.line .t .ne { font-size: 30px; font-weight: 700; line-height: 1.25; }
+.line .t .ne .dg { color: var(--gold); margin-right: 8px; }
+.line .t i { font-size: 16px; color: var(--soft); }
+.line .t b { font-size: 17px; }
+.line.on { border-color: var(--green); background: #effaf2; }
+.line.on .play { animation: pulse .8s ease-in-out infinite alternate; }
+@keyframes pulse { to { transform: scale(1.12); } }
+.note { margin: 12px 0 0; font-size: 16px; color: var(--soft); }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { border: 0; border-radius: 16px; padding: 12px 16px; min-height: 52px; font-weight: 800; font-size: 16px; background: #f2ead9; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.btn.main { background: var(--green); color: #fff; }
+.btn.sky { background: var(--ink); color: #fff; }
+.btn[aria-pressed="true"] { background: var(--gold); color: #fff; }
+.count { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0; }
+.count img { width: 52px; height: 52px; }
+.trace { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 14px; text-align: center; }
+.trace h3 { margin: 0 0 8px; font-size: 18px; }
+.trace canvas { width: min(80vw, 320px); height: min(80vw, 320px); border-radius: 20px; background: #2f4f3f; touch-action: none; box-shadow: inset 0 0 0 8px #8b5a2b; }
+.trace .bar { justify-content: center; }
+.pn { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.pn .btn { flex: 1; justify-content: center; }
+section.extra h2 { font-size: 21px; margin: 0 0 6px; }
+.unlock label { display: block; font-weight: 800; margin: 12px 0 4px; }
+.unlock input { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fffdf8; }
+.msg { min-height: 1.4em; font-weight: 800; margin: 8px 0 0; }
+.msg.bad { color: var(--accent); } .msg.ok { color: var(--green); }
+.bonus[hidden] { display: none; }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+footer { margin-top: 28px; font-size: 14px; color: var(--soft); text-align: center; }
+footer a { color: var(--soft); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 800; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+/* printable bonus pages (only these print) */
+#printArea { display: none; }
+@media print {
+  @page { size: letter; margin: 0.5in; }
+  body { background: #fff; } .wrap, .toast { display: none !important; }
+  #printArea { display: block; }
+  .sheet { page-break-after: always; text-align: center; font-family: "Nunito", sans-serif; color: #1f2a44; }
+  .sheet h2 { font-size: 26pt; margin: 0 0 4pt; } .sheet p { font-size: 13pt; margin: 0 0 14pt; }
+  .tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10pt; }
+  .tgrid div { border: 1.5pt solid #c9bda6; border-radius: 10pt; height: 1.55in; display: grid; place-items: center; font-family: "Baloo 2", sans-serif; font-size: 72pt; font-weight: 700; color: transparent; -webkit-text-stroke: 1.5pt #9aa3b5; line-height: 1; }
+  .tgrid div.first { color: #c9cfdb; -webkit-text-stroke: 0; }
+  .cert { border: 6pt double #e67e22; border-radius: 18pt; padding: 0.6in 0.5in; margin-top: 0.4in; }
+  .cert .big { font-size: 34pt; font-weight: 900; margin: 10pt 0; } .cert .ne { font-family: "Baloo 2", sans-serif; font-size: 30pt; font-weight: 700; }
+  .cert img { width: 1.6in; height: 1.6in; }
+}
+@media (prefers-reduced-motion: reduce) { .line.on .play { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img id="hdrPandu" alt="">
+    <h1><span class="ne" lang="ne" id="tNe"></span><span id="tEn"></span><small>Listen along with the book</small></h1>
+  </header>
+  <p class="lead">Pick the page you're on, then tap any line to hear it. Say it together after Pandu!</p>
+  <nav class="pages" aria-label="Book pages"><div class="strip" id="strip"></div></nav>
+  <main id="page" class="card" aria-live="polite"></main>
+
+  <section class="card extra">
+    <h2>📚 More practice, free</h2>
+    <p class="note" style="margin-top:0">Chapter 1 of the Sajilo Nepali app is free, with the same greetings and family words as the book, plus games.</p>
+    <div class="bar">
+      <a class="btn main" id="lessonGreet" href="/?lesson=greet">▶ Greetings lesson</a>
+      <a class="btn" id="lessonFamily" href="/?lesson=respect-family">👨‍👩‍👧 Family &amp; Respect lesson</a>
+      <a class="btn" id="storyMoon" href="/?story=moon">🌙 Bedtime story: Pandu and the Moon</a>
+    </div>
+  </section>
+
+  <section class="card extra unlock" id="unlock">
+    <h2>🎁 Book friends' bonus</h2>
+    <p class="note" style="margin-top:0">Find the code on page 23 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
+    <label for="code">Book code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PANDU-…">
+    <label for="ans" id="ansLabel"></label>
+    <input id="ans" autocomplete="off" spellcheck="false" placeholder="Your answer">
+    <div class="bar"><button class="btn main" type="button" id="unlockBtn">Unlock</button></div>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="bonus" id="bonus" hidden>
+      <p class="note">Unlocked! Print these at home:</p>
+      <label for="kid">Child's name for the certificate</label>
+      <input id="kid" autocomplete="off" placeholder="Name">
+      <div class="bar"><button class="btn sky" type="button" id="printBtn">🖨️ Print tracing sheets &amp; certificate</button></div>
+    </div>
+  </section>
+
+  <section class="card extra" id="getApp">
+    <h2>📱 Sajilo Nepali app</h2>
+    <p class="note" style="margin-top:0">No ads, no tracking, made for families. Hundreds of words in the same voice you hear on this page.</p>
+    <div class="stores">
+      <a class="btn sky" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener"> App Store</a>
+      <a class="btn sky" href="https://play.google.com/store/apps/details?id=app.sajilonepali" target="_blank" rel="noopener">▶ Google Play</a>
+      <a class="btn" href="/" id="siteLink">🌐 Play on sajilonepali.app</a>
+    </div>
+  </section>
+
+  <footer><p>Sajilo Nepali · सजिलो नेपाली · <a href="privacy.html">Privacy</a> · Nothing on this page is sent anywhere.</p></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div id="printArea"></div>
+
+<script>
+(async () => {
+  const A = Object.assign({}, window.AUDIO || {}, window.AUDIO_13 || {}, window.AUDIO_13_NEW || {}, window.AUDIO_13_CAR || {}, window.AUDIO_15 || {});
+  const IMG = window.IMG || {}, K = t => window.audioKey(t), $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const B = await fetch("book1.json").then(r => r.json());
+  const P = B.pages, test = window.SN_TEST;
+  if (test) { $("#getApp").remove(); }   // the test site never links the App Store
+  $("#tNe").textContent = B.title.ne; $("#tEn").textContent = B.title.en; $("#hdrPandu").src = IMG["pandu-wave"] || "";
+  $("#ansLabel").textContent = B.check.q;
+
+  /* sound: the app's own clips, one after another; 🐢 plays them slower */
+  let slow = false, player = null, run = 0;
+  const play = (key, rate) => new Promise(res => { const u = A[key]; if (!u) return res();
+    try { player && player.pause(); } catch (e) {}
+    player = new Audio(u); player.playbackRate = rate || (slow ? 0.8 : 1); player.preservesPitch = true;
+    player.onended = player.onerror = () => res(); player.play().catch(() => res()); });
+  async function playLines(keys, els) { const me = ++run;
+    for (let i = 0; i < keys.length; i++) { if (me !== run) return; els[i] && els[i].classList.add("on"); await play(keys[i]); els[i] && els[i].classList.remove("on");
+      if (me !== run) return; await new Promise(r => setTimeout(r, 500)); } }
+  const stop = () => { run++; try { player && player.pause(); } catch (e) {} document.querySelectorAll(".line.on").forEach(e => e.classList.remove("on")); };
+
+  /* page strip */
+  const label = p => p.story ? "Story" : p.letter ? p.letter : p.count ? p.count.map(n => "०१२३४५"[n]).join(" ") : p.en.split(" ")[0];
+  $("#strip").innerHTML = P.map((p, i) => `<button class="pill" type="button" data-i="${i}" aria-label="Page ${p.p}: ${esc(p.en)}">p. ${p.p}<small lang="ne">${esc(p.short || label(p))}</small></button>`).join("");
+
+  let cur = 0;
+  function show(i, opts = {}) {
+    stop(); cur = Math.max(0, Math.min(P.length - 1, i)); const p = P[cur];
+    document.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === cur)));
+    const pill = document.querySelector(`.pill[data-i="${cur}"]`); pill && pill.scrollIntoView({ inline: "center", block: "nearest", behavior: opts.instant ? "auto" : "smooth" });
+    const pics = p.people ? p.people : [p.art];
+    const count = p.count ? `<div class="count" aria-hidden="true">${p.count.map(n => Array.from({ length: n }, () => `<img src="${IMG["w-flower"]}" alt="">`).join("")).join('<span style="width:14px"></span>')}</div>` : "";
+    $("#page").innerHTML = `<div class="pgno">Page ${p.p}${p.story ? " · Story" : ""}</div>
+      <h2>${esc(p.en)}<span class="ne" lang="ne">${esc(p.ne)}</span></h2>
+      ${p.say ? `<p class="say">${esc(p.say)}</p>` : ""}
+      ${p.count ? count : `<div class="art${pics.length > 1 ? " two" : ""}">${pics.map(a => IMG[a] ? `<img src="${IMG[a]}" alt="">` : "").join("")}</div>`}
+      <div class="lines">${p.lines.map((l, j) => `<button class="line" type="button" data-j="${j}"><span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span></button>`).join("")}</div>
+      ${p.note ? `<p class="note">💡 ${esc(p.note)}</p>` : ""}
+      <div class="bar"><button class="btn main" type="button" id="playAll">▶ Play this page</button><button class="btn" type="button" id="slow" aria-pressed="${slow}">🐢 Slow</button></div>
+      ${p.letter ? `<div class="trace"><h3>Trace <span lang="ne" class="ne">${esc(p.letter)}</span> (${esc(p.letterRom)}) with your finger</h3>
+        <canvas id="slate" width="640" height="640" aria-label="Tracing slate for the letter ${esc(p.letterRom)}"></canvas>
+        <div class="bar"><button class="btn" type="button" id="hearLetter">🔊 Hear <span lang="ne">${esc(p.letter)}</span></button><button class="btn" type="button" id="clearSlate">🧽 Clear</button></div></div>` : ""}
+      <div class="pn"><button class="btn" type="button" id="prev" ${cur ? "" : "disabled"}>← Back</button><button class="btn" type="button" id="next" ${cur < P.length - 1 ? "" : "disabled"}>Next page →</button></div>`;
+    if (p.letter) slate(p.letter);
+    if (!opts.keepHash) history.replaceState(null, "", "#p" + p.p);
+  }
+  const keysOf = p => p.lines.map(l => K(l.ne));
+
+  /* a small chalk slate: a dotted guide letter to trace over */
+  function slate(letter) {
+    const c = $("#slate"), x = c.getContext("2d"); let down = false, last = null;
+    const guide = () => { x.clearRect(0, 0, 640, 640); x.font = '700 440px "Baloo 2", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillStyle = "rgba(255,255,255,.10)"; x.fillText(letter, 320, 360); x.setLineDash([10, 16]); x.lineWidth = 5; x.strokeStyle = "rgba(255,255,255,.75)"; x.strokeText(letter, 320, 360); x.setLineDash([]); };
+    document.fonts && document.fonts.load('700 40px "Baloo 2"', letter).then(guide); guide();
+    const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 640 / r.height]; };
+    c.onpointerdown = e => { down = true; last = pt(e); c.setPointerCapture(e.pointerId); };
+    c.onpointermove = e => { if (!down) return; const p2 = pt(e); x.strokeStyle = "#ffd166"; x.lineWidth = 26; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(...last); x.lineTo(...p2); x.stroke(); last = p2; };
+    c.onpointerup = c.onpointercancel = () => { down = false; };
+    $("#clearSlate").onclick = guide;
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.classList.contains("pill")) return show(+t.dataset.i);
+    if (t.classList.contains("line")) { const j = +t.dataset.j; stop(); return playLines([keysOf(P[cur])[j]], [t]); }
+    if (t.id === "playAll") { stop(); return playLines(keysOf(P[cur]), [...document.querySelectorAll(".line")]); }
+    if (t.id === "slow") { slow = !slow; t.setAttribute("aria-pressed", String(slow)); return; }
+    if (t.id === "hearLetter") { stop(); const p = P[cur]; return playLines(["L:" + p.letter, K(p.lines[0].ne)], []); }
+    if (t.id === "prev" || t.id === "next") { show(cur + (t.id === "next" ? 1 : -1)); window.scrollTo({ top: $("#page").offsetTop - 80, behavior: "smooth" }); return; }
+  });
+
+  const fromHash = () => { const m = /^#p(\d+)/.exec(location.hash); const i = m ? P.findIndex(p => p.p === m[1]) : -1; return i; };
+  const h = fromHash(); show(h >= 0 ? h : 0, { instant: true, keepHash: h < 0 });
+  window.addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== cur) show(i); });
+  if (location.hash === "#unlock") setTimeout(() => $("#unlock").scrollIntoView({ behavior: "smooth" }), 200);   // the QR code on page 23
+
+  /* book friends' bonus: the printed code plus a question about the book; unlocks printables on this device only */
+  const norm = s => String(s || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+  const opened = () => { $("#bonus").hidden = false; $("#msg").className = "msg ok"; $("#msg").textContent = "✓ Unlocked. Thank you for reading with Pandu!"; };
+  try { if (localStorage.getItem("sn-book1") === "1") opened(); } catch (e) {}
+  $("#unlockBtn").onclick = () => {
+    const okCode = norm($("#code").value) === norm(B.code), okAns = B.check.answers.some(a => norm($("#ans").value) === norm(a));
+    if (okCode && okAns) { try { localStorage.setItem("sn-book1", "1"); } catch (e) {} opened(); play(K("स्याबास!")); toast("🎉 स्याबास!"); return; }
+    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 23 of the book." : "Not quite! Look at the story again.";
+  };
+  $("#printBtn").onclick = () => {
+    const letters = P.filter(p => p.letter).map(p => p.letter), nums = ["१", "२", "३", "४", "५"], name = $("#kid").value.trim();
+    const row = ch => `<div class="first">${ch}</div><div>${ch}</div><div>${ch}</div><div>${ch}</div>`;
+    $("#printArea").innerHTML = `<div class="sheet"><h2>Trace with Pandu</h2><p>Trace each letter. Say its sound out loud!</p><div class="tgrid">${letters.map(row).join("")}</div></div>
+      <div class="sheet"><h2>Count with Pandu</h2><p>एक · दुई · तीन · चार · पाँच</p><div class="tgrid">${nums.slice(0, 4).map(row).join("")}</div><div class="tgrid" style="margin-top:10pt">${row(nums[4])}</div></div>
+      <div class="sheet cert"><img src="${IMG["pandu-namaste"]}" alt=""><div class="ne">स्याबास!</div><div class="big">${esc(name || "_______________")}</div>
+        <p>is a <b>Book Friend of Pandu</b> and can say नमस्ते, धन्यवाद, आमा, बाबा and count to पाँच in Nepali!</p><p>${test ? location.host : "sajilonepali.app"}</p></div>`;
+    setTimeout(() => window.print(), 300);
+  };
+})();
+</script>
+</body>
+</html>
