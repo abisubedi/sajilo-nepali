@@ -1103,7 +1103,7 @@ span[data-say]:hover { background: rgba(47,111,214,.10); }
    Full-screen slides that move sideways: swipe on phones, wheel or arrow keys on computers, or the pager at the bottom. */
 #landing { display: none; }
 html.landing #landing { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 9000; background: #fffaf0; color: #1f2a44; font-family: var(--body, "Nunito", system-ui, sans-serif); }
-html.landing body { overflow: hidden; } html.native:not(.lp-app) #landing { display: none !important; }
+html.landing body { overflow: hidden; } html.landing:not(.native) main#app, html.landing:not(.native) .flags, html.lp-app.landing main#app { visibility: hidden; } html.native:not(.lp-app) #landing { display: none !important; }
 /* in-app landing page: only the first page, no app download, no menu or slide arrows */
 html.lp-app .lp-nav nav, html.lp-app .lp-get, html.lp-app .lp-pager, html.lp-app #landing .as-badge, html.lp-app .lp-note .lp-link, html.lp-app .lp-web-only { display: none !important; }
 html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .lp-app-only { display: none; }
@@ -1158,7 +1158,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .lp-how b { display: block; font: 800 22px var(--display); margin: 6px 0 4px; } .lp-how p { margin: 0; color: #3d4a66; line-height: 1.5; }
 .lp-how .n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e8742a; color: #fff; font: 800 17px var(--display); float: right; }
 .s-in { background: #1f2a44; color: #fff; } .s-in .lp-lead { color: #cfd8ea; }
-.lp-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lp-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .lp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lp-tiles div { background: #fffaf0; color: #1f2a44; border-radius: 20px; padding: 14px; text-align: center; box-shadow: 0 6px 0 #0d1424; }
 .lp-tiles img { width: 100%; max-width: 140px; aspect-ratio: 1; object-fit: contain; } .lp-tiles b { display: block; font: 800 17px var(--display); margin-top: 6px; }
 .lp-tiles small { display: block; color: #5d6b86; font-weight: 700; } .lp-tiles .free { display: inline-block; margin-top: 6px; background: #2fa75a; color: #fff; border-radius: 99px; padding: 1px 10px; font: 800 12px var(--display); }
@@ -1372,6 +1372,7 @@ html.eve .lv-tag { background: #2d3654; border-color: #3d4766; color: #eef2fa; }
 .all-ch small { font: 800 13px var(--display); background: #eef3fb; border-radius: 999px; padding: 1px 9px; color: #4f5d78; }
 html.eve .all-ch { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .all-ch small { background: #3d4766; color: #d5ddec; }
 .ch-sheet .jump.jump-big.in-sheet { position: static; margin: 4px 0 0; background: none; }
+.handoff h3 { margin: 0 0 6px; } .handoff p { margin: 0 0 10px; text-align: left; } .ho-btns { display: flex; flex-direction: column; gap: 8px; } .ho-msg { margin: 8px 0 0; font-weight: 800; color: #1f7a40; min-height: 1.2em; }
 /* 1.6 open-scene: a 2-second storybook opening on Lokta paper */
 .os { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f6efe2; background-image: var(--paper); color: #1f2a44; text-align: center; transition: opacity .35s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .os.os-night { background-color: #1d2540; color: #f3ead8; } .os.os-night::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1.5px 1.5px at 20% 22%, #fff8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 72% 14%, #fff8 50%, transparent 51%), radial-gradient(2px 2px at 84% 40%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 12% 64%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 60% 78%, #fff5 50%, transparent 51%); }
@@ -1402,6 +1403,9 @@ html.eve .all-ch { background: #2d3654; border-color: #3d4766; color: #eef2fa; }
 @keyframes osPeek { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
 @keyframes osMist { to { opacity: 0; transform: translateX(18%); } }
 .os.os-still *, .os.os-still { animation: none !important; transition: none !important; } .os.os-still .os-lamp { filter: none; } .os.os-still .os-glow { opacity: 1; } .os.os-still .os-mist { opacity: 0; }
+.sf-quick { display: flex; align-items: center; gap: 10px; width: 100%; margin: 8px 0 4px; padding: 10px 14px; min-height: 56px; border: 2px solid #f0b9b4; border-radius: 16px; background: #fff3f1; color: #1f2a44; text-align: left; font: inherit; box-shadow: 0 3px 0 #f0b9b4; cursor: pointer; }
+.sf-quick b { display: block; font: 800 16px var(--display); } .sf-quick small { display: block; color: #6b4f4c; font-weight: 700; } .sf-quick > span:last-child { margin-left: auto; font: 800 22px var(--display); } .sf-q-ico { font-size: 26px; }
+html.eve .sf-quick { background: #3a2c3a; border-color: #6b4553; color: #f3ead8; } html.eve .sf-quick small { color: #e3c9c5; }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1692,7 +1696,7 @@ html.ui-pandu-tilt .fb-pandu.tilt { transform-origin: 50% 90%; animation: headTi
 /* ===== 1.4 ===== */
 .lp-quest { width: 100%; margin: 0 0 8px; } .lp-quest[hidden] { display: none; }
 .lpq-ask { width: 100%; text-align: left; border: 3px solid #f6b71c; background: #fff8e1; color: #1f2a44; border-radius: 16px; padding: 10px 14px; font: 700 15px/1.35 var(--body, sans-serif); cursor: pointer; animation: lpqPulse 1.6s ease-in-out infinite; }
-.lpq-ask b[lang=ne] { font: 800 20px var(--display); } .lpq-ask span { display: block; } .lpq-ask i { font-style: normal; float: right; margin-top: -26px; }
+.lpq-ask b[lang=ne] { font: 800 20px var(--display); } .lpq-ask span { display: block; } .lpq-ask i { font-style: normal; display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #f6b71c33; font-size: 16px; vertical-align: 2px; }
 @keyframes lpqPulse { 50% { box-shadow: 0 0 0 6px rgba(246, 183, 28, .3); } }
 .lpq-won { display: block; text-align: center; font-weight: 800; color: #1e6b3a; margin-bottom: 8px; } .lpq-go { width: 100%; animation: lpqPulse 1.4s ease-in-out infinite; }
 .lp-plus { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); font: 800 22px var(--display); color: #b07c0c; pointer-events: none; animation: lpPlus 1.6s ease-out forwards; }
@@ -1780,8 +1784,8 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         </div></div>
         <p class="lp-mode-chip lp-v2-only" id="lpModeChip" hidden></p>
         <p class="lp-tap-label" id="lpTapLabel">👇 TAP A WORD TO HEAR IT</p>
-        <div class="lp-quest" id="lpQuest"><button type="button" class="lpq-ask" data-lpqsay>🎯 Pandu asks: <b lang="ne">ढोका कहाँ छ?</b> <span>Can you find the <b>door</b>? Tap it!</span> <i aria-hidden="true">🔊</i></button></div>
-        <div class="lp-words" id="lpWords"><button type="button" class="lp-card" data-lpword="0" aria-label="Hear बत्ती, light"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-light.webp" alt=""><span class="ne" lang="ne">बत्ती</span><span class="rom">batti</span><span class="en">light</span></button><button type="button" class="lp-card" data-lpword="1" aria-label="Hear ढोका, door"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-door.webp" alt=""><span class="ne" lang="ne">ढोका</span><span class="rom">dhokaa</span><span class="en">door</span></button><button type="button" class="lp-card" data-lpword="2" aria-label="Hear सोफा, sofa"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="em">🛋️</span><span class="ne" lang="ne">सोफा</span><span class="rom">sofaa</span><span class="en">sofa</span></button><button type="button" class="lp-card" data-lpword="3" aria-label="Hear खाना, food / rice"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-rice.webp" alt=""><span class="ne" lang="ne">खाना</span><span class="rom">khaanaa</span><span class="en">food / rice</span></button></div>
+        <div class="lp-quest" id="lpQuest"><button type="button" class="lpq-ask" data-lpqsay>🎯 Pandu asks: <b lang="ne">ढोका कहाँ छ?</b> <i aria-hidden="true">🔊</i><span>Can you find the <b>door</b>? Tap it!</span></button></div>
+        <div class="lp-words" id="lpWords"><button type="button" class="lp-card" data-lpword="0" aria-label="Hear बत्ती, light"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-light.webp" alt=""><span class="ne" lang="ne">बत्ती</span><span class="rom">batti</span><span class="en">light</span></button><button type="button" class="lp-card" data-lpword="1" aria-label="Hear ढोका, door"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-door.webp" alt=""><span class="ne" lang="ne">ढोका</span><span class="rom">dhokaa</span><span class="en">door</span></button><button type="button" class="lp-card" data-lpword="2" aria-label="Hear सोफा, sofa"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-sofa.webp" alt=""><span class="ne" lang="ne">सोफा</span><span class="rom">sofaa</span><span class="en">sofa</span></button><button type="button" class="lp-card" data-lpword="3" aria-label="Hear खाना, food / rice"><span class="spk" aria-hidden="true">🔊</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><img src="img/w-rice.webp" alt=""><span class="ne" lang="ne">खाना</span><span class="rom">khaanaa</span><span class="en">food / rice</span></button></div>
         <button type="button" class="lp-echo lp-v2-only" id="lpEcho" data-lpecho><span class="mic" aria-hidden="true">🎙️</span><span class="txt" id="lpEchoTxt">Tap to practice saying: <b lang="ne">बत्ती</b> (batti)</span></button>
       </div>
     </div></div></section>
@@ -1803,6 +1807,8 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
         <div><img src="img/pandu-eat.webp" alt=""><b>Pandu Friends</b><small>Feed Pandu, chat, Madal Match</small></div>
         <div><img src="img/li-phone-grandparents.webp" alt=""><b>Send to Hajuraama</b><small>Voice postcards for family</small></div>
         <div><img src="img/w-tika.webp" alt=""><b>Festival corner</b><small>Dashain tika, Tihar rangoli</small></div>
+        <div><img src="img/tile-ritu.webp" alt=""><b>Calendar &amp; six seasons</b><small>And your Nepali birthday</small></div>
+        <div><img src="img/tile-ukhan.webp" alt=""><b>Proverb comics</b><small>Nepali sayings in 3 pictures</small></div>
       </div></div></section>
     <section class="lp-slide s-safe" data-name="Who it's for"><div class="lp-inner"><p class="lp-eyebrow">WHO IT'S FOR</p>
       <div class="lp-family"><img src="img/pandu-cheer.webp" alt=""><div><h2>For kids, families and beginners</h2><p class="lp-lead" style="margin:0">Children growing up away from Nepal, parents brushing up, partners joining a Nepali family, travellers and curious beginners of any age: everyone starts from नमस्ते.</p></div></div>
@@ -2291,7 +2297,7 @@ document.addEventListener("visibilitychange", async () => {
 function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
-  document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || (S.play && !playPageOn())));
+  document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || S.safety || S.chSheet || (S.play && !playPageOn())));
   document.body.classList.toggle("play-on", !!(S.play && playPageOn() && S.screen === "map"));
   document.body.classList.toggle("night", (S.screen === "story" && !isTale(curStory())) || S.screen === "goodnight" || S.screen === "lori");
   if (S.screen !== "car" && S.car) stopCar();
@@ -2846,7 +2852,7 @@ function renderMap() {
     const spot = isNext && !anyStars && featureOn("first-card-spotlight") && !featureOn("first-start");   // brand-new learner: gently spotlight the one card to tap first
     return `<button class="stone${isNext ? " next" : ""}${spot ? " first-spot" : ""}${st ? " earned" : ""}" type="button" data-lesson="${l.id}" aria-label="${esc(l.title)}${isNext ? " (start here)" : ""}">${spot ? `<span class="spot-hint" aria-hidden="true">👇 Tap here first!</span>` : ""}
       <span class="disc" style="--c:${l.color}">${iconHTML(l)}</span>${isNext && featureOn("pandu-stone") && panduSrc("wave") ? `<img class="stone-pandu" src="${panduSrc("wave")}" alt="" aria-hidden="true" draggable="false">` : ""}
-      <span class="label">${isNext ? `<em class="next-tag">${anyStars ? "Next up!" : "Start here"}</em>` : NEW16.has(l.id) && !st ? `<em class="new-tag">✨ NEW</em>` : ""}<strong>${esc(l.title)}</strong>${neSpan(l.ne)}${l.rom ? ` <span class="rom">${esc(l.rom)}</span>` : ""}<div class="stars">${starHTML}</div></span>
+      <span class="label">${isNext ? `<em class="next-tag">${anyStars ? "Next up!" : "Start here"}</em>` : NEW16.has(l.id) && !st ? `<em class="new-tag">✨ NEW</em>` : ""} <strong>${esc(l.title)}</strong>${neSpan(l.ne)}${l.rom ? ` <span class="rom">${esc(l.rom)}</span>` : ""}<div class="stars">${starHTML}</div></span>
     </button>`;
   };
   const vis = new Set(ordered.map(l => l.id));
@@ -2866,7 +2872,7 @@ function renderMap() {
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
         <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em>${(() => { const n = ls.filter(l => NEW16.has(l.id) && !P.stars[starKey(l.id)]).length; return n ? `<b class="ch-new">✨ ${n} new lesson${n > 1 ? "s" : ""}</b>` : ""; })()}</span>
-        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lessons</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lessons)` : "Later ▾") : "▾ Open"}</small>` : ""}
+        <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"}</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"})` : "Later ▾") : "▾ Open"}</small>` : ""}
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
       ${c.id === "letters" && window.BLEND_WORDS ? `<button class="chip story-chip" type="button" id="openBlend">🔤 ${esc(window.BLEND_TITLE.en)}: <span lang="ne">${esc(window.BLEND_TITLE.ne)}</span></button>` : ""}
@@ -2913,6 +2919,7 @@ function renderMap() {
       </div>`}
     </div>
     ${fsT ? fsTabsHTML() : ""}
+    ${fsV && featureOn("more-16") && window.SAFETY_16 ? `<button class="sf-quick" type="button" id="openSafety"><span class="sf-q-ico" aria-hidden="true">🆘</span><span><b>Health &amp; safety phrases</b><small>Hospital, getting help, "I'm lost" · tap to hear</small></span><span aria-hidden="true">›</span></button>` : ""}
     ${featureOn("home-fit") || fsV ? "" : JB}
     <nav class="jump mini jump-mini" aria-label="Chapters">${featureOn("calm-top") ? `<span class="mini-me" aria-label="${esc(me().name)}: ${P.xp} stars, ${liveStreak()} days in a row"><span aria-hidden="true">${avatarHTML(me().avatar)}</span><b aria-hidden="true">${ic("star", "⭐")} <span lang="ne">${toDeva(P.xp)}</span></b><b aria-hidden="true">${ic("diyo", "🪔")} <span lang="ne">${toDeva(liveStreak())}</span></b></span>` : ""}${jump}</nav>
     <div class="greet${festivalToday() ? " festive" : ""}${greetTint() ? " tint-" + greetTint() : ""}${isEvening() ? " night" : ""}"><button class="pandu-btn" type="button" data-pandusay="${esc(K(greetPhrase()))}" aria-label="Pandu says hello">${pandu(panduNow(), "pandu-hi")}${festivalToday() && festivalToday().diyo ? `<span class="diyo" aria-hidden="true">🪔</span>` : ""}</button><div><p>${greeting()} I'm Pandu.${calmOn() ? "" : ` <span class="g-extra">${greetExtra() || streakLine()}</span>`}</p>
@@ -2959,6 +2966,7 @@ function renderMap() {
     ${S.players ? playersHTML() : ""}
     ${S.grown ? grownHTML() : ""}
     ${S.calHub && featureOn("cal-hub") ? calHubHTML() : ""}
+    ${S.safety && featureOn("more-16") && window.SAFETY_16 ? `<div class="sheet-back" id="safetyBack"></div><div class="sheet players sf-sheet" role="dialog" aria-modal="true" aria-label="Health and safety phrases"><button class="x sheet-x" type="button" id="safetyClose" aria-label="Close">✕</button><div class="sheet-head"><div><strong>🆘 Health &amp; safety phrases</strong></div></div>${safetyHTML()}</div>` : ""}
     ${S.chSheet && calmOn() ? `<div class="sheet-back" id="chSheetBack"></div><div class="sheet players ch-sheet" role="dialog" aria-modal="true" aria-label="All chapters"><button class="x sheet-x" type="button" id="chSheetClose" aria-label="Close">✕</button><div class="sheet-head"><div><strong>📚 All chapters</strong></div></div>${JB0.replace('class="jump jump-big"', 'class="jump jump-big in-sheet"').replace(' hidden', '')}</div>` : ""}
     ${sheetL ? `<div class="sheet-back" id="sheetBack"></div>
       <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(sheetL.title)}">
@@ -5491,6 +5499,7 @@ document.addEventListener("click", e => {
   if (!hasPass()) { const lk = e.target.closest && e.target.closest("button, [data-lesson]"); if (lk && needsPass(lk)) { e.stopImmediatePropagation(); beep("tap"); askForPass(); return; } }
   if (e.target.id === "playBack") { S.play = false; render(); return; }
   if (e.target.id === "chSheetBack") { S.chSheet = false; render(); return; }
+  if (e.target.id === "safetyBack") { S.safety = false; render(); return; }
   if (e.target.id === "calBack") { S.calHub = false; render(); return; }
   if (S.play && e.target.closest && e.target.closest(".play-tile")) { S.play = false; S.fromPlay = playPageOn(); }   // 1.6 play-page: a game's ✕ comes back to Play   // picking a tile closes the drawer
   // Read to me: any tap during a story (a word, 🔁, ◀) cancels the page turn that was about to happen
@@ -5699,6 +5708,8 @@ document.addEventListener("click", e => {
   if (t.id === "printNow") { try { window.print(); } catch (err) {} return; }
   if (t.id === "playClose") { S.play = false; render(); return; }
   // 1.6 calm-home
+  if (t.id === "openSafety") { S.safety = true; beep("tap"); render(); return; }
+  if (t.id === "safetyClose") { S.safety = false; render(); return; }
   if (t.id === "dailyMore") { S.dailyMore = !S.dailyMore; beep("tap"); render(); return; }
   if (t.id === "lvTag") { S.showLevels = !S.showLevels; beep("tap"); render(); return; }
   if (t.id === "allChapters") { S.chSheet = true; beep("tap"); render(); return; }
@@ -5878,13 +5889,33 @@ document.addEventListener("click", e => {
   if (n != null && stories()[n]) { S.story = n; S.branch = null; S.openedOnce = false; S.page = 0; S.screen = "story"; }
   try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]story=[^&]*/i, "").replace(/^&/, "?") + location.hash); } catch (e) {} })();
 render();
+/* Website: tapping an App Store link after earning stars here offers the save code first, so the stars come along to the app
+   (in the app: ⚙️ Settings → 📥 Load save code). Asked once per visit; never in the apps or on the test site. */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href*="apps.apple.com"]'); if (!a || NATIVE || window.SN_TEST) return;
+  let stars = 0; try { PL.list.forEach(x => { stars += +(JSON.parse(localStorage.getItem(keyFor(x.id)) || "{}").xp || 0); }); } catch (er) {}
+  if (!stars || sessionStorage.getItem("sn-handoff")) return;
+  e.preventDefault(); e.stopImmediatePropagation(); try { sessionStorage.setItem("sn-handoff", "1"); } catch (er) {}
+  const go = () => { window.open(a.href, "_blank", "noopener"); shut(); };
+  const back = document.createElement("div"); back.className = "sheet-back"; back.style.zIndex = 9500;
+  const box = document.createElement("div"); box.className = "sheet handoff"; box.style.zIndex = 9501; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Bring your stars to the app");
+  box.innerHTML = `<button class="x sheet-x" type="button" data-ho="x" aria-label="Close">✕</button><h3>⭐ Bring your stars to the app?</h3>
+    <p>You've earned <b>${stars}</b> stars here. Copy your save code now, then in the app open <b>⚙️ Settings → 📥 Load save code</b> and paste it. Nothing is lost.</p>
+    <div class="ho-btns"><button class="go" type="button" data-ho="copy">📋 Copy save code &amp; get the app</button><button class="chip" type="button" data-ho="go">Just get the app</button></div><p class="ho-msg" aria-live="polite"></p>`;
+  const shut = () => { back.remove(); box.remove(); };
+  back.addEventListener("click", shut);
+  box.addEventListener("click", async ev => { const b = ev.target.closest("[data-ho]"); if (!b) return;
+    if (b.dataset.ho === "x") return shut();
+    if (b.dataset.ho === "go") return go();
+    try { await navigator.clipboard.writeText(makeSaveCode()); box.querySelector(".ho-msg").textContent = "✓ Copied. Paste it in the app."; setTimeout(go, 700); } catch (er) { box.querySelector(".ho-msg").textContent = "Couldn't copy here: open ⚙️ Settings → 📤 Save code to copy it yourself."; } });
+  document.body.append(back, box);
+}, true);
 /* 1.6 open-scene: a calm 2-second opening each time the app opens (never over the first-time landing page or a story link).
    Five scenes take turns: 0 chiya & singing bowl, 1 lighting the diyo, 2 the namaste door, 3 mountain mist, 4 who's playing.
    A tap anywhere skips it; sound only when sound and chimes are on, and softer after 7:30 pm. */
-(() => {
-  if (!featureOn("open-scene") || document.documentElement.classList.contains("landing") || S.screen !== "map" || /[?&](story|lesson)=/i.test(location.search)) return;
+function openScene(force) {
   let n = 0; try { n = +(localStorage.getItem("sn-open") || 0); localStorage.setItem("sn-open", String(n + 1)); } catch (e) {}
-  const kind = n % 5, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, night = isEvening(), I = window.IMG || {};
+  const kind = force != null ? force : n % 5, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, night = isEvening(), I = window.IMG || {};
   const multi = kind === 4 && PL.list.length > 1, pz = k => panduSrc(k) || panduSrc("wave"), img = (src, cls) => src ? `<img class="${cls}" src="${src}" alt="" draggable="false">` : "";
   const hello = greeting(), word = `<p class="os-word">${hello}</p>`;
   const body = [
@@ -5906,7 +5937,8 @@ render();
     if (t && t.classList.contains("os-door")) { t.classList.add("open"); try { say(K("नमस्ते")); } catch (er) {} return close(650); }
     close();
   });
-})();
+}
+if (featureOn("open-scene") && !document.documentElement.classList.contains("landing") && S.screen === "map" && !/[?&](story|lesson)=/i.test(location.search)) openScene();
 </script>
 <script>
 /* Web landing page: sideways slides, Pandu's greeting, the tap-to-hear word cards with the learner switch, and Start free */
@@ -5922,7 +5954,7 @@ render();
   let lv = "", cur = 0, wheelLock = 0;
   // the four cards for each choice: [Nepali, English letters, English, picture or emoji, a short note for beginners]
   const SETS = {
-    "": [["बत्ती", "batti", "light", "w-light"], ["ढोका", "dhokaa", "door", "w-door"], ["सोफा", "sofaa", "sofa", "🛋️"], ["खाना", "khaanaa", "food / rice", "w-rice"]],
+    "": [["बत्ती", "batti", "light", "w-light"], ["ढोका", "dhokaa", "door", "w-door"], ["सोफा", "sofaa", "sofa", "w-sofa"], ["खाना", "khaanaa", "food / rice", "w-rice"]],
     little: [["कुकुर", "kukur", "dog", "w-dog"], ["स्याउ", "syaau", "apple", "w-apple"], ["दूध", "dudh", "milk", "w-milk"], ["घर", "ghar", "house", "w-house-home"]],
     big: [["नमस्ते", "namaste", "Hello", "w-hello", "Said with palms together. Works almost everywhere."],
       ["चिया खानुहोस्", "chiyaa khaanuhos", "Have some tea", "☕", "What every host says. '-nuhos' makes it polite."],
@@ -5974,7 +6006,7 @@ render();
   function questDraw() {
     const q = document.getElementById("lpQuest"), lab = document.getElementById("lpTapLabel"); if (!q) return;
     const on = QUEST && lv === "" && !q.dataset.won; q.hidden = !(on || q.dataset.won); if (lab) lab.hidden = on;
-    if (on) q.innerHTML = `<button type="button" class="lpq-ask" data-lpqsay>🎯 Pandu asks: <b lang="ne">ढोका कहाँ छ?</b> <span>Can you find the <b>door</b>? Tap it!</span> <i aria-hidden="true">🔊</i></button>`;
+    if (on) q.innerHTML = `<button type="button" class="lpq-ask" data-lpqsay>🎯 Pandu asks: <b lang="ne">ढोका कहाँ छ?</b> <i aria-hidden="true">🔊</i><span>Can you find the <b>door</b>? Tap it!</span></button>`;
   }
   function draw() {
     setTimeout(questDraw, 0);
@@ -6020,6 +6052,7 @@ render();
     try { localStorage.setItem("sn-welcomed", "1"); } catch (e) {}
     if (/[?&#]home\b/.test(location.search + location.hash)) history.replaceState(null, "", location.pathname);
     S.screen = "map"; render(); window.scrollTo(0, 0);
+    if (featureOn("open-scene")) openScene(0);   // 1.6: a warm 2-second Pandu + singing bowl opening as the app starts (tap to skip)
     // 1.5 ask-name: the first time in, Pandu asks the child's name (one tap to skip)
     let named = true; try { named = !!localStorage.getItem("sn-named"); localStorage.setItem("sn-named", "1"); } catch (e) {}
     if (featureOn("ask-name") && !named && me().name === "Player 1") { S.players = true; S.playerEdit = PL.current; S.askName = true; render(); setTimeout(() => say(K("तपाईंको नाम के हो?")), 400); }
