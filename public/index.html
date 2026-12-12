@@ -1372,6 +1372,36 @@ html.eve .lv-tag { background: #2d3654; border-color: #3d4766; color: #eef2fa; }
 .all-ch small { font: 800 13px var(--display); background: #eef3fb; border-radius: 999px; padding: 1px 9px; color: #4f5d78; }
 html.eve .all-ch { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .all-ch small { background: #3d4766; color: #d5ddec; }
 .ch-sheet .jump.jump-big.in-sheet { position: static; margin: 4px 0 0; background: none; }
+/* 1.6 open-scene: a 2-second storybook opening on Lokta paper */
+.os { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #f6efe2; background-image: var(--paper); color: #1f2a44; text-align: center; transition: opacity .35s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.os.os-night { background-color: #1d2540; color: #f3ead8; } .os.os-night::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1.5px 1.5px at 20% 22%, #fff8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 72% 14%, #fff8 50%, transparent 51%), radial-gradient(2px 2px at 84% 40%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 12% 64%, #fff6 50%, transparent 51%), radial-gradient(1.5px 1.5px at 60% 78%, #fff5 50%, transparent 51%); }
+.os.out { opacity: 0; pointer-events: none; }
+.os-in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px; max-width: 420px; }
+.os-pandu { width: min(46vw, 210px); height: auto; animation: osIn .8s .4s ease both; }
+.os-sway { animation: osIn .8s .4s ease both, osSway 1.2s 1.2s ease-in-out; transform-origin: 50% 90%; }
+.os-pop { animation: osPop .6s cubic-bezier(.3,1.5,.5,1) both; }
+.os-late { animation: osIn .7s 1s ease both; width: min(30vw, 130px); }
+.os-word { margin: 0; font: 800 30px/1.2 var(--display); animation: osInk .6s .9s ease both; } .os-word .rom { display: block; font-size: 15px; opacity: .7; }
+.os-skip { position: absolute; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); font: 700 12px var(--display); opacity: .45; }
+.os-hint { margin: 0; font: 800 17px var(--display); opacity: .8; animation: osIn .5s .6s ease both; }
+.os-diyo { position: relative; width: 150px; height: 130px; display: grid; place-items: center; } .os-lamp { width: 130px; height: auto; position: relative; z-index: 1; filter: grayscale(.85) brightness(.6); animation: osLight .7s .9s ease-out forwards; }
+.os-glow { position: absolute; inset: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(246,183,28,.45), rgba(246,183,28,0) 65%); opacity: 0; animation: osIn .8s 1.1s ease forwards; }
+.os-door { position: relative; border: 0; background: none; padding: 0; cursor: pointer; perspective: 600px; } .os-doorimg { width: min(52vw, 230px); height: auto; transform-origin: 0 50%; transition: transform .55s ease, opacity .55s ease; animation: osIn .6s ease both; }
+.os-peek { position: absolute; right: -26px; bottom: 6px; width: 84px; animation: osPeek .7s .5s ease both; } .os-door.open .os-doorimg { transform: rotateY(-75deg); opacity: .35; } .os-door.open .os-peek { transform: scale(1.15); }
+.os-hills { position: relative; width: min(80vw, 340px); } .os-mtn { width: 100%; height: auto; border-radius: 50%; animation: osIn .9s ease both; }
+.os-mist { position: absolute; left: -20%; right: -20%; top: 35%; height: 40%; background: radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); animation: osMist 1.6s .2s ease forwards; } .os-mist.two { top: 55%; animation-delay: .4s; }
+.os-night .os-mist { background: radial-gradient(ellipse at center, rgba(40,52,88,.95), rgba(40,52,88,0) 70%); }
+.os-title { margin: 6px 0 0; font: 800 34px/1.2 var(--display); animation: osInk 1.1s .3s ease both; }
+.os-who { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; } .os-face { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; min-width: 76px; border: 3px solid #1f2a44; border-radius: 18px; background: #fffdf6; color: #1f2a44; font: 800 13px var(--display); box-shadow: 0 4px 0 #1f2a44; cursor: pointer; animation: osPop .5s .6s cubic-bezier(.3,1.5,.5,1) both; }
+.os-face span img, .os-face span .avatar-emo { width: 52px; height: 52px; font-size: 38px; line-height: 52px; border-radius: 50%; } .os-face.me { border-color: #2fa75a; box-shadow: 0 4px 0 #2fa75a; }
+@keyframes osIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes osPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes osSway { 30% { transform: rotate(-5deg); } 65% { transform: rotate(4deg); } 100% { transform: rotate(0); } }
+@keyframes osInk { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes osLight { 0% { filter: grayscale(.85) brightness(.6); } 40% { filter: grayscale(0) brightness(1.35); } 100% { filter: none; } }
+@keyframes osPeek { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes osMist { to { opacity: 0; transform: translateX(18%); } }
+.os.os-still *, .os.os-still { animation: none !important; transition: none !important; } .os.os-still .os-lamp { filter: none; } .os.os-still .os-glow { opacity: 1; } .os.os-still .os-mist { opacity: 0; }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1834,6 +1864,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "grown-badge", // a count bubble on the Grown-ups tab while typed answers wait in 📝 Answers to check; that group opens by itself
   "lv-sync",   // the landing page's "Who's learning?" opens on the level already chosen (in the app's switch or an earlier visit), so both switches agree
   "calm-home", // a calmer home: one Today tile (+ N more), the Little/Big switch folds into a tag once chosen, the chapter grid behind 📚 All chapters, a short greeting, the week's phrases only on Mondays and the first days, Little learners without text tiles
+  "open-scene", // a calm 2-second opening each time the app opens, five that take turns (chiya & singing bowl, lighting the diyo, the namaste door, mountain mist, who's playing); a tap skips it; silent when sound is off
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -2079,6 +2110,8 @@ function beep(kind) {
     if (kind === "tap") wood(t);
     else if (kind === "good") { bowl(t, 784, .09); bowl(t + .12, 1046, .06); }
     else if (kind === "bad") bowl(t, 294, .06);
+    else if (kind === "open") { const q = isEvening() ? .5 : 1; bowl(t, 523.25, .05 * q); bowl(t + .5, 784, .025 * q); }   // 1.6 open-scene: one soft singing bowl, quieter after 7:30 pm
+    else if (kind === "openDiyo") { wood(t); bowl(t + .9, 659.25, isEvening() ? .025 : .045); }
     else if (kind === "night") { bowl(t, 392, .045); bowl(t + 1.6, 294, .03); }
     else if (kind === "flute") [[523.25, .3], [587.33, .3], [659.25, .3], [783.99, .45], [880, .45], [783.99, .9]].reduce((d, [f, l]) => (bansuri(t + d, f, l + .25), d + l), 0);
     else if (kind === "navUp") { tone(392, t, .42, .11, "sine", 1175); bowl(t + .32, 1175, .035); }   // a little slide whistle up to the top
@@ -5845,6 +5878,35 @@ document.addEventListener("click", e => {
   if (n != null && stories()[n]) { S.story = n; S.branch = null; S.openedOnce = false; S.page = 0; S.screen = "story"; }
   try { history.replaceState(null, "", location.pathname + location.search.replace(/[?&]story=[^&]*/i, "").replace(/^&/, "?") + location.hash); } catch (e) {} })();
 render();
+/* 1.6 open-scene: a calm 2-second opening each time the app opens (never over the first-time landing page or a story link).
+   Five scenes take turns: 0 chiya & singing bowl, 1 lighting the diyo, 2 the namaste door, 3 mountain mist, 4 who's playing.
+   A tap anywhere skips it; sound only when sound and chimes are on, and softer after 7:30 pm. */
+(() => {
+  if (!featureOn("open-scene") || document.documentElement.classList.contains("landing") || S.screen !== "map" || /[?&](story|lesson)=/i.test(location.search)) return;
+  let n = 0; try { n = +(localStorage.getItem("sn-open") || 0); localStorage.setItem("sn-open", String(n + 1)); } catch (e) {}
+  const kind = n % 5, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, night = isEvening(), I = window.IMG || {};
+  const multi = kind === 4 && PL.list.length > 1, pz = k => panduSrc(k) || panduSrc("wave"), img = (src, cls) => src ? `<img class="${cls}" src="${src}" alt="" draggable="false">` : "";
+  const hello = greeting(), word = `<p class="os-word">${hello}</p>`;
+  const body = [
+    `${img(pz(panduNow()), "os-pandu os-sway")}${word}`,
+    `<div class="os-diyo">${img(I["w-oil-lamp"] || I["ic-diyo"], "os-lamp")}<i class="os-glow" aria-hidden="true"></i></div>${img(pz("namaste"), "os-pandu os-late")}`,
+    `<button class="os-door" type="button" aria-label="Open the door">${img(I["w-door"], "os-doorimg")}${img(pz("wave"), "os-peek")}</button><p class="os-hint">${night ? "शुभ रात्रि!" : "Tap the door!"}</p>`,
+    `<div class="os-hills" aria-hidden="true">${img(I["w-snowy-mountain"] || I["w-mount-everest"], "os-mtn")}<i class="os-mist"></i><i class="os-mist two"></i></div><h1 class="os-title" lang="ne">सजिलो नेपाली</h1>${img(pz("wave"), "os-pandu os-late")}`,
+    `${img(pz(panduNow()), "os-pandu os-pop")}${word}${multi ? `<div class="os-who">${PL.list.map(x => `<button class="os-face${x.id === PL.current ? " me" : ""}" type="button" data-osplayer="${x.id}"><span>${avatarHTML(x.avatar)}</span><small>${esc(x.name)}</small></button>`).join("")}</div><p class="os-hint">Who's playing? Tap your face</p>` : ""}`][kind];
+  const box = document.createElement("div"); box.className = `os os-k${kind}${night ? " os-night" : ""}${reduce ? " os-still" : ""}`; box.setAttribute("role", "presentation");
+  box.innerHTML = `<div class="os-in">${body}</div><span class="os-skip" aria-hidden="true">Tap to skip</span>`;
+  document.body.appendChild(box);
+  if (P.sound && P.beeps !== false) try { beep(kind === 1 ? "openDiyo" : "open"); } catch (e) {}
+  let done = false;
+  const close = (ms = 0) => { if (done) return; done = true; setTimeout(() => { box.classList.add("out"); setTimeout(() => box.remove(), reduce ? 0 : 380); }, ms); };
+  const timer = setTimeout(() => close(), multi ? 5000 : reduce ? 1200 : 2000);
+  box.addEventListener("click", e => {
+    clearTimeout(timer); const t = e.target.closest("button");
+    if (t && t.dataset.osplayer) { if (t.dataset.osplayer !== PL.current) switchPlayer(t.dataset.osplayer); try { beep("good"); } catch (er) {} return close(150); }
+    if (t && t.classList.contains("os-door")) { t.classList.add("open"); try { say(K("नमस्ते")); } catch (er) {} return close(650); }
+    close();
+  });
+})();
 </script>
 <script>
 /* Web landing page: sideways slides, Pandu's greeting, the tap-to-hear word cards with the learner switch, and Start free */
