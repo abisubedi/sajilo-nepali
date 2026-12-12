@@ -57,7 +57,7 @@ def page(body, cls=""): pages.append((cls, body))
 page(f'''<div class="col center gap">
   <img class="disc" style="width:4.3in;height:4.3in" src="{disc("pandu-wave")}">
   <h1 class="ne t1">{e(B["title"]["ne"])}</h1><h1 class="t2">{e(B["title"]["en"])}</h1>
-  <p class="sub">{e(B["subtitle"])} · Nepali and English</p><p class="by">Abi Subedi</p></div>''')
+  <p class="sub">{e(B["subtitle"])} in Nepali and English</p><p class="by">Abi Subedi</p></div>''')
 # 2 · grown-ups + copyright
 page(f'''<div class="col gap small">
   <h2>For grown-ups</h2>
@@ -94,6 +94,7 @@ def content(p):
         page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{say}
           <img class="disc" style="width:{size};height:{size}" src="{disc(p["art"])}">
           <div class="lines n{n}">{"".join(line(l, "lg" if n == 1 else "") for l in p["lines"])}</div>
+          {f'<p class="find">👆 {e(p["find"])}</p>' if p.get("find") else ""}
           {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
 def keep_playing():
   page(f'''<div class="col center gap"><p class="kicker">Keep playing · खेलौँ!</p>
@@ -111,7 +112,7 @@ def bonus():
 for p in B["pages"]: content(p)
 # 29 · The End, a quiet page straight after the story
 page(f'''<div class="col center gap"><img class="disc" style="width:4.2in;height:4.2in" src="{disc("w-moon")}">
-  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="ne gn">शुभ रात्रि</p><p class="end gn-en">Good night</p></div>''')
+  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="ne gn">शुभ रात्रि</p><p class="end gn-en">Good night</p><p class="find">👆 Can you find the moon and the stars?</p></div>''')
 keep_playing(); bonus()   # 30, 31
 # 32 · about Sajilo Nepali
 page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height:2.6in" src="{disc("pandu-wave")}">
@@ -151,7 +152,7 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .ln .ne {{ font-size: 34pt; line-height: 1.2; }} .ln .rom {{ font-size: 15pt; font-style: italic; color: {SOFT}; }} .ln .en {{ font-size: 18pt; font-weight: 800; }}
 .ln.lg .ne {{ font-size: 46pt; }} .ln.lg .rom {{ font-size: 17pt; }} .ln.lg .en {{ font-size: 21pt; }}
 .ln.sm .ne {{ font-size: 32pt; }} .ln.card .ne {{ font-size: 30pt; line-height: 1.15; }} .ln.card .rom {{ font-size: 14pt; }} .ln.card .en {{ font-size: 16pt; }} .person .ln {{ display: flex; flex-direction: column; gap: 0.02in; }}
-.gn {{ font-size: 30pt; margin-top: 0.1in; }} .gn-en {{ margin-top: -0.06in; }}
+.gn {{ font-size: 30pt; margin-top: 0.1in; }} .find {{ font-size: 14pt; font-weight: 800; color: {ACC}; margin-top: 0.04in; }} .gn-en {{ margin-top: -0.06in; }}
 .grid4 {{ display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }} .pillars {{ font-weight: 900; font-size: 14pt !important; margin-top: 0.08in; color: {ACC}; }} .ln.head {{ margin-bottom: 0.05in; }}
 .lines {{ display: flex; flex-direction: column; gap: 0.1in; }} .lines.n3 {{ flex-direction: row; gap: 0.22in; margin-top: 0.1in; }} .lines.n3 .ln {{ background: #f6efe2; border-radius: 0.2in; padding: 0.14in 0.22in; min-width: 1.6in; }} .lines.n3 .ne {{ font-size: 32pt; }} .lines.n3 .en {{ font-size: 14pt; max-width: 2.2in; }}
 .note {{ font-size: 12.5pt; color: {SOFT}; font-weight: 700; max-width: 6in; }}
@@ -160,7 +161,7 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .bigletter {{ display: flex; flex-direction: column; align-items: center; line-height: 1; }} .bigletter .ne {{ font-size: 170pt; line-height: 1.05; }} .bigletter small {{ font-size: 22pt; font-weight: 800; color: {SOFT}; }}
 .hint {{ font-size: 13pt; font-weight: 800; color: {SOFT}; margin-top: 0.05in; }}
 .tbs {{ display: flex; gap: 0.18in; }} .tb {{ width: 1.25in; height: 1.25in; border: 2px dashed #b9a98f; border-radius: 0.14in; display: grid; place-items: center;
-  font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 70pt; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #9b8c76; background: #f6efe2; }}
+  font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 70pt; line-height: 1; color: #f6efe2; -webkit-text-stroke: 3px #9b8c76; paint-order: stroke fill; background: #f6efe2; }}
 .tb.first {{ color: #d9ccb6; -webkit-text-stroke: 0; }}
 .counting {{ justify-content: space-evenly; }} .crow {{ display: flex; align-items: center; gap: 0.35in; background: #f6efe2; border-radius: 0.24in; padding: 0.22in 0.35in; }}
 .crow .ln {{ width: 2.6in; text-align: left; }} .ln.cnt .ne {{ font-size: 36pt; }} .ln .dg {{ color: {ACC}; margin-right: 0.15in; }}

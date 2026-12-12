@@ -5,7 +5,7 @@
   "rom": "paandusanga pahilo paaila",
   "en": "First Steps with Pandu"
  },
- "subtitle": "My first Nepali words",
+ "subtitle": "My First Nepali Words",
  "code": "PANDU-BOOK1",
  "check": {
   "q": "What does Pandu light in the story on page 24?",
@@ -33,9 +33,11 @@
      "en": "Hello!"
     },
     {
-     "ne": "मेरो नाम पाण्डु हो।",
-     "rom": "mero naam paandu ho.",
-     "en": "My name is Pandu."
+     "ne": "पाण्डु",
+     "rom": "paandu",
+     "en": "Pandu",
+     "audio": "audio/b1-pandu-a27ce87e99.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     }
    ],
    "note": "Pandu is a red panda from the forests of Nepal.",
@@ -63,21 +65,23 @@
    "id": "how-are-you",
    "short": "सञ्चै",
    "en": "How are you?",
-   "ne": "सञ्चै हुनुहुन्छ?",
+   "ne": "सञ्चै?",
    "art": "w-grandma-how-are-you",
    "lines": [
     {
-     "ne": "हजुरआमा, सञ्चै हुनुहुन्छ?",
-     "rom": "hajuraamaa, sanchai hunuhunchha?",
-     "en": "Grandma, how are you?"
+     "ne": "सञ्चै?",
+     "rom": "sanchai?",
+     "en": "All well?",
+     "audio": "audio/b1-sanchai-615f15ff58.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     },
     {
-     "ne": "सञ्चै छु।",
-     "rom": "sanchai chhu.",
-     "en": "I am fine."
+     "ne": "सञ्चै!",
+     "rom": "sanchai!",
+     "en": "I'm well!"
     }
    ],
-   "note": "हुनुहुन्छ is the respectful way to ask a grown-up.",
+   "note": "Hajuraama asks सञ्चै? (All well?) and you answer सञ्चै! (I'm well!)",
    "lesson": "greet"
   },
   {
@@ -200,20 +204,20 @@
   {
    "p": "11",
    "id": "home-1",
-   "short": "यता आऊ",
+   "short": "आऊ",
    "en": "At home",
    "ne": "घरमा",
    "lines": [
     {
-     "ne": "यता आऊ",
-     "rom": "yataa aau",
-     "en": "Come here",
+     "ne": "आऊ",
+     "rom": "aau",
+     "en": "Come",
      "art": "w-come-here"
     },
     {
-     "ne": "हात धोऊ",
-     "rom": "haat dhou",
-     "en": "Wash your hands",
+     "ne": "धोऊ",
+     "rom": "dhou",
+     "en": "Wash",
      "art": "w-wash-hands"
     }
    ],
@@ -227,9 +231,9 @@
    "ne": "खाना खाने बेला",
    "lines": [
     {
-     "ne": "खाना खाऊ अनि खेल",
-     "rom": "khaanaa khaau ani khela",
-     "en": "Eat your food, then play",
+     "ne": "खाना",
+     "rom": "khaanaa",
+     "en": "Food",
      "art": "w-food-yummy"
     },
     {
@@ -327,28 +331,34 @@
    "ne": "मलाई कस्तो लाग्छ",
    "lines": [
     {
-     "ne": "म खुसी छु",
-     "rom": "ma khusi chhu",
-     "en": "I'm happy",
-     "art": "w-happy"
+     "ne": "खुसी",
+     "rom": "khusi",
+     "en": "Happy",
+     "art": "w-happy",
+     "audio": "audio/b1-khusi-d0887ab8d9.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     },
     {
-     "ne": "म थाकेँ",
-     "rom": "ma thaaken",
-     "en": "I'm tired",
-     "art": "w-i-m-tired"
+     "ne": "थाकेको",
+     "rom": "thaakeko",
+     "en": "Tired",
+     "art": "w-i-m-tired",
+     "audio": "audio/b1-thaakeko-faf18268c1.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     },
     {
-     "ne": "मलाई भोक लाग्यो",
-     "rom": "malaai bhok laagyo",
-     "en": "I'm hungry",
+     "ne": "भोक",
+     "rom": "bhok",
+     "en": "Hungry",
      "art": "w-hunger"
     },
     {
-     "ne": "निद्रा लाग्यो",
-     "rom": "nidraa laagyo",
-     "en": "I'm sleepy",
-     "art": "w-sleepy"
+     "ne": "निद्रा",
+     "rom": "nidraa",
+     "en": "Sleepy",
+     "art": "w-sleepy",
+     "audio": "audio/b1-nidraa-08e29fed8c.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     }
    ]
   },
@@ -490,12 +500,13 @@
    "art": "w-evening",
    "lines": [
     {
-     "ne": "साँझमा दियो बाल।",
-     "rom": "saanjhmaa diyo baal.",
-     "en": "Light the diyo in the evening."
+     "ne": "दियो",
+     "rom": "diyo",
+     "en": "Oil lamp"
     }
    ],
-   "say": "The sun goes down over the village. Aama calls to Pandu:"
+   "say": "The sun goes down over the village. Aama says, “Light the diyo, Pandu!”",
+   "find": "Find the diyo!"
   },
   {
    "p": "24",
@@ -524,12 +535,13 @@
    "art": "w-night",
    "lines": [
     {
-     "ne": "शुभ रात्रि, अब सुत्ने बेला भयो।",
-     "rom": "shubha raatri, aba sutne belaa bhayo.",
-     "en": "Good night! It's time to sleep now."
+     "ne": "तारा",
+     "rom": "taaraa",
+     "en": "Star"
     }
    ],
-   "say": "The stars come out. Aama tucks the blankets in."
+   "say": "The stars come out. Aama tucks the blankets in. Time to sleep.",
+   "find": "Find a star!"
   },
   {
    "p": "26",
@@ -541,9 +553,11 @@
    "art": "w-sleepy",
    "lines": [
     {
-     "ne": "मलाई निद्रा लाग्यो।",
-     "rom": "malaai nidraa laagyo.",
-     "en": "I'm sleepy."
+     "ne": "निद्रा",
+     "rom": "nidraa",
+     "en": "Sleepy",
+     "audio": "audio/b1-nidraa-08e29fed8c.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     }
    ],
    "say": "Didi yawns a big yawn."
@@ -563,7 +577,8 @@
      "en": "Good night!"
     }
    ],
-   "say": "Didi waves good night at the window."
+   "say": "Didi waves good night at the window.",
+   "find": "Find the moon!"
   },
   {
    "p": "28",
@@ -575,14 +590,16 @@
    "art": "pandu-sleep",
    "lines": [
     {
-     "ne": "शुभ रात्रि, मीठो सपना।",
-     "rom": "shubha raatri, mitho sapanaa.",
-     "en": "Good night, sweet dreams."
+     "ne": "सपना",
+     "rom": "sapanaa",
+     "en": "Dream",
+     "audio": "audio/b1-sapanaa-ce1ca91223.mp3",
+     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     }
    ],
-   "say": "Pandu curls up on his cushion by the diyo."
+   "say": "Pandu curls up on his cushion by the diyo and dreams sweet dreams."
   }
  ],
  "_layout": "32 pages. Printed order: 1 title, 2 grown-ups, 3-28 these pages (the story is 23-28), 29 The End, 30 keep playing (free lessons), 31 book friends' bonus, 32 about Sajilo Nepali. A line with its own art is shown as its own picture card. Line ids for the web page and audio files: p06a, p06b, ...",
- "_audio_notes": "पानी खाऊ and खाना खाऊ are not recorded yet: the book uses पानी (water) and खाना खाऊ अनि खेल (eat, then play), which are. बस (sit, said basa) has its own book-only recording in the line's \"audio\" field. म थाकेँ uses the 1.6 recording in audio-16.js."
+ "_audio_notes": "Book-only recordings (ElevenLabs v4, app voice VfsxF66) are in each line's \"audio\" field: बस (basa), पाण्डु, सञ्चै?, खुसी, थाकेको, निद्रा, सपना. All other lines use the app's own clips."
 }

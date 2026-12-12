@@ -66,7 +66,7 @@ nav.pages .strip::-webkit-scrollbar { display: none; }
 .line.pic .t { align-items: center; width: 100%; } .line.pic .t .ne { font-size: 26px; } .line.pic .play { width: 38px; height: 38px; font-size: 15px; }
 .line.on .play { animation: pulse .8s ease-in-out infinite alternate; }
 @keyframes pulse { to { transform: scale(1.12); } }
-.note { margin: 12px 0 0; font-size: 16px; color: var(--soft); }
+.note { margin: 12px 0 0; font-size: 16px; color: var(--soft); } .note.find { color: var(--accent); font-weight: 800; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .btn { border: 0; border-radius: 16px; padding: 12px 16px; min-height: 52px; font-weight: 800; font-size: 16px; background: #f2ead9; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .btn.main { background: var(--green); color: #fff; }
@@ -199,6 +199,7 @@ footer a { color: var(--soft); }
       ${p.say ? `<p class="say">${esc(p.say)}</p>` : ""}
       ${p.count ? count : p.art && IMG[p.art] ? `<div class="art"><img src="${IMG[p.art]}" alt=""></div>` : ""}
       <div class="lines${p.lines.some(l => l.art) ? " cards" : ""}">${p.lines.map((l, j) => `<button class="line${l.art ? " pic" : ""}" type="button" data-j="${j}" id="${lineId(p, j)}">${l.art && IMG[l.art] ? `<img class="li" src="${IMG[l.art]}" alt="">` : ""}<span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span></button>`).join("")}</div>
+      ${p.find ? `<p class="note find">👆 ${esc(p.find)}</p>` : ""}
       ${p.note ? `<p class="note">💡 ${esc(p.note)}</p>` : ""}
       <div class="bar"><button class="btn main" type="button" id="playAll">▶ Play this page</button><button class="btn" type="button" id="slow" aria-pressed="${slow}">🐢 Slow</button></div>
       ${p.letter ? `<div class="trace"><h3>Trace <span lang="ne" class="ne">${esc(p.letter)}</span> (${esc(p.letterRom)}) with your finger</h3>
@@ -215,7 +216,8 @@ footer a { color: var(--soft); }
   function slate(letter) {
     const c = $("#slate"), x = c.getContext("2d"); let down = false, last = null;
     const guide = () => { x.clearRect(0, 0, 640, 640); x.font = '700 440px "Baloo 2", sans-serif'; x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillStyle = "rgba(255,255,255,.10)"; x.fillText(letter, 320, 360); x.setLineDash([10, 16]); x.lineWidth = 5; x.strokeStyle = "rgba(255,255,255,.75)"; x.strokeText(letter, 320, 360); x.setLineDash([]); };
+      x.setLineDash([10, 16]); x.lineWidth = 10; x.strokeStyle = "rgba(255,255,255,.8)"; x.strokeText(letter, 320, 360); x.setLineDash([]);
+      x.fillStyle = "#2f4f3f"; x.fillText(letter, 320, 360); x.fillStyle = "rgba(255,255,255,.10)"; x.fillText(letter, 320, 360); };   // fill over the dashed line: one clean outer outline, no crossing strokes inside (e.g. म)
     document.fonts && document.fonts.load('700 40px "Baloo 2"', letter).then(guide); guide();
     const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * 640 / r.width, (e.clientY - r.top) * 640 / r.height]; };
     c.onpointerdown = e => { down = true; last = pt(e); c.setPointerCapture(e.pointerId); };
