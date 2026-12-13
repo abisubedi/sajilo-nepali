@@ -65,7 +65,6 @@ page(f'''<div class="col gap small">
   <ol><li><b>Nepali</b> in big letters, to point at while you read.</li>
   <li><b>How to say it</b>, in English letters. <i>aa</i> is a long a, as in “father.”</li>
   <li><b>English</b>, so everyone knows what it means.</li></ol>
-  <p><b>For ages 2 to 10.</b> Little ones point, listen and repeat. Older children can read the middle line on their own, trace the letters and count to दस.</p>
   <div class="row qrrow">{qr("book", "1.35in")}<p><b>Scan to hear every page</b> read aloud by a Nepali speaker, trace the letters and count with Pandu.<br><span class="url">sajilonepali.app/book1</span></p></div>
   <div class="legal"><p><b>{e(B["title"]["en"])}</b> · {e(B["title"]["ne"])}</p>
   <p>Text © 2026 Abi Subedi. Illustrations from the Sajilo Nepali app. All rights reserved. No part of this book may be copied without permission, except short quotes in reviews.</p>
@@ -206,7 +205,7 @@ cover = f"""<div class="cover"><div class="back">
   <p>Say hello, meet the family, name your eyes and nose, trace your first letters, count to ten and light the evening diyo with Pandu the red panda.</p>
   <p><b>Nepali, how to say it, and English</b> on every page. You don't need to speak Nepali to share it.</p>
   <div class="qrrow">{qr("book", "1.2in")}<p><b>Scan to hear every page read aloud.</b></p></div>
-  <p class="meta">Ages 2–10 · Bilingual Nepali–English · sajilonepali.app</p></div>
+  <p class="meta">Ages 2–7 · Bilingual Nepali–English · sajilonepali.app</p></div>
   <div class="spine"></div>
   <img class="frontart" src="{(pathlib.Path(__file__).parent / "cover-front.jpg").as_uri()}" alt=""></div>"""
 (OUT / "cover.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{cover_css}</style></head><body>{cover}</body></html>')
