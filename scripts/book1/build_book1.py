@@ -3,7 +3,7 @@
     python3 scripts/book1/build_book1.py [output folder]      (needs Pillow and qrcode: pip install pillow qrcode; and Google Chrome)
 
 Print spec: 8.5 x 8.5 in square, premium colour, with bleed. Interior pages are 8.625 x 8.75 in (0.125 in bleed on the top,
-bottom and outside edge, none on the spine side), 24 pages. The cover is one wrap-around PDF: bleed + back + spine + front + bleed.
+bottom and outside edge, none on the spine side), 26 pages. The cover is one wrap-around PDF: bleed + back + spine + front + bleed.
 Pictures come from art/ (1024 px: enough for screen, soft in print; upscale to about 2,700 px before ordering proofs).
 """
 import html, json, pathlib, subprocess, sys
@@ -65,6 +65,7 @@ page(f'''<div class="col gap small">
   <ol><li><b>Nepali</b> in big letters, to point at while you read.</li>
   <li><b>How to say it</b>, in English letters. <i>aa</i> is a long a, as in “father.”</li>
   <li><b>English</b>, so everyone knows what it means.</li></ol>
+  <p><b>For ages 2 to 10.</b> Little ones point, listen and repeat. Older children can read the middle line on their own, trace the letters and count to दस.</p>
   <div class="row qrrow">{qr("book", "1.35in")}<p><b>Scan to hear every page</b> read aloud by a Nepali speaker, trace the letters and count with Pandu.<br><span class="url">sajilonepali.app/book1</span></p></div>
   <div class="legal"><p><b>{e(B["title"]["en"])}</b> · {e(B["title"]["ne"])}</p>
   <p>Text © 2026 Abi Subedi. Illustrations from the Sajilo Nepali app. All rights reserved. No part of this book may be copied without permission, except short quotes in reviews.</p>
@@ -124,7 +125,7 @@ page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height
   <p class="kicker">About Sajilo Nepali</p><div class="about"><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words, in a real Nepali voice.</p>
   <p class="pillars">No ads. No tracking. Made for families.</p></div>
   <div class="row center stores"><div class="store">{qr("ios", "1.05in")}<small>App Store</small></div><div class="store">{qr("android", "1.05in")}<small>Google Play</small></div></div>
-  <p class="meta">sajilonepali.app<br>YouTube: @sajilonepaliapp</p></div>''')
+  <p class="meta">sajilonepali.app</p></div>''')
 assert len(pages) == 26, len(pages)
 assert [str(i) for i in range(3, 24)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
 
@@ -205,7 +206,7 @@ cover = f"""<div class="cover"><div class="back">
   <p>Say hello, meet the family, name your eyes and nose, trace your first letters, count to ten and light the evening diyo with Pandu the red panda.</p>
   <p><b>Nepali, how to say it, and English</b> on every page. You don't need to speak Nepali to share it.</p>
   <div class="qrrow">{qr("book", "1.2in")}<p><b>Scan to hear every page read aloud.</b></p></div>
-  <p class="meta">Ages 2–7 · Bilingual Nepali–English · sajilonepali.app</p></div>
+  <p class="meta">Ages 2–10 · Bilingual Nepali–English · sajilonepali.app</p></div>
   <div class="spine"></div>
   <img class="frontart" src="{(pathlib.Path(__file__).parent / "cover-front.jpg").as_uri()}" alt=""></div>"""
 (OUT / "cover.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{cover_css}</style></head><body>{cover}</body></html>')
