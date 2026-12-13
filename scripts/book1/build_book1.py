@@ -18,7 +18,7 @@ FONTS = (ROOT / "public/fonts").as_uri()
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 SAND, INK, ACC, SOFT = "#EDE4D6", "#2E2620", "#a4522c", "#6d6157"
 SITE = "https://sajilonepali.app"
-QR = {"book": SITE + "/b/1", "lesson": SITE + "/?lesson=greet", "unlock": SITE + "/book1#unlock",
+QR = {"book": SITE + "/book1", "lesson": SITE + "/?lesson=greet", "unlock": SITE + "/book1#unlock",
       "ios": "https://apps.apple.com/us/app/sajilo-nepali/id6834950092", "android": "https://play.google.com/store/apps/details?id=app.sajilonepali"}
 e = html.escape
 
@@ -65,63 +65,68 @@ page(f'''<div class="col gap small">
   <ol><li><b>Nepali</b> in big letters, to point at while you read.</li>
   <li><b>How to say it</b>, in English letters. <i>aa</i> is a long a, as in “father.”</li>
   <li><b>English</b>, so everyone knows what it means.</li></ol>
-  <div class="row qrrow">{qr("book", "1.35in")}<p><b>Scan to hear every page</b> read aloud by a Nepali speaker, trace the letters and count with Pandu.<br><span class="url">sajilonepali.app/b/1</span></p></div>
+  <div class="row qrrow">{qr("book", "1.35in")}<p><b>Scan to hear every page</b> read aloud by a Nepali speaker, trace the letters and count with Pandu.<br><span class="url">sajilonepali.app/book1</span></p></div>
   <div class="legal"><p><b>{e(B["title"]["en"])}</b> · {e(B["title"]["ne"])}</p>
   <p>Text © 2026 Abi Subedi. Illustrations from the Sajilo Nepali app. All rights reserved. No part of this book may be copied without permission, except short quotes in reviews.</p>
   <p>ISBN: <span class="todo">[add ISBN]</span> · First edition</p></div></div>''')
-# 3–28 · the word pages and the bedtime story (23–28), from book1.json
+# 3–23 · the word pages and the bedtime story (18–23), from book1.json
 def content(p):
     kicker = "Story · कथा · " + e(p["ne"]) if p.get("story") else e(p["en"])
-    if p.get("letter"):
+    if p.get("letters"):   # two letters on one page, each with its picture, word and tracing boxes
+        def half(l):
+            boxes = "".join(f'<span class="tb sm{" first" if i == 0 else ""}">{e(l["letter"])}</span>' for i in range(3))
+            return f'''<div class="lhalf"><div class="row center" style="gap:0.2in"><div class="bigletter sm"><span class="ne">{e(l["letter"])}</span><small>{e(l["letterRom"])}</small></div>
+              <img class="disc" style="width:1.75in;height:1.75in" src="{disc(l["art"])}"></div>{line(l, "card")}<div class="tbs">{boxes}</div></div>'''
+        page(f'''<div class="col center gap"><p class="kicker">{kicker}</p><p class="hint">Trace each letter with your finger:</p>
+          <div class="row center" style="gap:0.45in;align-items:flex-start">{"".join(half(l) for l in p["lines"])}</div>
+          {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
+    elif p.get("letter"):
         boxes = "".join(f'<span class="tb{" first" if i == 0 else ""}">{e(p["letter"])}</span>' for i in range(4))
         page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>
           <div class="row center" style="gap:0.35in"><div class="bigletter"><span class="ne">{e(p["letter"])}</span><small>{e(p["letterRom"])}</small></div>
           <img class="disc" style="width:3.1in;height:3.1in" src="{disc(p["art"])}"></div>
-          {line(p["lines"][0], "lg")}<p class="hint">Trace it with your finger:</p><div class="tbs">{boxes}</div></div>''')
+          {line(p["lines"][0], "lg")}<p class="hint">Trace it with your finger:</p><div class="tbs">{boxes}</div>
+          {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     elif p.get("count"):
         rows = "".join(f'''<div class="crow">{line(l, "cnt")}<div class="flowers">{"".join(f'<img src="{disc("w-flower")}">' for _ in range(n))}</div></div>'''
                        for l, n in zip(p["lines"], p["count"]))
         page(f'''<div class="col gap counting"><p class="kicker">{kicker}</p>{rows}{f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     elif any(l.get("art") for l in p["lines"]):   # picture cards: each word with its own picture (2 side by side, or 4 in a 2 x 2 grid)
-        withart = [l for l in p["lines"] if l.get("art")]; four = len(withart) > 2; size = "2.0in" if four else "2.9in"
+        withart = [l for l in p["lines"] if l.get("art")]; four = len(withart) > 2; size = ("1.75in" if len(withart) < len(p["lines"]) else "1.85in") if four else "2.9in"
         cells = "".join(f'<div class="person"><img class="disc" style="width:{size};height:{size}" src="{disc(l["art"])}">{line(l, "card")}</div>' for l in withart)
         head = "".join(line(l, "card head") for l in p["lines"] if not l.get("art"))
         page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{head}<div class="{"grid4" if four else "row center"}" style="gap:{"0.32in 0.7in" if four else "0.55in"};align-items:flex-start;margin-top:0.06in">{cells}</div>
           {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
     else:
-        n = len(p["lines"]); size = "4.6in" if n == 1 else "3.9in" if n == 2 else "3.4in"
+        n = len(p["lines"]); size = "4.6in" if n == 1 else ("3.4in" if p.get("note") else "3.9in") if n == 2 else "3.4in"
+        if n == 1 and p.get("say"): size = "4.0in" if p.get("find") else "4.2in"   # story pages: room for the story line and the Find hint
         say = f'<p class="say">{e(p["say"])}</p>' if p.get("say") else ""
         page(f'''<div class="col center gap"><p class="kicker">{kicker}</p>{say}
           <img class="disc" style="width:{size};height:{size}" src="{disc(p["art"])}">
           <div class="lines n{n}">{"".join(line(l, "lg" if n == 1 else "") for l in p["lines"])}</div>
           {f'<p class="find">👆 {e(p["find"])}</p>' if p.get("find") else ""}
           {f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""}</div>''')
-def keep_playing():
-  page(f'''<div class="col center gap"><p class="kicker">Keep playing · खेलौँ!</p>
-  <img class="disc" style="width:3.4in;height:3.4in" src="{disc("pandu-namaste")}">
-  <h2 class="mid">Practise with Pandu in the app</h2>
-  <p class="body">Chapter 1 of Sajilo Nepali is free: the greetings and family words from this book, with games, stickers and the same Nepali voice.</p>
-  <div class="row center qrrow">{qr("lesson", "1.3in")}<p class="body left"><b>Scan to start the free<br>Greetings lesson</b><br><span class="url">sajilonepali.app</span></p></div></div>''')
-def bonus():
-  page(f'''<div class="col center gap"><p class="kicker">Book friends' bonus · उपहार</p>
-  <h2 class="mid">Unlock your bonus pages</h2>
+def play_and_bonus():   # one page: the free lesson, then the book friends' bonus
+  page(f'''<div class="col center gap2">
+  <div class="panel"><p class="kicker">Keep playing · खेलौँ!</p><h2 class="mid">Practise with Pandu in the app</h2>
+  <div class="row qrrow">{qr("lesson", "1.2in")}<p class="body left">Chapter 1 of Sajilo Nepali is free: the greetings and family words from this book, with games and the same Nepali voice. <b>Scan to start the free Greetings lesson.</b><br><span class="url">sajilonepali.app</span></p></div></div>
+  <div class="panel"><p class="kicker">Book friends' bonus · उपहार</p><h2 class="mid">Unlock your bonus pages</h2>
   <p class="body">Printable tracing sheets and a “Book Friend” certificate, free for readers of this book.</p>
-  <div class="codebox"><small>Your book code</small><b>{e(B["code"])}</b></div>
-  <p class="body"><b>Pandu's question:</b> {e(B["check"]["q"])}</p>
-  <div class="row center qrrow">{qr("unlock", "1.3in")}<p class="body left">Scan, or go to<br><span class="url">sajilonepali.app/book1</span></p></div></div>''')
+  <div class="row qrrow">{qr("unlock", "1.2in")}<div class="col" style="gap:0.1in;height:auto"><div class="codebox"><small>Your book code</small><b>{e(B["code"])}</b></div>
+  <p class="body left"><b>Pandu's question:</b> {e(B["check"]["q"])}<br>Scan, or go to <span class="url">sajilonepali.app/book1</span></p></div></div></div></div>''')
 for p in B["pages"]: content(p)
-# 29 · The End, a quiet page straight after the story
-page(f'''<div class="col center gap"><img class="disc" style="width:4.2in;height:4.2in" src="{disc("w-moon")}">
-  <p class="ne t1" style="font-size:52pt">समाप्त</p><p class="end">The End</p><p class="ne gn">शुभ रात्रि</p><p class="end gn-en">Good night</p><p class="find">👆 Can you find the moon and the stars?</p></div>''')
-keep_playing(); bonus()   # 30, 31
-# 32 · about Sajilo Nepali
+# 24 · The End, a quiet page straight after the story
+page(f'''<div class="col center gap"><p class="kicker">The End · समाप्त</p><img class="disc" style="width:4.4in;height:4.4in" src="{disc("w-good-night")}">
+  {line({"ne": "शुभ रात्रि!", "rom": "shubha raatri!", "en": "Good night!"}, "lg")}<p class="find">👆 Can you find the moon and the stars?</p></div>''')
+play_and_bonus()   # 25
+# 26 · about Sajilo Nepali
 page(f'''<div class="col center gap"><img class="disc" style="width:2.6in;height:2.6in" src="{disc("pandu-wave")}">
-  <div class="about"><h3>About Sajilo Nepali</h3><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words, in a real Nepali voice.</p>
+  <p class="kicker">About Sajilo Nepali</p><div class="about"><p>Abi Subedi made the Sajilo Nepali app so children far from Nepal can hear, say and love Nepali words, in a real Nepali voice.</p>
   <p class="pillars">No ads. No tracking. Made for families.</p></div>
   <div class="row center stores"><div class="store">{qr("ios", "1.05in")}<small>App Store</small></div><div class="store">{qr("android", "1.05in")}<small>Google Play</small></div></div>
   <p class="meta">sajilonepali.app<br>YouTube: @sajilonepaliapp</p></div>''')
-assert len(pages) == 32, len(pages)
-assert [str(i) for i in range(3, 29)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
+assert len(pages) == 26, len(pages)
+assert [str(i) for i in range(3, 24)] == [x["p"] for x in B["pages"]], "book1.json page numbers don't match the printed order"
 
 FONT_CSS = f"""
 @font-face {{ font-family: 'Baloo 2'; font-weight: 500 800; src: url({FONTS}/baloo2-devanagari-e3e5fc.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }}
@@ -153,19 +158,23 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .ln.lg .ne {{ font-size: 46pt; }} .ln.lg .rom {{ font-size: 17pt; }} .ln.lg .en {{ font-size: 21pt; }}
 .ln.sm .ne {{ font-size: 32pt; }} .ln.card .ne {{ font-size: 30pt; line-height: 1.15; }} .ln.card .rom {{ font-size: 14pt; }} .ln.card .en {{ font-size: 16pt; }} .person .ln {{ display: flex; flex-direction: column; gap: 0.02in; }}
 .gn {{ font-size: 30pt; margin-top: 0.1in; }} .find {{ font-size: 14pt; font-weight: 800; color: {ACC}; margin-top: 0.04in; }} .gn-en {{ margin-top: -0.06in; }}
-.grid4 {{ display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }} .pillars {{ font-weight: 900; font-size: 14pt !important; margin-top: 0.08in; color: {ACC}; }} .ln.head {{ margin-bottom: 0.05in; }}
+.grid4 {{ display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }} .pillars {{ font-weight: 900; font-size: 14pt !important; margin-top: 0.08in; color: {ACC}; }} .ln.head {{ display: flex; align-items: baseline; gap: 0.18in; }} .ln.head .ne {{ font-size: 30pt; }}
 .lines {{ display: flex; flex-direction: column; gap: 0.1in; }} .lines.n3 {{ flex-direction: row; gap: 0.22in; margin-top: 0.1in; }} .lines.n3 .ln {{ background: #f6efe2; border-radius: 0.2in; padding: 0.14in 0.22in; min-width: 1.6in; }} .lines.n3 .ne {{ font-size: 32pt; }} .lines.n3 .en {{ font-size: 14pt; max-width: 2.2in; }}
 .note {{ font-size: 12.5pt; color: {SOFT}; font-weight: 700; max-width: 6in; }}
 .say {{ font-size: 16pt; font-style: italic; color: {SOFT}; max-width: 6.2in; }}
 .person {{ display: flex; flex-direction: column; align-items: center; gap: 0.16in; }}
 .bigletter {{ display: flex; flex-direction: column; align-items: center; line-height: 1; }} .bigletter .ne {{ font-size: 170pt; line-height: 1.05; }} .bigletter small {{ font-size: 22pt; font-weight: 800; color: {SOFT}; }}
+.gap2 {{ gap: 0.3in; }} .panel {{ background: #f6efe2; border-radius: 0.24in; padding: 0.25in 0.35in; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.08in; }} .panel .qrrow {{ margin-top: 0.04in; }} .panel .body {{ font-size: 13.5pt; }} .panel .codebox b {{ font-size: 26pt; }}
+.lhalf {{ display: flex; flex-direction: column; align-items: center; gap: 0.16in; }} .bigletter.sm .ne {{ font-size: 110pt; }} .bigletter.sm small {{ font-size: 18pt; }}
+.tb.sm {{ width: 0.95in; height: 0.95in; font-size: 52pt; -webkit-text-stroke-width: 2.5px; }} .lhalf .tbs {{ gap: 0.12in; }}
 .hint {{ font-size: 13pt; font-weight: 800; color: {SOFT}; margin-top: 0.05in; }}
 .tbs {{ display: flex; gap: 0.18in; }} .tb {{ width: 1.25in; height: 1.25in; border: 2px dashed #b9a98f; border-radius: 0.14in; display: grid; place-items: center;
   font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 70pt; line-height: 1; color: #f6efe2; -webkit-text-stroke: 3px #9b8c76; paint-order: stroke fill; background: #f6efe2; }}
 .tb.first {{ color: #d9ccb6; -webkit-text-stroke: 0; }}
 .counting {{ justify-content: space-evenly; }} .crow {{ display: flex; align-items: center; gap: 0.35in; background: #f6efe2; border-radius: 0.24in; padding: 0.22in 0.35in; }}
 .crow .ln {{ width: 2.6in; text-align: left; }} .ln.cnt .ne {{ font-size: 36pt; }} .ln .dg {{ color: {ACC}; margin-right: 0.15in; }}
-.flowers {{ display: flex; gap: 0.08in; flex-wrap: nowrap; flex: 1; }} .crow {{ width: 100%; }} .crow .ln {{ flex: none; width: 2.0in; }} .flowers img {{ width: 0.74in; height: 0.74in; }}
+.counting {{ justify-content: center; gap: 0.12in; }} .flowers {{ display: grid; grid-template-columns: repeat(5, 0.46in); gap: 0.05in 0.1in; flex: 1; justify-content: end; }} .crow {{ width: 100%; padding: 0.1in 0.35in; }} .crow .ln {{ flex: none; width: 3.4in; }} .flowers img {{ width: 0.46in; height: 0.46in; }}
+.crow .ln {{ display: flex; align-items: baseline; gap: 0.16in; }} .crow .ln .ne {{ font-size: 30pt; }} .crow .ln .rom {{ font-size: 13pt; }} .crow .ln .en {{ font-size: 14pt; }}
 .body {{ font-size: 15pt; line-height: 1.45; max-width: 6.2in; }} .body.left {{ text-align: left; }}
 .codebox {{ border: 3px dashed {ACC}; border-radius: 0.2in; padding: 0.16in 0.5in; background: #fff8ef; display: flex; flex-direction: column; align-items: center; }}
 .codebox small {{ font-size: 12pt; font-weight: 800; color: {SOFT}; }} .codebox b {{ font-size: 34pt; letter-spacing: .04em; font-weight: 900; }}
@@ -175,7 +184,7 @@ h2 {{ font-size: 24pt; font-weight: 900; }} h2.mid {{ font-size: 22pt; }}
 .page.right .folio {{ right: 0.6in; }} .page.left .folio {{ left: 0.6in; }}
 .meta {{ font-size: 11.5pt; line-height: 1.5; font-weight: 800; color: {SOFT}; }}
 """
-body = "".join(f'<section class="page {"right" if i % 2 else "left"} {cls}"><div class="safe">{b}</div>{f'<span class="folio">{i}</span>' if 3 <= i <= 31 else ""}</section>' for i, (cls, b) in enumerate(pages, 1))
+body = "".join(f'<section class="page {"right" if i % 2 else "left"} {cls}"><div class="safe">{b}</div>{f'<span class="folio">{i}</span>' if 3 <= i <= len(pages) - 1 else ""}</section>' for i, (cls, b) in enumerate(pages, 1))
 (OUT / "interior.html").write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>')
 
 # cover: bleed 0.125 + back 8.5 + spine + front 8.5 + bleed 0.125, 8.75 tall; spine = pages x 0.002347 in (premium colour)
@@ -193,7 +202,7 @@ cover_css = FONT_CSS + f"""
 """
 cover = f"""<div class="cover"><div class="back">
   <p class="ne big">नमस्ते! I'm Pandu.</p>
-  <p>Say hello, meet the family, wash hands for dinner, name your eyes and nose, trace your first letters, count to five and light the evening diyo with Pandu the red panda.</p>
+  <p>Say hello, meet the family, name your eyes and nose, trace your first letters, count to ten and light the evening diyo with Pandu the red panda.</p>
   <p><b>Nepali, how to say it, and English</b> on every page. You don't need to speak Nepali to share it.</p>
   <div class="qrrow">{qr("book", "1.2in")}<p><b>Scan to hear every page read aloud.</b></p></div>
   <p class="meta">Ages 2–7 · Bilingual Nepali–English · sajilonepali.app</p></div>

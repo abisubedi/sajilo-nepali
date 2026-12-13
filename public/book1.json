@@ -8,7 +8,7 @@
  "subtitle": "My First Nepali Words",
  "code": "PANDU-BOOK1",
  "check": {
-  "q": "What does Pandu light in the story on page 24?",
+  "q": "What does Pandu light in the story on page 19?",
   "answers": [
    "diyo",
    "dio",
@@ -25,12 +25,12 @@
    "short": "Hello",
    "en": "Meet Pandu",
    "ne": "पाण्डुलाई भेटौँ",
-   "art": "pandu-wave",
+   "art": "pandu-namaste",
    "lines": [
     {
      "ne": "नमस्ते!",
      "rom": "namaste!",
-     "en": "Hello!"
+     "en": "Hello! (hands pressed together)"
     },
     {
      "ne": "पाण्डु",
@@ -40,28 +40,11 @@
      "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
     }
    ],
-   "note": "Pandu is a red panda from the forests of Nepal.",
+   "note": "Pandu is a red panda from the forests of Nepal. Press your hands together, bow a little and say नमस्ते with him.",
    "lesson": "greet"
   },
   {
    "p": "4",
-   "id": "namaste",
-   "short": "नमस्ते",
-   "en": "Namaste",
-   "ne": "नमस्ते",
-   "art": "pandu-namaste",
-   "lines": [
-    {
-     "ne": "नमस्ते",
-     "rom": "namaste",
-     "en": "Hello (hands pressed together)"
-    }
-   ],
-   "note": "Press your hands together, bow a little and say it with Pandu.",
-   "lesson": "greet"
-  },
-  {
-   "p": "5",
    "id": "how-are-you",
    "short": "सञ्चै",
    "en": "How are you?",
@@ -85,7 +68,7 @@
    "lesson": "greet"
   },
   {
-   "p": "6",
+   "p": "5",
    "id": "manners",
    "short": "हजुर",
    "en": "Polite words",
@@ -108,8 +91,8 @@
    "note": "When Hajuraama calls your name, answer हजुर, the polite yes."
   },
   {
-   "p": "7",
-   "id": "parents",
+   "p": "6",
+   "id": "family",
    "short": "आमा बाबा",
    "en": "My family",
    "ne": "परिवार",
@@ -131,17 +114,7 @@
      "rom": "baabaa",
      "en": "Dad",
      "art": "w-dad"
-    }
-   ]
-  },
-  {
-   "p": "8",
-   "id": "grandparents",
-   "short": "हजुरबा",
-   "en": "Grandparents",
-   "ne": "हजुरबा, हजुरआमा",
-   "lesson": "respect-family",
-   "lines": [
+    },
     {
      "ne": "हजुरबा",
      "rom": "hajurbaa",
@@ -157,11 +130,11 @@
    ]
   },
   {
-   "p": "9",
-   "id": "older",
+   "p": "7",
+   "id": "siblings",
    "short": "दाइ दिदी",
-   "en": "Big brother, big sister",
-   "ne": "दाइ, दिदी",
+   "en": "Brothers and sisters",
+   "ne": "दाइ, दिदी, भाइ, बहिनी",
    "lesson": "respect-family",
    "lines": [
     {
@@ -175,18 +148,7 @@
      "rom": "didi",
      "en": "Older sister",
      "art": "w-older-sister"
-    }
-   ],
-   "note": "Nepali has different words for older and younger brothers and sisters."
-  },
-  {
-   "p": "10",
-   "id": "younger",
-   "short": "भाइ बहिनी",
-   "en": "Little brother, little sister",
-   "ne": "भाइ, बहिनी",
-   "lesson": "respect-family",
-   "lines": [
+    },
     {
      "ne": "भाइ",
      "rom": "bhaai",
@@ -199,10 +161,11 @@
      "en": "Younger sister",
      "art": "w-younger-sister"
     }
-   ]
+   ],
+   "note": "Nepali has different words for older and younger brothers and sisters."
   },
   {
-   "p": "11",
+   "p": "8",
    "id": "home-1",
    "short": "आऊ",
    "en": "At home",
@@ -215,16 +178,16 @@
      "art": "w-come-here"
     },
     {
-     "ne": "धोऊ",
-     "rom": "dhou",
-     "en": "Wash",
-     "art": "w-wash-hands"
+     "ne": "हात",
+     "rom": "haat",
+     "en": "Hand",
+     "art": "w-hand"
     }
    ],
    "note": "Say these every day at home: little ones learn the words they hear most."
   },
   {
-   "p": "12",
+   "p": "9",
    "id": "home-2",
    "short": "खाना",
    "en": "Mealtime",
@@ -245,7 +208,7 @@
    ]
   },
   {
-   "p": "13",
+   "p": "10",
    "id": "praise-1",
    "short": "बस",
    "en": "Sit and smile",
@@ -268,7 +231,7 @@
    ]
   },
   {
-   "p": "14",
+   "p": "11",
    "id": "praise-2",
    "short": "स्याबास",
    "en": "Well done!",
@@ -290,7 +253,7 @@
    "note": "Use स्याबास every time your child tries a Nepali word."
   },
   {
-   "p": "15",
+   "p": "12",
    "id": "body",
    "short": "आँखा",
    "en": "My body",
@@ -324,7 +287,7 @@
    "note": "Point to your own eyes, ears, nose and mouth as you say them."
   },
   {
-   "p": "16",
+   "p": "13",
    "id": "feelings",
    "short": "खुसी",
    "en": "How I feel",
@@ -363,84 +326,72 @@
    ]
   },
   {
-   "p": "17",
-   "id": "letter-a",
-   "short": "अ",
-   "en": "The letter अ",
-   "ne": "अ",
-   "art": "w-gooseberry",
-   "letter": "अ",
-   "letterRom": "a",
+   "p": "14",
+   "id": "letters-1",
+   "short": "अ आ",
+   "en": "Letters अ · आ",
+   "ne": "अ, आ",
+   "letters": true,
    "lines": [
     {
      "ne": "अमला",
      "rom": "amalaa",
-     "en": "Gooseberry"
-    }
-   ]
-  },
-  {
-   "p": "18",
-   "id": "letter-aa",
-   "short": "आ",
-   "en": "The letter आ",
-   "ne": "आ",
-   "art": "w-mom",
-   "letter": "आ",
-   "letterRom": "aa",
-   "lines": [
+     "en": "Gooseberry",
+     "art": "w-gooseberry",
+     "letter": "अ",
+     "letterRom": "a"
+    },
     {
      "ne": "आमा",
      "rom": "aamaa",
-     "en": "Mom"
+     "en": "Mom",
+     "art": "w-mom",
+     "letter": "आ",
+     "letterRom": "aa"
     }
-   ]
+   ],
+   "note": "Hear them and trace them on screen at sajilonepali.app/book1"
   },
   {
-   "p": "19",
-   "id": "letter-ka",
-   "short": "क",
-   "en": "The letter क",
-   "ne": "क",
-   "art": "w-lotus",
-   "letter": "क",
-   "letterRom": "ka",
+   "p": "15",
+   "id": "letters-2",
+   "short": "क म",
+   "en": "Letters क · म",
+   "ne": "क, म",
+   "letters": true,
    "lines": [
     {
      "ne": "कमल",
      "rom": "kamal",
-     "en": "Lotus"
-    }
-   ]
-  },
-  {
-   "p": "20",
-   "id": "letter-ma",
-   "short": "म",
-   "en": "The letter म",
-   "ne": "म",
-   "art": "w-fish",
-   "letter": "म",
-   "letterRom": "ma",
-   "lines": [
+     "en": "Lotus",
+     "art": "w-lotus",
+     "letter": "क",
+     "letterRom": "ka"
+    },
     {
      "ne": "माछा",
      "rom": "maachhaa",
-     "en": "Fish"
+     "en": "Fish",
+     "art": "w-fish",
+     "letter": "म",
+     "letterRom": "ma"
     }
-   ]
+   ],
+   "note": "Hear them and trace them on screen at sajilonepali.app/book1"
   },
   {
-   "p": "21",
+   "p": "16",
    "id": "count-1",
-   "short": "१ २ ३",
-   "en": "Count to three",
-   "ne": "एक, दुई, तीन",
+   "short": "१–५",
+   "en": "Count 1 to 5",
+   "ne": "एकदेखि पाँचसम्म",
    "art": "w-flower",
    "count": [
     1,
     2,
-    3
+    3,
+    4,
+    5
    ],
    "lines": [
     {
@@ -460,22 +411,7 @@
      "rom": "tin",
      "en": "Three",
      "digit": "३"
-    }
-   ],
-   "note": "Point at each flower (फूल, phool) as you count."
-  },
-  {
-   "p": "22",
-   "id": "count-2",
-   "short": "४ ५",
-   "en": "Four and five",
-   "ne": "चार, पाँच",
-   "art": "w-flower",
-   "count": [
-    4,
-    5
-   ],
-   "lines": [
+    },
     {
      "ne": "चार",
      "rom": "chaar",
@@ -488,10 +424,59 @@
      "en": "Five",
      "digit": "५"
     }
-   ]
+   ],
+   "note": "Point and count from 1 to 10 with Pandu."
   },
   {
-   "p": "23",
+   "p": "17",
+   "id": "count-2",
+   "short": "६–१०",
+   "en": "Count 6 to 10",
+   "ne": "छदेखि दससम्म",
+   "art": "w-flower",
+   "count": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lines": [
+    {
+     "ne": "छ",
+     "rom": "chha",
+     "en": "Six",
+     "digit": "६"
+    },
+    {
+     "ne": "सात",
+     "rom": "saat",
+     "en": "Seven",
+     "digit": "७"
+    },
+    {
+     "ne": "आठ",
+     "rom": "aath",
+     "en": "Eight",
+     "digit": "८"
+    },
+    {
+     "ne": "नौ",
+     "rom": "nau",
+     "en": "Nine",
+     "digit": "९"
+    },
+    {
+     "ne": "दस",
+     "rom": "das",
+     "en": "Ten",
+     "digit": "१०"
+    }
+   ],
+   "note": "Each flower is a फूल (phool)."
+  },
+  {
+   "p": "18",
    "id": "story-1",
    "short": "🪔 Story",
    "story": true,
@@ -509,7 +494,7 @@
    "find": "Find the diyo!"
   },
   {
-   "p": "24",
+   "p": "19",
    "id": "story-2",
    "short": "🪔",
    "story": true,
@@ -518,15 +503,15 @@
    "art": "w-oil-lamp",
    "lines": [
     {
-     "ne": "शुभ साँझ!",
-     "rom": "shubha saanjh!",
-     "en": "Good evening!"
+     "ne": "साँझ",
+     "rom": "saanjh",
+     "en": "Evening"
     }
    ],
    "say": "Pandu lights the little diyo. It glows warm and gold."
   },
   {
-   "p": "25",
+   "p": "20",
    "id": "story-3",
    "short": "🌙",
    "story": true,
@@ -540,50 +525,48 @@
      "en": "Star"
     }
    ],
-   "say": "The stars come out. Aama tucks the blankets in. Time to sleep.",
+   "say": "The stars come out, one by one. Aama tucks the blankets in.",
    "find": "Find a star!"
   },
   {
-   "p": "26",
+   "p": "21",
    "id": "story-4",
+   "short": "🌙",
+   "story": true,
+   "en": "Pandu's Diyo",
+   "ne": "पाण्डुको दियो",
+   "art": "w-moon",
+   "lines": [
+    {
+     "ne": "जून",
+     "rom": "jun",
+     "en": "Moon"
+    }
+   ],
+   "say": "The moon smiles down at the sleepy village.",
+   "find": "Find a cloud!"
+  },
+  {
+   "p": "22",
+   "id": "story-5",
    "short": "😴",
    "story": true,
    "en": "Pandu's Diyo",
    "ne": "पाण्डुको दियो",
-   "art": "w-sleepy",
+   "art": "w-go-to-sleep",
    "lines": [
     {
-     "ne": "निद्रा",
-     "rom": "nidraa",
-     "en": "Sleepy",
-     "audio": "audio/b1-nidraa-08e29fed8c.mp3",
-     "_audio_note": "Book-only recording (ElevenLabs v4, app voice VfsxF66)."
+     "ne": "सुत",
+     "rom": "suta",
+     "en": "Go to sleep"
     }
    ],
-   "say": "Didi yawns a big yawn."
+   "say": "Bhai snuggles under his warm blanket. “Time to sleep,” says Aama."
   },
   {
-   "p": "27",
-   "id": "story-5",
-   "short": "👋",
-   "story": true,
-   "en": "Pandu's Diyo",
-   "ne": "पाण्डुको दियो",
-   "art": "w-good-night",
-   "lines": [
-    {
-     "ne": "शुभ रात्रि!",
-     "rom": "shubha raatri!",
-     "en": "Good night!"
-    }
-   ],
-   "say": "Didi waves good night at the window.",
-   "find": "Find the moon!"
-  },
-  {
-   "p": "28",
+   "p": "23",
    "id": "story-6",
-   "short": "🌙",
+   "short": "💤",
    "story": true,
    "en": "Pandu's Diyo",
    "ne": "पाण्डुको दियो",
@@ -600,6 +583,6 @@
    "say": "Pandu curls up on his cushion by the diyo and dreams sweet dreams."
   }
  ],
- "_layout": "32 pages. Printed order: 1 title, 2 grown-ups, 3-28 these pages (the story is 23-28), 29 The End, 30 keep playing (free lessons), 31 book friends' bonus, 32 about Sajilo Nepali. A line with its own art is shown as its own picture card. Line ids for the web page and audio files: p06a, p06b, ...",
+ "_layout": "26 pages. Printed order: 1 title, 2 grown-ups, 3-23 these pages (letters 14-15 and counting 16-17 are facing spreads; the story is 18-23), 24 The End, 25 keep playing + book friends' bonus, 26 about Sajilo Nepali. A line with its own art is shown as its own picture card; on a letters page each line also carries its letter. Line ids for the web page and audio files: p06a, p06b, ...",
  "_audio_notes": "Book-only recordings (ElevenLabs v4, app voice VfsxF66) are in each line's \"audio\" field: बस (basa), पाण्डु, सञ्चै?, खुसी, थाकेको, निद्रा, सपना. All other lines use the app's own clips."
 }

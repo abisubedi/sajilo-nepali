@@ -72,8 +72,8 @@ nav.pages .strip::-webkit-scrollbar { display: none; }
 .btn.main { background: var(--green); color: #fff; }
 .btn.sky { background: var(--ink); color: #fff; }
 .btn[aria-pressed="true"] { background: var(--gold); color: #fff; }
-.count { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0; }
-.count img { width: 52px; height: 52px; }
+.count { display: grid; grid-template-columns: repeat(5, 26px); gap: 4px; margin-left: auto; flex: none; }
+.count img { width: 26px; height: 26px; }
 .trace { margin-top: 16px; border-top: 2px dashed var(--line); padding-top: 14px; text-align: center; }
 .trace h3 { margin: 0 0 8px; font-size: 18px; }
 .trace canvas { width: min(80vw, 320px); height: min(80vw, 320px); border-radius: 20px; background: #2f4f3f; touch-action: none; box-shadow: inset 0 0 0 8px #8b5a2b; }
@@ -131,7 +131,7 @@ footer a { color: var(--soft); }
 
   <section class="card extra unlock" id="unlock">
     <h2>🎁 Book friends' bonus</h2>
-    <p class="note" style="margin-top:0">Find the code on page 31 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
+    <p class="note" style="margin-top:0">Find the code on page 25 of your book and answer Pandu's question to unlock printable tracing sheets and a "Book Friend" certificate.</p>
     <label for="code">Book code</label>
     <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PANDU-…">
     <label for="ans" id="ansLabel"></label>
@@ -185,28 +185,29 @@ footer a { color: var(--soft); }
   const stop = () => { run++; try { player && player.pause(); } catch (e) {} document.querySelectorAll(".line.on").forEach(e => e.classList.remove("on")); };
 
   /* page strip */
-  const label = p => p.story ? "Story" : p.letter ? p.letter : p.count ? p.count.map(n => "०१२३४५"[n]).join(" ") : p.en.split(" ")[0];
+  const label = p => p.story ? "Story" : p.letters ? p.lines.map(l => l.letter).join(" ") : p.count ? p.lines.map(l => l.digit).join(" ") : p.en.split(" ")[0];
   $("#strip").innerHTML = P.map((p, i) => `<button class="pill" type="button" data-i="${i}" aria-label="Page ${p.p}: ${esc(p.en)}">p. ${p.p}<small lang="ne">${esc(p.short || label(p))}</small></button>`).join("");
 
-  let cur = 0;
+  let cur = 0, curLetter = 0;
   function show(i, opts = {}) {
     stop(); cur = Math.max(0, Math.min(P.length - 1, i)); const p = P[cur];
     document.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === cur)));
     const pill = document.querySelector(`.pill[data-i="${cur}"]`); pill && pill.scrollIntoView({ inline: "center", block: "nearest", behavior: opts.instant ? "auto" : "smooth" });
-    const count = p.count ? `<div class="count" aria-hidden="true">${p.count.map(n => Array.from({ length: n }, () => `<img src="${IMG["w-flower"]}" alt="">`).join("")).join('<span style="width:14px"></span>')}</div>` : "";
+    const flowers = n => `<span class="count" aria-hidden="true">${Array.from({ length: n }, () => `<img src="${IMG["w-flower"]}" alt="">`).join("")}</span>`;   /* counting pages: each number with its own flowers, five to a row */
     $("#page").innerHTML = `<div class="pgno">Page ${p.p}${p.story ? " · Story" : ""}</div>
       <h2>${esc(p.en)}<span class="ne" lang="ne">${esc(p.ne)}</span></h2>
       ${p.say ? `<p class="say">${esc(p.say)}</p>` : ""}
-      ${p.count ? count : p.art && IMG[p.art] ? `<div class="art"><img src="${IMG[p.art]}" alt=""></div>` : ""}
-      <div class="lines${p.lines.some(l => l.art) ? " cards" : ""}">${p.lines.map((l, j) => `<button class="line${l.art ? " pic" : ""}" type="button" data-j="${j}" id="${lineId(p, j)}">${l.art && IMG[l.art] ? `<img class="li" src="${IMG[l.art]}" alt="">` : ""}<span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span></button>`).join("")}</div>
+      ${p.count ? "" : p.art && IMG[p.art] ? `<div class="art"><img src="${IMG[p.art]}" alt=""></div>` : ""}
+      <div class="lines${p.lines.some(l => l.art) ? " cards" : ""}">${p.lines.map((l, j) => `<button class="line${l.art ? " pic" : ""}" type="button" data-j="${j}" id="${lineId(p, j)}">${l.art && IMG[l.art] ? `<img class="li" src="${IMG[l.art]}" alt="">` : ""}<span class="play" aria-hidden="true">▶</span><span class="t"><span class="ne" lang="ne">${l.digit ? `<span class="dg">${l.digit}</span>` : ""}${esc(l.ne)}</span><i>${esc(l.rom)}</i><b>${esc(l.en)}</b></span>${p.count ? flowers(p.count[j]) : ""}</button>`).join("")}</div>
       ${p.find ? `<p class="note find">👆 ${esc(p.find)}</p>` : ""}
       ${p.note ? `<p class="note">💡 ${esc(p.note)}</p>` : ""}
       <div class="bar"><button class="btn main" type="button" id="playAll">▶ Play this page</button><button class="btn" type="button" id="slow" aria-pressed="${slow}">🐢 Slow</button></div>
-      ${p.letter ? `<div class="trace"><h3>Trace <span lang="ne" class="ne">${esc(p.letter)}</span> (${esc(p.letterRom)}) with your finger</h3>
-        <canvas id="slate" width="640" height="640" aria-label="Tracing slate for the letter ${esc(p.letterRom)}"></canvas>
-        <div class="bar"><button class="btn" type="button" id="hearLetter">🔊 Hear <span lang="ne">${esc(p.letter)}</span></button><button class="btn" type="button" id="clearSlate">🧽 Clear</button></div></div>` : ""}
+      ${p.letters ? `<div class="trace"><h3>Trace a letter with your finger</h3>
+        <div class="bar">${p.lines.map((l, j) => `<button class="btn pick" type="button" data-k="${j}" aria-pressed="${j === 0}">✏️ <span lang="ne" class="ne">${esc(l.letter)}</span> ${esc(l.letterRom)}</button>`).join("")}</div>
+        <canvas id="slate" width="640" height="640" aria-label="Tracing slate"></canvas>
+        <div class="bar"><button class="btn" type="button" id="hearLetter">🔊 Hear it</button><button class="btn" type="button" id="clearSlate">🧽 Clear</button></div></div>` : ""}
       <div class="pn"><button class="btn" type="button" id="prev" ${cur ? "" : "disabled"}>← Back</button><button class="btn" type="button" id="next" ${cur < P.length - 1 ? "" : "disabled"}>Next page →</button></div>`;
-    if (p.letter) slate(p.letter);
+    curLetter = 0; if (p.letters) slate(p.lines[0].letter);
     if (!opts.keepHash) history.replaceState(null, "", "#p" + p.p);
   }
   const keysOf = p => p.lines.map(l => l.audio ? "book1:" + l.ne : K(l.ne));
@@ -232,7 +233,8 @@ footer a { color: var(--soft); }
     if (t.classList.contains("line")) { const j = +t.dataset.j; stop(); return playLines([keysOf(P[cur])[j]], [t]); }
     if (t.id === "playAll") { stop(); return playLines(keysOf(P[cur]), [...document.querySelectorAll(".line")]); }
     if (t.id === "slow") { slow = !slow; t.setAttribute("aria-pressed", String(slow)); return; }
-    if (t.id === "hearLetter") { stop(); const p = P[cur]; return playLines(["L:" + p.letter, K(p.lines[0].ne)], []); }
+    if (t.id === "hearLetter") { stop(); const p = P[cur]; const l = p.lines[curLetter]; return playLines(["L:" + l.letter, K(l.ne)], []); }
+    if (t.classList.contains("pick")) { curLetter = +t.dataset.k; document.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", String(b === t))); slate(P[cur].lines[curLetter].letter); return; }
     if (t.id === "prev" || t.id === "next") { show(cur + (t.id === "next" ? 1 : -1)); window.scrollTo({ top: $("#page").offsetTop - 80, behavior: "smooth" }); return; }
   });
 
@@ -250,15 +252,15 @@ footer a { color: var(--soft); }
   $("#unlockBtn").onclick = () => {
     const okCode = norm($("#code").value) === norm(B.code), okAns = B.check.answers.some(a => norm($("#ans").value) === norm(a));
     if (okCode && okAns) { try { localStorage.setItem("sn-book1", "1"); } catch (e) {} opened(); play(K("स्याबास!")); toast("🎉 स्याबास!"); return; }
-    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 31 of the book." : "Not quite! Look at the story again.";
+    $("#msg").className = "msg bad"; $("#msg").textContent = !okCode ? "That code doesn't match. It's on page 25 of the book." : "Not quite! Look at the story again.";
   };
   $("#printBtn").onclick = () => {
-    const letters = P.filter(p => p.letter).map(p => p.letter), nums = ["१", "२", "३", "४", "५"], name = $("#kid").value.trim();
+    const letters = P.filter(p => p.letters).flatMap(p => p.lines.map(l => l.letter)), nums = ["१", "२", "३", "४", "५", "६", "७", "८", "९", "१०"], name = $("#kid").value.trim();
     const row = ch => `<div class="first">${ch}</div><div>${ch}</div><div>${ch}</div><div>${ch}</div>`;
     $("#printArea").innerHTML = `<div class="sheet"><h2>Trace with Pandu</h2><p>Trace each letter. Say its sound out loud!</p><div class="tgrid">${letters.map(row).join("")}</div></div>
-      <div class="sheet"><h2>Count with Pandu</h2><p>एक · दुई · तीन · चार · पाँच</p><div class="tgrid">${nums.slice(0, 4).map(row).join("")}</div><div class="tgrid" style="margin-top:10pt">${row(nums[4])}</div></div>
+      ${[[0, "एक · दुई · तीन · चार · पाँच"], [5, "छ · सात · आठ · नौ · दस"]].map(([k, words]) => `<div class="sheet"><h2>Count with Pandu</h2><p>${words}</p><div class="tgrid">${nums.slice(k, k + 4).map(row).join("")}</div><div class="tgrid" style="margin-top:10pt">${row(nums[k + 4])}</div></div>`).join("")}
       <div class="sheet cert"><img src="${IMG["pandu-namaste"]}" alt=""><div class="ne">स्याबास!</div><div class="big">${esc(name || "_______________")}</div>
-        <p>is a <b>Book Friend of Pandu</b> and can say नमस्ते, धन्यवाद, आमा, बाबा and count to पाँच in Nepali!</p><p>${test ? location.host : "sajilonepali.app"}</p></div>`;
+        <p>is a <b>Book Friend of Pandu</b> and can say नमस्ते, धन्यवाद, आमा, बाबा and count to दस in Nepali!</p><p>${test ? location.host : "sajilonepali.app"}</p></div>`;
     setTimeout(() => window.print(), 300);
   };
 })();
