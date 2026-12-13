@@ -1145,7 +1145,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .as-badge { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; text-decoration: none; border-radius: 14px; padding: 8px 16px 8px 12px; min-height: 56px; border: 1px solid #555; box-shadow: 0 5px 0 #444; transition: transform .1s, box-shadow .1s; }
 .as-badge:active { transform: translateY(4px); box-shadow: 0 1px 0 #444; }
 .as-badge svg { width: 28px; height: 28px; } .as-badge span { display: flex; flex-direction: column; line-height: 1.05; }
-.as-badge small { font: 600 11px system-ui, -apple-system, sans-serif; } .as-badge b { font: 600 22px system-ui, -apple-system, sans-serif; letter-spacing: -.01em; }
+.as-badge small { font: 600 11px system-ui, -apple-system, sans-serif; } .as-badge b { font: 600 22px system-ui, -apple-system, sans-serif; letter-spacing: -.01em; white-space: nowrap; }
 .lp-try { min-height: 56px; padding: 0 22px; border-radius: 14px; border: 0; background: #e8742a; color: #fff; font: 800 18px var(--display); cursor: pointer; box-shadow: 0 5px 0 #b9541a; transition: transform .1s, box-shadow .1s; }
 .lp-try:active { transform: translateY(4px); box-shadow: 0 1px 0 #b9541a; }
 .lp-note { margin: 6px 0 0; color: #5d6b86; font-weight: 700; font-size: 14px; }
@@ -1883,7 +1883,7 @@ img.ic { width: 1.3em; height: 1.3em; object-fit: contain; vertical-align: -.28e
       <div class="lp-family"><img src="img/pandu-cheer.webp" alt=""><div><h2>For kids, families and beginners</h2><p class="lp-lead" style="margin:0">Children growing up away from Nepal, parents brushing up, partners joining a Nepali family, travellers and curious beginners of any age: everyone starts from नमस्ते.</p></div></div>
       <ul><li><b>🧒 Little learners, ages 4–7</b>Listen and tap the pictures. No reading needed, and Pandu cheers every try.</li><li><b>🧑‍🎓 Big learners and beginners, 8 to adult</b>Read Devanagari, type meanings and build real sentences for everyday conversations.</li>
         <li><b>👨‍👩‍👧 Learn side by side</b>Everyone on the device gets their own progress, so kids and grown-ups can learn together.</li><li><b>🚫 Safe and private</b>No ads and no tracking, it works offline, and buying sits behind a grown-ups' check.</li></ul></div></section>
-    <section class="lp-slide s-end" data-name="Get the app"><div class="lp-inner"><img class="lp-end-pandu" src="img/pandu-wave.webp" alt=""><h2>Start with नमस्ते today</h2><p>Chapter 1 is free. Get the app for iPhone and iPad to unlock everything.</p>
+    <section class="lp-slide s-end" data-name="Get the app"><div class="lp-inner"><img class="lp-end-pandu" src="img/pandu-wave.webp" alt=""><h2>Start with नमस्ते today</h2><p>Chapter 1 is free. Get the app for <span class="dev-names">iPhone and iPad</span> to unlock everything.</p>
       <div class="lp-ctas"><a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a><button type="button" class="lp-try" data-lpstart>Try Chapter 1 free →</button></div>
       <p class="lp-foot"><a href="privacy">Privacy</a> · <a href="support">Help</a> · Sajilo Nepali, easy Nepali for kids &amp; beginners</p></div></section>
   </div>
@@ -3357,7 +3357,7 @@ function renderPass() {
   if (!NATIVE) {   // the website: the full course is in the iPhone and iPad app
     $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📱 Get the full app</h2></div>
       <section class="pass web-pass">${pandu("cheer", "pass-pandu")}<p class="pass-h">This part is in the Sajilo Nepali app</p>
-        <p style="margin:0;font-weight:700">Chapter 1 and the Moon story are free here in your browser. Download the app for iPhone and iPad to unlock all of Sajilo Nepali with the Family Pass, starting with a 7-day free trial.</p>
+        <p style="margin:0;font-weight:700">Chapter 1 and the Moon story are free here in your browser. Download the app for <span class="dev-names">iPhone and iPad</span> to unlock all of Sajilo Nepali with the Family Pass, starting with a 7-day free trial.</p>
         <ul class="pass-list"><li>📚 Every chapter and every lesson</li><li>🌙 Bedtime stories, folk tales and rhymes</li><li>🎪 Every game, the treasure hunt, sayings and seasons</li><li>🖨️ Printable tracing sheets and coloring pages</li><li>👨‍👩‍👧 Every child on the device, no ads, ever</li></ul>
         <a class="as-badge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the </small><b>App Store</b></span></a>
         <p class="note">On a computer? Open ${SITE} on your iPhone or iPad, or search “Sajilo Nepali” in the App Store.</p>
@@ -6070,6 +6070,7 @@ try { if (localStorage.getItem("sn-still")) document.documentElement.classList.a
   const run = () => {
     document.querySelectorAll("a.as-badge:not(.gp-badge):not([data-gp])").forEach(a => { a.dataset.gp = "1"; a.insertAdjacentHTML(android ? "beforebegin" : "afterend", badge); });
     if (android) document.querySelectorAll('a.lp-get, a.go[href*="apps.apple.com"]').forEach(a => { a.href = G.google; });
+    document.querySelectorAll(".dev-names:not([data-gp])").forEach(e => { e.dataset.gp = "1"; e.textContent = android ? "Android" : "iPhone, iPad and Android"; });
   };
   run(); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 60); }).observe(document.body, { childList: true, subtree: true });
 })();
