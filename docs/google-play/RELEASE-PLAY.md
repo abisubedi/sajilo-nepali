@@ -61,6 +61,7 @@ Google signs the app for the Play Store; you sign each upload with your own **up
 7. Wait for **14 days in a row with at least 12 testers opted in** (new personal accounts only). Keep them opted in.
 8. Dashboard → **Apply for production** (answers about the test). Google replies in about a week.
 9. **Production → Create new release** → upload the same or a newer `.aab` → countries → **Send for review**.
+10. **Once the app is live for everyone on Google Play:** tell Claude "Android is public". It sets `googlePublic: true` in `public/stores.js` and pushes, so Google Play badges appear on sajilonepali.app and the book page. Before that, check the Play link opens for someone who is not a tester.
 
 Also in the Console: **Setup → App integrity → Play App Signing** stays on (default). Under **Testing → License testing** add
 your own Google account so you can test purchases without being charged.

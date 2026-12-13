@@ -16,6 +16,7 @@
 window.SN_TEST = /^testpage\.|\.workers\.dev$/.test(location.hostname);
 if (window.SN_TEST) { document.write('<meta name="robots" content="noindex">'); }
 </script>
+<script src="stores.js"></script>
 <script src="lessons.js"></script>
 <script src="audio-manifest.js"></script>
 <script src="audio-13.js"></script>
@@ -151,7 +152,7 @@ footer a { color: var(--soft); }
     <p class="note" style="margin-top:0">No ads, no tracking, made for families. Hundreds of words in the same voice you hear on this page.</p>
     <div class="stores">
       <a class="btn sky" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" target="_blank" rel="noopener"> App Store</a>
-      <a class="btn sky" href="https://play.google.com/store/apps/details?id=app.sajilonepali" target="_blank" rel="noopener">▶ Google Play</a>
+      <a class="btn sky" id="gpLink" href="https://play.google.com/store/apps/details?id=app.sajilonepali" target="_blank" rel="noopener" hidden>▶ Google Play</a><script>if ((window.STORES || {}).googlePublic) document.getElementById("gpLink").hidden = false;</script>
       <a class="btn" href="/" id="siteLink">🌐 Play on sajilonepali.app</a>
     </div>
   </section>
