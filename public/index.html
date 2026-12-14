@@ -1473,6 +1473,11 @@ html.eve .couch { background: #1d2540; } html.eve .cz-top { background: #2a3354;
 @keyframes alNo { 25% { transform: rotate(-6deg); } 75% { transform: rotate(5deg); } }
 @keyframes alSquish { 40% { transform: scale(.88, .92); } 75% { transform: scale(1.06); } }
 @keyframes alWiggle { 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } }
+/* 1.6 keepsake postcards */
+.ks-themes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0; } .ks-th.on { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+.sc-prev { position: relative; } .sc-prev.ks-voice::after { content: ""; position: absolute; right: 13%; top: 9%; width: 20%; aspect-ratio: 1; border-radius: 50%; border: 4px solid rgba(232,116,42,.55); animation: ksPulse 1.8s ease-out infinite; pointer-events: none; }
+@keyframes ksPulse { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sc-prev.ks-voice::after { animation: none; opacity: .6; } }
 /* 1.6 grown-badge */
 .nav-btn .nav-icon { position: relative; } .nav-badge { position: absolute; top: -4px; right: -10px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #e2453c; color: #fff; border: 2px solid #1f2a44; font: 800 11.5px/16px var(--display); text-align: center; }
 /* 1.6 fs-tab: Big learners' "Chapter trail | First Steps" switch */
@@ -1944,6 +1949,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "nepal-walk", // the chapter trail as a walk through Nepal: each chapter gets a scenery strip with its landmark, tap spots that say words from it, Pandu at the chapter you're on, and a painted path joining them (paintings scn-<chapter> when added, soft colour scenes until then)
   "couch-mode", // Family couch mode: Team round with both players at once on one screen, big learner reads and picks the Nepali (top), little learner listens and taps the picture (bottom), shared Team Star when both are right; 🔄 table mode turns the top half round for face-to-face play
   "alive-pics", // pictures that gently come alive: lesson stones and chapter pictures float, painted scenes pan slowly, the asked-about picture pops in and bobs (answer pictures stay still until tapped), tappable pictures squish or wiggle; off with Reduce Motion or ⚙️ Settings → ✨ Moving pictures
+  "keepsake", // keepsake postcards: Lokta-paper card with a marigold border, the word's painted sticker, Pandu's postage stamp and the child's voice as a waveform (shared with the picture); frames Marigold (free) and Tihar, Dashain, Birthday (Family Pass)
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -4649,6 +4655,7 @@ function postcardCanvas(w) {
 async function sendPostcard(btn) {
   const L = S.lesson || {}, pool = L.items ? L.items.filter(x => x.ne && x.en && !isLabel(x.pic) && !/^Say /.test(x.en))
     : (L.sentences || []).map(s => ({ ne: s.ne.join(" "), rom: s.rom.join(" "), en: s.en }));
+  if (featureOn("keepsake") && pool.length) { const withArt = pool.filter(x => artFor(x)), w = (withArt.length ? withArt : pool)[Math.floor(Math.random() * (withArt.length || pool.length))]; phrasePostcard({ ne: w.ne, rom: w.rom, en: w.en }); return; }
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
   const w = pool.length ? pool[Math.floor(Math.random() * pool.length)] : { ne: "नमस्ते", rom: "namaste", en: "hello" };
   const text = `${me().name} learned “${w.ne}” (${w.rom || ""}) = ${w.en} on Sajilo Nepali! ${SITE_URL}`;
@@ -4980,7 +4987,83 @@ function shareInfo(src) {
   const words = (l.items || []).filter(it => typeof it.ne === "string" && it.en && !isLabel(it.pic) && !/^Say /.test(it.en)).slice(0, 3);
   return { line: special || (l.letters ? "new Nepali letters!" : `“${l.title}” in Nepali!`), words, stars: P.stars[starKey(l.id)] || 0 };
 }
+/* 1.6 keepsake: the postcard as a painted keepsake (1080 × 1350, 4:5 for WhatsApp and iMessage): Lokta paper, a marigold
+   garland border, "प्रिय हजुरआमा," the word's own sticker picture, Nepali / how to say it / English, the child's name, Pandu's
+   postage stamp with a postmark, and the child's voice drawn as a waveform when it was recorded. Frames: marigold (free),
+   tihar, dashain, birthday (Family Pass). */
+const KS_THEMES = { marigold: { en: "Marigold", ne: "सयपत्री", free: true, bg: "#f3e6cc", acc: "#b9541a" }, tihar: { en: "Tihar lights", ne: "तिहार", bg: "#f5e1c2", acc: "#8a3b12" },
+  dashain: { en: "Dashain kites", ne: "दसैँ", bg: "#efe9d3", acc: "#b0332a" }, birthday: { en: "Birthday", ne: "जन्मदिन", bg: "#f3ecdf", acc: "#1d4f9e" } };
+const ksThemeOK = t => !!KS_THEMES[t] && (KS_THEMES[t].free || hasPass() || window.SN_TEST || window.SN_PREVIEW);
+function ksItem(ne) { for (const l of window.LESSONS) for (const it of l.items || []) if (it.ne === ne) return it; return null; }
+const ksImg = src => new Promise(r => { if (!src) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+async function ksWave(blob, n = 56) {   // loudness of the child's recording in n slices (a gentle made-up wave if it can't be read)
+  try { const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), buf = await ac.decodeAudioData(await blob.arrayBuffer()), d = buf.getChannelData(0), step = Math.floor(d.length / n), out = [];
+    for (let i = 0; i < n; i++) { let sum = 0; for (let j = i * step; j < (i + 1) * step; j++) sum += d[j] * d[j]; out.push(Math.sqrt(sum / step)); } ac.close && ac.close();
+    const mx = Math.max(...out) || 1; return out.map(v => Math.max(.08, v / mx)); } catch (e) { return Array.from({ length: n }, (_, i) => .25 + .6 * Math.abs(Math.sin(i * .55)) * Math.abs(Math.cos(i * .19))); } }
+function ksFlower(x, cx, cy, r, c1, c2) {
+  x.fillStyle = c1; for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; x.beginPath(); x.arc(cx + Math.cos(a) * r * .62, cy + Math.sin(a) * r * .62, r * .45, 0, 7); x.fill(); }
+  x.fillStyle = c2; for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + .3; x.beginPath(); x.arc(cx + Math.cos(a) * r * .32, cy + Math.sin(a) * r * .32, r * .34, 0, 7); x.fill(); }
+  x.fillStyle = "#c0601a"; x.beginPath(); x.arc(cx, cy, r * .2, 0, 7); x.fill(); }
+function ksLeaf(x, cx, cy, r, a) { x.save(); x.translate(cx, cy); x.rotate(a); x.fillStyle = "#4f9a4a"; x.beginPath(); x.ellipse(0, 0, r, r * .42, 0, 0, 7); x.fill(); x.restore(); }
+function ksDiyo(x, cx, cy, s) { x.fillStyle = "#b5582a"; x.beginPath(); x.ellipse(cx, cy, s, s * .42, 0, 0, Math.PI); x.fill(); x.fillStyle = "#e08a43"; x.beginPath(); x.ellipse(cx, cy, s, s * .16, 0, 0, 7); x.fill();
+  const g = x.createRadialGradient(cx, cy - s * .6, 2, cx, cy - s * .6, s * 1.4); g.addColorStop(0, "rgba(255,214,102,.55)"); g.addColorStop(1, "rgba(255,214,102,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy - s * .6, s * 1.4, 0, 7); x.fill();
+  x.fillStyle = "#f6b71c"; x.beginPath(); x.moveTo(cx, cy - s * 1.1); x.quadraticCurveTo(cx + s * .32, cy - s * .45, cx, cy - s * .12); x.quadraticCurveTo(cx - s * .32, cy - s * .45, cx, cy - s * 1.1); x.fill(); }
+function ksKite(x, cx, cy, s, c1, c2, rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.fillStyle = c1; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * .75, 0); x.lineTo(0, s); x.lineTo(-s * .75, 0); x.closePath(); x.fill();
+  x.fillStyle = c2; x.beginPath(); x.moveTo(0, -s); x.lineTo(s * .75, 0); x.lineTo(0, 0); x.closePath(); x.fill(); x.strokeStyle = "#7a5a3a"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, s); x.bezierCurveTo(s * .4, s * 1.6, -s * .4, s * 2.1, s * .2, s * 2.8); x.stroke(); x.restore(); }
+function ksBalloon(x, cx, cy, s, c) { x.strokeStyle = "#7a6a5a"; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy + s * 1.2); x.quadraticCurveTo(cx + s * .4, cy + s * 2.2, cx, cy + s * 3); x.stroke();
+  x.fillStyle = c; x.beginPath(); x.ellipse(cx, cy, s * .85, s * 1.1, 0, 0, 7); x.fill(); x.fillStyle = "rgba(255,255,255,.45)"; x.beginPath(); x.ellipse(cx - s * .3, cy - s * .4, s * .18, s * .3, -.4, 0, 7); x.fill(); }
+async function keepsakeCanvas(info, theme = "marigold", voice = null) {
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const T = KS_THEMES[theme] || KS_THEMES.marigold, W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;   // same paper every time
+  x.fillStyle = T.bg; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) { x.strokeStyle = `rgba(${110 + rnd() * 40},${80 + rnd() * 30},${40 + rnd() * 20},${.04 + rnd() * .06})`; x.lineWidth = .6 + rnd() * 1.4; const sx = rnd() * W, sy = rnd() * H, a = rnd() * 6.3, l = 8 + rnd() * 38;
+    x.beginPath(); x.moveTo(sx, sy); x.quadraticCurveTo(sx + Math.cos(a + 1) * l * .5, sy + Math.sin(a + 1) * l * .5, sx + Math.cos(a) * l, sy + Math.sin(a) * l); x.stroke(); }
+  for (let i = 0; i < 700; i++) { x.fillStyle = `rgba(90,60,30,${.05 + rnd() * .08})`; x.beginPath(); x.arc(rnd() * W, rnd() * H, .6 + rnd() * 1.8, 0, 7); x.fill(); }
+  // marigold border (every frame), with the frame's own extras
+  const M = 46; for (let px = M; px <= W - M; px += 62) { ksLeaf(x, px + 22, M - 18, 16, .5); ksLeaf(x, px + 20, H - M + 18, 16, -.5); ksFlower(x, px, M, 24, "#f39c12", "#f6b71c"); ksFlower(x, px, H - M, 24, "#f39c12", "#f6b71c"); }
+  for (let py = M + 62; py <= H - M - 62; py += 62) { ksLeaf(x, M - 18, py + 22, 16, 1.2); ksLeaf(x, W - M + 18, py + 22, 16, -1.2); ksFlower(x, M, py, 22, py % 124 ? "#e8742a" : "#f39c12", "#f6b71c"); ksFlower(x, W - M, py, 22, py % 124 ? "#e8742a" : "#f39c12", "#f6b71c"); }
+  if (theme === "tihar") [[150, 1215], [330, 1235], [750, 1235], [930, 1215]].forEach(([dx, dy]) => ksDiyo(x, dx, dy, 34));
+  if (theme === "dashain") { ksKite(x, 190, 470, 46, "#e2453c", "#f6b71c", -.3); ksKite(x, 900, 430, 36, "#2f6fd6", "#ffffff", .25); for (let k = 0; k < 9; k++) { x.strokeStyle = "#8cc63f"; x.lineWidth = 4; x.beginPath(); x.moveTo(470 + k * 16, 1270); x.quadraticCurveTo(475 + k * 16, 1225, 462 + k * 17, 1190 - (k % 3) * 12); x.stroke(); } }
+  if (theme === "birthday") { ksBalloon(x, 175, 500, 40, "#e2453c"); ksBalloon(x, 250, 455, 34, "#2f6fd6"); ksBalloon(x, 880, 520, 38, "#f6b71c"); ksBalloon(x, 950, 470, 30, "#2fa75a"); }
+  // greeting
+  const to = info.to || "the family", toNe = /hajuraama/i.test(to) ? "हजुरआमा" : /hajurba/i.test(to) ? "हजुरबा" : "परिवार";
+  x.textAlign = "left"; x.fillStyle = T.acc; x.font = "700 58px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText(`प्रिय ${toNe},`, 120, 200);
+  x.fillStyle = "#5c4630"; x.font = "italic 700 32px 'Nunito', sans-serif"; x.fillText(`Dear ${to === "the family" ? "family" : to},`, 124, 248);
+  // Pandu's stamp, a little tilted, with a postmark
+  x.save(); x.translate(860, 215); x.rotate(.07); x.fillStyle = "#fffdf6"; x.fillRect(-105, -125, 210, 250);
+  x.fillStyle = T.bg; for (let k = -105; k <= 105; k += 21) { x.beginPath(); x.arc(k, -125, 7, 0, 7); x.fill(); x.beginPath(); x.arc(k, 125, 7, 0, 7); x.fill(); } for (let k = -125; k <= 125; k += 21) { x.beginPath(); x.arc(-105, k, 7, 0, 7); x.fill(); x.beginPath(); x.arc(105, k, 7, 0, 7); x.fill(); }
+  x.strokeStyle = T.acc; x.lineWidth = 3; x.strokeRect(-88, -108, 176, 216); const pim = await ksImg(panduSrc("namaste") || panduSrc("wave")); if (pim) x.drawImage(pim, -80, -100, 160, 160);
+  x.fillStyle = T.acc; x.textAlign = "center"; x.font = "800 22px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText("सजिलो नेपाली", 0, 92); x.restore();
+  x.save(); x.translate(740, 300); x.strokeStyle = "rgba(60,50,80,.45)"; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 62, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 50, 0, 7); x.stroke();
+  x.fillStyle = "rgba(60,50,80,.55)"; x.textAlign = "center"; x.font = "800 15px 'Nunito', sans-serif"; const d = new Date(); x.fillText(d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }).toUpperCase(), 0, -6); x.fillText(String(d.getFullYear()), 0, 14);
+  for (let k = 0; k < 3; k++) { x.beginPath(); x.moveTo(70, -18 + k * 18); x.bezierCurveTo(100, -30 + k * 18, 120, -6 + k * 18, 160, -18 + k * 18); x.stroke(); } x.restore();
+  // the word(s) with their painted stickers
+  const ws = info.words.slice(0, info.phrase ? 1 : 3), pics = await Promise.all(ws.map(w => { const it = ksItem(w.ne); return ksImg(it && artFor(it)); }));
+  const ring = (im, cx, cy, r) => { x.fillStyle = "#fffaf0"; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); if (im) { x.save(); x.beginPath(); x.arc(cx, cy, r - 6, 0, 7); x.clip(); x.drawImage(im, cx - r + 6, cy - r + 6, (r - 6) * 2, (r - 6) * 2); x.restore(); }
+    x.strokeStyle = "#2a2f45"; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.strokeStyle = "rgba(42,47,69,.35)"; x.lineWidth = 2; x.beginPath(); x.arc(cx + 3, cy - 2, r + 8, .3, 5.6); x.stroke(); };
+  x.textAlign = "center";
+  if (ws.length === 1) { const w = ws[0]; ring(pics[0], 540, 560, 190);
+    x.fillStyle = "#1f2a44"; let fs = 104; do { x.font = `700 ${fs}px 'Baloo 2', 'Noto Sans Devanagari', sans-serif`; fs -= 6; } while (x.measureText(w.ne).width > 860 && fs > 46); x.fillText(w.ne, 540, 870);
+    if (w.rom) { x.fillStyle = "#1d4f9e"; x.font = "800 42px 'Nunito', sans-serif"; x.fillText(w.rom, 540, 935, 860); }
+    x.fillStyle = "#4a4036"; x.font = "800 38px 'Nunito', sans-serif"; x.fillText(`“${w.en}”`, 540, 995, 860);
+  } else { x.fillStyle = "#4a4036"; x.font = "800 40px 'Nunito', sans-serif"; x.fillText(`Today I learned ${info.line || ""}`.trim(), 540, 345, 860);
+    ws.forEach((w, i) => { const cx = ws.length === 2 ? 340 + i * 400 : 240 + i * 300; ring(pics[i], cx, 540, 118);
+      x.fillStyle = "#1f2a44"; let fs = 54; do { x.font = `700 ${fs}px 'Baloo 2', 'Noto Sans Devanagari', sans-serif`; fs -= 4; } while (x.measureText(w.ne).width > 280 && fs > 28); x.fillText(w.ne, cx, 720);
+      x.fillStyle = "#4a4036"; x.font = "800 28px 'Nunito', sans-serif"; x.fillText(w.en, cx, 765, 280); }); }
+  // the child's voice
+  if (voice) { const amp = await ksWave(voice), n = amp.length, bw = 10, gap = 6, tw = n * (bw + gap), x0 = 540 - tw / 2 + 60, y = 1080;
+    x.fillStyle = T.acc; x.font = "800 30px 'Nunito', sans-serif"; x.textAlign = "left"; x.fillText("🔊", 540 - tw / 2 - 10, y + 12);
+    amp.forEach((a, i) => { const h = 8 + a * 64; x.fillStyle = i % 2 ? T.acc : "#e8742a"; x.globalAlpha = .85; x.beginPath(); x.roundRect ? x.roundRect(x0 + i * (bw + gap), y - h / 2, bw, h, 5) : x.rect(x0 + i * (bw + gap), y - h / 2, bw, h); x.fill(); }); x.globalAlpha = 1;
+    x.textAlign = "center"; x.fillStyle = "#5c4630"; x.font = "700 26px 'Nunito', sans-serif"; x.fillText(`${me().name}'s own voice comes with this card`, 540, y + 66, 860); }
+  // with love
+  x.textAlign = "right"; x.fillStyle = T.acc; x.font = "700 46px 'Baloo 2', 'Noto Sans Devanagari', sans-serif"; x.fillText("माया सहित,", 960, voice ? 1185 : 1120);
+  x.fillStyle = "#1f2a44"; x.font = "800 40px 'Nunito', sans-serif"; x.fillText(me().name, 960, voice ? 1232 : 1172, 600);
+  x.textAlign = "center"; x.fillStyle = "rgba(92,70,48,.75)"; x.font = "700 22px 'Nunito', sans-serif"; x.fillText(`Sajilo Nepali · ${SITE}`, 540, H - 92);
+  return c;
+}
 async function shareCanvas(info) {
+  if (featureOn("keepsake")) { const s = S.share || {}; return keepsakeCanvas(info, ksThemeOK(s.theme) ? s.theme : "marigold", s.voice || null); }
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
   const c = document.createElement("canvas"); c.width = 1080; c.height = 1080; const x = c.getContext("2d");
   x.fillStyle = "#fff8e8"; x.fillRect(0, 0, 1080, 1080);
@@ -5011,11 +5094,13 @@ async function openShareCard(src) {
   const info = shareInfo(src); S.share = { info, src, url: null }; S.screen = "share"; render(); window.scrollTo(0, 0);
   const c = await shareCanvas(info); S.share.canvas = c; S.share.url = c.toDataURL("image/png"); if (S.screen === "share") render();
 }
+async function ksRedraw() { const s = S.share; if (!s) return; const c = await shareCanvas(s.info); if (S.share !== s) return; s.canvas = c; s.url = c.toDataURL("image/png"); if (S.screen === "share") render(); }
 const shareMsg = () => { const s = S.share; return `${me().name} learned ${s.info.line} ${s.info.words.map(w => `${w.ne} = ${w.en}`).join(" · ")} 🇳🇵 ${SITE_URL}`; };
 function renderShare() {
   const s = S.share, msg = encodeURIComponent(shareMsg());
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📮 A postcard for the family</h2></div>
-    <div class="sc-prev">${s.url ? `<img src="${s.url}" alt="Postcard: today ${esc(me().name)} learned ${esc(s.info.line)}">` : `<p class="note">Painting your postcard…</p>`}</div>
+    <div class="sc-prev${featureOn("keepsake") && s.voice ? " ks-voice" : ""}">${s.url ? `<img src="${s.url}" alt="Postcard: today ${esc(me().name)} learned ${esc(s.info.line)}">` : `<p class="note">Painting your postcard…</p>`}</div>
+    ${featureOn("keepsake") ? `<div class="ks-themes" role="group" aria-label="Postcard frame">${Object.entries(KS_THEMES).map(([k, T]) => `<button class="chip ks-th${(s.theme || "marigold") === k ? " on" : ""}" type="button" data-kstheme="${k}" aria-pressed="${(s.theme || "marigold") === k}">${ksThemeOK(k) ? "" : "🔒 "}${T.en} <span lang="ne">${T.ne}</span></button>`).join("")}</div>` : ""}
     <p class="note" style="margin:0">Send it to Hajuraama, Hajurbaa, Kaka or Phupu with one tap.</p>
     ${s.info.phrase && featureOn("phrase-postcard") ? `<div class="sc-voice"><button class="chip" type="button" id="shareVoice">🎤 ${s.voice ? "Record again" : "Add my voice (3 seconds)"}</button>${s.voice ? `<button class="chip" type="button" id="shareVoicePlay">▶ Hear my voice</button><small>✓ ${s.fromEcho ? "Your 🎤 Try it voice" : "Your voice"} goes with the postcard</small>` : ""}</div>` : ""}
     <div class="sc-btns">
@@ -5551,6 +5636,7 @@ async function recordShareVoice(btn) {
   const tick = setInterval(() => { n--; if (n > 0) btn.textContent = `🔴 Say it now… ${toDeva(n)}`; }, 1000);
   await new Promise(r => setTimeout(r, 3000)); clearInterval(tick); rec.stop(); await stopped; stream.getTracks().forEach(t => t.stop());
   const type = rec.mimeType || "audio/webm"; S.share.voice = new Blob(chunks, { type }); S.share.voiceUrl && URL.revokeObjectURL(S.share.voiceUrl); S.share.voiceUrl = URL.createObjectURL(S.share.voice); S.share.fromEcho = false; beep("good"); render();
+  if (featureOn("keepsake")) ksRedraw();   // the card now carries the voice's waveform
 }
 
 /* ---------- 1.3 taps (returns true when handled) ---------- */
@@ -5851,6 +5937,8 @@ document.addEventListener("click", e => {
   if (t.id === "czHear") { couchSay(0); return; }
   if (t.id === "goCouch") { const id = S.sheet; S.sheet = null; startCouch(id); return; }
   if (t.id === "openCouch") { const id = couchLesson(); if (id) startCouch(id); return; }
+  if (t.dataset.kstheme) { const k = t.dataset.kstheme; if (!ksThemeOK(k)) { if (!NATIVE) { const m = document.getElementById("scMsg"); if (m) m.textContent = "Tihar, Dashain and Birthday frames come with the Family Pass in the app."; return; } askForPass(); return; }
+    S.share.theme = k; beep("tap"); render(); ksRedraw(); return; }   // 1.6 keepsake frame
   if (t.dataset.nwsay) { say(t.dataset.nwsay, t); t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop"); return; }   // 1.6 nepal-walk tap spot
   if (t.id === "openSafety") { S.safety = true; beep("tap"); render(); return; }
   if (t.id === "safetyClose") { S.safety = false; render(); return; }
