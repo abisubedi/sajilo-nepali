@@ -172,6 +172,38 @@ html.ui-alive-pics:not(.still) .cho-scene.painted { animation: alPan 26s ease-in
 .ch-goal b { font-size: 16px; }
 .ch-pride { background: var(--snow); background-image: var(--paper); color: var(--ink); border: 3px solid #f6b71c; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; animation: pop .5s ease-out; }
 .ch-pride p { margin: 0; } .chp-h { font-size: 17px; } .chp-now { font-weight: 800; color: var(--muted); }
+/* 1.6 fit-q: answers in view without scrolling */
+html.ui-fit-q .match { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--n, 4), auto); grid-auto-flow: column; gap: 8px 10px; }
+html.ui-fit-q .match .col { display: contents; }
+html.ui-fit-q .match .opt { min-height: 0; height: 100%; }
+html.ui-fit-q body.lv-big .match .opt { padding: 6px 10px; min-height: 58px; }
+html.ui-fit-q body.lv-big .match .col:last-child .opt { flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; }
+html.ui-fit-q body.lv-big .match .opt .has-art .wpic { width: 46px; height: 46px; }
+html.ui-fit-q body.lv-big .match .opt .ne { font-size: 24px; }
+html.ui-fit-q .prompt { flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 12px; gap: 6px 10px; }
+html.ui-fit-q .prompt:not(.matra-sum):not(.order-prompt) > * { flex-basis: 100%; }
+html.ui-fit-q .prompt:has(> .build-art) > .en { order: -1; } html.ui-fit-q .prompt > .build-art { width: 64px; height: 64px; }
+html.ui-fit-q body.lv-big .answer { min-height: 54px; } html.ui-fit-q body.lv-big .bank { margin-bottom: 6px; } html.ui-fit-q .wo-hint { margin: 6px 0; }
+html.ui-fit-q section.q.tight .wo-hint { font-size: 13px; padding: 4px 8px; } html.ui-fit-q section.q.tight .prompt > .build-art { width: 48px; height: 48px; }
+html.ui-fit-q section.q.tight .bank .tile { padding: 4px 10px; }
+html.ui-fit-q .prompt:not(.matra-sum):not(.order-prompt) > :is(.say, .letter-big, .build-art) { flex-basis: auto; }
+html.ui-fit-q .prompt > .letter-big { font-size: 80px; margin-right: 6px; }
+html.ui-fit-q body.lv-big .opt .has-art .wpic { width: 74px; height: 74px; }
+html.ui-fit-q body.lv-big .opt { padding: 8px 8px; min-height: 0; }
+html.ui-fit-q body.lv-big .prompt .has-art .wpic { width: 80px; height: 80px; }
+html.ui-fit-q body.lv-big .opt .letter-big { font-size: 48px; }
+html.ui-fit-q section.q.tight .prompt { padding: 8px 10px; gap: 4px 8px; }
+html.ui-fit-q section.q.tight .prompt .ne { font-size: 34px; } html.ui-fit-q section.q.tight .prompt .has-art .wpic { width: 60px; height: 60px; }
+html.ui-fit-q section.q.tight .prompt > .letter-big { font-size: 60px; }
+html.ui-fit-q section.q.tight .opt .has-art .wpic { width: 58px !important; height: 58px !important; }
+html.ui-fit-q section.q.tight .opts { gap: 8px; } html.ui-fit-q section.q.tight .opt { padding: 6px; }
+html.ui-fit-q section.q.tight .match .opt .has-art .wpic { width: 40px !important; height: 40px !important; }
+@media (orientation: landscape) and (max-height: 500px) {   /* fit-q on a phone turned sideways: flat pair rows with small pictures */
+  html.ui-fit-q .match { gap: 6px 10px; } html.ui-fit-q .match .opt, html.ui-fit-q body.lv-big .match .opt, html.ui-fit-q body:not(.lv-big) .match .opt { min-height: 0; padding: 3px 10px; flex-direction: row; justify-content: center; gap: 8px; }
+  html.ui-fit-q .match .opt .has-art .wpic, html.ui-fit-q body:not(.lv-big) .match .opt .has-art .wpic { width: 34px !important; height: 34px !important; }
+  html.ui-fit-q body:not(.lv-big) .match .opt .has-art .wpic { width: 52px !important; height: 52px !important; }
+  html.ui-fit-q .match .opt .ne { font-size: 20px !important; } html.ui-fit-q .match .opt .rom { display: none; } html.ui-fit-q section.q > .ask { margin: 2px 0 6px; }
+}
 #offlineAudio.ready { background: var(--good-bg, #dff3d6); border-color: #7cbf6a; color: #24502a; }
 /* Android draws the app edge to edge: give the status bar a solid backing so the page never scrolls under the clock and icons */
 html.android body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); background: var(--sky); z-index: 25; pointer-events: none; }
@@ -1989,12 +2021,13 @@ const FEATURES_NOT_IN_APP_YET = [
   "keepsake", // keepsake postcards: Lokta-paper card with a marigold border, the word's painted sticker, Pandu's postage stamp and the child's voice as a waveform (shared with the picture); frames Marigold (free) and Tihar, Dashain, Birthday (Family Pass)
   "ch-open", // the first time in a chapter: step into its painting, tap 3 glowing things to hear them, see "By the end of this chapter you'll say…" with 🔊 and 🎤, a kickoff stamp (+3 ⭐)
   "ch-pride", // a finished chapter gets a pride card on the finish screen: "Now <name> can say…" (🔊) and "💌 Send Hajuraama my chapter card" (a keepsake postcard)
+  "fit-q", // lessons: every answer fits above the Check bar without scrolling: matching pairs in aligned rows (picture beside its word), Listen and the turtle side by side, smaller pictures for Big learners, and a tighter step if it still does not fit
   "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home", "nepal-walk", "alive-pics"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home", "nepal-walk", "alive-pics", "fit-q"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 /* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
 const NEW16 = new Set();
 if (featureOn("more-16")) {
@@ -3939,6 +3972,15 @@ const ROOM_TALK = { "दियो": ["साँझमा दियो बाल"
   "किताब": ["मसँग किताब छ", "masanga kitaab chha", "I have a book."], "झोला": ["मसँग झोला छ", "masanga jhola chha", "I have a bag."], "चरा": ["चरा रूखमा छ", "charaa rukhmaa chha", "The bird is in the tree."] };
 function optBtn(i, inner, key) { return `<button class="opt" type="button" data-i="${i}"${key ? ` data-optsay="${esc(key)}"` : ""}>${inner}</button>`; }
 
+/* 1.6 fit-q: every answer in view without scrolling. The CSS does most of it; if the lowest answer still sits under the
+   Check bar (long words, a small phone), the question tightens one step (smaller pictures, flatter prompt). */
+function fitQuestion() {
+  const q = document.querySelector("section.q"); if (!q) return; q.classList.remove("tight");
+  const over = () => { const opts = [...q.querySelectorAll(".opts .opt, .match .opt, .tiles button, .tile")].filter(e => e.offsetParent); if (!opts.length) return false;
+    const fb = document.querySelector(".feedback"), limit = fb && getComputedStyle(fb).position !== "static" ? fb.getBoundingClientRect().top : innerHeight;
+    return Math.max(...opts.map(e => e.getBoundingClientRect().bottom)) > limit - 4; };
+  if (over()) q.classList.add("tight");
+}
 function renderQuestion() {
   const q = S.queue[0], l = S.lesson; S.answered = false; S.sel = null;
   let body = "", autoKey = null, needsCheck = true;
@@ -4015,7 +4057,7 @@ function renderQuestion() {
     needsCheck = false;
     S.matchLeft = shuffle(q.items); S.matchRight = shuffle(q.items); S.pairs = 0; S.pickL = null; S.pickR = null;
     body = `<p class="ask">Tap the pairs that match</p>
-      <div class="match"><div class="col">${S.matchLeft.map((o, i) => `<button class="opt" type="button" data-l="${i}">${P.level !== "big" ? `<span class="m-spk" aria-hidden="true">🔊</span>` : ""}<span class="ne" lang="ne">${esc(o.ne)}</span><span class="rom">${esc(o.rom)}</span></button>`).join("")}</div>
+      <div class="match" style="--n:${q.items.length}"><div class="col">${S.matchLeft.map((o, i) => `<button class="opt" type="button" data-l="${i}">${P.level !== "big" ? `<span class="m-spk" aria-hidden="true">🔊</span>` : ""}<span class="ne" lang="ne">${esc(o.ne)}</span><span class="rom">${esc(o.rom)}</span></button>`).join("")}</div>
       <div class="col">${S.matchRight.map((o, i) => `<button class="opt" type="button" data-r="${i}">${picHTML(o, 34)}<span class="en">${esc(o.en)}</span></button>`).join("")}</div></div>`;
   } else if (q.type === "matra") {
     body = `<p class="ask">✨ Matra magic: join the letter and the vowel sign!</p>
@@ -4062,6 +4104,7 @@ function renderQuestion() {
     ? `<div class="feedback" id="fb"><button class="go" type="button" id="next" disabled>${learnLabel(0)}</button></div>`
     : `<div class="feedback" id="fb"><button class="go" type="button" id="check" ${needsCheck ? "disabled" : ""}>Check</button></div>`;
   $("#app").innerHTML = `${lessonTop()}<section class="q">${body}</section>${footer}`;
+  if (featureOn("fit-q")) fitQuestion();
   if (q.type === "trace") setupTrace(q.item);
   if (q.type === "typeMeaning") { const inp = $("#typed"); inp.focus(); inp.oninput = () => { $("#check").disabled = !inp.value.trim(); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) checkTyped(); }; }
   S.retried = false; idleClear();
