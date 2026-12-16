@@ -171,6 +171,7 @@ html.ui-alive-pics:not(.still) .cho-scene.painted { animation: alPan 26s ease-in
 .ch-goal { display: block; margin: 6px 0 2px; padding: 4px 10px; border: 0; border-radius: 99px; background: #fff3cf; color: #5a3b00; font: 700 14px var(--body, inherit); text-align: left; cursor: pointer; }
 .ch-goal b { font-size: 16px; }
 .ch-pride { background: var(--snow); background-image: var(--paper); color: var(--ink); border: 3px solid #f6b71c; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; animation: pop .5s ease-out; }
+.chp-home { background: #eef7e8; border: 2px dashed #7cbf6a; border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; } .chp-home small { color: #3c5a32; font-weight: 700; }
 .ch-pride p { margin: 0; } .chp-h { font-size: 17px; } .chp-now { font-weight: 800; color: var(--muted); }
 /* 1.6 fit-q: answers in view without scrolling */
 html.ui-fit-q .match { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--n, 4), auto); grid-auto-flow: column; gap: 8px 10px; }
@@ -204,6 +205,11 @@ html.ui-fit-q section.q.tight .match .opt .has-art .wpic { width: 40px !importan
   html.ui-fit-q body:not(.lv-big) .match .opt .has-art .wpic { width: 52px !important; height: 52px !important; }
   html.ui-fit-q .match .opt .ne { font-size: 20px !important; } html.ui-fit-q .match .opt .rom { display: none; } html.ui-fit-q section.q > .ask { margin: 2px 0 6px; }
 }
+.weekly { display: block; width: 100%; text-align: left; margin: 0 0 10px; padding: 12px 16px; padding-right: 96px; position: relative; border-radius: 18px; border: 3px solid #7b5cd6; background: linear-gradient(135deg, #f3eeff, #e2d8ff); color: #1f2a44; cursor: pointer; }
+.weekly::after { content: "▶ Go"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: #5b3fc4; color: #fff; font: 800 15px var(--display); padding: 9px 14px; border-radius: 999px; box-shadow: 0 3px 0 #3a2789; }
+.weekly.done::after { content: "Again"; background: #fff; color: #5b3fc4; box-shadow: 0 3px 0 #b9a8ee; }
+.weekly .wk-k { display: block; font: 800 14px var(--display); color: #4a32a8; } .weekly b { display: block; font: 800 19px var(--display); margin: 2px 0; } .weekly small { color: #3d3560; font-weight: 700; }
+.wk-cup { display: flex; gap: 12px; align-items: center; justify-content: center; background: #f3eeff; border: 2px solid #b9a8ee; border-radius: 18px; padding: 10px 14px; color: #1f2a44; } .wk-cup span { font-size: 48px; } .wk-cup p { margin: 0; text-align: left; }
 #offlineAudio.ready { background: var(--good-bg, #dff3d6); border-color: #7cbf6a; color: #24502a; }
 /* Android draws the app edge to edge: give the status bar a solid backing so the page never scrolls under the clock and icons */
 html.android body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); background: var(--sky); z-index: 25; pointer-events: none; }
@@ -2022,6 +2028,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "ch-open", // the first time in a chapter: step into its painting, tap 3 glowing things to hear them, see "By the end of this chapter you'll say…" with 🔊 and 🎤, a kickoff stamp (+3 ⭐)
   "ch-pride", // a finished chapter gets a pride card on the finish screen: "Now <name> can say…" (🔊) and "💌 Send Hajuraama my chapter card" (a keepsake postcard)
   "fit-q", // lessons: every answer fits above the Check bar without scrolling: matching pairs in aligned rows (picture beside its word), Listen and the turtle side by side, smaller pictures for Big learners, and a tighter step if it still does not fit
+  "weekly", // Pandu's challenge of the week in the Play Room: a new 8-word round every Monday from a chapter the child has started; first win of the week gives +20 stars and a weekly trophy
   "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
@@ -2944,6 +2951,7 @@ function chGoal(c) {
   const its = chVisLessons(c).flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && it.en && !/\[/.test(it.ne) && AUDIO[K(it.ne)]));
   return its.find(it => it.ne === CH_GOAL[c.id]) || [...its].reverse().find(it => /\s/.test(it.ne.trim())) || its[its.length - 1] || null;
 }
+const CH_HELLO = {"home": "मेरो घरमा स्वागत छ! चम्किने तीनवटा चित्र छोऊ।", "nature": "प्रकृतिको यात्रामा जाऔँ! चम्किने तीनवटा चित्र छोऊ।", "me": "आज आफ्नै बारेमा सिकौँ! चम्किने तीनवटा चित्र छोऊ।", "play": "बाहिर खेल्न जाऔँ! चम्किने तीनवटा चित्र छोऊ।", "culture": "हाम्रो संस्कृतिमा स्वागत छ! चम्किने तीनवटा चित्र छोऊ।", "school": "स्कूल जाने बेला भयो! चम्किने तीनवटा चित्र छोऊ।", "talk": "आऊ, गफ गरौँ! चम्किने तीनवटा चित्र छोऊ।", "letters": "अक्षरको संसारमा स्वागत छ! चम्किने तीनवटा चित्र छोऊ।", "words": "शब्दको संसारमा जाऔँ! चम्किने तीनवटा चित्र छोऊ।", "toys": "मेरा खेलौना हेर! चम्किने तीनवटा चित्र छोऊ।", "nepal-geo": "हाम्रो नेपाल घुम्न जाऔँ! चम्किने तीनवटा चित्र छोऊ।", "kitchen-sci": "भान्सामा स्वागत छ! चम्किने तीनवटा चित्र छोऊ।", "first-steps": "पहिलो पाइला चालौँ! चम्किने तीनवटा चित्र छोऊ।"};   // Pandu's welcome in the opener (recorded in audio-16.js)
 function choWanted(id) {
   if (!featureOn("ch-open") || S.screen === "chopen") return false;
   const c = chOf(id); if (!c || (P.chOpen || {})[c.id]) return false;
@@ -2955,7 +2963,8 @@ function openChapterOpener(id) {
   const pool = [...(first.items || []).filter(art), ...chVisLessons(c).filter(l => l.id !== id).flatMap(l => (l.items || []).filter(art))];
   const spots = []; for (const it of pool) if (!spots.some(x => x.ne === it.ne) && spots.length < 3) spots.push(it);
   S.cho = { ch: c.id, lesson: id, spots, found: [], goal: chGoal(c) }; S.screen = "chopen"; render(); window.scrollTo(0, 0);
-  if (AUDIO[K(c.ne)]) setTimeout(() => { if (S.screen === "chopen") say(K(c.ne)); }, 900);
+  const hello = CH_HELLO[c.id] && AUDIO[K(CH_HELLO[c.id])] ? K(CH_HELLO[c.id]) : AUDIO[K(c.ne)] ? K(c.ne) : null;
+  if (hello) setTimeout(() => { if (S.screen === "chopen") say(hello); }, 900);
 }
 function renderChapterOpener() {
   const C = S.cho, c = window.CHAPTERS.find(x => x.id === C.ch), l = window.LESSONS.find(x => x.id === C.lesson), pal = NW_SCENE[c.id] || ["#e8f4ff", "#cfe3f7", "#9cbfe0"];
@@ -3924,6 +3933,39 @@ function couchTap(side, k, btn) {
     PL.team = (PL.team || 0) + 1; savePlayers(); bumpStreak(); P.xp += 15; save();   // same reward as a Team round
     S.lesson = { ...C.l, team: true }; S.couch = null; S.screen = "done"; render(); }, 1700);
 }
+/* 1.6 weekly: Pandu's challenge of the week. Every Monday a new 8-word round from one chapter the child has started
+   (a different chapter each week, cycling), listening and meaning questions mixed. The first win of the week gives
+   +20 ⭐ and a weekly trophy (P.weekly[<monday>]); it can be played again for practice. */
+function weekStart(d = new Date()) { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; }
+const weekKey = () => dayKey(weekStart());
+function weeklyPlan() {
+  const vis = visibleLessons(), chs = window.CHAPTERS.filter(c => vis.some(l => c.lessons.includes(l.id)));
+  const started = chs.filter(c => vis.some(l => c.lessons.includes(l.id) && P.stars[starKey(l.id)]));
+  const pool = started.length ? started : chs.slice(0, 1); if (!pool.length) return null;
+  const n = Math.round(weekStart().getTime() / 864e5 / 7), c = pool[n % pool.length];
+  const its = chVisLessons(c).flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && it.en && !/\[/.test(it.ne) && artFor(it) && AUDIO[K(it.ne)]));
+  const uniq = []; for (const it of its) if (!uniq.some(x => x.en === it.en || x.ne === it.ne)) uniq.push(it);
+  if (uniq.length < 4) return null;
+  let seed = n * 9301 + 49297; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const pick = uniq.map(it => [rnd(), it]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 8);
+  return { c, items: pick, pool: uniq, days: 7 - ((new Date().getDay() + 6) % 7) };
+}
+function weeklyCardHTML() {
+  if (!featureOn("weekly")) return ""; const w = weeklyPlan(); if (!w) return "";
+  const done = !!(P.weekly || {})[weekKey()], cups = Object.keys(P.weekly || {}).length;
+  return `<button class="weekly${done ? " done" : ""}" type="button" id="weeklyGo"><span class="wk-k">🏆 <span lang="ne">पाण्डुको चुनौती</span> · Pandu's challenge of the week</span>
+    <b>${esc(w.c.en)} · <span lang="ne">${toDeva(w.items.length)}</span> words</b>
+    <small>${done ? `✓ Won this week! A new challenge in ${w.days} day${w.days === 1 ? "" : "s"}.` : "Win it for +20 ⭐ and a weekly trophy"}${cups ? ` · 🏆 × ${cups}` : ""}</small></button>`;
+}
+function startWeekly() {
+  const w = weeklyPlan(); if (!w) return;
+  const big = P.level === "big", types = big ? ["listen", "pickNepaliText", "pickMeaning", "listen"] : ["listen", "pickMeaning"];
+  S.lesson = { id: "weekly", title: "Pandu's challenge", ne: "पाण्डुको चुनौती", weekly: true, ch: w.c.id };
+  S.queue = w.items.map((it, i) => { const type = types[i % types.length], others = w.pool.filter(x => x !== it && x.en !== it.en);
+    return { type, item: it, opts: shuffle([it, ...pickN(others, LV().options - 1)]) }; });
+  S.total = S.queue.length; S.done = 0; S.hearts = Infinity; S.mistakes = 0; S.answered = false; S.newPic = null;
+  S.play = false; S.screen = "lesson"; beep("tap"); render(); window.scrollTo(0, 0);
+}
 function startChallenge() {
   const w = wordOfDay(); if (!w) return;
   const it = w.it, pool = (w.l.items || []).filter(x => x !== it && typeof x.ne === "string" && !x.word && x.en && x.en !== it.en);
@@ -4420,6 +4462,10 @@ function nextStep() {
     PL.team = (PL.team || 0) + 1; savePlayers(); bumpStreak(); P.xp += 15; save();
     S.screen = "done"; render(); say(K(window.PHRASES.wellDone)); return;
   }
+  if (!S.queue.length && S.lesson.weekly) {
+    P.weekly = P.weekly || {}; S.weeklyFirst = !P.weekly[weekKey()]; if (S.weeklyFirst) { P.weekly[weekKey()] = { day: today(), perfect: !S.mistakes }; P.xp += 20; }
+    bumpStreak(); save(); S.screen = "done"; render(); say(K(window.PHRASES.wellDone)); return;
+  }
   if (!S.queue.length && S.lesson.challenge) {
     S.chalFirst = P.chalDay !== today(); if (S.chalFirst) { P.chalDay = today(); P.xp += 10; }
     bumpStreak(); save(); S.screen = "done"; render(); say(K(window.PHRASES.wellDone)); return;
@@ -4458,6 +4504,16 @@ function renderDone() {
     confetti(); beep("done");
     return;
   }
+  if (S.lesson.weekly) {
+    const cups = Object.keys(P.weekly || {}).length, c = window.CHAPTERS.find(x => x.id === S.lesson.ch);
+    $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🏆 Pandu's challenge won!</h2>
+      <p>${c ? `<b>${esc(c.en)}</b> · ` : ""}${S.mistakes ? `${toDeva(S.total - Math.min(S.mistakes, S.total))}/${toDeva(S.total)} right first time` : "Perfect, no mistakes!"}</p>
+      <div class="wk-cup"><span aria-hidden="true">🏆</span><p><b>${S.weeklyFirst ? "+20 ⭐ and a new weekly trophy!" : "Trophy already won this week. Great practice!"}</b><br>Weekly trophies: <b lang="ne">${toDeva(cups)}</b></p></div>
+      <p class="ctx">A new challenge every Monday.</p>
+      <button class="go" type="button" id="home"><span lang="ne">ल जाऔँ!</span> · Let's go</button><button class="chip" type="button" id="weeklyGo">Play it again</button></section>`;
+    if (S.weeklyFirst || !S.mistakes) confetti(); beep("done");
+    return;
+  }
   if (S.lesson.challenge) {
     const it = S.lesson.word.it;
     $("#app").innerHTML = `<section class="done">${pandu(panduSrc("cheer") ? "cheer" : "wave", "pop")}<h2>🎯 Challenge complete!</h2>
@@ -4490,7 +4546,7 @@ function renderDone() {
     ${S.earned === 3 ? `<div class="share-card"><p><b>Share your score with Aama or Baba!</b></p><p class="share-text" id="shareText">${esc(shareText())}</p>
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
     ${featureOn("share-card") && S.lesson && S.lesson.id ? `<button class="chip primary sc-open" type="button" data-sharecard="l:${S.lesson.id}">📮 Make a “Today I learned” postcard</button>` : ""}
-    ${missionHTML()}
+    ${chPrideHTML() ? "" : missionHTML()}
     ${navFirst ? "" : doneNav}${S.lesson && (S.lesson.items || S.lesson.sentences) && !S.lesson.letters ? `<button class="chip" type="button" id="sendPostcard">💌 Postcard for Hajuraama</button>` : ""}
     ${chapterFootHTML()}</section>`;
   if (S.earned === 3 || newSeal) confetti(); beep("done"); famCheer();
@@ -5493,6 +5549,8 @@ function chPrideHTML() {
   const g = chGoal(ch);
   return `<div class="ch-pride"><p class="chp-h">🏅 <b>Chapter ${choNum(ch)} complete!</b> <span lang="ne">${esc(ch.ne)}</span> · ${esc(ch.en)}</p>
     ${g ? `<p class="chp-now">Now ${esc(me().name)} can say:</p><button class="phrase cho-phrase" type="button" data-say="${esc(K(g.ne))}"><span class="ne" lang="ne">${esc(g.ne)}</span>${romOn() ? `<span class="rom">${esc(g.rom || "")}</span>` : ""}<small>${esc(g.en)}</small><span class="phrase-spk" aria-hidden="true">🔊</span></button>` : ""}
+    ${g ? (() => { const said = (P.chSaid || {})[ch.id]; return `<div class="chp-home"><p>🏡 <b>Say it to someone at home today!</b> Aama, Baba, Hajuraama or Didi.</p><small>For grown-ups: tap when you hear ${esc(me().name)} say it.</small>
+      <button class="chip${said ? "" : " primary"} chp-said" type="button" id="chSaid" data-ch="${ch.id}"${said ? " disabled" : ""}>${said ? "🎉 Said at home! +5 ⭐" : "✓ They said it! (+5 ⭐)"}</button></div>`; })() : ""}
     ${featureOn("share-card") ? `<button class="go chp-send" type="button" data-sharecard="c:${ch.id}">💌 Send Hajuraama my chapter card</button>` : ""}</div>`;
 }
 /* 1.6 rate-16: the foot of the finish screen when a chapter has just been finished. Nothing pops up over the celebration:
@@ -5655,7 +5713,8 @@ function play14HTML() {
   const g = gotdId(), gm = (T[g] || "").match(/<b>(.*?)<\/b>/), gn = gm ? gm[1].replace(/ <i.*$/, "") : "", done = P.gotdDay === today();
   const gotd = g && T[g] ? `<button class="gotd${done ? " done" : ""}" type="button" data-gotd="${g}"><span class="gotd-k">${ic("target", "🎯")} <span lang="ne">आजको खेल</span> · Game of the day</span><b>${gn}</b><small>${done ? "✓ Played today! Play again any time." : "Play a round today for +5 ⭐"}</small></button>` : "";
   const sf = featureOn("more-16") && window.SAFETY_16 ? `<button class="sf-quick" type="button" id="openSafety"><span class="sf-q-ico" aria-hidden="true">🆘</span><span><b>Health &amp; safety phrases</b><small>Hospital, getting help, "I'm lost" · tap to hear</small></span><span aria-hidden="true">›</span></button>` : "";
-  const body = `${little ? "" : sf}${gotd}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}${little ? sf : ""}`;
+  const wk = weeklyCardHTML();
+  const body = `${little ? "" : sf}${gotd}${wk}${nw}${little ? S1 + S2 + S4 + S5 + S3 : S2 + S3 + S4 + S5 + S1}${ft}${little ? sf : ""}`;
   if (playPageOn()) return `<section class="play-page" id="playPage" aria-labelledby="ppTitle"><div class="pp-top"><button class="pp-back" type="button" id="playToLearn"><span aria-hidden="true">←</span> <span lang="ne">सिकौँ</span> · Back to chapters</button></div>
     <h2 class="pp-title" id="ppTitle">🎪 <span lang="ne">खेलौँ</span> · Play Room</h2>${body}</section>`;
   return `<div class="sheet-back" id="playBack"></div><div class="sheet players play-sheet" id="playSheet" role="dialog" aria-modal="true" aria-label="Play">
@@ -5666,6 +5725,7 @@ function play14HTML() {
 const carQuick = () => featureOn("car-pace") && P.carPace === "quick";
 function click14(t) {
   if (S.calHub && t.closest(".cal-sheet") && t.id !== "calClose") S.calHub = false;   // a button in the calendar sheet opens its screen; the sheet closes behind it
+  if (t.id === "weeklyGo") { startWeekly(); return true; }
   if (t.dataset.carpace) { P.carPace = t.dataset.carpace; save(); renderCar(); beep("tap"); return true; }
   if (t.dataset.calhub) { S.calHub = true; render(); return true; }
   if (t.id === "calClose") { S.calHub = false; render(); return true; }
@@ -6059,6 +6119,8 @@ document.addEventListener("click", e => {
   if (t.id === "openRoom") { S.stickers = false; S.screen = "room"; render(); window.scrollTo(0, 0); return; }
   if (t.id === "roomClear") { P.room = []; save(); renderRoom(); return; }
   if (t.id === "mbadgeOpen") { S.screen = "mbadge"; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "chSaid") { const ch = t.dataset.ch; P.chSaid = P.chSaid || {}; if (!P.chSaid[ch]) { P.chSaid[ch] = today(); P.missionDay = today(); P.xp += 5; save(); }   // 1.6 ch-pride: counts as today's real-life mission too
+    t.disabled = true; t.classList.remove("primary"); t.textContent = "🎉 Said at home! +5 ⭐"; beep("good"); if (FAM[K("स्याबास!")]) say(K("स्याबास!")); confetti(); return; }
   if (t.id === "missionDone") { P.missionDay = today(); P.xp += 5; save(); beep("good"); t.disabled = true; t.classList.remove("primary"); t.textContent = "✓ You said it today! +5 ⭐"; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) confetti(); return; }
   if (t.id === "goKin") { S.sheet = null; S.screen = "kin"; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.kin) {
