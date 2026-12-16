@@ -141,6 +141,37 @@ button:focus-visible { outline: 3px solid var(--flag-blue); outline-offset: 3px;
 @media (max-width: 600px) { .jump.jump-big .jump-pill[data-jump] { flex-basis: calc((100% - (var(--cn, 5) - 1) * 5px) / var(--cn, 5)); } }
 .jump.jump-mini { position: fixed; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(calc(-110% - max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)))); transition: transform .2s ease; }   /* hidden: clear of the status bar too, so it never peeks out under the clock */
 body.show-mini .jump.jump-mini { transform: none; }
+/* 1.6 ch-open: the chapter opener */
+.cho { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 18px; min-height: calc(100dvh - 40px); }
+.cho-tease { margin: 0; text-align: center; font-weight: 700; color: var(--muted); } html.eve .cho-tease { color: #c9d2e6; }
+.cho-top { display: flex; justify-content: space-between; align-items: center; } .cho-top small { font-weight: 800; color: var(--muted); }
+html.eve .cho-top small, html.eve .cho-title em { color: #c9d2e6; } html.eve .cho-title, html.eve .cho-ask { color: #eef2fa; } html.eve .cho-top .link-btn { color: #c9d2e6; }
+.cho-title { margin: 0; display: flex; flex-direction: column; font: 800 30px/1.2 var(--display); } .cho-title em { font: 700 17px var(--body, inherit); font-style: normal; color: var(--muted); }
+.cho-scene { position: relative; height: min(46vh, 340px); border-radius: 22px; overflow: hidden; border: 3px solid var(--line); background: linear-gradient(180deg, var(--s1) 0 45%, var(--s2) 45% 75%, var(--s3) 75%); box-shadow: 0 4px 0 rgba(31,42,68,.12); }
+.cho-scene.painted { background: var(--art) 50% 55% / cover no-repeat; }
+html.ui-alive-pics:not(.still) .cho-scene.painted { animation: alPan 26s ease-in-out infinite alternate; }
+.cho-spot { position: absolute; width: 78px; height: 78px; padding: 0; border-radius: 50%; border: 3px solid #fff; background: #fffdf6; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 0 rgba(246,183,28,.9), 0 4px 0 rgba(31,42,68,.3); animation: choGlow 1.6s ease-in-out infinite; }
+.cho-spot img { width: 100%; height: 100%; object-fit: cover; }
+.cho-spot.p0 { left: 7%; bottom: 12%; } .cho-spot.p1 { left: calc(50% - 39px); top: 10%; } .cho-spot.p2 { right: 7%; bottom: 26%; }
+.cho-spot.hop { animation: nwHop .5s ease; }
+.cho-spot.found { animation: none; border-color: #2fa75a; box-shadow: 0 0 0 4px rgba(47,167,90,.45), 0 4px 0 rgba(31,42,68,.3); }
+.cho-spot.found::after { content: "✓"; position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: #1e7d42; color: #fff; font: 800 14px/22px sans-serif; text-align: center; }
+@keyframes choGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(246,183,28,.85), 0 4px 0 rgba(31,42,68,.3); } 50% { box-shadow: 0 0 0 12px rgba(246,183,28,0), 0 4px 0 rgba(31,42,68,.3); } }
+.cho-pandu { position: absolute; left: 50%; bottom: -6px; width: 92px; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.cho-ask { margin: 2px 0 0; text-align: center; font: 800 18px var(--display); }
+.cho-word { min-height: 34px; text-align: center; font-size: 18px; } .cho-word .ne { font: 800 26px var(--display); } .cho-word small { color: var(--muted); font-size: 15px; }
+.cho-word { background: var(--snow); border-radius: 16px; padding: 4px 10px; color: var(--ink); } .cho-word:empty { visibility: hidden; }
+.cho-goal { background: var(--snow); background-image: var(--paper); color: var(--ink); border: 2px solid #f6b71c; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px; animation: pop .45s ease-out; }
+.cho-goal > p { margin: 0; font-weight: 800; }
+.cho-phrase { text-align: left; } .cho-phrase .ne { font-size: 26px; }
+.cho-stamp { margin: 0; padding: 8px 10px; border-radius: 14px; background: #fff3cf; color: #5a3b00; text-align: center; animation: pop .5s ease-out; }
+.go.cho-go.soft, html.eve .go.cho-go.soft { background: #fffdf6; color: #1f2a44; border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); font-size: 17px; }
+@media (max-height: 700px) { .cho-scene { height: 34vh; } .cho-spot { width: 64px; height: 64px; } .cho-spot.p1 { left: calc(50% - 32px); } .cho-pandu { width: 74px; } .cho-title { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .cho-spot, .cho-goal, .cho-stamp { animation: none !important; } }
+.ch-goal { display: block; margin: 6px 0 2px; padding: 4px 10px; border: 0; border-radius: 99px; background: #fff3cf; color: #5a3b00; font: 700 14px var(--body, inherit); text-align: left; cursor: pointer; }
+.ch-goal b { font-size: 16px; }
+.ch-pride { background: var(--snow); background-image: var(--paper); color: var(--ink); border: 3px solid #f6b71c; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; animation: pop .5s ease-out; }
+.ch-pride p { margin: 0; } .chp-h { font-size: 17px; } .chp-now { font-weight: 800; color: var(--muted); }
 #offlineAudio.ready { background: var(--good-bg, #dff3d6); border-color: #7cbf6a; color: #24502a; }
 /* Android draws the app edge to edge: give the status bar a solid backing so the page never scrolls under the clock and icons */
 html.android body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); background: var(--sky); z-index: 25; pointer-events: none; }
@@ -1956,6 +1987,8 @@ const FEATURES_NOT_IN_APP_YET = [
   "couch-mode", // Family couch mode: Team round with both players at once on one screen, big learner reads and picks the Nepali (top), little learner listens and taps the picture (bottom), shared Team Star when both are right; 🔄 table mode turns the top half round for face-to-face play
   "alive-pics", // pictures that gently come alive: lesson stones and chapter pictures float, painted scenes pan slowly, the asked-about picture pops in and bobs (answer pictures stay still until tapped), tappable pictures squish or wiggle; off with Reduce Motion or ⚙️ Settings → ✨ Moving pictures
   "keepsake", // keepsake postcards: Lokta-paper card with a marigold border, the word's painted sticker, Pandu's postage stamp and the child's voice as a waveform (shared with the picture); frames Marigold (free) and Tihar, Dashain, Birthday (Family Pass)
+  "ch-open", // the first time in a chapter: step into its painting, tap 3 glowing things to hear them, see "By the end of this chapter you'll say…" with 🔊 and 🎤, a kickoff stamp (+3 ⭐)
+  "ch-pride", // a finished chapter gets a pride card on the finish screen: "Now <name> can say…" (🔊) and "💌 Send Hajuraama my chapter card" (a keepsake postcard)
   "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
@@ -2422,6 +2455,7 @@ function render() {
   else if (S.screen === "count") renderCount();
   else if (S.screen === "memory") renderMemory();
   else if (S.screen === "couch" && S.couch) renderCouch();
+  else if (S.screen === "chopen" && S.cho) renderChapterOpener();
   else if (S.screen === "phrases") renderPhrases();
   else if (S.screen === "coloring") renderColoring();
   else if (S.screen === "nameprint") renderNamePrint();
@@ -2864,6 +2898,65 @@ function nwSceneHTML(c, ls, vi, here) {
     ${land ? `<img class="nw-land" src="${land}" alt="" draggable="false">` : ""}${here && panduSrc("wave") ? `<img class="nw-pandu" src="${panduSrc("wave")}" alt="" draggable="false">` : ""}
     ${pick.map((it, i) => `<button class="nw-prop p${i}" type="button" data-nwsay="${esc(K(it.ne))}" aria-label="${esc(it.en)}: ${esc(it.ne)}"><img src="${artFor(it)}" alt="" draggable="false"></button>`).join("")}</div>`;
 }
+/* 1.6 ch-open: the first time a learner starts a chapter, they step into its painting before the first question.
+   Pandu says the chapter's name, three glowing things from the chapter's own words wait to be tapped (each says its word),
+   then "By the end of this chapter you'll say…" shows the real sentence waiting at the end, with 🔊 and 🎤 Try it.
+   Finding all three earns a Chapter kickoff stamp (+3 ⭐, once per chapter). Skip is always there; it never shows again for that chapter. */
+const CH_GOAL = { home: "म घर आइपुगेँ", nature: "आज हिमाल खुलेको छ!", me: "म खुसी छु", play: "सँगै खेलौँ", culture: "भोलि भेटौँला", school: "कति वटा छन्?", talk: "कस्तो राम्रो!",
+  words: "मज्जा आयो!", "nepal-geo": "बिस्तारै हिँडौँ", "kitchen-sci": "कस्तो मिठो!", "first-steps": "फेरि भन्नुस् न" };
+const chOf = id => window.CHAPTERS.find(c => c.lessons.includes(id));
+const chVisLessons = c => visibleLessons().filter(l => c.lessons.includes(l.id));
+const choNum = c => { const vis = new Set(visibleLessons().map(l => l.id)); return window.CHAPTERS.filter(x => x.lessons.some(id => vis.has(id))).indexOf(c) + 1; };   // same numbering as the trail
+function chGoal(c) {
+  const its = chVisLessons(c).flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && it.en && !/\[/.test(it.ne) && AUDIO[K(it.ne)]));
+  return its.find(it => it.ne === CH_GOAL[c.id]) || [...its].reverse().find(it => /\s/.test(it.ne.trim())) || its[its.length - 1] || null;
+}
+function choWanted(id) {
+  if (!featureOn("ch-open") || S.screen === "chopen") return false;
+  const c = chOf(id); if (!c || (P.chOpen || {})[c.id]) return false;
+  const ls = chVisLessons(c); return ls.some(l => l.id === id) && !ls.some(l => P.stars[starKey(l.id)]);
+}
+function openChapterOpener(id) {
+  const c = chOf(id), first = window.LESSONS.find(l => l.id === id);
+  const art = it => typeof it.ne === "string" && it.en && artFor(it) && AUDIO[K(it.ne)];
+  const pool = [...(first.items || []).filter(art), ...chVisLessons(c).filter(l => l.id !== id).flatMap(l => (l.items || []).filter(art))];
+  const spots = []; for (const it of pool) if (!spots.some(x => x.ne === it.ne) && spots.length < 3) spots.push(it);
+  S.cho = { ch: c.id, lesson: id, spots, found: [], goal: chGoal(c) }; S.screen = "chopen"; render(); window.scrollTo(0, 0);
+  if (AUDIO[K(c.ne)]) setTimeout(() => { if (S.screen === "chopen") say(K(c.ne)); }, 900);
+}
+function renderChapterOpener() {
+  const C = S.cho, c = window.CHAPTERS.find(x => x.id === C.ch), l = window.LESSONS.find(x => x.id === C.lesson), pal = NW_SCENE[c.id] || ["#e8f4ff", "#cfe3f7", "#9cbfe0"];
+  const art = (window.IMG || {})["scn-" + c.id], done = C.found.length >= C.spots.length, g = C.goal, n = chVisLessons(c).findIndex(x => x.id === l.id) + 1;
+  $("#app").innerHTML = `<section class="cho${done ? " won" : ""}" aria-label="Chapter ${choNum(c)}: ${esc(c.en)}">
+    <div class="cho-top"><small>Chapter ${choNum(c)} · <span lang="ne">अध्याय ${toDeva(choNum(c))}</span></small><button class="link-btn" type="button" id="choSkip">Skip ›</button></div>
+    <h2 class="cho-title">${neSpan(c.ne)}<em>${esc(c.en)}</em></h2>
+    <div class="cho-scene${art ? " painted" : ""}" style="--s1:${pal[0]};--s2:${pal[1]};--s3:${pal[2]};${art ? `--art:url('${art}');` : ""}">
+      ${C.spots.map((it, i) => `<button class="cho-spot p${i}${C.found.includes(i) ? " found" : ""}" type="button" data-chospot="${i}" aria-label="${esc(it.en)}: ${esc(it.ne)}"><img src="${artFor(it)}" alt="" draggable="false"></button>`).join("")}
+      ${panduSrc("wave") ? `<img class="cho-pandu" src="${panduSrc("wave")}" alt="" draggable="false">` : ""}
+    </div>
+    <p class="cho-ask" id="choAsk">${done ? "🎉 You found them all!" : `👆 Tap the ${C.spots.length} glowing things <b lang="ne">${toDeva(C.found.length)}/${toDeva(C.spots.length)}</b>`}</p>
+    <div class="cho-word" id="choWord" aria-live="polite">${C.last != null ? choWordHTML(C.spots[C.last]) : ""}</div>
+    ${g && !done ? `<p class="cho-tease">🎯 Find them all to see what you'll say by the end of this chapter</p>` : ""}
+    ${g && done ? `<div class="cho-goal" id="choGoal"><p>🎯 By the end of this chapter you'll say:</p>
+      <button class="phrase cho-phrase" type="button" data-say="${esc(K(g.ne))}"><span class="ne" lang="ne">${esc(g.ne)}</span>${romOn() ? `<span class="rom">${esc(g.rom || "")}</span>` : ""}<small>${esc(g.en)}</small><span class="phrase-spk" aria-hidden="true">🔊</span></button>
+      ${echoBtn(K(g.ne))}${done ? `<p class="cho-stamp">🏅 <b>Chapter kickoff stamp!</b> +<span lang="ne">${toDeva(3)}</span> ⭐</p>` : ""}</div>` : ""}
+    <button class="go cho-go${done ? "" : " soft"}" type="button" id="choGo">▶ Start lesson ${toDeva(n || 1)}: ${esc(l.title)}</button>
+  </section>`;
+}
+const choWordHTML = it => `<span class="ne" lang="ne">${esc(it.ne)}</span>${romOn() ? ` <span class="rom">${esc(it.rom || "")}</span>` : ""} <small>${esc(it.en)}</small>`;
+function choTap(i) {
+  const C = S.cho; if (!C || !C.spots[i]) return; say(K(C.spots[i].ne)); C.last = i;
+  const fresh = !C.found.includes(i); if (fresh) C.found.push(i);
+  if (fresh && C.found.length === C.spots.length) { beep("good"); renderChapterOpener(); requestAnimationFrame(() => { const g = $("#choGo"); g && g.scrollIntoView({ behavior: "smooth", block: "end" }); }); if (C.goal) setTimeout(() => { if (S.screen === "chopen") say(K(C.goal.ne), document.querySelector(".cho-phrase")); }, 1300); return; }
+  const b = document.querySelector(`[data-chospot="${i}"]`); if (b) { b.classList.add("found"); b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); }
+  const w = $("#choWord"); if (w) w.innerHTML = choWordHTML(C.spots[i]);
+  const a = $("#choAsk"); if (a) a.innerHTML = `👆 Tap the ${C.spots.length} glowing things <b lang="ne">${toDeva(C.found.length)}/${toDeva(C.spots.length)}</b>`;
+}
+function choFinish(skip) {
+  const C = S.cho; if (!C) return; P.chOpen = P.chOpen || {}; P.chOpen[C.ch] = today();
+  if (!skip && C.spots.length && C.found.length >= C.spots.length) { P.kick = P.kick || {}; if (!P.kick[C.ch]) { P.kick[C.ch] = today(); P.xp = (P.xp || 0) + 3; } }
+  save(); const id = C.lesson; S.cho = null; startLesson(id, true);
+}
 /* 1.6 play-page: Play is a page of its own, not a drawer. Opening it remembers the place on the trail and adds a #play
    history step, so the phone's back gesture, the browser's Back and Android's Back button all return to the chapters there. */
 const playPageOn = () => featureOn("play-page");
@@ -2993,7 +3086,7 @@ function renderMap() {
     const foot = featureOn("nav-split") && !folded ? `<div class="ch-foot" role="group" aria-label="Move between chapters">${prevC ? `<button type="button" class="ch-hop" data-jump="${prevC.id}"><span aria-hidden="true">◀</span> <span class="hop-name">${esc(prevC.en)}</span></button>` : "<span></span>"}<button type="button" class="ch-hop ch-top" data-mapnav="up" aria-label="Back to the top"><span aria-hidden="true">▲</span> Top</button>${nextC ? `<button type="button" class="ch-hop" data-jump="${nextC.id}"><span class="hop-name">${esc(nextC.en)}</span> <span aria-hidden="true">▶</span></button>` : "<span></span>"}</div>` : "";
     return { html: `<section class="chapter${folded ? " folded" : ""}${later ? " later" : ""}${FREE_CHAPTERS.includes(c.id) ? "" : " paid"}" id="ch-${c.id}" aria-label="Chapter ${chNum(c)}: ${esc(c.en)}">${featureOn("nepal-walk") ? nwSceneHTML(c, ls, vi, ls.some(l => l.id === nextId)) : ""}
       <div class="chapter-banner${folded ? " fold-btn" : ""}" style="--c:${c.color}"${folded ? ` data-opench="${c.id}" role="button" tabindex="0" aria-expanded="false" aria-label="Open chapter ${chNum(c)}"` : ""}>
-        <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em>${(() => { const n = ls.filter(l => NEW16.has(l.id) && !P.stars[starKey(l.id)]).length; return n ? `<b class="ch-new">✨ ${n} new lesson${n > 1 ? "s" : ""}</b>` : ""; })()}</span>
+        <span><small>Chapter ${chNum(c)} · <span lang="ne">अध्याय ${toDeva(chNum(c))}</span></small>${neSpan(c.ne)} <span class="rom">${esc(c.rom)}</span><em>${esc(c.en)}</em>${featureOn("ch-open") && !folded && nDone === 0 && chGoal(c) ? (g => `<button class="ch-goal" type="button" data-say="${esc(K(g.ne))}" aria-label="By the end of this chapter you'll say: ${esc(g.en)}">🎯 You'll say: <b lang="ne">${esc(g.ne)}</b> 🔊</button>`)(chGoal(c)) : ""}${(() => { const n = ls.filter(l => NEW16.has(l.id) && !P.stars[starKey(l.id)]).length; return n ? `<b class="ch-new">✨ ${n} new lesson${n > 1 ? "s" : ""}</b>` : ""; })()}</span>
         <span class="chapter-stars" aria-label="${got} of ${ls.length * 3} stars">★ <span lang="ne">${toDeva(got)}/${toDeva(ls.length * 3)}</span>${numLatin(got, ls.length * 3)}${little || folded ? "" : `<small class="ch-lessons">${toDeva(nDone)}/${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"}</small>`}</span>${folded ? `<small class="fold-hint">${nDone === ls.length ? "🏅 Done!" : later ? (featureOn("later-peek") ? `Later ▾ · tap to peek (${toDeva(ls.length)} lesson${ls.length === 1 ? "" : "s"})` : "Later ▾") : "▾ Open"}</small>` : ""}
         <i class="chapter-bar" aria-hidden="true"><b style="width:${Math.round(got / (ls.length * 3) * 100)}%"></b></i>
       </div>
@@ -3812,7 +3905,8 @@ function startChallenge() {
   S.total = 3; S.done = 0; S.hearts = Infinity; S.mistakes = 0; S.answered = false; S.newPic = null;
   S.screen = "lesson"; beep("tap"); render(); window.scrollTo(0, 0);
 }
-function startLesson(id) {
+function startLesson(id, noOpen) {
+  if (!noOpen && choWanted(id)) { openChapterOpener(id); return; }   // 1.6 ch-open: the first time in a chapter, step into its scene first
   S.guided = new Set(); S.greenTold = false;
   const l = window.LESSONS.find(x => x.id === id);
   S.lesson = l; S.queue = buildQuestions(l); S.total = S.queue.length; S.done = 0; S.hearts = LV().hearts || Infinity; S.mistakes = 0; S.answered = false;
@@ -4348,6 +4442,7 @@ function renderDone() {
     ${S.newPic ? `<button class="sticker got new" type="button" data-picst="${S.newPic.name}"><span class="sticker-pic"><img class="art" src="${window.IMG[S.newPic.name]}" alt=""></span><b>🎁 New picture sticker: <span lang="ne">${esc(S.newPic.it.ne)}</span> (${esc(S.newPic.it.en)})</b></button>` : ""}
     ${S.newSticker ? `<button class="sticker got${S.newSticker.gold ? " gold" : ""} new" type="button" data-sticker="${S.newSticker.id}"><span class="sticker-pic">${stickerPic(S.newSticker)}</span><b>🎉 New sticker: ${esc(S.newSticker.name)}${S.newSticker.gold ? " (gold!)" : ""}</b></button>` : ""}
     ${newSeal ? `<div class="seal-new">${sealHTML(newSeal, true, words)}<p><b>🎖️ New ${newSeal[1].toLowerCase()} seal!</b><br>You know <b lang="ne">${toDeva(words)}</b> (${words}) Nepali words!</p></div>` : ""}
+    ${chPrideHTML()}
     ${navFirst ? doneNav : ""}
     ${S.earned === 3 ? `<div class="share-card"><p><b>Share your score with Aama or Baba!</b></p><p class="share-text" id="shareText">${esc(shareText())}</p>
       <div class="share-btns">${navigator.share ? `<button class="say" type="button" id="shareNow">📤 Share</button>` : ""}<button class="chip" type="button" id="copyShare">📋 Copy message</button></div></div>` : ""}
@@ -5005,6 +5100,7 @@ function renderDeusi() {
 /* ---------- share-card: "Today I learned…" postcard with Pandu, ready for WhatsApp, Viber or Facebook ---------- */
 function shareInfo(src) {
   if (src && src.startsWith("ft:")) { const ft = (window.FASTTRACKS || []).find(f => f.id === src.slice(3)); if (ft) { const it = ftItems(ft); return { line: `to ${ft.en.toLowerCase()} in Nepali!`, words: it.slice(0, 3), stars: 0 }; } }
+  if (src && src.startsWith("c:")) { const ch = window.CHAPTERS.find(c => c.id === src.slice(2)); if (ch) { const g = chGoal(ch), pics = chVisLessons(ch).flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && it.en && artFor(it))); return { head: `I finished Chapter ${choNum(ch)}, “${ch.en}”!`, line: `to finish Chapter ${choNum(ch)}, “${ch.en}”!`, words: [...(g ? [g] : []), ...pics.slice(0, 3 - (g ? 1 : 0))], stars: 3, to: "Hajuraama" }; } }
   const id = src && src.startsWith("l:") ? src.slice(2) : (P.lastWin && P.lastWin.kind === "lesson" ? P.lastWin.id : null);
   const l = id && window.LESSONS.find(x => x.id === id);
   if (!l) { const w = reviewWords(3); return { line: `${w.length} new Nepali words!`, words: w.slice(0, 3), stars: 0 }; }
@@ -5072,7 +5168,7 @@ async function keepsakeCanvas(info, theme = "marigold", voice = null) {
     x.fillStyle = "#1f2a44"; let fs = 104; do { x.font = `700 ${fs}px 'Baloo 2', 'Noto Sans Devanagari', sans-serif`; fs -= 6; } while (x.measureText(w.ne).width > 860 && fs > 46); x.fillText(w.ne, 540, 870);
     if (w.rom) { x.fillStyle = "#1d4f9e"; x.font = "800 42px 'Nunito', sans-serif"; x.fillText(w.rom, 540, 935, 860); }
     x.fillStyle = "#4a4036"; x.font = "800 38px 'Nunito', sans-serif"; x.fillText(`“${w.en}”`, 540, 995, 860);
-  } else { x.fillStyle = "#4a4036"; x.font = "800 40px 'Nunito', sans-serif"; x.fillText(`Today I learned ${info.line || ""}`.trim(), 540, 345, 860);
+  } else { x.fillStyle = "#4a4036"; x.font = "800 40px 'Nunito', sans-serif"; x.fillText((info.head || `Today I learned ${info.line || ""}`).trim(), 540, 392, 900);   // below the postmark
     ws.forEach((w, i) => { const cx = ws.length === 2 ? 340 + i * 400 : 240 + i * 300; ring(pics[i], cx, 540, 118);
       x.fillStyle = "#1f2a44"; let fs = 54; do { x.font = `700 ${fs}px 'Baloo 2', 'Noto Sans Devanagari', sans-serif`; fs -= 4; } while (x.measureText(w.ne).width > 280 && fs > 28); x.fillText(w.ne, cx, 720);
       x.fillStyle = "#4a4036"; x.font = "800 28px 'Nunito', sans-serif"; x.fillText(w.en, cx, 765, 280); }); }
@@ -5120,7 +5216,7 @@ async function openShareCard(src) {
   const c = await shareCanvas(info); S.share.canvas = c; S.share.url = c.toDataURL("image/png"); if (S.screen === "share") render();
 }
 async function ksRedraw() { const s = S.share; if (!s) return; const c = await shareCanvas(s.info); if (S.share !== s) return; s.canvas = c; s.url = c.toDataURL("image/png"); if (S.screen === "share") render(); }
-const shareMsg = () => { const s = S.share; return `${me().name} learned ${s.info.line} ${s.info.words.map(w => `${w.ne} = ${w.en}`).join(" · ")} 🇳🇵 ${SITE_URL}`; };
+const shareMsg = () => { const s = S.share; return `${me().name} ${s.info.head ? s.info.head.replace(/^I /, "") : "learned " + s.info.line} ${s.info.words.map(w => `${w.ne} = ${w.en}`).join(" · ")} 🇳🇵 ${SITE_URL}`; };
 function renderShare() {
   const s = S.share, msg = encodeURIComponent(shareMsg());
   $("#app").innerHTML = `<div class="lesson-top"><button class="x" type="button" id="quit" aria-label="Back">✕</button><h2 class="kin-title">📮 A postcard for the family</h2></div>
@@ -5347,6 +5443,15 @@ function reviewOK() {
   return !r.done && !r.no && !(r.later && Date.now() < r.later) && enough;
 }
 const reviewCan = () => featureOn("review-ask") && NATIVE && !!(window.Capacitor.Plugins && window.Capacitor.Plugins.InAppReview);
+/* 1.6 ch-pride: finishing a chapter gets a pride card: the sentence the child can now say (🔊), and one tap to send a keepsake chapter postcard to Hajuraama */
+function chPrideHTML() {
+  if (!featureOn("ch-pride")) return "";
+  const ch = S.newSticker && window.CHAPTERS.find(c => c.id === S.newSticker.id); if (!ch) return "";
+  const g = chGoal(ch);
+  return `<div class="ch-pride"><p class="chp-h">🏅 <b>Chapter ${choNum(ch)} complete!</b> <span lang="ne">${esc(ch.ne)}</span> · ${esc(ch.en)}</p>
+    ${g ? `<p class="chp-now">Now ${esc(me().name)} can say:</p><button class="phrase cho-phrase" type="button" data-say="${esc(K(g.ne))}"><span class="ne" lang="ne">${esc(g.ne)}</span>${romOn() ? `<span class="rom">${esc(g.rom || "")}</span>` : ""}<small>${esc(g.en)}</small><span class="phrase-spk" aria-hidden="true">🔊</span></button>` : ""}
+    ${featureOn("share-card") ? `<button class="go chp-send" type="button" data-sharecard="c:${ch.id}">💌 Send Hajuraama my chapter card</button>` : ""}</div>`;
+}
 /* 1.6 rate-16: the foot of the finish screen when a chapter has just been finished. Nothing pops up over the celebration:
    in the apps a quiet note for grown-ups (its button goes through the grown-ups' check); on the website, after Chapter 1,
    a "get the full app" card (never on the test site) and a share button for another family. */
@@ -5771,6 +5876,8 @@ document.addEventListener("click", e => {
   if (t.id === "openDrop") { P.dropSeen = true; save(); say(t.dataset.say); S.stickers = true; S.showPic = P.dropName; render(); S.showPic = null; return; }
   if (t.id === "wotdChal") { startChallenge(); return; }
   if (t.dataset.echo) { echo(t, t.dataset.echo); return; }
+  if (t.dataset.chospot !== undefined) { choTap(+t.dataset.chospot); return; }
+  if (t.id === "choGo" || t.id === "choSkip") { choFinish(t.id === "choSkip"); return; }
   if (t.id === "goTeam") { const id = S.sheet; S.sheet = null; startTeam(id); return; }
   if (t.id === "teamAgain") { startTeam(S.lesson.id); return; }
   if (t.dataset.famrec) { famRecord(t, t.dataset.famrec); return; }
@@ -6148,7 +6255,7 @@ let deepLinkAsk = false;
   const n = ms ? { moon: 0, "1": 0, danphe: 1, "2": 1 }[ms[1].toLowerCase()] : null, st = n != null ? stories()[n] : null;
   const l = ml ? window.LESSONS.find(x => x.id === ml[1].toLowerCase()) : null;
   if (st) { if (st === window.STORY || hasPass()) { S.story = n; S.branch = null; S.openedOnce = false; S.page = 0; S.screen = "story"; } else deepLinkAsk = true; }
-  else if (l) { if (freeLesson(l.id) || hasPass()) startLesson(l.id); else deepLinkAsk = true; }
+  else if (l) { if (freeLesson(l.id) || hasPass()) startLesson(l.id, true); else deepLinkAsk = true; }
   try { history.replaceState(null, "", location.pathname + q.replace(/[?&](story|lesson)=[^&]*/gi, "").replace(/^&/, "?") + location.hash); } catch (e) {} })();
 render();
 if (deepLinkAsk) setTimeout(askForPass, 300);
