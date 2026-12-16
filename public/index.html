@@ -5970,6 +5970,7 @@ document.addEventListener("click", e => {
   if (t.matches("span[data-say]") && t.closest("button")) t = t.closest("button");
   // Any tappable Nepali text (outside answer buttons) just plays its sound.
   if (t.matches("span[data-say]") && !t.closest(".opt, .tile, .card, .stone, .flashcard")) { say(t.dataset.say, t); return; }
+  if (t.matches(".ch-goal")) { say(t.dataset.say, t); return; }   // 1.6 ch-open: the chapter banner's "You'll say" sentence just plays
   if (click13(t)) return;   // 1.3 standout features
   if (click14(t)) return;   // 1.4
   // Pictures wiggle when tapped (flashcards also go "boop").
