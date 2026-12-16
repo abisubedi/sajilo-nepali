@@ -139,8 +139,11 @@ button:focus-visible { outline: 3px solid var(--flag-blue); outline-offset: 3px;
 .jump.jump-big[hidden] { display: none; }   /* 1.5 first-focus: a brand-new learner sees the start button first */
 .jump.jump-big .jump-pill[data-jump] { flex: 0 0 calc((100% - (var(--cw, 6) - 1) * 8px) / var(--cw, 6)); }
 @media (max-width: 600px) { .jump.jump-big .jump-pill[data-jump] { flex-basis: calc((100% - (var(--cn, 5) - 1) * 5px) / var(--cn, 5)); } }
-.jump.jump-mini { position: fixed; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(-110%); transition: transform .2s ease; }
+.jump.jump-mini { position: fixed; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); left: 0; right: 0; margin: 0; z-index: 20; box-shadow: 0 2px 8px rgba(31,42,68,.12); transform: translateY(calc(-110% - max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)))); transition: transform .2s ease; }   /* hidden: clear of the status bar too, so it never peeks out under the clock */
 body.show-mini .jump.jump-mini { transform: none; }
+#offlineAudio.ready { background: var(--good-bg, #dff3d6); border-color: #7cbf6a; color: #24502a; }
+/* Android draws the app edge to edge: give the status bar a solid backing so the page never scrolls under the clock and icons */
+html.android body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); background: var(--sky); z-index: 25; pointer-events: none; }
 section.chapter { scroll-margin-top: 62px; }   /* a jump lands just below the small sticky chapter bar */
 .jump-pill img { width: 28px; height: 28px; object-fit: cover; border-radius: 50%; margin: -5px 0 -5px -6px; transform: scale(1.12); }
 .top-pill { display: none; }
@@ -550,10 +553,10 @@ html.locked .chapter.paid .chapter-banner { position: relative; }
 .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 90; max-width: min(92vw, 460px); background: #1f2a44; color: #fff; font-weight: 800; padding: 12px 18px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.25); animation: pop .4s ease-out; text-align: center; transition: opacity .5s; } .toast.bye { opacity: 0; }
 .seal-row { display: flex; justify-content: space-around; gap: 8px; margin: 8px 0 4px; }
 .seal { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); } .seal i { font-style: normal; }
-.seal-ring { width: 84px; height: 84px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px dashed #c9d3e6; background: #f4f7fb; color: #9aa5b8; line-height: 1; }
+.seal-ring { width: 84px; height: 84px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px dashed #c9d3e6; background: #f4f7fb; color: #66728a; line-height: 1; }
 .seal-ring b { font: 700 30px "Baloo 2", "Noto Sans Devanagari", sans-serif; } .seal-ring small { font-size: 13px; font-weight: 800; }
 .seal.got .seal-ring { border: 4px double var(--seal); background: #fff; background: radial-gradient(circle at 35% 30%, #fff 0, color-mix(in srgb, var(--seal) 30%, #fff) 70%); color: var(--seal); box-shadow: 0 3px 0 var(--seal); }
-.seal.got i { color: var(--seal); }
+.seal.got i { color: var(--seal); color: color-mix(in srgb, var(--seal) 60%, #1f2a44); }   /* the seal's name, darker than its metal so it reads */
 .seal-new { display: flex; align-items: center; gap: 14px; justify-content: center; background: #fff8e6; border: 2px solid #f6b71c; border-radius: 18px; padding: 10px 14px; margin: 8px 0; animation: pop .5s ease-out; } .seal-new p { margin: 0; text-align: left; }
 .sticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .sticker { background: #f3f6fb; border: 2px dashed var(--line); border-radius: 18px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; color: var(--muted); }
@@ -1486,6 +1489,9 @@ html.eve .couch { background: #1d2540; } html.eve .cz-top { background: #2a3354;
 .fs-tabs button small { display: block; margin-top: 2px; font: 700 12px/1.2 var(--body, inherit); color: #4f5d78; }
 .fs-tabs button[aria-selected="true"] { background: #1f2a44; color: #fff; } .fs-tabs button[aria-selected="true"] small { color: #d5ddec; }
 html.eve .fs-tabs { background: #2d3654; border-color: #3d4766; } html.eve .fs-tabs button { color: #eef2fa; } html.eve .fs-tabs button[aria-selected="true"] { background: #f6b71c; color: #1f2a44; } html.eve .fs-tabs button[aria-selected="true"] small { color: #3b2e05; }
+html.eve .fs-tabs button small { color: #b9c3d9; }   /* night: the subtitle under each tab stays readable */
+html.eve .play-page .play-shelf { color: #eef2fa; }   /* night: shelf titles sit on the dark page, not a light drawer */
+html.eve .sheet-btn.learn small { color: #fff; } html.eve .chip.primary { color: #fff; }
 /* 1.6 home-fit: on short phones the extra greeting line folds away, so it clears the tab bar */
 @media (max-height: 640px) { html.ui-home-fit .greet .g-extra { display: none; } html.ui-home-fit .fs-tabs { margin-top: 6px; } html.ui-home-fit .fs-tabs button { min-height: 40px; padding: 6px; } }
 @media (max-height: 640px) and (max-width: 360px) { html.ui-home-fit .play-next.first-go { padding: 8px 10px; gap: 8px; } html.ui-home-fit .play-next.first-go b { font-size: 16px; } html.ui-home-fit .play-next.first-go .disc { width: 34px; height: 34px; }
@@ -1776,7 +1782,7 @@ html.ui-pandu-tilt .fb-pandu.tilt { transform-origin: 50% 90%; animation: headTi
 .lp-gp-li { display: none !important; } html.ui-gp-bridge .lp-gp-li { display: grid !important; }
 @media (min-width: 861px) { .lp-trust { grid-auto-rows: 1fr; } html.ui-gp-bridge .lp-gp-li { grid-column: 1 / -1; order: 9; } }
 @media (max-width: 860px) { html.ui-gp-bridge .lp-gp-li { display: inline-flex !important; } } .lp-gp-li .lp-link { display: inline; padding: 0; margin-left: 2px; }
-html.ui-first-start .play-next.first-go { background: #2fa75a; border-color: #1e7a3f; color: #fff; box-shadow: 0 5px 0 #1e7a3f; animation: firstGo 1.6s ease-in-out infinite; }
+html.ui-first-start .play-next.first-go { background: #1e7d42; border-color: #145a2f; color: #fff; box-shadow: 0 5px 0 #145a2f; animation: firstGo 1.6s ease-in-out infinite; }
 html.ui-first-start .play-next.first-go b, html.ui-first-start .play-next.first-go span { color: #fff; }
 @keyframes firstGo { 50% { transform: scale(1.03); } }
 html.ui-first-start .go.play-next { animation: firstGo 1.4s ease-in-out infinite; }
@@ -1950,6 +1956,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "couch-mode", // Family couch mode: Team round with both players at once on one screen, big learner reads and picks the Nepali (top), little learner listens and taps the picture (bottom), shared Team Star when both are right; 🔄 table mode turns the top half round for face-to-face play
   "alive-pics", // pictures that gently come alive: lesson stones and chapter pictures float, painted scenes pan slowly, the asked-about picture pops in and bobs (answer pictures stay still until tapped), tappable pictures squish or wiggle; off with Reduce Motion or ⚙️ Settings → ✨ Moving pictures
   "keepsake", // keepsake postcards: Lokta-paper card with a marigold border, the word's painted sticker, Pandu's postage stamp and the child's voice as a waveform (shared with the picture); frames Marigold (free) and Tihar, Dashain, Birthday (Family Pass)
+  "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
@@ -2388,6 +2395,7 @@ function render() {
   if (S.screen !== "room") { window.onpointermove = null; window.onpointerup = null; }
   document.body.classList.toggle("hide-rom", !romOn()); document.body.classList.toggle("lv-big", P.level === "big");
   document.documentElement.classList.toggle("eve", featureOn("eve-theme") && isEvening());
+  if (ANDROID) { const eve = document.documentElement.classList.contains("eve"); if (eve !== window.snBarsEve) { window.snBarsEve = eve; Promise.resolve().then(() => window.Capacitor.Plugins.SystemBars.setStyle({ style: eve ? "DARK" : "LIGHT" })).catch(() => {}); } }   // light clock and icons on the evening colours
   document.body.dataset.screen = S.screen;   // lets the evening theme give story pages a warm paper background   // 1.3: from 7:30 pm the whole app turns to a soft twilight
   if (S.screen !== "done") document.querySelectorAll(".confetti").forEach(c => c.remove());
   if (S.screen === "map") { renderMap(); watchChapters(); updateMiniBar(); updateMapNav(); drawTrails(); }
@@ -2724,7 +2732,7 @@ function settingsHTML() {
     <h4 class="set-h">For grown-ups</h4>
     <div class="settings">
       ${remOK() ? `<button class="chip" type="button" id="openReminder">⏰ Daily reminder: ${P.rem && P.rem.on ? esc(remLabel(P.rem.t)) : "Off"}</button>${S.remPanel ? remPanelHTML() : ""}` : ""}
-      <button class="chip" type="button" id="offlineAudio">📶 Save sounds and pictures for offline</button>
+      <button class="chip${offlineReady() ? " ready" : ""}" type="button" id="offlineAudio">${offlineLabel()}</button>
       <button class="chip" type="button" id="saveCode">📤 Save code</button>
       <button class="chip" type="button" id="loadCode">📥 Load save code</button>
     </div>`;
@@ -2810,14 +2818,31 @@ if (icsPlugin()) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && S.screen !== "lesson") icloudPull(); });
 }
 const offlineUrls = () => [...new Set([...Object.values(AUDIO), ...Object.values(window.IMG || {}), ...Object.values(window.COLORING || {})])];
+/* 1.6 offline-ready: say plainly when the sounds are ready for a flight or road trip, and keep saying it. In the apps
+   every sound and picture is built in, so there is nothing to download. On the website the saved files are checked afterwards. */
+const offlineReady = () => featureOn("offline-ready") && (NATIVE || (!!P.offlineSaved && offlineUrls().length <= (P.offlineN || 0)));
+function offlineLabel() {
+  if (!featureOn("offline-ready")) return "📶 Save sounds and pictures for offline";
+  if (NATIVE) return "✅ Ready offline: every sound and picture is built into the app";
+  if (offlineReady()) { const [y, m, d] = String(P.offlineSaved).split("-").map(Number); return `✅ Ready offline · saved ${new Date(y, m - 1, d).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`; }
+  if (P.offlineSaved) return `📶 Save ${toDeva(offlineUrls().length - (P.offlineN || 0))} new sounds and pictures for offline`;
+  return "📶 Save sounds and pictures for offline";
+}
 async function saveSoundsOffline(btn) {
-  if (!navigator.serviceWorker.controller) { btn.textContent = "Reload the page once, then try again"; return; }
-  const all = offlineUrls(), cache = await caches.open("sn-media-v1").catch(() => null), urls = [];
-  for (const u of all) if (!cache || !(await cache.match(new URL(u, location.href).href))) urls.push(u);   // only what is not saved yet
-  let n = 0; const total = urls.length; btn.disabled = true;
-  const next = async () => { while (urls.length) { const u = urls.pop(); try { await fetch(u); } catch (e) {} n++; btn.textContent = `Saving sounds and pictures… ${toDeva(n)}/${toDeva(total)}`; } };
+  if (NATIVE && featureOn("offline-ready")) { btn.textContent = offlineLabel(); return; }
+  if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) { btn.textContent = "Reload the page once, then try again"; return; }
+  const all = offlineUrls(), cache = await caches.open("sn-media-v1").catch(() => null);
+  const missing = async list => { const out = []; for (const u of list) if (!cache || !(await cache.match(new URL(u, location.href).href))) out.push(u); return out; };   // only what is not saved yet
+  const urls = await missing(all);
+  let n = 0; const total = urls.length, todo = [...urls]; btn.disabled = true;
+  const next = async () => { while (todo.length) { const u = todo.pop(); try { await fetch(u); } catch (e) {} n++; btn.textContent = `Saving sounds and pictures… ${toDeva(n)}/${toDeva(total)}`; } };
   await Promise.all(Array.from({ length: 6 }, next));
-  btn.textContent = "✓ All sounds and pictures saved for offline"; P.offlineSaved = today(); P.offlineN = all.length; save();
+  btn.disabled = false;
+  const left = featureOn("offline-ready") && cache ? (await missing(urls)).length : 0;
+  if (left) { btn.textContent = `⚠️ ${toDeva(left)} didn't save. Check the Wi-Fi and tap again`; return; }
+  P.offlineSaved = today(); P.offlineN = all.length; save();
+  btn.textContent = featureOn("offline-ready") ? `✅ Ready offline: all ${toDeva(all.length)} sounds and pictures saved` : "✓ All sounds and pictures saved for offline";
+  if (featureOn("offline-ready")) btn.classList.add("ready");
 }
 function switchPlayer(id) {
   save(); PL.current = id; savePlayers(); KEY = keyFor(id); P = load();

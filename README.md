@@ -42,7 +42,8 @@ A free web game that teaches kids aged 4–15 basic Nepali.
   - 💌 **Share with another family:** opens the phone's share sheet (or copies the link on a computer).
   - 📤 **Copy save code** / 📥 **Load save code:** moves every player's stars, streak and stickers to another phone or tablet, with no account or server.
   - 📶 **Save sounds for offline:** downloads all the recordings so the whole game works on a plane or a road trip.
-- **Works offline and installs like an app:** after the first visit the game keeps working without internet. On iPhone/iPad use Safari → Share → Add to Home Screen; on Android, Chrome offers "Install app".
+- **Apps for iPhone, iPad and Android:** the same game ships as an App Store app (`ios/`) and a Google Play app (`android/`, now in testing), both built with Capacitor from `public/`. Every sound and picture is built into the apps, so they work offline from the first launch.
+- **The website works offline too:** after the first visit it keeps working without internet, and grown-ups can save every sound and picture in ⚙️ Settings → 📶 Save sounds and pictures for offline.
 - **Privacy:** no accounts and no tracking. Progress (for each player) is saved in the browser on the device being used.
 
 ## Credits
