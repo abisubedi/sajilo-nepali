@@ -1427,6 +1427,14 @@ html.ui-mini-jump.ui-calm-top .jump.mini .mini-me { position: sticky; left: 0; z
 /* 1.6 play-page: the trail steps aside (it stays rendered, so its place is kept) and Play has the page */
 body.play-on #app > :not(.play-page):not(.bottom-nav):not(.sheet):not(.sheet-back) { display: none !important; }
 body.play-on .jump.jump-mini { display: none !important; }
+body.page-on #app > :not(.tab-page):not(.bottom-nav):not(.sheet):not(.sheet-back) { display: none !important; }   /* 1.6 tab-pages */
+body.page-on .jump.jump-mini { display: none !important; }
+.tab-page { padding: 0 2px calc(110px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
+.stick-page .stick-say { margin-bottom: 10px; } .grown-page .grownups { margin-top: 0; }
+.grown-page .gg-wrap > h3 { display: none; } .grown-page .grownups { border-top: 0; padding-top: 0; }   /* the page title already says it */
+html.eve .stick-page .book-h, html.eve .stick-page > .note, html.eve .stick-page .note, html.eve .stick-page .pic-empty { color: #eef2fa; }
+html.eve .stick-page .book-h small { color: #c9d2e6; }
+html.eve .tab-page .pp-title { color: #eef2fa; } html.eve .tab-page .pp-top { background: var(--sky); }
 .play-page { padding: 0 2px calc(110px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
 .pp-top { position: sticky; top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)); z-index: 6; margin: 0 -2px; padding: 10px 2px 8px; background: var(--sky, #e8f4ff); }
 .pp-back { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 18px; border: 2px solid var(--line); border-radius: 999px; background: var(--snow); color: var(--ink); font: 800 16px var(--display); box-shadow: 0 3px 0 var(--line); cursor: pointer; }
@@ -1997,6 +2005,7 @@ function androidBack() {
   if (close) { close.click(); return; }
   if (S.screen !== "map") { const q = [...document.querySelectorAll("#quit, #placeMap, .lesson-top .x")].find(vis); if (q) q.click(); else { S.screen = "map"; render(); } window.scrollTo(0, 0); return; }
   if (playPageOn() && S.play) { closePlayPage(); return; }   // 1.6 play-page: back to the chapters
+  if (tabPagesOn() && (S.stickers || S.grownPage)) { closeTabPage(); return; }   // 1.6 tab-pages
   if (scrollY > 400) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   try { window.Capacitor.Plugins.App.minimizeApp(); } catch (e) {}
 }
@@ -2029,6 +2038,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "ch-pride", // a finished chapter gets a pride card on the finish screen: "Now <name> can say…" (🔊) and "💌 Send Hajuraama my chapter card" (a keepsake postcard)
   "fit-q", // lessons: every answer fits above the Check bar without scrolling: matching pairs in aligned rows (picture beside its word), Listen and the turtle side by side, smaller pictures for Big learners, and a tighter step if it still does not fit
   "weekly", // Pandu's challenge of the week in the Play Room: a new 8-word round every Monday from a chapter the child has started; first win of the week gives +20 stars and a weekly trophy
+  "tab-pages", // Stickers and Grown-ups open as pages of their own like Play (back bar, #stickers / #grown history step, screens opened from them come back to them); the grown-ups section leaves the foot of the trail
   "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
   "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
 ];
@@ -2468,8 +2478,15 @@ function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (document.documentElement.classList.contains("landing") && !document.documentElement.classList.contains("native") && S.screen === "map") { $("#app").innerHTML = ""; return; }   // nothing behind the landing page (no second "Sajilo Nepali" header); Start draws the app
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
-  document.documentElement.classList.toggle("modal-open", !!(S.sheet || S.stickers || S.players || S.grown || S.safety || S.chSheet || (S.play && !playPageOn())));
+  document.documentElement.classList.toggle("modal-open", !!(S.sheet || (S.stickers && !tabPagesOn()) || S.players || S.grown || S.safety || S.chSheet || (S.play && !playPageOn())));
   document.body.classList.toggle("play-on", !!(S.play && playPageOn() && S.screen === "map"));
+  if (tabPagesOn()) {   // 1.6 tab-pages
+    if (S.lastScreen === "map" && S.screen !== "map" && S.pageWas) S.fromPage = S.pageWas;
+    if (["lesson", "done", "chopen", "couch"].includes(S.screen)) { S.fromPage = null; S.pageWas = null; S.grownPage = false; S.stickers = false; if (location.hash === "#stickers" || location.hash === "#grown") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }   // lessons still come back to the trail
+    if (S.screen === "map" && S.lastScreen && S.lastScreen !== "map" && S.fromPage) { if (S.fromPage === "stickers") S.stickers = true; else S.grownPage = true; S.fromPage = null; requestAnimationFrame(() => window.scrollTo(0, 0)); }
+    if (S.screen === "map") S.pageWas = S.stickers ? "stickers" : S.grownPage ? "grown" : null;
+    document.body.classList.toggle("page-on", S.screen === "map" && !!(S.stickers || S.grownPage));
+  }
   document.body.classList.toggle("night", (S.screen === "story" && !isTale(curStory())) || S.screen === "goodnight" || S.screen === "lori");
   if (S.screen !== "car" && S.car) stopCar();
   // leaving a screen that talks or sings (rhymes, stories, letters, rooms): stop its voice so it never plays over the next one
@@ -2722,9 +2739,11 @@ function sealsHTML() {
     <div class="seal-row">${SEALS.map(x => sealHTML(x, have >= x[0], have)).join("")}</div>`;
 }
 function stickersHTML() {
-  return `<div class="sheet-back" id="stickBack"></div><div class="sheet stickers" role="dialog" aria-modal="true" aria-label="My stickers">
+  const page = tabPagesOn();
+  return `${page ? `<section class="tab-page stick-page stickers" id="stickPage" aria-labelledby="spTitle"><div class="pp-top"><button class="pp-back" type="button" id="pageToLearn"><span aria-hidden="true">←</span> <span lang="ne">सिकौँ</span> · Back to chapters</button></div>
+    <h2 class="pp-title" id="spTitle">${ic("stickers", "🏅")} <span lang="ne">स्टिकर</span> · My stickers</h2>` : `<div class="sheet-back" id="stickBack"></div><div class="sheet stickers" role="dialog" aria-modal="true" aria-label="My stickers">
     <button class="x sheet-x" type="button" id="stickClose" aria-label="Close">✕</button>
-    <div class="sheet-head"><div><strong>🏅 My stickers</strong>${neSpan(window.PHRASES.stickers)} <span class="rom">mero stikar</span></div></div>
+    <div class="sheet-head"><div><strong>🏅 My stickers</strong>${neSpan(window.PHRASES.stickers)} <span class="rom">mero stikar</span></div></div>`}
     <div class="stick-say" id="stickSay">${S.showPic ? picSayHTML(picByName(S.showPic)) : `<span class="stick-say-pic" aria-hidden="true">💬</span><span>Tap a sticker to hear it talk!</span>`}</div>
     ${featureOn("sticker-order") ? stickers14HTML() : picBookHTML() + `
     <h4 class="book-h">🏅 Chapter stickers</h4>
@@ -2733,7 +2752,7 @@ function stickersHTML() {
       <span class="sticker-pic">${stickerPic(x, true)}</span>
       <b>${esc(x.name)}</b><small>${x.got ? (x.gold ? "★★★ Gold!" : "Won!") : esc(x.need)}</small></button>`).join("")}</div>
     ${storyStickersHTML()}
-    ${sealsHTML()}`}</div>`;
+    ${sealsHTML()}`}${page ? "</section>" : "</div>"}`;
 }
 const picSayHTML = x => x ? `<span class="stick-say-pic" aria-hidden="true"><img class="art" src="${window.IMG[x.name]}" alt=""></span><span>${neSpan(x.it.ne)} <span class="rom">${esc(x.it.rom)}</span><small>${esc(x.it.en)}</small></span>` : "";
 function picBookHTML() {
@@ -3013,14 +3032,31 @@ function choFinish(skip) {
 /* 1.6 play-page: Play is a page of its own, not a drawer. Opening it remembers the place on the trail and adds a #play
    history step, so the phone's back gesture, the browser's Back and Android's Back button all return to the chapters there. */
 const playPageOn = () => featureOn("play-page");
-function openPlayPage() { S.learnY = scrollY; S.stickers = false; S.play = true; render(); window.scrollTo(0, 0); try { if (location.hash !== "#play") history.pushState({ snPlay: 1 }, "", "#play"); } catch (e) {} }
+/* 1.6 tab-pages: Stickers and Grown-ups open as pages of their own, like Play: a sticky "← Back to chapters" bar, a
+   #stickers / #grown history step (Back, the back gesture, Android's Back and the Learn tab return to the same place on
+   the trail), and a screen opened from one of them (Pandu's room, a certificate, Family voices…) comes back to it. */
+const tabPagesOn = () => featureOn("tab-pages");
+const pageOpen = () => !!(S.play && playPageOn()) || !!(tabPagesOn() && (S.stickers || S.grownPage));
+const pageHash = () => location.hash === "#play" || location.hash === "#stickers" || location.hash === "#grown";
+function openTabPage(which) {
+  if (!pageOpen()) S.learnY = scrollY;
+  S.play = false; S.stickers = which === "stickers"; S.grownPage = which === "grown"; S.grown = null; render(); window.scrollTo(0, 0);
+  try { const st = { snPage: which }; if (history.state && (history.state.snPlay || history.state.snPage)) history.replaceState(st, "", "#" + which); else history.pushState(st, "", "#" + which); } catch (e) {}
+}
+function closeTabPage(fromPop) {
+  S.fromPage = null;
+  if (!fromPop && history.state && (history.state.snPage || history.state.snPlay)) { history.back(); return; }   // the popstate below does the rest
+  S.stickers = false; S.grownPage = false; S.play = false; render(); const y = S.learnY || 0; requestAnimationFrame(() => window.scrollTo(0, y));
+}
+window.addEventListener("popstate", () => { if (tabPagesOn() && (S.stickers || S.grownPage) && S.screen === "map" && !pageHash()) closeTabPage(true); });
+function openPlayPage() { if (!pageOpen()) S.learnY = scrollY; S.stickers = false; S.grownPage = false; S.play = true; render(); window.scrollTo(0, 0); try { if (history.state && history.state.snPage) history.replaceState({ snPlay: 1 }, "", "#play"); else if (location.hash !== "#play") history.pushState({ snPlay: 1 }, "", "#play"); } catch (e) {} }
 function closePlayPage(fromPop) {
   S.fromPlay = false;
-  if (!fromPop && history.state && history.state.snPlay) { history.back(); return; }   // the popstate below does the rest
+  if (!fromPop && history.state && (history.state.snPlay || history.state.snPage)) { history.back(); return; }   // the popstate below does the rest
   S.play = false; render(); const y = S.learnY || 0; requestAnimationFrame(() => window.scrollTo(0, y));
   if (!fromPop && location.hash === "#play") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 }
-window.addEventListener("popstate", () => { if (playPageOn() && S.play && S.screen === "map" && location.hash !== "#play") closePlayPage(true); });
+window.addEventListener("popstate", () => { if (playPageOn() && S.play && S.screen === "map" && !pageHash()) closePlayPage(true); });
 if (location.hash === "#play") try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 /* 1.6 fs-tab: Big learners keep First Steps (phrases for adult beginners) in its own tab, apart from the chapter trail */
 const FS_CH = "first-steps";
@@ -3204,7 +3240,7 @@ function renderMap() {
     ${calmOn() && (P.level !== "big" || !weekGoalsDay()) ? "" : weekGoalsHTML()}
     ${chapters}
     ${playFabHTML()}
-    ${featureOn("grown-groups") ? grown14HTML() : `    <section class="grownups" aria-label="For grown-ups">
+    ${tabPagesOn() ? "" : featureOn("grown-groups") ? grown14HTML() : `    <section class="grownups" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
       ${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b> below. ${esc(me().name)} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${Object.keys(FAM).length ? ` <span class="gp-done">✓ ${toDeva(Object.keys(FAM).length)} recorded</span>` : ""}</p>` : ""}
       <div class="settings">
@@ -3224,13 +3260,15 @@ function renderMap() {
       <button type="button" data-mapnav="next" aria-label="Next chapter"><span aria-hidden="true">▶</span><small>Next</small></button>
     </div>` : ""}
     <nav class="bottom-nav" aria-label="Main">
-      <button type="button" class="nav-btn${S.play || S.stickers ? "" : " active"}" id="navLearn"><span class="nav-icon">${ic("learn", "🗺️")}</span><span class="nav-label"><span lang="ne">सिकौँ</span> · Learn</span></button>
+      <button type="button" class="nav-btn${S.play || S.stickers || (S.grownPage && tabPagesOn()) ? "" : " active"}" id="navLearn"><span class="nav-icon">${ic("learn", "🗺️")}</span><span class="nav-label"><span lang="ne">सिकौँ</span> · Learn</span></button>
       <button type="button" class="nav-btn${S.play ? " active" : ""}" id="navPlay"><span class="nav-icon">${ic("play", "🎪")}</span><span class="nav-label"><span lang="ne">खेलौँ</span> · Play</span></button>
       <button type="button" class="nav-btn${S.stickers ? " active" : ""}" id="navStickers"><span class="nav-icon">${ic("stickers", "🏅")}</span><span class="nav-label"><span lang="ne">स्टिकर</span> · Stickers</span></button>
-      <button type="button" class="nav-btn" id="navGrown"${featureOn("grown-badge") && (P.misses || []).length ? ` aria-label="Grown-ups: ${(P.misses || []).length} answers to check"` : ""}><span class="nav-icon">${ic("grownups", "👨‍👩‍👧")}${featureOn("grown-badge") && (P.misses || []).length ? `<b class="nav-badge" aria-hidden="true">${Math.min(99, (P.misses || []).length)}</b>` : ""}</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
+      <button type="button" class="nav-btn${S.grownPage && tabPagesOn() ? " active" : ""}" id="navGrown"${featureOn("grown-badge") && (P.misses || []).length ? ` aria-label="Grown-ups: ${(P.misses || []).length} answers to check"` : ""}><span class="nav-icon">${ic("grownups", "👨‍👩‍👧")}${featureOn("grown-badge") && (P.misses || []).length ? `<b class="nav-badge" aria-hidden="true">${Math.min(99, (P.misses || []).length)}</b>` : ""}</span><span class="nav-label"><span lang="ne">अभिभावक</span> · Grown-ups</span></button>
     </nav>
     ${S.play ? playHTML() : ""}
     ${S.stickers ? stickersHTML() : ""}
+    ${S.grownPage && tabPagesOn() ? `<section class="tab-page grown-page" id="grownPage" aria-labelledby="gpTitle"><div class="pp-top"><button class="pp-back" type="button" id="pageToLearn"><span aria-hidden="true">←</span> <span lang="ne">सिकौँ</span> · Back to chapters</button></div>
+      <h2 class="pp-title" id="gpTitle">${ic("grownups", "👨‍👩‍👧")} <span lang="ne">अभिभावक</span> · For grown-ups</h2>${featureOn("grown-groups") ? grown14HTML() : ""}</section>` : ""}
     ${S.players ? playersHTML() : ""}
     ${S.grown ? grownHTML() : ""}
     ${S.calHub && featureOn("cal-hub") ? calHubHTML() : ""}
@@ -5988,7 +6026,7 @@ document.addEventListener("click", e => {
   const host = t.closest(".flashcard, .opt, .wotd-main, .pic-st, .drop, .tile, .pandu-btn");
   const art = host && host.querySelector(".wpic, .big, .art, .mascot");
   if (art) { art.classList.remove("boing"); void art.offsetWidth; art.classList.add("boing"); if (host.matches(".flashcard, .pic-st")) beep("tap"); }
-  if (t.id === "openDrop") { P.dropSeen = true; save(); say(t.dataset.say); S.stickers = true; S.showPic = P.dropName; render(); S.showPic = null; return; }
+  if (t.id === "openDrop") { P.dropSeen = true; save(); say(t.dataset.say); S.showPic = P.dropName; if (tabPagesOn()) openTabPage("stickers"); else { S.stickers = true; render(); } S.showPic = null; return; }
   if (t.id === "wotdChal") { startChallenge(); return; }
   if (t.dataset.echo) { echo(t, t.dataset.echo); return; }
   if (t.dataset.chospot !== undefined) { choTap(+t.dataset.chospot); return; }
@@ -6196,6 +6234,10 @@ document.addEventListener("click", e => {
   if (t.id === "lvTag") { S.showLevels = !S.showLevels; beep("tap"); render(); return; }
   if (t.id === "allChapters") { S.chSheet = true; beep("tap"); render(); return; }
   if (t.id === "chSheetClose") { S.chSheet = false; render(); return; }
+  if (tabPagesOn() && (t.id === "pageToLearn" || (t.id === "navLearn" && (S.stickers || S.grownPage)))) { beep("tap"); closeTabPage(); return; }
+  if (tabPagesOn() && t.id === "navStickers") { beep("tap"); if (S.stickers) window.scrollTo({ top: 0, behavior: "smooth" }); else openTabPage("stickers"); return; }
+  if (tabPagesOn() && t.id === "navGrown") { beep("tap"); if (S.grownPage) window.scrollTo({ top: 0, behavior: "smooth" }); else openTabPage("grown"); return; }
+  if (tabPagesOn() && t.id === "openStickers") { beep("tap"); openTabPage("stickers"); return; }
   if (t.id === "playToLearn" || (t.id === "navLearn" && playPageOn() && S.play)) { S.stickers = false; beep("tap"); closePlayPage(); return; }
   if (t.id === "navLearn") { S.play = false; S.stickers = false; beep("tap"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (t.id === "navPlay" && playPageOn()) { beep("tap"); if (S.play) window.scrollTo({ top: 0, behavior: "smooth" }); else openPlayPage(); return; }
@@ -6319,7 +6361,7 @@ document.addEventListener("click", e => {
   if (t.id === "tRom") { P.romBy[P.level] = !romOn(); save(); render(); return; }
   if (t.id === "tBeeps") { P.beeps = P.beeps === false; save(); render(); beep("tap"); return; }
   if (t.id === "tSound") { P.sound = !P.sound; save(); render(); return; }
-  if (t.id === "openSettings" || t.dataset.settings) { S.play = false; S.stickers = false; S.grown = "settings"; render(); return; }
+  if (t.id === "openSettings" || t.dataset.settings) { if (!pageOpen()) { S.play = false; S.stickers = false; } S.grown = "settings"; render(); return; }   // 1.6 tab-pages: Settings opens over the page on show
   if (t.id === "tReset") {
     if (t.dataset.confirm) { P = { ...fresh(), level: P.level }; save(); render(); }
     else { t.dataset.confirm = "1"; t.textContent = "Tap again to erase all stars"; }
