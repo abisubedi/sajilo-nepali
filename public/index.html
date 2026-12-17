@@ -2198,13 +2198,24 @@ function spellPeek(el) {
   document.querySelectorAll(".peek").forEach(x => x !== box && x.classList.remove("peek"));
   box.classList.add("peek"); clearTimeout(box._peek); box._peek = setTimeout(() => box.classList.remove("peek"), 4000);
 }
+/* No talking over each other: a line that follows another waits for it to finish (plus a short breath) instead of
+   cutting it off, and is dropped if the child has moved on (ok() says whether it still makes sense). Players made
+   outside say() (the landing page's hello, 🎤 Try it playback, the postcard's voice) are listed in EXTRA_AUD so a new
+   line stops them rather than playing on top of them. */
+const EXTRA_AUD = new Set();
+const audBusy = () => !!(player && !player.paused && !player.ended && player.src && !(player.duration && player.currentTime >= player.duration - 0.05));
+function sayAfter(key, ms = 0, ok, el) {
+  let waited = 0;
+  const go = () => { if (ok && !ok()) return; if (audBusy() && waited < 6000) { waited += 120; return setTimeout(go, 120); } setTimeout(() => { if (!ok || ok()) say(key, el); }, waited ? 180 : 0); };
+  setTimeout(go, ms);
+}
 function say(key, el) {
   if (!P.sound || !key) return;
   if (lastEl) lastEl.classList.remove("playing");
   if (el) { el.classList.add("playing"); lastEl = el; }
   if (el && featureOn("spell-peek") && document.body.classList.contains("hide-rom")) spellPeek(el);
   const done = () => { if (el) el.classList.remove("playing"); };
-  try { if (current) current.pause(); if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
+  try { if (current) current.pause(); if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); EXTRA_AUD.forEach(a => { try { a.pause(); } catch (e) {} }); EXTRA_AUD.clear(); } catch (e) {}
   if (AUDIO[key] || FAM[key]) {
     // One shared player: iPhones only allow sound from a player the child has already tapped.
     const a = player || (player = new Audio());
@@ -2258,7 +2269,7 @@ function traceWinHTML(x) {
   const art = artFor({ en: x.en, img: x.it && x.it.img }), pic = art ? `<img class="wpic" src="${art}" alt="">` : `<span class="em">${esc((x.it && x.it.pic) || "⭐")}</span>`;
   return `<span class="trace-win">${pandu(panduSrc("cheer") ? "cheer" : "wave", "tw-pandu")}<span class="tw-txt">${neSpan("स्याबास!")} ${x.word ? `<b lang="ne">${esc(x.ch)} — ${esc(x.word)}!</b> <span class="rom">${esc(x.wordRom || "")}</span>` : ""}</span><span class="tw-pic">${pic}</span></span>`;
 }
-function traceWinSay(x) { chalkWipe(); setTimeout(() => say(K("स्याबास!")), 350); if (x.word) setTimeout(() => say(K(x.word)), 1350); }
+function traceWinSay(x) { chalkWipe(); const scr = S.screen; sayAfter(K("स्याबास!"), 350, () => S.screen === scr); if (x.word) sayAfter(K(x.word), 900, () => S.screen === scr); }
 function chalkScrape() {   // chalk-duster: a short soft "shhhk" of felt on slate
   if (!P.sound || P.beeps === false) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime + .01, len = .55;
@@ -2964,7 +2975,7 @@ function openChapterOpener(id) {
   const spots = []; for (const it of pool) if (!spots.some(x => x.ne === it.ne) && spots.length < 3) spots.push(it);
   S.cho = { ch: c.id, lesson: id, spots, found: [], goal: chGoal(c) }; S.screen = "chopen"; render(); window.scrollTo(0, 0);
   const hello = CH_HELLO[c.id] && AUDIO[K(CH_HELLO[c.id])] ? K(CH_HELLO[c.id]) : AUDIO[K(c.ne)] ? K(c.ne) : null;
-  if (hello) setTimeout(() => { if (S.screen === "chopen") say(hello); }, 900);
+  if (hello) sayAfter(hello, 700, () => S.screen === "chopen");
 }
 function renderChapterOpener() {
   const C = S.cho, c = window.CHAPTERS.find(x => x.id === C.ch), l = window.LESSONS.find(x => x.id === C.lesson), pal = NW_SCENE[c.id] || ["#e8f4ff", "#cfe3f7", "#9cbfe0"];
@@ -2989,7 +3000,7 @@ const choWordHTML = it => `<span class="ne" lang="ne">${esc(it.ne)}</span>${romO
 function choTap(i) {
   const C = S.cho; if (!C || !C.spots[i]) return; say(K(C.spots[i].ne)); C.last = i;
   const fresh = !C.found.includes(i); if (fresh) C.found.push(i);
-  if (fresh && C.found.length === C.spots.length) { beep("good"); renderChapterOpener(); requestAnimationFrame(() => { const g = $("#choGo"); g && g.scrollIntoView({ behavior: "smooth", block: "end" }); }); if (C.goal) setTimeout(() => { if (S.screen === "chopen") say(K(C.goal.ne), document.querySelector(".cho-phrase")); }, 1300); return; }
+  if (fresh && C.found.length === C.spots.length) { beep("good"); renderChapterOpener(); requestAnimationFrame(() => { const g = $("#choGo"); g && g.scrollIntoView({ behavior: "smooth", block: "end" }); }); if (C.goal) sayAfter(K(C.goal.ne), 600, () => S.screen === "chopen" && S.cho === C, document.querySelector(".cho-phrase")); return; }
   const b = document.querySelector(`[data-chospot="${i}"]`); if (b) { b.classList.add("found"); b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); }
   const w = $("#choWord"); if (w) w.innerHTML = choWordHTML(C.spots[i]);
   const a = $("#choAsk"); if (a) a.innerHTML = `👆 Tap the ${C.spots.length} glowing things <b lang="ne">${toDeva(C.found.length)}/${toDeva(C.spots.length)}</b>`;
@@ -3325,10 +3336,10 @@ async function echo(btn, key) {
     const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }), url = URL.createObjectURL(blob);
     if (featureOn("phrase-postcard")) S.lastEcho = { key, blob };   // kept in memory only, so a grown-up can choose to put it on a postcard
     await sayAndWait(key);
-    const me = new Audio(url); await new Promise(r => { me.onended = r; me.onerror = r; me.play().catch(r); setTimeout(r, 4000); });
+    const me = new Audio(url); EXTRA_AUD.add(me); await new Promise(r => { me.onended = r; me.onerror = r; me.play().catch(r); setTimeout(r, 4000); });
     URL.revokeObjectURL(url);
     beep("good"); back("🎉 Great job!", 1800);
-    if (featureOn("echo-meter") && FAM[K("स्याबास!")]) setTimeout(() => say(K("स्याबास!")), 500);   // a family member's own cheer, if they recorded one
+    if (featureOn("echo-meter") && FAM[K("स्याबास!")]) sayAfter(K("स्याबास!"), 500);   // a family member's own cheer, if they recorded one
   } catch (e) { stream && stream.getTracks().forEach(t => t.stop()); btn.classList.remove("rec"); back("🎤 Couldn't record"); }
 }
 /* echo-meter: little bars that bounce with the child's voice while the echo records (the sound is only measured on the device, never kept or sent) */
@@ -4151,8 +4162,8 @@ function renderQuestion() {
   if (q.type === "typeMeaning") { const inp = $("#typed"); inp.focus(); inp.oninput = () => { $("#check").disabled = !inp.value.trim(); }; inp.onkeydown = e => { if (e.key === "Enter" && inp.value.trim()) checkTyped(); }; }
   S.retried = false; idleClear();
   const g = littleGuide(q) && GUIDE[q.type] && AUDIO[K(GUIDE[q.type])] && !(S.guided || (S.guided = new Set())).has(q.type) ? GUIDE[q.type] : null;
-  if (g) { S.guided.add(q.type); if (P.sound) { setTimeout(() => say(K(g)), 300); if (autoKey) setTimeout(() => { if (S.queue[0] === q) say(autoKey); }, 2900); } }
-  else if (autoKey && P.sound) setTimeout(() => say(autoKey), 350);
+  if (g) { S.guided.add(q.type); if (P.sound) { sayAfter(K(g), 300, () => S.queue[0] === q && S.screen === "lesson"); if (autoKey) sayAfter(autoKey, 900, () => S.queue[0] === q && S.screen === "lesson" && !S.answered); } }
+  else if (autoKey && P.sound) sayAfter(autoKey, 350, () => S.queue[0] === q && S.screen === "lesson");
   idleArm(q, autoKey);
 }
 
@@ -4275,7 +4286,7 @@ function setFeedback(good, solutionHTML, sayKey) {
   [60, 450].forEach(t => setTimeout(keepVisible, t));   // again once the drawer's picture has loaded
   if (!good) {   // a miss: Pandu says the answer once, calmly
     const k = sayKey || (fb.querySelector(".sol [data-say]") || {}).dataset?.say;
-    if (k) setTimeout(() => say(k), 450);
+    if (k) sayAfter(k, 450, () => S.screen === "lesson");
   }
 }
 function grade(good) {
@@ -4304,7 +4315,7 @@ function checkChoice() {
     S.retried = true; const b = document.querySelector(`.opt[data-i="${S.sel}"]`); S.sel = null; $("#check").disabled = true;
     beep("bad"); b.classList.add("wiggle"); b.disabled = true; setTimeout(() => { b.classList.add("faded"); }, 450);
     if (featureOn("pandu-tilt")) { tiltPandu(b); }
-    say(K("फेरि प्रयास गरौँ!")); setTimeout(() => { if (S.queue[0] === q && !S.answered) say(K(q.item.ne)); }, 1700);
+    say(K("फेरि प्रयास गरौँ!")); sayAfter(K(q.item.ne), 700, () => S.queue[0] === q && !S.answered);
     return;
   }
   document.querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (q.opts[i] === q.item) b.classList.add("right"); else if (i === S.sel) b.classList.add("wrong"); });
@@ -5353,7 +5364,7 @@ function famPacketsHTML() {
       <button class="say" type="button" data-say="${esc(k)}" aria-label="Listen">${SPEAKER}</button><button class="chip primary" type="button" data-famrec="${esc(k)}">🎙️ ${mine ? "Again" : "Record"}</button>${mine ? `<button class="chip" type="button" data-famdel="${esc(k)}" aria-label="Use the app voice again">🗑️</button>` : ""}</div>`; }).join("")}</div>` : ""}`;
 }
 const FAM_CHEERS = ["स्याबास बाबु!", "स्याबास नानी!", "स्याबास!", "राम्रो!", "एकदम ठीक!"];
-function famCheer() { if (!featureOn("family-packets")) return; const ks = FAM_CHEERS.map(K).filter(k => FAM[k]); if (ks.length) setTimeout(() => say(ks[Math.floor(Math.random() * ks.length)]), 1400); }
+function famCheer() { if (!featureOn("family-packets")) return; const ks = FAM_CHEERS.map(K).filter(k => FAM[k]); if (ks.length) { const scr = S.screen; sayAfter(ks[Math.floor(Math.random() * ks.length)], 1400, () => S.screen === scr); } }
 
 /* ---------- home: routine and rescue buttons in the greeting card ---------- */
 function routine13HTML() {
@@ -5607,7 +5618,7 @@ function praiseSoon(ms) {
   if (!featureOn("praise-pool")) return;
   const ks = PRAISE_14.map(K).filter(k => AUDIO[k]); if (!ks.length) return;
   let k = ks[Math.floor(Math.random() * ks.length)]; if (k === S.lastPraise && ks.length > 1) k = ks[(ks.indexOf(k) + 1) % ks.length]; S.lastPraise = k;
-  const scr = S.screen; setTimeout(() => { if (S.screen === scr) say(k); }, ms);
+  const scr = S.screen; sayAfter(k, ms, () => S.screen === scr);
 }
 /* num-help: little learners (and the grown-ups beside them) also see 0/7 next to ०/७ */
 const numLatin = (a, b) => featureOn("num-help") && P.level !== "big" ? `<small class="num-latin" aria-hidden="true">${a}/${b}</small>` : "";
@@ -5907,7 +5918,7 @@ function click13(t) {
   if (d.mmpick) { mmTap(+d.mmpick); return true; }
   if (t.id === "phraseCard") { const c = S.cards && S.cards[S.cardIdx]; if (c) phrasePostcard(c); return true; }
   if (t.id === "shareVoice") { recordShareVoice(t); return true; }
-  if (t.id === "shareVoicePlay") { try { new Audio(S.share.voiceUrl).play(); } catch (e) {} return true; }
+  if (t.id === "shareVoicePlay") { try { if (current) current.pause(); const a = new Audio(S.share.voiceUrl); EXTRA_AUD.add(a); a.play(); } catch (e) {} return true; }
   if (d.fampack) { S.famPack = S.famPack === d.fampack ? null : d.fampack; renderVoices(); return true; }
   return false;
 }
@@ -6526,7 +6537,7 @@ if (featureOn("open-scene") && !document.documentElement.classList.contains("lan
     setTimeout(async () => {
       // try to speak straight away; if the browser blocks sound, wait for the visitor's first tap
       const url = P.sound && AUDIO[K(HI[0])];
-      if (url) { const a = new Audio(url); a.play().then(() => hiTalk(1400)).catch(() => { hiWaiting = true; hiBtn.classList.add("ask"); }); }
+      if (url) { const a = new Audio(url); EXTRA_AUD.add(a); a.play().then(() => hiTalk(1400)).catch(() => { hiWaiting = true; hiBtn.classList.add("ask"); }); }
       await type(hiNe, HI[0], 110); await type(hiEn, "(" + HI[1] + ")", 35);
       hiBtn.classList.add("typed");
       // a friendly wave now and then while the visitor reads
