@@ -2961,12 +2961,12 @@ const NW_SCENE = { home: ["#f8e6c8", "#e8c38f", "#c9894f"], nature: ["#cfe8ff", 
   words: ["#fff4cc", "#f2d77a", "#d9b23c"], toys: ["#ffe1e1", "#ffb3b3", "#f08080"], "nepal-geo": ["#dceeff", "#c9dbe9", "#8fb2cc"], "kitchen-sci": ["#ffe8d9", "#f4b183", "#d9774a"], "first-steps": ["#fff0dd", "#f5c48b", "#dc8f3e"] };
 function nwSceneHTML(c, ls, vi, here) {
   const pal = NW_SCENE[c.id] || ["#e8f4ff", "#cfe3f7", "#9cbfe0"], art = (window.IMG || {})["scn-" + c.id];
-  const items = ls.flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && artFor(it)));
+  const items = ls.flatMap(l => (l.items || []).filter(it => typeof it.ne === "string" && artFor(it) && AUDIO[itemKey(l, it)]).map(it => ({ it, key: itemKey(l, it) })));   // only words that have a recording (letters use their letter clip)
   const pick = items.length ? [...new Set([0, Math.floor(items.length / 2), items.length - 1])].map(i => items[i]) : [];
   const land = c.sticker && c.sticker.img && (window.IMG || {})[c.sticker.img.replace(/^img\/|\.webp$/g, "")];
   return `${vi > 0 ? `<div class="nw-road" aria-hidden="true"></div>` : ""}<div class="nw-scene${here ? " here" : ""}${art ? " painted" : ""}" style="--s1:${pal[0]};--s2:${pal[1]};--s3:${pal[2]};${art ? `--art:url('${art}');` : ""}">
     ${land ? `<img class="nw-land" src="${land}" alt="" draggable="false">` : ""}${here && panduSrc("wave") ? `<img class="nw-pandu" src="${panduSrc("wave")}" alt="" draggable="false">` : ""}
-    ${pick.map((it, i) => `<button class="nw-prop p${i}" type="button" data-nwsay="${esc(K(it.ne))}" aria-label="${esc(it.en)}: ${esc(it.ne)}"><img src="${artFor(it)}" alt="" draggable="false"></button>`).join("")}</div>`;
+    ${pick.map(({ it, key }, i) => `<button class="nw-prop p${i}" type="button" data-nwsay="${esc(key)}" aria-label="${esc(it.en)}: ${esc(it.ne)}"><img src="${artFor(it)}" alt="" draggable="false"></button>`).join("")}</div>`;
 }
 /* 1.6 ch-open: the first time a learner starts a chapter, they step into its painting before the first question.
    Pandu says the chapter's name, three glowing things from the chapter's own words wait to be tapped (each says its word),
