@@ -25,7 +25,7 @@ Sajilo Nepali
 Learn Nepali for Kids & Family
 
 ## Promotional text (max 170, can be changed any time without a new review)
-नमस्ते! Picture lessons, folk tales, rhymes and games in a warm Nepali voice, for kids and beginners. Start free with Chapter 1, then try the Family Pass free for 7 days.
+NEW in 1.6: step into every chapter, couch mode for two kids, a weekly challenge, 13 new lessons and a new story. Chapter 1 is free.
 
 ## Keywords (max 100, commas, no spaces)
 nepal,easy,game,beginner,alphabet,devanagari,language,speak,words,phrases,story,rhymes,नेपाली,abc
@@ -40,24 +40,28 @@ brushing up their own Nepali, partners joining a Nepali family, and anyone start
 
 WHAT'S INSIDE
 • Up to 12 chapters of picture lessons: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
-• NEW: Every line in one warm Nepali voice, and little learners just tap a picture to answer
-• NEW: For grown-ups: a "This week" card with the new words, an optional daily reminder, and progress that follows your family to your other iPhone or iPad through your own iCloud
-• NEW: Big learners who already know some Nepali can take a 1-minute check and skip ahead
+• NEW: Step into every chapter: tap the glowing pictures in its painted scene and hear Pandu say each word
+• NEW: Couch mode: two children play at once on one screen, a big and a little learner together
+• NEW: Pandu's challenge, a new 8-word round every Monday with a weekly trophy
+• NEW: 13 more phrase lessons (family talk, weather, feelings, time, money, feeling unwell, trekking, tea-time talk) and a new story, Tiku, the Umbrella and the Tap-Tap Guest
+• NEW: The chapter trail is a painted walk through Nepal, and health & safety phrases are one tap away
+• Every line in one warm Nepali voice, and little learners just tap a picture to answer
+• For grown-ups: a "This week" card with the new words, an optional daily reminder, and progress that follows your family to your other iPhone or iPad through your own iCloud
+• Big learners who already know some Nepali can take a 1-minute check and skip ahead
 • A Game of the day, a tidy Play room with shelves, and spoken cheers from Pandu as you learn
 • A Nepali calendar with the six seasons, your Nepali birthday and the next big festivals
 • Pandu friends: feed Pandu Nepali snacks with your stars, chat with him, and play Madal match on the drum beat
-• Send to Hajuraama: turn a phrase into a postcard with your own voice for grandparents (after a grown-ups' check)
-• A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and a countdown to the next big festival
+• Send to Hajuraama: painted keepsake postcards with your child's words, name and own voice (after a grown-ups' check)
+• A festival corner with Dashain tika, Tihar rangoli, Deusi-Bhailo and festival greetings through the year
 • First Steps, a beginner course of 300 real phrases for greetings, tea stalls and restaurants, markets and money, taxis and buses, staying safe, and simple sentence patterns
 • Every word, sentence and story spoken aloud in a clear, warm Nepali voice. Tap anything to hear it again
 • Two levels: Little learners (listen and tap, ages 4–7) and Big learners (read and type, ages 8 to adult)
 • The Nepali alphabet: vowels, consonants and बाराखरी, with a chalk slate to trace every letter
 • Nepali folk tales and bedtime stories with "read to me", plus classic rhymes to sing together
 • Games that make words stick: match the pairs, let's count, join the letters, Bagh-chal and more
-• Nepal at home: a daily letter treasure hunt around your house, classic Nepali sayings as funny comics, Nepal's six seasons, and your birthday in the Nepali calendar
+• Nepal at home: a daily letter treasure hunt around your house and classic Nepali sayings as funny comics
 • Printable tracing sheets and coloring pages
 • Stars, stickers and a daily mission to say something in Nepali at home
-• Festival greetings through the year, from Dashain and Tihar to Chhath and Lhosar
 • Everyone on the device gets their own progress, so kids and grown-ups can learn side by side
 
 SAFE FOR CHILDREN

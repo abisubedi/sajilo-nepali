@@ -13,11 +13,11 @@ const SHOTS=[
  ['03-voices',`S.screen='voices';render();scrollTo(0,0);`,null],
  ['04-car',`startCar();`,null],
  ['05-postcard',`openShareCard('c:home');`,async p=>{await p.waitForTimeout(2500)}],
- ['06-home',`S.screen='map';render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(600);await p.evaluate(()=>{const e=document.querySelector('.nw-scene.here')||document.querySelector('.nw-scene');e&&scrollTo(0,e.getBoundingClientRect().top+scrollY-140)});await p.waitForTimeout(600);await p.evaluate(()=>{document.body.classList.remove('show-mini')})}],
+ ['06-home',`S.screen='map';render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(600);await p.evaluate(()=>{const e=document.querySelector('.nw-scene.here')||document.querySelector('.nw-scene');e&&scrollTo(0,e.getBoundingClientRect().top+scrollY-140)});await p.waitForTimeout(600);await p.evaluate(()=>{document.body.classList.remove('show-mini');document.querySelectorAll('.play-fab').forEach(e=>e.remove())})}],
  ['07-lesson',`startLesson('greet',true);const i=S.queue.findIndex(q=>q.type==='match');if(i>=0){S.queue=S.queue.slice(i)};render();scrollTo(0,0);`,null],
- ['08-play',`S.screen='map';S.play=true;render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(500);await p.evaluate(()=>{const e=document.querySelector('.gotd');e&&scrollTo(0,e.getBoundingClientRect().top+scrollY-120)})}],
+ ['08-play',`S.screen='map';S.play=true;render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(500);await p.evaluate(()=>{const e=document.querySelector('.gotd');e&&scrollTo(0,e.getBoundingClientRect().top+scrollY-235)})}],
  ['09-pride',`const ch=CHAPTERS.find(c=>c.id==='home');const ls=chVisLessons(ch);ls.forEach(l=>P.stars['big:'+l.id]=3);const last=ls[ls.length-1];delete P.stars['big:'+last.id];save();startLesson(last.id,true);S.queue=[];S.mistakes=0;nextStep();`,async p=>{await p.waitForTimeout(3600);await p.evaluate(()=>{document.querySelectorAll('.confetti').forEach(e=>e.remove());const e=document.querySelector('.ch-pride');e&&scrollTo(0,e.getBoundingClientRect().top+scrollY-90)});await p.waitForTimeout(400)}],
- ['10-stickers',`S.screen='map';S.stickers=true;render();`,async p=>{await p.waitForTimeout(600)}],
+ ['10-story',`const t=TALES.find(t=>t.id==='tiku');S.story=allStories().indexOf(t);S.page=7;S.screen='story';render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(900)}],
 ];
 (async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP app.example 127.0.0.1:8766']});
 for(const [dn,dev] of Object.entries(DEV)){

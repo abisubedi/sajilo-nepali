@@ -12,7 +12,7 @@ const C=[
  ['07-lesson','LISTEN & TAP','Hear every word','in Nepali','Picture lessons for little and big learners','#e8f1ff','#1d4f9e','dark'],
  ['08-play','NEW EVERY WEEK',"Pandu's challenge",'every Monday','Plus a game of the day and a whole Play Room','#2b7a4b','#ffe08a'],
  ['09-pride','REAL LIFE','Say it at home','today','Each chapter ends with a sentence to use with family','#0f5c63','#ffd166'],
- ['10-stickers','NO ADS, EVER','Stickers, seals','and Pandu\'s room','Works offline. Nothing is collected','#7a2f5a','#ffd6e8'],
+ ['10-story','NEW STORY','Picture stories','read in Nepali','Tap the pictures to hear the words. No ads, ever','#7a2f5a','#ffd6e8'],
 ];
 const page=(w,h,kind,c,img)=>{const dark=c[7]==='dark',fg=dark?'#1f2a44':'#fff',sub=dark?'#3b4a66':'rgba(255,255,255,.88)';
  const tablet=kind==='ipad',fw=tablet?w*0.78:w*0.8,ratio=tablet?1180/820:844/390,fh=fw*ratio,bez=tablet?14:12,rad=tablet?36:46;
