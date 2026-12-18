@@ -27,6 +27,7 @@ the highest number before picking the next one**. Next free number after these: 
 | 50 | Momo – 6 Nepali Words | 24.4 s | Dec 17 | भोक, पसल, मोमो, पिरो, पानी, खुसी; भोक लाग्यो, पसल गयौँ! / मोमो खायौँ, पिरो भयो! / पानी पियौँ, खुसी भयौँ! | Final (no rap, no rapid slides) |
 | – | Days of the week | 25 s | Dec 17 | planet-named days, Saturday-holiday twist, 5-second challenge (made in the Mac chat) | Number not recorded; check the Mac folder |
 | Story 01 | पाण्डु र जून · Pandu and the Moon | 122 s | Dec 18 | read-along story: vertical, 16:9 YouTube, 30 s teaser, Spotify cover, YouTube thumbnail | Final |
+| Story 02 | पाण्डु र डाँफे · Pandu and the Danphe | 129 s | Dec 18 | read-along story (narrator Abi, Pandu = Kamal Subedi, little Danphe = Dimple `FtX5TLLA2KyGZEgVeltJ`, Mother Danphe = Muna `UMlOiFJJEHgdHVoEl2wm`): vertical, 16:9 YouTube, 30 s teaser, Spotify audio episode + episode art, YouTube thumbnail; words डाँफे, लालीगुराँस, बाटो, आमा, साथी | Final |
 
 ## Formats Abi approved
 
@@ -47,6 +48,8 @@ All use the app's bundled fonts: **Baloo 2** (Devanagari and headings) and **Nun
   yellow chip `#ffd34d`, big glowing yellow Devanagari, word chips at the bottom that light up.
 - **Peach / Reel 48** (हुन्छ) and the **storybook read-along** (Story 01): cream-peach background,
   zig-zag top, mountains, framed art, karaoke captions that light word by word.
+
+**Never say "for kids" or "made for kids"** (Abi, 18 Dec 2026): not in on-screen text, thumbnails, covers, titles, captions, hashtags (no #NepaliForKids) or posting steps, for every video from now on. Describe videos as "a Nepali story", "read along in Nepali", "with English" instead.
 
 **Abi said no to:** AI-generated video ("make it animated like earlier shorts"), rap or
 "RAP TIME" sections, rapid ~1-second story slides, a spoken voice on the स्याबास end card,
@@ -96,7 +99,7 @@ a reply question ("answer IN NEPALI", tag a friend, vote 1 or 2)
 ## YouTube Shorts title and description   (when it goes to YouTube)
 ```
 
-Hashtags: #SajiloNepali #LearnNepali #NepaliLanguage #NepaliForKids #NepaliPhrases #नेपाली
+Hashtags: #SajiloNepali #LearnNepali #NepaliLanguage #NepaliPhrases #नेपाली
 #NepaliDiaspora #NepaliFamily #BilingualKids #HeritageLanguage #SpeakNepali, plus topic tags
 (#NepaliFood #Momo #DalBhat #TongueTwister …). Keep 5–8 on Instagram.
 
