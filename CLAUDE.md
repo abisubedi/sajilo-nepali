@@ -2,6 +2,8 @@
 
 ## Social videos (Facebook / Instagram reels)
 
+- Read `docs/SOCIAL.md` first: every reel made so far and its number, the approved formats and colours, voices, captions format, and Abi's corrections. Add each new reel to it.
+
 - Save completed videos and their social copy **only** in `~/Downloads/Sajilo Nepali` on the owner's Mac, as plain folders (no zip files). Don't put them in this repo or anywhere else.
 - One folder per post, e.g. `08 - Word of the Day - DIYO/`, containing:
   - `Sajilo Nepali - Reel NN - <title> - FINAL.mp4` (1080×1920, 9:16)
