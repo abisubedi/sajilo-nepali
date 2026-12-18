@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Baloo 2',sans-serif;font-weight:800;color:#1f2a44;background:linear-gradient(180deg,#d9e6e1 0%,#e3e6d6 55%,#e6dfc8 100%)}
+#stage{position:absolute;inset:0}
+.zig{position:absolute;top:0;left:0;right:0;height:34px;background:
+  linear-gradient(135deg,#c0392b 25%,transparent 25%) -17px 0/34px 34px,
+  linear-gradient(225deg,#c0392b 25%,transparent 25%) -17px 0/34px 34px,#1f2a44}
+.zig:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#e8742a}
+.mtn{position:absolute;left:0;right:0;bottom:0;height:420px}
+.cloud{position:absolute;width:170px;height:56px;background:#fff;border-radius:40px;opacity:.75}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:80px;height:80px;left:26px;top:-36px}.cloud:after{width:60px;height:60px;left:86px;top:-24px}
+.meter{position:absolute;top:110px;left:110px;right:110px}
+.meter .row{display:flex;justify-content:space-between;font-size:40px}
+.meter .bar{margin-top:14px;height:34px;border-radius:20px;background:rgba(255,255,255,.7);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:20px}
+.hook{position:absolute;inset:0;text-align:center}
+.q{position:absolute;top:250px;left:30px;right:30px;font-size:104px;line-height:1.08}
+.q .no{color:#c0392b;position:relative;display:inline-block}
+.q .no:after{content:"❌";position:absolute;right:-48px;top:-18px;font-size:56px;opacity:var(--o,0)}
+.q2{position:absolute;top:520px;left:30px;right:30px;font-size:70px;color:#4f8a6e}
+.q2 u{text-decoration-thickness:6px}
+.qm{position:absolute;top:690px;left:0;right:0;font-size:300px;color:#4f8a6e;opacity:.35}
+.big{position:absolute;top:680px;left:0;right:0;font-size:300px;color:#4f8a6e;line-height:1.1}
+.rom{position:absolute;top:1035px;left:0;right:0;font-size:76px}
+.mean{position:absolute;top:1140px;left:60px;right:60px;font-size:62px;color:#5d7686;line-height:1.25}
+.vs{position:absolute;top:1290px;left:90px;right:90px;display:flex;gap:30px}
+.vs div{flex:1;border-radius:34px;padding:18px 10px;font-size:44px;line-height:1.2}
+.vs .a{background:#fff;color:#8a8a8a}.vs .a b{display:block;font-size:100px;color:#b9b9b9}
+.vs .a{position:relative}.vs .a b.x:after{content:" ❌";font-size:56px;vertical-align:middle}
+.vs .b{background:#4f8a6e;color:#fff}.vs .b b{display:block;font-size:100px;color:#ffe27a}
+.who{position:absolute;top:290px;left:70px;width:300px;text-align:center}
+.av{width:300px;height:300px;border-radius:50%;overflow:hidden;background:#fff;border:10px solid #fbf6ea;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.av img{width:100%;height:100%;object-fit:cover;transform:scale(1.75);transform-origin:50% 22%}
+.who p{font-size:40px;color:#5d7686;margin-top:6px}
+.bub{position:absolute;top:310px;left:410px;width:600px;min-height:220px;background:#fff;border-radius:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 50px;font-size:64px;line-height:1.15;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.bub:before{content:"";position:absolute;left:-18px;top:150px;width:50px;height:50px;border-radius:50%;background:#fff}
+.say{position:absolute;top:720px;left:70px;right:70px;background:#4f8a6e;border-radius:44px;padding:70px 40px 44px;text-align:center;color:#fff;box-shadow:0 16px 30px rgba(40,80,60,.25)}
+.say .tag{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#fff;color:#4f8a6e;font-size:44px;padding:4px 40px;border-radius:40px}
+.say .ne{font-size:118px;line-height:1.2}
+.say .ne span{transition:none}
+.say .ne .k{color:#ffe27a}
+.say .ne .lit{text-shadow:0 0 14px rgba(255,255,255,.45)}
+.say .rm{font-size:48px;opacity:.85;margin-top:14px;font-family:'Baloo 2'}
+.say .en{font-size:62px;margin-top:10px;line-height:1.15}
+.tone{position:absolute;top:1420px;left:0;right:0;text-align:center}
+.tone span{display:inline-block;font-size:56px;padding:10px 44px;border-radius:50px;color:#fff}
+.site{position:absolute;bottom:90px;left:0;right:0;text-align:center}
+.site span{background:#fff;border:4px solid #4f8a6e;border-radius:40px;padding:8px 36px;font-size:40px}
+.out{position:absolute;inset:0;background:#e3eeea;text-align:center}
+.out .pa{position:absolute;top:170px;left:50%;margin-left:-200px;width:400px;height:400px;border-radius:50%;overflow:hidden;border:12px solid #4f8a6e;background:#fff}
+.out .pa img{width:100%;height:100%;object-fit:cover}
+.out h1{position:absolute;top:640px;left:40px;right:40px;font-size:96px;line-height:1.1}
+.out h2{position:absolute;top:880px;left:0;right:0;font-size:230px;color:#4f8a6e;line-height:1.1}
+.grid4{position:absolute;top:1170px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid4 div{border-radius:30px;padding:16px 8px;font-size:44px;white-space:nowrap;color:#fff;line-height:1.15}
+.cta{position:absolute;top:1500px;left:80px;right:80px;background:#4f8a6e;color:#fff;border-radius:36px;padding:26px;font-size:56px;line-height:1.2}
+</style></head><body>
+<div id="stage">
+ <svg class="mtn" viewBox="0 0 1080 420" preserveAspectRatio="none"><path d="M0 420 L0 250 L90 150 L170 230 L260 110 L350 220 L430 160 L520 260 L610 120 L700 230 L790 150 L880 240 L970 130 L1080 230 L1080 420Z" fill="#c9ccbc"/><path d="M0 420 L0 320 L120 250 L240 330 L380 240 L520 330 L650 250 L800 330 L940 260 L1080 320 L1080 420Z" fill="#bfc2b0"/></svg>
+ <div class="cloud" style="left:80px;top:760px"></div><div class="cloud" style="left:820px;top:1180px"></div><div class="cloud" style="left:600px;top:1560px;transform:scale(.8)"></div>
+ <div class="zig"></div>
+ <div class="meter" id="meter"><div class="row"><span>🎚️ How firm?</span><span id="mv"></span></div><div class="bar"><i id="mb"></i></div></div>
+
+ <div class="hook" id="hook">
+  <div class="q" id="hq"><span id="hw1">Stop saying</span> <span id="hw2" class="no">होइन</span><br><span id="hw3">for every “no” 🙅</span></div>
+  <div class="q2" id="hq2">Here’s what Nepalis <u>really</u> say:</div>
+  <div class="qm" id="qm">?</div>
+  <div class="big" id="hb">हुँदैन</div>
+  <div class="rom" id="hr">hun-dai-na</div>
+  <div class="mean" id="hm">= no · won’t work · not allowed</div>
+  <div class="vs" id="hv"><div class="a">📚 Textbook<b id="hvA">होइन</b></div><div class="b" id="hvB">🏠 Real life<b id="hvBw">?</b></div></div>
+ </div>
+ <div id="scene">
+  <div class="who" id="who"><div class="av"><img id="avimg"></div><p id="whon"></p></div>
+  <div class="bub" id="bub"></div>
+  <div class="say" id="say"><div class="tag">You say 🌿</div><div class="ne" id="sne"></div><div class="rm" id="srm"></div><div class="en" id="sen"></div></div>
+  <div class="tone" id="tone"><span></span></div>
+ </div>
+
+ <div class="site" id="site"><span>sajilonepali.app</span></div>
+
+ <div class="out" id="out">
+  <div class="pa"><img src="img/pandu-think.webp"></div>
+  <h1 id="o1">Same word.<br>4 different feelings 🤯</h1>
+  <h2 id="o2">हुँदैन</h2>
+  <div class="grid4" id="og"></div>
+  <div class="cta" id="oc">Which one do you hear most at home?<br>Comment 1–4 👇</div>
+ </div>
+</div>
+<script>
+const SC=[
+ {who:'Aama',img:'art/cast-aama.jpg',bub:'More tea? ☕🍪',
+  w:['अहिलेलाई','हुँदैन,','धन्यवाद।'],k:1,t:[[0,.56],[.59,1.36],[1.44,2.32]],
+  rom:'a-hi-le-laai hun-dai-na, dhan-ya-baad',en:'Not for now, thank you.',
+  firm:20,tone:['🌿 Gentle & polite','#5f9e7e']},
+ {who:'Little brother',img:'art/cast-bhai.jpg',bub:'Can I jump on the bed? 🛏️🤸',
+  w:['त्यसो','गर्न','हुँदैन।'],k:2,t:[[0,.28],[.32,.56],[.64,1.6]],
+  rom:'tya-so gar-na hun-dai-na',en:'You can’t do that. Not allowed!',
+  firm:95,tone:['✋ Firm boundary','#c0392b']},
+ {who:'Big brother',img:'art/cast-dai.jpg',bub:'Football today? ⚽',
+  w:['आज','त','हुँदैन,','भोलि','गरौँ।'],k:2,t:[[0,.32],[.4,.48],[.56,1.44],[1.52,1.76],[1.84,2.56]],
+  rom:'aa-ja ta hun-dai-na, bho-li ga-raun',en:'Today won’t work, let’s do it tomorrow.',
+  firm:50,tone:['🤝 Easy pivot','#d98a2b']},
+ {who:'Hajuraama',img:'art/cast-hajuraama.jpg',bub:'Oh no… I broke your toy! 😟',
+  w:['केही','हुँदैन,','ढुक्क','हुनुहोस्।'],k:1,t:[[0,.24],[.32,1.12],[1.2,1.6],[1.64,2.56]],
+  rom:'ke-hi hun-dai-na, dhuk-ka hu-nu-hos',en:'It’s nothing. Don’t worry at all.',
+  firm:5,tone:['💛 Warm & kind','#e0a526']},
+];
+const HOOK=6.5, PER=3.6, OUT=HOOK+PER*SC.length, END=OUT+2.1, VO=0.7, REV=5.0;
+window.TIMING={HOOK,PER,OUT,END,VO,REV};
+const $=id=>document.getElementById(id);
+const C=x=>Math.max(0,Math.min(1,x));
+const back=x=>{x=C(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ease=x=>{x=C(x);return 1-Math.pow(1-x,3)};
+function pop(el,t,d=.35){el.style.opacity=C(t/.1);el.style.transform=`scale(${back(t/d)})`}
+function rise(el,t,dy=40){const k=ease(t/.3);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`}
+function vis(el,on){el.style.display=on?'':'none'}
+let lastFirm=0;
+function meter(v,label){ $('mb').style.width=v+'%';
+  const r=Math.round(95+(192-95)*v/100), g=Math.round(158-(158-57)*v/100), b=Math.round(126-(126-43)*v/100);
+  $('mb').style.background=`rgb(${r},${g},${b})`; $('mv').textContent=label; }
+window.render=function(t){
+  $('stage').style.transform='';
+  vis($('hook'),t<HOOK); vis($('scene'),t>=HOOK&&t<OUT); vis($('out'),t>=OUT); vis($('meter'),t<OUT); vis($('site'),t<OUT);
+  if(t<HOOK){
+    // English VO (sped up 1.2x): Stop 0 · saying .3 · hoina .57-1.1 · for every no 1.14-2.2 · Here's what Nepalis really say 2.25-4.1
+    rise($('hw1'),t+.3,30); pop($('hw2'),t-.85,.3); rise($('hw3'),t-1.5,30);
+    $('hw2').style.setProperty('--o',C((t-1.5)/.15)); if(t>1.5&&t<1.8)$('hw2').style.transform+=` translateX(${Math.sin(t*80)*8}px)`;
+    rise($('hq2'),t-2.75,30);
+    rise($('hv'),t-.6,40); $('hvA').className=t>1.5?'x':'';
+    const rv=t>=REV; vis($('qm'),!rv); vis($('hb'),rv); vis($('hr'),rv); vis($('hm'),rv);
+    if(!rv){ pop($('qm'),t-2.85,.3); $('qm').style.transform+=` scale(${1+.06*Math.sin(t*9)})`; }
+    else { pop($('hb'),t-REV,.4); const k=(t-REV<.75)?1+.03*Math.abs(Math.sin(t*15)):1; $('hb').style.transform+=` scale(${k})`;
+      rise($('hr'),t-REV-.3); rise($('hm'),t-REV-.5);
+      const s=$('hvB'); s.style.transform=`scale(${1+.08*C(1-(t-REV)/.4)})`; }
+    $('hvBw').textContent=rv?'हुँदैन':'?';
+    $('stage').style.transform=(rv&&t-REV<.2)?`translateY(${Math.sin((t-REV)*80)*10*(1-(t-REV)/.2)}px)`:'';
+    meter(0,'?'); return;
+  }
+  if(t>=OUT){ const lt=t-OUT;
+    pop(document.querySelector('.out .pa'),lt,.4); rise($('o1'),lt-.2); pop($('o2'),lt-.5,.4);
+    $('og').innerHTML=SC.map((s,i)=>`<div style="background:${s.tone[1]}">${i+1}. ${s.tone[0]}</div>`).join('');
+    [...$('og').children].forEach((c,i)=>pop(c,lt-.8-i*.12,.3)); rise($('oc'),lt-1.4);
+    return; }
+  const i=Math.min(SC.length-1,Math.floor((t-HOOK)/PER)), lt=t-HOOK-i*PER, s=SC[i];
+  $('avimg').src=s.img; $('whon').textContent=s.who; $('bub').textContent=s.bub;
+  pop($('who'),lt,.35); pop($('bub'),lt-.15,.35);
+  $('sne').innerHTML=s.w.map((w,j)=>{const a=lt-VO; const on=a>=s.t[j][0]&&a<=s.t[j][1]+.05;
+     return `<span class="${j===s.k?'k':''} ${on?'lit':''}">${w}</span>`}).join(' ');
+  $('srm').textContent=s.rom; $('sen').textContent=s.en;
+  const sy=$('say'); rise(sy,lt-.75,80);
+  const tn=$('tone').firstChild; tn.textContent=s.tone[0]; tn.style.background=s.tone[1]; pop($('tone'),lt-(VO+.5),.35);
+  // meter slides from previous value
+  const prev=i?SC[i-1].firm:0, k=ease((lt-VO)/.7), v=prev+(s.firm-prev)*k;
+  meter(v, Math.round(v)+'%');
+  // first scene of a firm "no": a little shake
+  if(i===1&&lt>VO+.7&&lt<VO+1.0){const q=1-(lt-VO-.7)/.3;$('stage').style.transform=`translateX(${Math.sin(lt*90)*12*q}px)`}
+};
+</script></body></html>

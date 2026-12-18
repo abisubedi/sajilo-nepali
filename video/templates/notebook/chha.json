@@ -1,0 +1,14 @@
+{
+ "id":"44-chha",
+ "header":"📅 One word, 4 meanings",
+ "hookVO":"v4/hook.mp3",
+ "scenes":[
+  {"type":"title","t":0,"dur":4.2,"img":"scene-pandu-room","title":"One Nepali word,<br><b>4 meanings</b> ✨","word":"छ","rom":"chha","wordAt":3.15,"wordClip":"v4/chha.mp3","hookClip":"v4/hook.mp3"},
+  {"type":"phrase","dur":2.8,"img":"w-football","en":"I have it (with me)","w":["मसँग","छ।"],"k":1,"wt":[[0,0.48],[0.64,1.28]],"rom":"ma-san-ga chha","clip":"v4/s1.mp3"},
+  {"type":"phrase","dur":2.8,"img":"w-glasses","en":"It’s over there","w":["त्यहाँ","छ।"],"k":1,"wt":[[0,0.4],[0.56,1.12]],"rom":"tya-haa chha","clip":"v4/s2.mp3"},
+  {"type":"phrase","dur":2.8,"img":"w-momo","en":"It’s super delicious","w":["एकदम","मिठो","छ।"],"k":2,"wt":[[0,0.64],[0.72,1.0],[1.04,1.68]],"rom":"ek-dam mi-tho chha","clip":"v4/s3.mp3"},
+  {"type":"phrase","dur":2.8,"img":"w-milk-tea","en":"Is there any tea?","w":["चिया","छ?"],"k":1,"wt":[[0,0.32],[0.4,1.04]],"rom":"chi-yaa chha?","clip":"v4/s4.mp3"},
+  {"type":"dontsay","dur":4.05,"no":"म छ","noRom":"ma chha","yes":"मसँग छ","yesRom":"ma-san-ga chha","yesEn":"I have it","vo":"v4/dont.mp3","noAt":0.82,"yesAt":2.02,"yesClip":"v4/s1.mp3","yesClipAt":2.75},
+  {"type":"quiz","dur":3.55,"q":"Do you have a pen? ✏️","pre":"तपाईंसँग कलम","post":"?","answer":"छ","answerRom":"ta-paain-san-ga ka-lam chha?","revealAt":2.25,"answerClip":"v4/chha.mp3"}
+ ]
+}

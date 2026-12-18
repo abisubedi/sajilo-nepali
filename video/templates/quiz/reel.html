@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Baloo 2','Nunito',sans-serif;color:#1f2a44;font-weight:800;
+  background:radial-gradient(ellipse at 50% 40%,#fbf3e2 0%,#f3e6c9 70%,#ead9b4 100%)}
+#stage{position:absolute;inset:0}
+.stripe{position:absolute;top:0;left:0;right:0;height:30px;background:repeating-linear-gradient(90deg,#e2453c 0 90px,#2fa75a 90px 180px,#f6b71c 180px 270px,#2f6fd6 270px 360px)}
+.hdr{position:absolute;top:84px;left:0;right:0;text-align:center;font-size:50px}
+.hdr em{font-style:normal;color:#e2453c}
+.slots{position:absolute;top:180px;left:0;right:0;display:flex;justify-content:center;gap:26px}
+.slot{width:150px;height:150px;border-radius:50%;background:#fff;border:7px dashed #cdb98a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:84px;color:#cdb98a}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.slot.done{border:7px solid #2fa75a}
+.slot.now{border:7px solid #2f6fd6}
+.slot .n{position:absolute;bottom:-4px;right:-4px}
+.score{position:absolute;top:342px;left:0;right:0;text-align:center;font-size:40px;color:#7a5a12}
+.tag{position:absolute;top:400px;left:0;right:0;text-align:center}
+.tag span{display:inline-block;font-size:40px;padding:4px 30px;border-radius:40px;color:#fff;letter-spacing:2px;font-family:Nunito}
+.eng{position:absolute;top:500px;left:50%;width:760px;margin-left:-380px;background:#fff;border:7px solid #2f6fd6;border-radius:30px;text-align:center;padding:24px 10px 14px;box-shadow:0 10px 0 #1f4fa3}
+.eng small{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#2f6fd6;color:#fff;font-family:Nunito;font-size:30px;padding:2px 26px;border-radius:30px;letter-spacing:3px}
+.eng b{font-size:104px;color:#2f6fd6;line-height:1.05;font-family:'Baloo 2'}
+.card{position:absolute;top:700px;left:50%;width:720px;height:720px;margin-left:-360px;background:#fff;border:9px solid #2fa75a;border-radius:40px;box-shadow:0 14px 30px rgba(80,50,0,.18);overflow:hidden}
+.card img{position:absolute;inset:20px;width:665px;height:665px;object-fit:contain}
+.card .hide{position:absolute;inset:0;background:rgba(255,255,255,.0)}
+.think{position:absolute;top:1460px;left:0;right:0;text-align:center}
+.bar{width:460px;height:30px;border-radius:20px;background:#e6dcc6;margin:0 auto;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fa75a,#f6b71c,#e2453c)}
+.think p{font-size:56px;color:#5b4a2a;margin-top:6px}
+.badge{position:absolute;top:1420px;left:0;right:0;text-align:center}
+.badge div{display:inline-block;background:#e2453c;color:#fff;border-radius:34px;padding:0 56px 14px;box-shadow:0 12px 0 #a52a22}
+.badge b{display:block;font-size:170px;line-height:1.15}
+.badge small{display:block;font-size:46px;font-family:Nunito;margin-top:-18px}
+.badge2{position:absolute;top:1420px;left:0;right:0;display:flex;justify-content:center;gap:40px}
+.badge2 div{background:#e2453c;color:#fff;border-radius:30px;padding:0 40px 12px;box-shadow:0 10px 0 #a52a22;text-align:center}
+.badge2 b{display:block;font-size:130px;line-height:1.15}
+.badge2 small{display:block;font-size:40px;font-family:Nunito;margin-top:0}
+.or{align-self:center;font-size:64px;color:#1f2a44}
+.cap{position:absolute;top:1690px;left:40px;right:40px;text-align:center;font-size:54px;line-height:1.15}
+.foot{position:absolute;top:1810px;left:0;right:0;text-align:center}
+.foot span{background:#fff;border-radius:40px;padding:8px 30px;font-size:36px;font-family:Nunito;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.foot em{font-style:normal;color:#e2453c}
+.pandu{position:absolute;width:190px;height:190px;border-radius:50%;background:#fff;border:6px solid #f6b71c;overflow:hidden}
+.pandu img{width:100%;height:100%;object-fit:cover}
+.hook{position:absolute;inset:0}
+.h1{position:absolute;top:470px;left:40px;right:40px;text-align:center;font-size:120px;line-height:1.02}
+.h2{position:absolute;top:760px;left:40px;right:40px;text-align:center;font-size:78px;line-height:1.1}
+.h2 u{text-decoration:none;background:#e2453c;color:#fff;padding:0 18px;border-radius:18px}
+.sil{position:absolute;top:1010px;left:50%;width:640px;margin-left:-320px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sil div{position:relative;width:308px;height:308px}
+.sil img{width:308px;height:308px;object-fit:contain;filter:blur(16px) saturate(1.3)}
+.sil div b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:170px;color:#fff;text-shadow:0 6px 0 #1f2a44,0 0 30px rgba(31,42,68,.5)}
+.silq{position:absolute;top:1680px;left:0;right:0;text-align:center;font-size:46px;color:#2f6fd6}
+.boss{position:absolute;inset:0;background:#1f2a44;color:#fff;text-align:center}
+.boss .b1{position:absolute;top:640px;left:0;right:0;font-size:150px;color:#f6b71c;line-height:1}
+.boss .b2{position:absolute;top:840px;left:60px;right:60px;font-size:76px;line-height:1.15}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+</style></head><body>
+<div id="stage">
+ <div class="stripe"></div>
+ <div class="hdr">Say it in <em>Nepali!</em> · नेपालीमा भन!</div>
+ <div class="slots" id="slots"></div>
+ <div class="score" id="score"></div>
+ <div id="hook" class="hook">
+   <div class="h1" id="h1">Birds &amp; bugs<br>in Nepali 🐦🐜</div>
+   <div class="sil" id="sil"><div><img src="img/w-bird.webp"><b>?</b></div><div><img src="img/w-butterfly.webp"><b>?</b></div><div><img src="img/w-ant.webp"><b>?</b></div><div><img src="img/w-bee.webp"><b>🔥</b></div></div>
+   <div class="silq" id="silq">Name all 4 before the answer drops ⏱️</div>
+   <div class="h2" id="h2">Most kids get 3 right…<br><u>#4 splits families</u> 👀</div>
+ </div>
+ <div id="quiz">
+   <div class="tag" id="tag"><span></span></div>
+   <div class="eng" id="eng"><small>ENGLISH</small><b></b></div>
+   <div class="card" id="card"><img></div>
+   <div class="think" id="think"><div class="bar"><i></i></div><p></p></div>
+   <div class="badge" id="badge"><div><b></b><small></small></div></div>
+   <div class="badge2" id="badge2"><div id="bA"><b>मौरी</b><small>mauri</small></div><span class="or" id="bor">or</span><div id="bB"><b>माहुरी</b><small>maahuri</small></div></div>
+ </div>
+ <div class="cap" id="cap"></div>
+ <div class="pandu" id="pandu"><img></div>
+ <div class="foot"><span>Free app · <em>sajilonepali.app</em></span></div>
+ <div class="boss" id="boss"><div class="b1">⚠️ BOSS LEVEL</div><div class="b2">This one starts<br>arguments at<br>family dinners 😅</div></div>
+ <div class="flash" id="flash"></div>
+</div>
+<script>
+const W=[
+ {en:'Bird',ne:'चरा',rom:'chara',img:'w-bird',tag:['EASY 🟢','#2fa75a']},
+ {en:'Butterfly',ne:'पुतली',rom:'putali',img:'w-butterfly',tag:['EASY 🟢','#2fa75a']},
+ {en:'Ant',ne:'कमिला',rom:'kamila',img:'w-ant',tag:['MEDIUM 🟠','#e8742a']},
+ {en:'Bee',ne:'मौरी',rom:'mauri',img:'w-bee',tag:['HARD 🔥','#e2453c']},
+];
+// timeline
+const HOOK=2.6, PER=5.6, BOSS=1.3;
+const S=[HOOK, HOOK+PER, HOOK+2*PER];      // word starts 1-3
+const BS=HOOK+3*PER;                        // boss interrupt
+const S4=BS+BOSS, L4=8.6;                   // word 4
+const OUT=S4+L4, OL=3.0, END=OUT+OL;
+const Q={vo:.15, t1:2.55, t2:2.95, t3:3.35, rev:3.75};  // in-word cue times
+window.TIMING={HOOK,PER,S,BS,S4,L4,OUT,END,Q};
+const $=id=>document.getElementById(id);
+const C=x=>Math.max(0,Math.min(1,x));
+const back=x=>{x=C(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const out=x=>{x=C(x);return 1-Math.pow(1-x,3)};
+function pop(el,t,d=.35){el.style.opacity=C(t/.1);el.style.transform=`scale(${back(t/d)})`}
+function rise(el,t,dy=50){const k=out(t/.3);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`}
+function vis(el,on){el.style.display=on?'':'none'}
+function slots(done,cur,t){ $('slots').innerHTML=W.map((w,i)=>{
+   if(i<done) return `<div class="slot done"><img src="img/${w.img}.webp"></div>`;
+   return `<div class="slot ${i===cur?'now':''}">${i===3?'🔥':'?'}</div>`}).join('');
+   $('score').textContent=done?`${done} / 4 unlocked`:'0 / 4 unlocked'; }
+function pandu(img,x,y,t,size=190){const p=$('pandu');p.style.left=x+'px';p.style.top=y+'px';p.style.width=p.style.height=size+'px';p.querySelector('img').src=`img/${img}.webp`;
+  p.style.transform=`rotate(${Math.sin(t*3)*6}deg)`}
+function word(i,lt,extra){
+  const w=W[i];
+  $('tag').firstChild.textContent=`#${i+1} · ${w.tag[0]}`; $('tag').firstChild.style.background=w.tag[1];
+  $('eng').querySelector('b').textContent=w.en; $('card').querySelector('img').src=`img/${w.img}.webp`;
+  rise($('tag'),lt); pop($('eng'),lt-.05); pop($('card'),lt-.15,.4);
+  const im=$('card').querySelector('img');
+  im.style.transform=`scale(${1+0.02*Math.sin(lt*2.4)}) rotate(${Math.sin(lt*1.7)*1.5}deg)`;
+  // think bar
+  const th=$('think'), thOn=lt>=Q.t1-.25 && lt<Q.rev; vis(th,thOn);
+  if(thOn){const k=C((lt-(Q.t1-.25))/(Q.rev-(Q.t1-.25)));th.querySelector('i').style.width=(k*100)+'%';
+    const n=lt<Q.t2?3:lt<Q.t3?2:1; th.querySelector('p').textContent=`Think… ${n} 🤔 सोच त!`;
+    th.style.opacity=1;th.style.transform=`scale(${1+0.05*Math.max(0,1-((lt-Q.t1+5)%0.4)/0.15)})`}
+  const bd=$('badge'), bOn=lt>=Q.rev && !extra; vis(bd,bOn);
+  if(bOn){bd.querySelector('b').textContent=w.ne;bd.querySelector('small').textContent=w.rom;
+    pop(bd.firstChild,lt-Q.rev,.35);
+    const beat=(lt>Q.rev+.05&&lt<Q.rev+.9)||(lt>Q.rev+1.0&&lt<Q.rev+1.8); if(beat)bd.firstChild.style.transform+=` scale(${1+0.04*Math.abs(Math.sin(lt*16))})`}
+  // shake on reveal
+  const sh=C(1-(lt-Q.rev)/.25); $('stage').style.transform= lt>=Q.rev&&sh>0?`translate(${Math.sin(lt*90)*10*sh}px,${Math.cos(lt*80)*8*sh}px)`:'';
+  $('flash').style.opacity= lt>=Q.rev? .55*C(1-(lt-Q.rev)/.18):0;
+  return lt>=Q.rev;
+}
+window.render=function(t){
+  $('stage').style.transform='';$('flash').style.opacity=0;
+  const cap=$('cap'); cap.textContent=''; cap.style.opacity=1; cap.style.transform='';
+  vis($('hook'),t<HOOK); vis($('quiz'),t>=HOOK&&t<OUT&&!(t>=BS&&t<S4)); vis($('boss'),t>=BS&&t<S4);
+  vis($('badge2'),false); vis($('pandu'),true);
+  if(t<HOOK || t>=OUT){
+    // hook (also used as the loop-back ending)
+    const lt=t<HOOK?t:0; vis($('hook'),true);
+    if(t<HOOK){slots(0,-1); pop($('h1'),lt+.35,.35); rise($('h2'),lt+.3);
+      $('h1').style.transform+=` rotate(${-2+Math.sin(lt*4)*1.2}deg)`;
+      [...$('slots').children].forEach((s,k)=>pop(s,lt-1.2-k*.12,.3));
+      $('score').style.opacity=C((lt-1.6)/.2);
+      pandu('pandu-think',850,1500,lt,190); pop($('pandu'),lt-1.4,.35); vis($('sil'),true);vis($('silq'),true);
+      [...$('sil').children].forEach((im,k)=>{pop(im,lt-.25-k*.1,.3); im.style.transform+=` rotate(${Math.sin(lt*3+k)*4}deg)`}); rise($('silq'),lt-1.0);
+      $('h1').innerHTML='Birds &amp; bugs<br>in Nepali 🐦🐜'; $('h2').innerHTML='Most kids get 3 right…<br><u>#4 splits families</u> 👀';
+    } else {
+      const ot=t-OUT; slots(4,-1); vis($('sil'),false);vis($('silq'),false); $('score').textContent='4 / 4 unlocked 🎉';
+      $('h1').innerHTML='स्याबास! 🎉'; $('h1').style.color='#2fa75a';
+      $('h2').innerHTML='How many did YOU get?<br><u>Comment your score /4</u> 👇';
+      pop($('h1'),ot,.35); rise($('h2'),ot-.5);
+      [...$('slots').children].forEach((s,k)=>{s.style.transform=`scale(${1+0.15*Math.max(0,Math.sin((ot-k*.12)*6))*C(1-ot/1.5)})`});
+      pandu('pandu-cheer',390,1020,ot,300); pop($('pandu'),ot-.2,.4);
+      cap.innerHTML='मौरी or माहुरी? 👇<br><span style="color:#2f6fd6;font-size:44px">🔁 Watch again — beat your score</span>'; cap.style.top='1460px'; rise(cap,ot-1.1);
+      // loop: fade back into the opening frame
+    }
+    return;
+  }
+  $('h1').style.color=''; $('flash').style.background='#fff'; cap.style.top='';
+  if(t>=BS&&t<S4){ const lt=t-BS; slots(3,3);
+    const b=$('boss'); b.style.opacity=C(lt/.08)*C((BOSS-lt)/.12);
+    pop(b.querySelector('.b1'),lt,.3); rise(b.querySelector('.b2'),lt-.25);
+    b.style.transform=`translate(${Math.sin(lt*70)*12*C(1-lt/.4)}px,0)`;
+    b.style.background= (Math.floor(lt*8)%2 && lt<.5)?'#e2453c':'#1f2a44';
+    vis($('pandu'),false); return; }
+  let i, lt;
+  if(t<BS){ i=Math.floor((t-HOOK)/PER); lt=t-S[i]; }
+  else { i=3; lt=t-S4; }
+  const revealed=word(i,lt, i===3 && lt>=Q.rev+1.2);
+  slots(revealed?i+1:i, revealed?-1:i);
+  pandu(revealed?'pandu-cheer':'pandu-think',840,1250,lt,180);
+  if(i<3){
+    if(lt>=Q.rev+.5){ cap.innerHTML= i===0?'Got it? Give yourself +1 ✅': i===1?'+1? 😎 Keep going…':'Only 1 left… the tricky one 👀'; rise(cap,lt-Q.rev-.5); }
+  } else {
+    // turning point: a second correct answer
+    if(lt>=Q.rev+1.2){ vis($('badge2'),true); const k=lt-Q.rev-1.2;
+      $('bA').style.transform=`translateX(${(1-out(k/.3))*230}px)`;
+      pop($('bB'),k-.05,.35); $('bor').style.opacity=C((k-.1)/.2);
+      $('stage').style.transform= k<.25?`translate(${Math.sin(k*90)*10}px,0)`:'';
+      const sayB=k>.15&&k<1.1; $('bB').style.transform+=sayB?` scale(${1+0.04*Math.abs(Math.sin(k*16))})`:'';
+      $('flash').style.opacity=.5*C(1-k/.18);
+    }
+    if(lt>=Q.rev+.5 && lt<Q.rev+1.2){ cap.innerHTML='Correct! …or is it? 🤨'; rise(cap,lt-Q.rev-.5); }
+    if(lt>=Q.rev+2.4){ cap.innerHTML='BOTH are right! 🤯<br>Which one does YOUR family say? 👇'; cap.style.top='1640px'; rise(cap,lt-Q.rev-2.4); }
+  }
+};
+</script></body></html>

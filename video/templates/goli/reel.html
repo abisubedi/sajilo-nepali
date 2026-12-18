@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Baloo 2',sans-serif;font-weight:800;color:#1f2a44;background:linear-gradient(180deg,#d9e6e1 0%,#e3e6d6 55%,#e6dfc8 100%)}
+#stage{position:absolute;inset:0}
+.zig{position:absolute;top:0;left:0;right:0;height:34px;background:
+  linear-gradient(135deg,#c0392b 25%,transparent 25%) -17px 0/34px 34px,
+  linear-gradient(225deg,#c0392b 25%,transparent 25%) -17px 0/34px 34px,#1f2a44}
+.zig:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#e8742a}
+.mtn{position:absolute;left:0;right:0;bottom:0;height:420px}
+.cloud{position:absolute;width:170px;height:56px;background:#fff;border-radius:40px;opacity:.75}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:80px;height:80px;left:26px;top:-36px}.cloud:after{width:60px;height:60px;left:86px;top:-24px}
+.site{position:absolute;bottom:70px;left:0;right:0;text-align:center;z-index:5}
+.site span{background:#fff;border:4px solid #4f8a6e;border-radius:40px;padding:8px 36px;font-size:40px}
+.top{position:absolute;top:110px;left:40px;right:40px;text-align:center;font-size:76px;line-height:1.1;z-index:3}
+.top small{display:block;font-size:44px;color:#5d7686;margin-top:6px}
+/* characters */
+.ch{position:absolute;bottom:190px;width:360px;text-align:center;z-index:2}
+.ch .face{width:340px;height:340px;margin:0 auto;border-radius:50%;overflow:hidden;background:#fff;border:10px solid #fbf6ea;box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.ch .face img{width:100%;height:100%;object-fit:cover}
+.ch p{font-size:40px;color:#5d7686;margin-top:4px}
+#pandu{left:40px}#baa{right:40px}
+#baa .face img{transform:scale(1.7);transform-origin:50% 24%}
+.drum{position:absolute;right:20px;bottom:420px;font-size:120px;z-index:3}
+.ch.on .face{border-color:#e8742a}
+/* object card */
+.obj{position:absolute;left:50%;top:360px;width:440px;height:440px;margin-left:-220px;border-radius:50%;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:250px;overflow:hidden;z-index:1}
+.obj img{width:100%;height:100%;object-fit:cover}
+/* bubbles */
+.qb{position:absolute;left:60px;top:880px;background:#fff;border-radius:60px;padding:18px 44px;font-size:76px;box-shadow:0 10px 24px rgba(0,0,0,.08);z-index:3}
+.qb:after{content:"";position:absolute;left:70px;bottom:-34px;border:20px solid transparent;border-top:24px solid #fff}
+.ans{position:absolute;right:40px;left:40px;top:850px;text-align:center;z-index:3}
+.ans .en{font-size:46px;color:#5d7686}
+.ans .rm{font-size:84px;line-height:1;color:#1f2a44;margin-bottom:22px}
+.ans .ne{font-size:190px;line-height:1.1;color:#e8742a;text-shadow:0 6px 0 #fff}
+.sticker{position:absolute;left:50%;top:640px;transform:translateX(-50%) rotate(-6deg);background:#e2453c;color:#fff;font-size:72px;padding:6px 34px;border-radius:24px;box-shadow:0 8px 0 #a52a22;z-index:4;white-space:nowrap}
+/* challenge + twister */
+.chal{position:absolute;left:60px;right:60px;top:330px;text-align:center;font-size:84px;line-height:1.15;z-index:3}
+.chal .w{opacity:.15}.chal .w.on{opacity:1}
+.chal em{font-style:normal;color:#e8742a}
+.tw{position:absolute;left:40px;right:40px;top:300px;text-align:center;z-index:3}
+.tw .l{margin-bottom:26px}
+.tw .ne{font-size:118px;line-height:1.15}
+.tw .ne span{color:#1f2a44;display:inline-block;margin:0 22px}
+.tw .ne span.on{color:#e2453c;transform:scale(1.12)}
+.tw .ne span.done{color:#4f8a6e}
+.tw .rm{font-size:46px;color:#5d7686}
+.end{position:absolute;left:60px;right:60px;top:300px;text-align:center;z-index:3}
+.end .a{font-size:120px;line-height:1.1;margin-top:120px}
+.end .b{margin-top:40px;background:#4f8a6e;color:#fff;border-radius:36px;padding:28px;font-size:64px}
+</style></head><body>
+<div id="stage">
+ <svg class="mtn" viewBox="0 0 1080 420" preserveAspectRatio="none"><path d="M0 420 L0 250 L90 150 L170 230 L260 110 L350 220 L430 160 L520 260 L610 120 L700 230 L790 150 L880 240 L970 130 L1080 230 L1080 420Z" fill="#c9ccbc"/><path d="M0 420 L0 320 L120 250 L240 330 L380 240 L520 330 L650 250 L800 330 L940 260 L1080 320 L1080 420Z" fill="#bfc2b0"/></svg>
+ <div class="cloud" style="left:80px;top:760px"></div><div class="cloud" style="left:820px;top:1180px"></div>
+ <div class="zig"></div>
+ <div class="top" id="top"></div>
+ <div class="obj" id="obj"></div>
+ <div class="qb" id="qb"></div>
+ <div class="ans" id="ans"><div class="en"></div><div class="rm"></div><div class="ne"></div></div>
+ <div class="sticker" id="stk">SAME WORD?! 😳</div>
+ <div class="chal" id="chal"></div>
+ <div class="tw" id="tw"></div>
+ <div class="end" id="end"><div class="a">Can you say it<br>3× fast? 🥁</div><div class="b">Comment “गोल!” if you did it 👇</div></div>
+ <div class="ch" id="pandu"><div class="face"><img id="pimg" src="img/pandu-listen.webp"></div><p>Pandu</p></div>
+ <div class="ch" id="baa"><div class="face"><img src="art/cast-hajurbaa.jpg"></div><p>Hajurbaa</p></div>
+ <div class="drum" id="drum">🪘</div>
+ <div class="site"><span>sajilonepali.app</span></div>
+</div>
+<script>
+// Q = Pandu's question (on-screen + boop), A = Hajurbaa's answer (voice clip + madal hit)
+const QA=[
+ {q:'Goal ⚽?',  obj:'<img src="img/w-football.webp">', en:'goal',  rm:'gol',  ne:'गोल',  clip:'02', len:0.96},
+ {q:'Round? 🔵', obj:'🔵', en:'round', rm:'golo', ne:'गोलो', clip:'03', len:0.96},
+ {q:'Pill? 💊',  obj:'💊', en:'pill',  rm:'goli', ne:'गोली', clip:'04', len:0.96},
+ {q:'Candy? 🍬', obj:'🍬', en:'candy', rm:'goli', ne:'गोली', clip:'04', len:0.96, same:true},
+ {q:'Snowball? ⛄', obj:'⛄', en:'snowball', rm:'hiun-ko go-laa', ne:'हिउँको गोला', clip:'05', len:1.44},
+ {q:'Tomato? 🍅', obj:'🍅', en:'tomato', rm:'gol-bhe-daa', ne:'गोलभेडा', clip:'06', len:1.04, laugh:true},
+];
+const HOOK=2.4, QD=0.75; let t=HOOK;
+QA.forEach(x=>{x.q0=t; x.a0=t+QD; x.dur=QD+Math.max(1.25,x.len+.35)+(x.same?.55:0); t+=x.dur;});
+const CH=t, CHV=CH+.1;                  // challenge VO starts
+const TW=CH+4.75, TWV=TW+.45;           // twister: groove starts at TW, voice at TWV
+const ENDC=TWV+3.95, END=ENDC+2.3;
+const CHW=[['Try','this',0,.24],['this 👇',0,.32,1.12]];
+const CHT=[['The',1.16],['round',1.28],['tomato',1.72],['took',2.24],['a',2.44],['pill',2.64],['and',3.12],['scored',3.36],['a',3.72],['goal!',3.84]];
+const TWW=[[['गोलो',0,.4],['गोलभेडाले,',.48,1.6]],[['गोली',1.76,2.0],['खाएर,',2.08,2.96]],[['गोल',3.04,3.28],['हान्यो!',3.32,3.92]]];
+const TWR=['golo golbhedaale,','goli khaaera,','gol haanyo!'];
+window.TIMING={HOOK,QA:QA.map(x=>({q0:x.q0,a0:x.a0,clip:x.clip,same:!!x.same})),CH,CHV,TW,TWV,ENDC,END};
+const $=id=>document.getElementById(id);
+const C=x=>Math.max(0,Math.min(1,x));
+const back=x=>{x=C(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ease=x=>{x=C(x);return 1-Math.pow(1-x,3)};
+function pop(el,t,d=.3){el.style.opacity=C(t/.08);el.style.transform=`scale(${back(t/d)})`}
+function rise(el,t,dy=40){const k=ease(t/.25);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`}
+function vis(el,on){el.style.display=on?'':'none'}
+function talk(id,on,t){const e=$(id);e.classList.toggle('on',on);e.style.transform=on?`translateY(${-Math.abs(Math.sin(t*14))*10}px) scale(1.04)`:''}
+window.render=function(t){
+  $('stage').style.transform='';
+  ['top','obj','qb','ans','stk','chal','tw','end'].forEach(i=>vis($(i),false));
+  $('pimg').src='img/pandu-listen.webp'; talk('pandu',false,t); talk('baa',false,t);
+  $('drum').style.transform=''; vis($('pandu'),true); vis($('baa'),true); vis($('drum'),true);
+  if(t<HOOK){ vis($('top'),true); $('top').innerHTML='<span style="font-size:120px;line-height:1.05">Nepali is<br>easy, right? 😏</span><small style="font-size:56px">…let’s test that 🥁</small>'; $('top').style.top='430px';
+    pop($('top'),t+.2,.35); $('pimg').src='img/pandu-cheer.webp'; talk('pandu',t<2.1,t);
+    pop($('pandu'),t,.35); pop($('baa'),t-.3,.35); return; }
+  if(t<CH){
+    const i=QA.findIndex(x=>t>=x.q0&&t<x.q0+x.dur), x=QA[i], lt=t-x.q0, la=t-x.a0;
+    $('top').style.top='110px'; vis($('top'),true); $('top').innerHTML=`<small style="margin:0">How do you say it in Nepali?</small><span style="font-size:52px;color:#4f8a6e">${i+1} / 6</span>`;
+    vis($('obj'),true); $('obj').innerHTML=x.obj; pop($('obj'),lt,.3);
+    if(la<0){ vis($('qb'),true); $('qb').textContent=x.q; pop($('qb'),lt-.05,.25); talk('pandu',true,t); $('pimg').src='img/pandu-think.webp'; }
+    else{
+      vis($('ans'),true); const a=$('ans'); a.querySelector('.en').textContent=x.en; a.querySelector('.rm').textContent=x.rm; a.querySelector('.ne').textContent=x.ne; a.querySelector('.ne').style.fontSize=x.ne.length>6?'150px':'190px';
+      pop(a,la,.3); talk('baa',la<x.len+.1,t);
+      $('drum').style.transform=`rotate(${la<.25?-14*(1-la/.25):0}deg) scale(${la<.2?1.25:1})`;
+      if(x.same && la>x.len){ vis($('stk'),true); pop($('stk'),la-x.len,.3); $('stk').style.transform+=' rotate(-6deg)'; $('pimg').src='img/pandu-oops.webp';
+        if(la-x.len<.3) $('stage').style.transform=`translateX(${Math.sin(la*90)*12*(1-(la-x.len)/.3)}px)`; }
+      else if(x.laugh && la>.6) $('pimg').src='img/pandu-cheer.webp';
+      else $('pimg').src='img/pandu-listen.webp';
+    }
+    return; }
+  if(t<TW){ const lt=t-CH, v=t-CHV; vis($('chal'),true);
+    $('chal').innerHTML='<em>Try this 👇</em><br>'+CHT.map(w=>`<span class="w ${v>=w[1]?'on':''}">${w[0]}</span>`).join(' ');
+    rise($('chal'),lt,30); talk('pandu',v>0&&v<4.5,t); $('pimg').src='img/pandu-cheer.webp';
+    vis($('obj'),false); return; }
+  if(t<ENDC){ const v=t-TWV, lt=t-TW; vis($('tw'),true);
+    $('tw').innerHTML=TWW.map((line,li)=>`<div class="l"><div class="ne">${line.map(w=>`<span class="${v>=w[1]&&v<=w[2]+.08?'on':(v>w[2]?'done':'')}">${w[0]}</span>`).join(' ')}</div><div class="rm">${TWR[li]}</div></div>`).join('');
+    rise($('tw'),lt,30); talk('baa',v>0&&v<3.95,t);
+    const beat=(lt*112/60*2)%1; $('drum').style.transform=`rotate(${beat<.25?-12:0}deg) scale(${beat<.2?1.2:1})`;
+    $('stage').style.transform=`translateY(${beat<.15?4:0}px)`; $('pimg').src='img/pandu-cheer.webp';
+    $('pandu').style.transform=`rotate(${Math.sin(lt*11.7)*6}deg)`; return; }
+  const lt=t-ENDC; vis($('end'),true); rise($('end'),lt,30); $('pimg').src='img/pandu-wave.webp'; talk('pandu',lt<1.2,t);
+};
+</script></body></html>
