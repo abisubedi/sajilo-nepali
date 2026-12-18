@@ -1,5 +1,5 @@
-# Audio mix for the sage format (Reel 38 "हुँदैन" layout). Run after `node render.js full`.
-# Expects: timing.json (written by render.js), voice clips in v4/ (hook_tight.wav, hundaina.mp3, s1..s4.mp3)
+# Audio mix for the sage format (Reel 38 "हुँदैन" layout). Run after `node render.cjs full`.
+# Expects: timing.json (written by render.cjs), voice clips in v4/ (hook_tight.wav, hundaina.mp3, s1..s4.mp3)
 # and pop/ding/boom/whoosh .wav sound effects next to this file.
 import json, subprocess
 T = json.load(open('timing.json')); H, P, O, E, VO, REV = T['HOOK'], T['PER'], T['OUT'], T['END'], T['VO'], T['REV']

@@ -12,6 +12,8 @@ Each folder is one format:
 | `quiz/` | English → Nepali quiz: think bar 3-2-1, unlock slots, boss level | Reel 09 Birds and Bugs |
 
 ## How a reel is made
+(The scripts are `.cjs` because `video/` uses ES modules. If `playwright` is not found, put `NODE_PATH=$(npm root -g)` in front of `node`.)
+
 Each page has a `window.render(t)` function that draws the frame at time `t` (seconds) and sets `window.TIMING`.
 
 1. **Link the app's assets** next to the page:
@@ -23,15 +25,15 @@ Each page has a `window.render(t)` function that draws the frame at time `t` (se
    Also add the sound effects (pop/ding/whoosh…; see "Sound effects" below).
 3. **Check a few frames:**
    ```bash
-   node render.js preview "[1.0,5.0,12.0]"
+   NODE_PATH=$(npm root -g) node render.cjs preview "[1.0,5.0,12.0]"
    ```
    This writes `prev-<t>.jpg` files and `timing.json`.
 4. **Render every frame at 30 fps:**
    ```bash
-   node render.js full
+   node render.cjs full
    ```
    This writes `frames/f0000.jpg` onwards. It needs Playwright with Chromium.
-   The notebook version is `node render_np.js chha.json full`, which writes to `frames-<id>/`.
+   The notebook version is `node render_np.cjs chha.json full`, which writes to `frames-<id>/`.
 5. **Mix the audio:**
    ```bash
    python3 mix.py

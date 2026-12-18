@@ -1,4 +1,4 @@
-// usage: node render_np.js data.json preview "[1,2]"  |  node render_np.js data.json full
+// usage: node render_np.cjs data.json preview "[1,2]"  |  node render_np.cjs data.json full
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 (async()=>{const data=JSON.parse(fs.readFileSync(process.argv[2]));const mode=process.argv[3];
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});

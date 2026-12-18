@@ -1,0 +1,14 @@
+img
+fonts
+art
+prev-*.jpg
+timing.json
+frames*/
+*.wav
+!goli/*.wav
+v4/
+vc/
+*.mp4
+cover.jpg
+np-*.jpg
+*.timing.json
