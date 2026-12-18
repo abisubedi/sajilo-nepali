@@ -90,7 +90,7 @@ and close copies of other creators' videos (own topics only, even when another r
 hook line
 word list: emoji + Devanagari + (romanization) = English
 👇 a comment question (pick 1–5, which one does your family say, say it 3× fast…)
-Free Nepali for kids & families 👉 sajilonepali.app (link in bio)
+Free Nepali for the whole family 👉 sajilonepali.app (link in bio)
 hashtags
 ## Facebook caption
 warmer, family framing, full https://sajilonepali.app link
