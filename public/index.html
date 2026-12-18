@@ -3442,7 +3442,7 @@ function greetExtra() {
 /* ---------- Who's who in our family ---------- */
 function kinPic(x) { const I = window.IMG || {}, a = (x.art && I[x.art]) || (x.img && I[x.img]); return `<span class="kin-pic" aria-hidden="true">${a ? `<img src="${a}" alt="">` : esc(x.pic)}</span>`; }
 const stories = () => [window.STORY, window.STORY2].filter(Boolean);
-const tales = () => (window.TALES || []).filter(t => AUDIO[K(t.pages[0].ne)]);   // daytime stories appear once their voice is recorded
+const tales = () => (window.TALES || []).filter(t => AUDIO[K(t.pages[0].ne)] && (!t.v16 || featureOn("more-16")));   // 1.6 stories (v16) wait for the app update on the real site   // daytime stories appear once their voice is recorded
 const allStories = () => [...stories(), ...(window.TALES || [])];
 const curStory = () => allStories()[S.story || 0] || window.STORY;
 const isTale = s => (window.TALES || []).includes(s);
