@@ -8,7 +8,7 @@ The videos themselves never go in this repo: finished posts live only in
 
 Numbers are the reel numbers used in the file names. Abi's own numbering runs ahead
 in places (Abi made Reels 13, 37 and 49 as references), so **check the Mac folder for
-the highest number before picking the next one**. Next free number after these: 51.
+the highest number before picking the next one**. Next free number after these: 52.
 
 | # | Title | Length | Made | Words / idea | Status |
 |---|---|---|---|---|---|
@@ -26,6 +26,7 @@ the highest number before picking the next one**. Next free number after these: 
 | 49 | (Abi's) night look | – | – | the night-sky reference | Abi's |
 | 50 | Momo – 6 Nepali Words | 24.4 s | Dec 17 | भोक, पसल, मोमो, पिरो, पानी, खुसी; भोक लाग्यो, पसल गयौँ! / मोमो खायौँ, पिरो भयो! / पानी पियौँ, खुसी भयौँ! | Final (no rap, no rapid slides) |
 | – | Days of the week | 25 s | Dec 17 | planet-named days, Saturday-holiday twist, 5-second challenge (made in the Mac chat) | Number not recorded; check the Mac folder |
+| 51 | How Nepali Families Say I Love You (माया) | 23 s | Dec 19 | hook "Nepali parents rarely say 'I love you'"; माया, खाना खायौ?, आफ्नो ख्याल गर।, छिटो घर आऊ।, माया गर्छु।; maroon style from Abi's frame (family-hug card, big pink word, Pandu circle, gold pill) | Final |
 | Story 01 | पाण्डु र जून · Pandu and the Moon | 122 s | Dec 18 | read-along story: vertical, 16:9 YouTube, 30 s teaser, Spotify cover, YouTube thumbnail | Final |
 | Story 02 | पाण्डु र डाँफे · Pandu and the Danphe | 129 s | Dec 18 | read-along story (narrator Abi, Pandu = Kamal Subedi, little Danphe = Dimple `FtX5TLLA2KyGZEgVeltJ`, Mother Danphe = Muna `UMlOiFJJEHgdHVoEl2wm`): vertical, 16:9 YouTube, 30 s teaser, Spotify audio episode + episode art, YouTube thumbnail; words डाँफे, लालीगुराँस, बाटो, आमा, साथी | Final |
 
@@ -48,6 +49,8 @@ All use the app's bundled fonts: **Baloo 2** (Devanagari and headings) and **Nun
   yellow chip `#ffd34d`, big glowing yellow Devanagari, word chips at the bottom that light up.
 - **Peach / Reel 48** (हुन्छ) and the **storybook read-along** (Story 01): cream-peach background,
   zig-zag top, mountains, framed art, karaoke captions that light word by word.
+
+**What works on Instagram (vidIQ, 19 Dec 2026):** culture-surprise hooks that people share: "हजुर: one word, 4 meanings" (6.7k views, 236 shares), "3 words for you, one can start a fight" (4k), "your waiter is your BIG BROTHER" (3.7k), "no English word for रमाइलो" (2k). Phrase lists (weather, feelings, tea shop, joining words) got 150–430 views with 70–75% swiping away, and reach fell from about 2,000 a day to about 250 when posts turned into lists. Lead with a surprising truth about Nepali culture and ask people to share.
 
 **Never say "for kids" or "made for kids"** (Abi, 18 Dec 2026): not in on-screen text, thumbnails, covers, titles, captions, hashtags (no #NepaliForKids) or posting steps, for every video from now on. Describe videos as "a Nepali story", "read along in Nepali", "with English" instead.
 
