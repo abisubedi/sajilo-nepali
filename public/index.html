@@ -2032,29 +2032,8 @@ const NOT_IN_APP_YET = [];   // First Steps shipped in app 1.2
 /* New features that are not in the App Store app yet: same rule as chapters. They show in the app build, on the test site and in previews, never on the public website.
    When the app update with a feature is out on the App Store, delete its name here. */
 const FEATURES_NOT_IN_APP_YET = [
-  // (empty) App 1.5 is live: everything listed for 1.3, 1.4 and 1.5 shipped in those app versions and is now on everywhere.
-  // New app features for 1.6 go here.
-  "more-16",   // 13 new phrase lessons inside the existing chapters (content-16.js), new missions, Pandu lines, NEW tags and a grown-ups' safety card
-  "fs-tab",    // Big learners: a "Chapter trail | First Steps" switch above the trail; First Steps gets its own view (Little learners unchanged)
-  "home-fit",  // Pandu's card with Play next sits above the chapter grid; on short phones the extra greeting line folds away so Start clears the tab bar
-  "rate-16",   // ratings: the grown-ups' card also comes after a finished chapter; a quiet "Ask a grown-up to rate" note at the foot of the chapter-finished screen (behind the grown-ups' check); asked once, then a plain Rate button in Device & app
-  "play-page", // 🎪 Play opens as its own page (tab bar stays, sticky "← Back to chapters" bar, back gesture/button returns to the trail at the same spot) instead of a drawer over the map
-  "grown-badge", // a count bubble on the Grown-ups tab while typed answers wait in 📝 Answers to check; that group opens by itself
-  "lv-sync",   // the landing page's "Who's learning?" opens on the level already chosen (in the app's switch or an earlier visit), so both switches agree
-  "calm-home", // a calmer home: one Today tile (+ N more), the Little/Big switch folds into a tag once chosen, the chapter grid behind 📚 All chapters, a short greeting, the week's phrases only on Mondays and the first days, Little learners without text tiles
-  "open-scene", // a calm 2-second opening each time the app opens, five that take turns (chiya & singing bowl, lighting the diyo, the namaste door, mountain mist, who's playing); a tap skips it; silent when sound is off
-  "nepal-walk", // the chapter trail as a walk through Nepal: each chapter gets a scenery strip with its landmark, tap spots that say words from it, Pandu at the chapter you're on, and a painted path joining them (paintings scn-<chapter> when added, soft colour scenes until then)
-  "couch-mode", // Family couch mode: Team round with both players at once on one screen, big learner reads and picks the Nepali (top), little learner listens and taps the picture (bottom), shared Team Star when both are right; 🔄 table mode turns the top half round for face-to-face play
-  "alive-pics", // pictures that gently come alive: lesson stones and chapter pictures float, painted scenes pan slowly, the asked-about picture pops in and bobs (answer pictures stay still until tapped), tappable pictures squish or wiggle; off with Reduce Motion or ⚙️ Settings → ✨ Moving pictures
-  "keepsake", // keepsake postcards: Lokta-paper card with a marigold border, the word's painted sticker, Pandu's postage stamp and the child's voice as a waveform (shared with the picture); frames Marigold (free) and Tihar, Dashain, Birthday (Family Pass)
-  "ch-open", // the first time in a chapter: step into its painting, tap 3 glowing things to hear them, see "By the end of this chapter you'll say…" with 🔊 and 🎤, a kickoff stamp (+3 ⭐)
-  "ch-pride", // a finished chapter gets a pride card on the finish screen: "Now <name> can say…" (🔊) and "💌 Send Hajuraama my chapter card" (a keepsake postcard)
-  "polish-16", // tidier labels: two-line tab names, Play next and Play Room headings with the Nepali above the English, left-aligned sticker headings, short chapter names in the picture grid, the floating Play next steps aside for scenery tap spots, and 0/4 beside ०/४ on Little learners' lesson button
-  "fit-q", // lessons: every answer fits above the Check bar without scrolling: matching pairs in aligned rows (picture beside its word), Listen and the turtle side by side, smaller pictures for Big learners, and a tighter step if it still does not fit
-  "weekly", // Pandu's challenge of the week in the Play Room: a new 8-word round every Monday from a chapter the child has started; first win of the week gives +20 stars and a weekly trophy
-  "tab-pages", // Stickers and Grown-ups open as pages of their own like Play (back bar, #stickers / #grown history step, screens opened from them come back to them); the grown-ups section leaves the foot of the trail
-  "offline-ready", // grown-ups' "Save sounds for offline" says "✅ Ready offline" (with the date) and keeps saying it; checks every file saved; in the apps it says the sounds are built in
-  "mini-jump", // the small sticky chapter bar keeps round, readable pills that scroll sideways to the current chapter instead of squashing all of them
+  // (empty) App 1.6 is live on the App Store (19 Dec 2026): everything listed for 1.3, 1.4, 1.5 and 1.6 shipped in those app versions and is now on everywhere.
+  // New app features for 1.7 go here.
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));

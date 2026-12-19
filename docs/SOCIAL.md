@@ -104,7 +104,8 @@ Hashtags: #SajiloNepali #LearnNepali #NepaliLanguage #NepaliPhrases #नेप�
 (#NepaliFood #Momo #DalBhat #TongueTwister …). Keep 5–8 on Instagram.
 
 Never promote app features that aren't in the current App Store version (see CLAUDE.md), and
-never mention the test site.
+never mention the test site. App 1.6 is live (19 Dec 2026), so posts may now show couch mode, chapter openers,
+Pandu's weekly challenge, the 13 new lessons and the Tiku story. Google Play is still on 1.5 until 1.7.
 
 ## How the videos are made
 
