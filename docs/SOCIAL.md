@@ -29,6 +29,7 @@ the highest number before picking the next one**. Next free number after these: 
 | 51 | How Nepali Families Say I Love You (माया) | 23 s | Dec 19 | hook "Nepali parents rarely say 'I love you'"; माया, खाना खायौ?, आफ्नो ख्याल गर।, छिटो घर आऊ।, माया गर्छु।; maroon style from Abi's frame (family-hug card, big pink word, Pandu circle, gold pill) | Final |
 | Story 01 | पाण्डु र जून · Pandu and the Moon | 122 s | Dec 18 | read-along story: vertical, 16:9 YouTube, 30 s teaser, Spotify cover, YouTube thumbnail | Final |
 | Story 02 | पाण्डु र डाँफे · Pandu and the Danphe | 129 s | Dec 18 | read-along story (narrator Abi, Pandu = Kamal Subedi, little Danphe = Dimple `FtX5TLLA2KyGZEgVeltJ`, Mother Danphe = Muna `UMlOiFJJEHgdHVoEl2wm`): vertical, 16:9 YouTube, 30 s teaser, Spotify audio episode + episode art, YouTube thumbnail; words डाँफे, लालीगुराँस, बाटो, आमा, साथी | Final |
+| Story 03 | टिकु, छाता र टप-टप पाहुना · Tiku, the Umbrella and the Tap-Tap Guest | 162 s | Dec 22 | Spotify audio only (narrator Abi, Tiku = Rabin `AZM5lMuxNd6hhJtc1ZLs`, Gulu = Dil Abiral `bLIkmHVstcH0OxehbwHE`; rain, drips, knock and madal synthesized, birds and bowl from Story 02): audio episode + 3000×3000 episode art; words छाता, झरी, ढोका, पाहुना, साथी | Final |
 
 ## Formats Abi approved
 
