@@ -16,7 +16,8 @@
     "@capacitor/ios": "^8.6.2",
     "@capacitor/local-notifications": "^8.3.1",
     "@capgo/native-purchases": "^8.9.16",
-    "sajilo-icloud-sync": "file:native/icloud-sync"
+    "sajilo-icloud-sync": "file:native/icloud-sync",
+    "sajilo-pandu-widget": "file:native/pandu-widget"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.2"

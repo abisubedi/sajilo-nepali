@@ -4,4 +4,7 @@
     <string name="title_activity_main">Sajilo Nepali</string>
     <string name="package_name">app.sajilonepali</string>
     <string name="custom_url_scheme">app.sajilonepali</string>
+    <string name="pandu_widget_label">Pandu\'s word of the day</string>
+    <string name="pandu_widget_desc">A new Nepali word every day, with how to say it.</string>
+    <string name="pandu_widget_kicker">PANDU\'S WORD</string>
 </resources>

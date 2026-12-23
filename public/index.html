@@ -2120,6 +2120,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "polish-17",   // small polish: "2-minute" never splits, "I'm Pandu." on its own line, "Tap 4 cards" in English digits
   "small-17",    // small phones: Meet the words fits as a 2×2 grid above the button, a shorter button label, the festival chip keeps its name
   "whatsnew-17", // apps: a one-time "What's new" sheet after updating (Tiku story, couch mode, weekly challenge, Nepal walk), skippable
+  "widget-17",   // apps: "Pandu's word of the day" home-screen widget (iPhone/iPad and Android); the app hands it the next 7 days' words
   "progress-17", // grown-ups: "📈 Words learned, week by week", a bar chart of the last 8 weeks (words known and lessons each week), from a weekly snapshot P.grow
   "dark-17",     // ⚙️ Settings → 🌙 Dark colours: from 7:30 pm (as now), like the phone's dark mode, always dark or always light (per device, sn-theme)
   "glass-17",    // a soft frosted-glass look for the bars that float over the page: a floating tab bar, the small chapter bar, the Back to chapters bar, the lesson's Check bar
@@ -2583,7 +2584,7 @@ function render() {
   if (ANDROID) { const eve = document.documentElement.classList.contains("eve"); if (eve !== window.snBarsEve) { window.snBarsEve = eve; Promise.resolve().then(() => window.Capacitor.Plugins.SystemBars.setStyle({ style: eve ? "DARK" : "LIGHT" })).catch(() => {}); } }   // light clock and icons on the evening colours
   document.body.dataset.screen = S.screen;   // lets the evening theme give story pages a warm paper background   // 1.3: from 7:30 pm the whole app turns to a soft twilight
   if (S.screen !== "done") document.querySelectorAll(".confetti").forEach(c => c.remove());
-  if (S.screen === "map") { renderMap(); tabletLayout(); watchChapters(); updateMiniBar(); updateMapNav(); drawTrails(); }
+  if (S.screen === "map") { renderMap(); tabletLayout(); widgetPush(); watchChapters(); updateMiniBar(); updateMapNav(); drawTrails(); }
   else if (S.screen === "lesson") renderQuestion();
   else if (S.screen === "cards") renderCards();
   else if (S.screen === "print") renderPrint();
@@ -2668,7 +2669,7 @@ function dropHTML() {
   return `<button class="drop" type="button" id="openDrop" data-say="${esc(K(x.it.ne))}"><img class="wpic" src="${window.IMG[x.name]}" alt="" draggable="false">
     <span><small>🎁 Today's sticker<span class="wide-only"> drop</span></small><b lang="ne">${esc(x.it.ne)}</b> <span class="rom">${esc(x.it.rom)}</span><em>${esc(x.it.en)}</em></span><span class="drop-go">Open<span class="wide-only"> my book</span> →</span></button>`;
 }
-function wordOfDay() {
+function wordOfDay(day = today()) {
   const pool = [];
   window.CHAPTERS.forEach(c => c.lessons.forEach(id => {
     const l = visibleLessons().find(x => x.id === id); if (!l) return;
@@ -2680,7 +2681,7 @@ function wordOfDay() {
   const newest = pool.reduce((m, x) => dateOf(x) > m ? dateOf(x) : m, "");
   const fresh = newest && (Date.now() - new Date(newest).getTime()) < 14 * 864e5 ? pool.filter(x => dateOf(x) === newest) : pool.filter(x => artFor(x.it));
   const list = fresh.length ? fresh : pool;
-  let h = 0; for (const ch of today() + P.level) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  let h = 0; for (const ch of day + P.level) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return list[h % list.length];
 }
 /* home-tidy: little learners get one card (Pandu, Play next, the word of the day and today's sticker folded in);
@@ -6647,6 +6648,14 @@ document.addEventListener("click", e => {   // runs before the app's own click h
   if (t.id === "wnClose" || t.id === "wnDone" || t.id === "wnBack" || t.id === "wnWalk") { e.stopImmediatePropagation(); render(); if (t.id === "wnWalk") { const c = document.querySelector(".nw-scene, .chapter"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); } }
 }, true);
 try { if (featureOn("progress-17") && growSnap(false)) save(); } catch (e) {}
+/* widget-17: hand the home-screen widget the word of the day for today and the next 6 days (the same word the app shows),
+   so it moves on by itself even if the app isn't opened. Sent when the app opens and when the player or level changes. */
+function widgetPush() {
+  if (!featureOn("widget-17") || !NATIVE) return; const W = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PanduWidget; if (!W) return;
+  const sig = today() + "|" + PL.current + "|" + P.level; if (window.snWidgetSig === sig) return; window.snWidgetSig = sig;
+  try { const days = []; for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() + i); const k = dayKey(d), w = wordOfDay(k), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (w) days.push({ d: iso, ne: w.it.ne, rom: w.it.rom || "", en: w.it.en }); }
+    if (days.length) W.update({ json: JSON.stringify({ v: 1, days }) }).catch(() => {}); } catch (e) {}
+}
 if (featureOn("whatsnew-17") && (NATIVE || window.SN_TEST || window.SN_PREVIEW) && !document.documentElement.classList.contains("landing") && !deepLinkAsk && !/[?&](story|lesson)=/i.test(location.search)) {
   let seen = ""; try { seen = localStorage.getItem("sn-wn") || ""; } catch (e) {}
   const played = Object.keys(P.stars || {}).some(k => P.stars[k]);

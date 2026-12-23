@@ -25,6 +25,19 @@
 
         </activity>
 
+        <!-- 1.7 widget-17: "Pandu's word of the day" on the home screen -->
+        <receiver
+            android:name=".PanduWidgetProvider"
+            android:label="@string/pandu_widget_label"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/pandu_widget_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
