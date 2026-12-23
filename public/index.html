@@ -1245,6 +1245,15 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .s-end .lp-ctas { justify-content: center; } .s-end .lp-try { background: #fff; color: #b9541a; box-shadow: 0 5px 0 #f3c9a7; }
 .lp-foot { margin-top: 28px; color: #fff4e6; font-weight: 700; font-size: 14px; } .lp-foot a { color: #fff; }
 .nobr { white-space: nowrap; } .greet .im-pandu { display: block; }
+/* progress-17 */
+.grow-card { background: var(--snow); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; margin: 10px 0; }
+.grow-card h4 { margin: 0 0 4px; font: 800 18px var(--display); }
+.gr-chart { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; height: 170px; align-items: end; }
+.gr-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.gr-bar { width: 72%; max-width: 34px; background: #9cc0f2; border-radius: 8px 8px 3px 3px; min-height: 0; } .gr-col.now .gr-bar { background: #1d4f9e; }
+.gr-n { font: 800 13px var(--display); color: #1f2a44; margin-bottom: 2px; } .gr-l { font-size: 11px; color: #4a5672; margin-top: 3px; white-space: nowrap; }
+.gr-d { font-size: 11px; color: #4a5672; white-space: nowrap; } .gr-col.now .gr-d { font-weight: 800; color: #1d4f9e; }
+html.eve .grow-card { background: #2d3654; border-color: #3d4766; } html.eve .grow-card h4, html.eve .gr-n { color: #eef2fa; } html.eve .gr-d, html.eve .gr-l { color: #c9d2e8; } html.eve .gr-col.now .gr-d { color: #f6b71c; } html.eve .gr-col.now .gr-bar { background: #f6b71c; }
 /* dark-17 */
 .set-row.set-theme { cursor: default; } .set-row.set-theme:active { transform: none; }
 .theme-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: -4px 0 4px; }
@@ -2111,6 +2120,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "polish-17",   // small polish: "2-minute" never splits, "I'm Pandu." on its own line, "Tap 4 cards" in English digits
   "small-17",    // small phones: Meet the words fits as a 2×2 grid above the button, a shorter button label, the festival chip keeps its name
   "whatsnew-17", // apps: a one-time "What's new" sheet after updating (Tiku story, couch mode, weekly challenge, Nepal walk), skippable
+  "progress-17", // grown-ups: "📈 Words learned, week by week", a bar chart of the last 8 weeks (words known and lessons each week), from a weekly snapshot P.grow
   "dark-17",     // ⚙️ Settings → 🌙 Dark colours: from 7:30 pm (as now), like the phone's dark mode, always dark or always light (per device, sn-theme)
   "glass-17",    // a soft frosted-glass look for the bars that float over the page: a floating tab bar, the small chapter bar, the Back to chapters bar, the lesson's Check bar
   "tablet-17",   // tablets and wide screens (900 px and up): the home screen in two columns, Pandu's card and the chapter grid on the left, the walk through Nepal on the right
@@ -4681,6 +4691,7 @@ function renderDone() {
   if (fresh.length) { P.seals = [...(P.seals || []), ...fresh.map(x => x[0])]; save(); }
   if (featureOn("share-card") && S.lesson && S.lesson.id) { P.lastWin = { kind: "lesson", id: S.lesson.id, day: today() }; save(); }
   if (featureOn("daily-reminder")) scheduleReminders();   // played today: today's reminder is dropped
+  if (featureOn("progress-17") && S.lesson && S.lesson.id && !S.lesson.team) growSnap(true);
   if (featureOn("week-report") && S.lesson && S.lesson.id && !S.lesson.team) { P.wk = P.wk || {}; const d = P.wk[today()] = P.wk[today()] || []; if (!d.includes(S.lesson.id)) { d.push(S.lesson.id); Object.keys(P.wk).forEach(k => { if (new Date(k.replace(/-/g, "/")) < Date.now() - 15 * 864e5) delete P.wk[k]; }); save(); } }   // 1.5 week-report: which lessons were finished on which day
   const newSeal = fresh[fresh.length - 1];
   const navFirst = featureOn("done-first");   // 1.5: the next-step buttons come straight after the stars and stickers; grown-up sharing moves below
@@ -5607,6 +5618,30 @@ function stickers14HTML() {
 }
 /* 1.5 week-report: a "This week" snapshot at the top of the grown-ups' area: lessons, days played, the new words
    (tap to hear) and one question to ask at dinner, so a busy parent sees progress without opening anything */
+/* progress-17: words learned, week by week. A small snapshot per week (P.grow["<monday>"] = { w: words known, l: lessons
+   finished that week }) is taken when a lesson is finished (and quietly when the app opens); the grown-ups' area draws the
+   last 8 weeks as bars. Words known = the different words in every lesson with at least one star (letters not counted). */
+function wordsKnown() { const set = new Set(); visibleLessons().forEach(l => { if (l.letters || !(P.stars[starKey(l.id)] > 0)) return; (l.items || []).forEach(it => { if (typeof it.ne === "string" && it.en) set.add(it.ne); }); }); return set.size; }
+function growSnap(lesson) {
+  P.grow = P.grow || {}; const k = weekKey(), g = P.grow[k] || { w: 0, l: 0 }, w = wordsKnown(), changed = w !== g.w || lesson;
+  g.w = w; if (lesson) g.l = (g.l || 0) + 1; P.grow[k] = g;
+  const keys = Object.keys(P.grow).sort(); while (keys.length > 26) delete P.grow[keys.shift()];
+  return changed;
+}
+function growHTML() {
+  const nm = esc(me().name), G = P.grow || {}, weeks = [];
+  for (let i = 7; i >= 0; i--) { const d = weekStart(); d.setDate(d.getDate() - 7 * i); weeks.push(dayKey(d)); }
+  const first = Object.keys(G).sort()[0]; let last = null;
+  const rows = weeks.map(k => { if (G[k]) last = G[k].w; const w = first && k >= first ? (G[k] ? G[k].w : last) : null; return { k, w, l: G[k] ? G[k].l || 0 : 0 }; });
+  const max = Math.max(10, ...rows.map(r => r.w || 0)), now = rows[7].w || 0, then = rows.find(r => r.w != null);
+  const label = k => new Date(k.replace(/-/g, "/")).toLocaleDateString("en", { day: "numeric", month: "short" });
+  const bars = rows.map((r, i) => `<div class="gr-col${i === 7 ? " now" : ""}"><span class="gr-n">${r.w != null ? r.w : ""}</span><span class="gr-bar" style="height:${r.w ? Math.max(6, Math.round(r.w / max * 100)) : 0}%"></span><span class="gr-l">${r.l ? `${r.l}📘` : "&nbsp;"}</span><span class="gr-d">${i === 7 ? "This wk" : label(r.k)}</span></div>`).join("");
+  const more = then && now > then.w ? ` That's <b>${now - then.w} more</b> than ${then === rows[7] ? "at the start of the week" : "on " + label(then.k)}.` : "";
+  return `<div class="grow-card"><h4>📈 Words learned, week by week</h4>
+    <p class="note" style="text-align:left;margin:0 0 8px">${nm} knows <b>${now}</b> word${now === 1 ? "" : "s"} so far.${more}</p>
+    <div class="gr-chart" role="img" aria-label="${nm} knows ${now} words. Bars for the last 8 weeks.">${bars}</div>
+    <p class="note" style="text-align:left;margin:6px 0 0;font-size:13px">📘 = lessons finished that week. A word counts once its lesson has a star.${Object.keys(G).length < 2 ? " The chart grows a little each week." : ""}</p></div>`;
+}
 function weekHTML() {
   const nm = esc(me().name), wk = P.wk || {}, days = [];
   for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); if (wk[k] && wk[k].length) days.push(k); }
@@ -5734,6 +5769,7 @@ function grown14HTML() {
   return `<section class="grownups gg-wrap" aria-label="For grown-ups">
       <h3>👨‍👩‍👧 For grown-ups</h3>
       ${featureOn("week-report") ? weekHTML() : ""}
+      ${featureOn("progress-17") ? growHTML() : ""}
       ${reviewHTML()}
       ${grp(true, ic("voice", "🎙️"), "Family &amp; voice", "Grandparents' cheers and everyday phrases",
         `${featureOn("grandparent-prompt") ? `<p class="gp-tip">👵👴 <b>Grandparents visiting?</b> Ask them to record a few cheers in <b>🎙️ Family voices</b>. ${nm} will hear <i>their</i> voice saying स्याबास! in the games, even after they fly home.${nf ? ` <span class="gp-done">✓ ${toDeva(nf)} recorded</span>` : ""}</p>` : ""}
@@ -6610,6 +6646,7 @@ document.addEventListener("click", e => {   // runs before the app's own click h
   whatsNewSeen();
   if (t.id === "wnClose" || t.id === "wnDone" || t.id === "wnBack" || t.id === "wnWalk") { e.stopImmediatePropagation(); render(); if (t.id === "wnWalk") { const c = document.querySelector(".nw-scene, .chapter"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); } }
 }, true);
+try { if (featureOn("progress-17") && growSnap(false)) save(); } catch (e) {}
 if (featureOn("whatsnew-17") && (NATIVE || window.SN_TEST || window.SN_PREVIEW) && !document.documentElement.classList.contains("landing") && !deepLinkAsk && !/[?&](story|lesson)=/i.test(location.search)) {
   let seen = ""; try { seen = localStorage.getItem("sn-wn") || ""; } catch (e) {}
   const played = Object.keys(P.stars || {}).some(k => P.stars[k]);
