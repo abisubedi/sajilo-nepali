@@ -1302,6 +1302,16 @@ html.ui-small-17 section.q.tight .cards .card .ne { font-size: 24px; } html.ui-s
 html.ui-small-17 section.q.tighter .cards .card { padding: 5px 3px; gap: 0; } html.ui-small-17 section.q.tighter .cards .has-art .wpic { width: 46px !important; height: 46px !important; }
 html.ui-small-17 section.q.tighter .cards .card .ne { font-size: 21px; } html.ui-small-17 section.q.tighter .cards .card .rom { font-size: 12px; padding: 0 6px; } html.ui-small-17 section.q.tighter .cards .card .en { font-size: 13px; }
 html.ui-small-17 section.q.tighter .ask { font-size: 17px; margin-bottom: 6px; } html.ui-small-17 section.q.tighter .ask .host { width: 36px; height: 36px; }
+html.ui-small-17 section.q.tighter .prompt { padding-top: 6px; padding-bottom: 6px; gap: 4px; } html.ui-small-17 section.q.tighter .prompt .ne { font-size: 28px !important; }
+html.ui-small-17 section.q.tighter .prompt .has-art .wpic { width: 46px !important; height: 46px !important; } html.ui-small-17 section.q.tighter .prompt .say { min-height: 38px; padding-top: 4px; padding-bottom: 4px; }
+html.ui-small-17 section.q.tighter .opts { gap: 6px; } html.ui-small-17 section.q.tighter .opts .opt { padding: 6px 4px; min-height: 0; }
+html.ui-small-17 section.q.tighter .opts .opt .has-art .wpic { width: 44px !important; height: 44px !important; } html.ui-small-17 section.q.tighter .opts .opt .ne { font-size: 20px !important; }
+html.ui-small-17 section.q.tighter .opts .opt, html.ui-small-17 section.q.tighter .opts .opt :is(.en, b, span:not(.ne):not(.rom)) { font-size: 15px !important; line-height: 1.2 !important; }
+html.ui-small-17 section.q.tighter .cards .card .rom { font-size: 11px !important; padding: 0 6px; line-height: 1.35; } html.ui-small-17 section.q.tighter .cards .card .ne { font-size: 18px !important; line-height: 1.2; }
+html.ui-small-17 section.q.tighter :is(.tiles button, .tile) { padding: 4px 6px !important; min-height: 0 !important; } html.ui-small-17 section.q.tighter :is(.tiles button, .tile) .has-art .wpic { width: 40px !important; height: 40px !important; }
+html.ui-small-17 section.q.tighter :is(.tiles button, .tile) .ne { font-size: 20px !important; }
+html.ui-small-17 section.q.tighter .prompt .ctx { font-size: 13px !important; line-height: 1.25; padding: 3px 8px; margin: 0; } html.ui-small-17 section.q.tighter .prompt .say { font-size: 15px; }
+html.ui-small-17 section.q.tighter .ask { margin-top: 0; } html.ui-small-17 section.q.tighter .opts .opt .has-art { margin: 0; }
 @media (max-width: 380px) { html.ui-small-17 .lbl-long { display: none; } }
 @media (max-width: 359px) { html.ui-small-17 .greet { gap: 6px; } html.ui-small-17 .greet .pandu-btn { width: 46px; flex: none; align-self: flex-start; } html.ui-small-17 .greet .pandu-btn img { width: 46px; height: auto; }
   html.ui-small-17 .play-next .disc { width: 38px; height: 38px; flex: none; } html.ui-small-17 .play-next b { white-space: nowrap; } html.ui-small-17 .play-next .disc img { width: 100%; height: 100%; }
@@ -4183,7 +4193,7 @@ function fitQuestion() {
     const fb = document.querySelector(".feedback"), limit = fb && getComputedStyle(fb).position !== "static" ? fb.getBoundingClientRect().top : innerHeight;
     return Math.max(...opts.map(e => e.getBoundingClientRect().bottom)) > limit - 4; };
   if (over()) q.classList.add("tight");
-  if (featureOn("small-17") && q.querySelector(".cards") && over()) q.classList.add("tighter");   // the smallest phones: one more step for Meet the words
+  if (featureOn("small-17") && over()) q.classList.add("tighter");   // the smallest phones (320 px): one more step, for every question type
 }
 function renderQuestion() {
   const q = S.queue[0], l = S.lesson; S.answered = false; S.sel = null;

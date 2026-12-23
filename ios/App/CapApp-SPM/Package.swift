@@ -17,7 +17,8 @@ let package = Package(
         .package(name: "CapacitorApp", path: "../../../node_modules/@capacitor/app"),
         .package(name: "CapacitorLocalNotifications", path: "../../../node_modules/@capacitor/local-notifications"),
         .package(name: "CapgoNativePurchases", path: "../../../node_modules/@capgo/native-purchases"),
-        .package(name: "SajiloIcloudSync", path: "../../../native/icloud-sync")
+        .package(name: "SajiloIcloudSync", path: "../../../native/icloud-sync"),
+        .package(name: "SajiloPanduWidget", path: "../../../native/pandu-widget")
     ],
     targets: [
         .target(
@@ -30,7 +31,8 @@ let package = Package(
                 .product(name: "CapacitorApp", package: "CapacitorApp"),
                 .product(name: "CapacitorLocalNotifications", package: "CapacitorLocalNotifications"),
                 .product(name: "CapgoNativePurchases", package: "CapgoNativePurchases"),
-                .product(name: "SajiloIcloudSync", package: "SajiloIcloudSync")
+                .product(name: "SajiloIcloudSync", package: "SajiloIcloudSync"),
+                .product(name: "SajiloPanduWidget", package: "SajiloPanduWidget")
             ]
         )
     ]
