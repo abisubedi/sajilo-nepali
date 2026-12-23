@@ -1245,6 +1245,28 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .s-end .lp-ctas { justify-content: center; } .s-end .lp-try { background: #fff; color: #b9541a; box-shadow: 0 5px 0 #f3c9a7; }
 .lp-foot { margin-top: 28px; color: #fff4e6; font-weight: 700; font-size: 14px; } .lp-foot a { color: #fff; }
 .nobr { white-space: nowrap; } .greet .im-pandu { display: block; }
+/* small-17: small phones */
+html.ui-small-17 section.q.tight .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html.ui-small-17 section.q.tight .cards .card { padding: 8px 4px; }
+html.ui-small-17 section.q.tight .cards .has-art .wpic { width: 62px !important; height: 62px !important; }
+html.ui-small-17 section.q.tight .cards .card .ne { font-size: 24px; } html.ui-small-17 section.q.tight .cards .card .en { font-size: 14px; }
+html.ui-small-17 section.q.tighter .cards .card { padding: 5px 3px; gap: 0; } html.ui-small-17 section.q.tighter .cards .has-art .wpic { width: 46px !important; height: 46px !important; }
+html.ui-small-17 section.q.tighter .cards .card .ne { font-size: 21px; } html.ui-small-17 section.q.tighter .cards .card .rom { font-size: 12px; padding: 0 6px; } html.ui-small-17 section.q.tighter .cards .card .en { font-size: 13px; }
+html.ui-small-17 section.q.tighter .ask { font-size: 17px; margin-bottom: 6px; } html.ui-small-17 section.q.tighter .ask .host { width: 36px; height: 36px; }
+@media (max-width: 380px) { html.ui-small-17 .lbl-long { display: none; } }
+@media (max-width: 359px) { html.ui-small-17 .greet { gap: 6px; } html.ui-small-17 .greet .pandu-btn { width: 46px; flex: none; align-self: flex-start; } html.ui-small-17 .greet .pandu-btn img { width: 46px; height: auto; }
+  html.ui-small-17 .play-next .disc { width: 38px; height: 38px; flex: none; } html.ui-small-17 .play-next b { white-space: nowrap; } html.ui-small-17 .play-next .disc img { width: 100%; height: 100%; }
+  html.ui-small-17 .wn-row { padding: 8px 10px; gap: 10px; } html.ui-small-17 .wn-row .wn-pic { width: 46px; height: 46px; } html.ui-small-17 .wn-row b { font-size: 16px; } html.ui-small-17 .wn-row small { font-size: 13px; } }
+@media (max-width: 359px) { html.ui-small-17.ui-calm-top .stats .fest-count-chip b { display: inline; max-width: none; overflow: visible; } html.ui-small-17 .fest-count-chip > span[aria-hidden] { display: none; } html.ui-small-17.ui-calm-top .stats .fest-count-chip { padding: 4px 8px; flex: 0 0 auto; } html.ui-small-17 .fest-count-chip .cd-w { display: none; } }
+/* whatsnew-17 */
+.wn-sheet .wn-list { display: grid; gap: 10px; margin: 6px 0 14px; }
+.wn-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--snow); border: 2px solid var(--line); border-radius: 18px; padding: 10px 12px; box-shadow: 0 4px 0 var(--line); cursor: pointer; font: inherit; color: inherit; }
+.wn-row:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); }
+.wn-row .wn-pic { flex: none; width: 58px; height: 58px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 32px; background: #fff8e1; border: 2px solid #f3d37a; }
+.wn-row .wn-pic img { width: 100%; height: 100%; object-fit: cover; }
+.wn-row b { display: block; font: 800 18px/1.2 var(--display); } .wn-row small { display: block; font-size: 14px; line-height: 1.3; color: #4a5672; margin-top: 2px; }
+.wn-row .wn-go { margin-left: auto; font: 800 22px var(--display); color: #1d4f9e; }
+.wn-sheet .go { width: 100%; }
 /* the pager: which slide, and the way forward */
 .lp-pager { position: absolute; left: 50%; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 10px; background: rgba(31, 42, 68, .94); color: #fff; padding: 8px 8px 8px 16px; border-radius: 99px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
 .lp-pager b { font: 800 14px var(--display); min-width: 7.5em; white-space: nowrap; }
@@ -2046,10 +2068,12 @@ const FEATURES_NOT_IN_APP_YET = [
   // (empty) App 1.6 is live on the App Store (19 Dec 2026): everything listed for 1.3, 1.4, 1.5 and 1.6 shipped in those app versions and is now on everywhere.
   // New app features for 1.7 go here.
   "polish-17",   // small polish: "2-minute" never splits, "I'm Pandu." on its own line, "Tap 4 cards" in English digits
+  "small-17",    // small phones: Meet the words fits as a 2×2 grid above the button, a shorter button label, the festival chip keeps its name
+  "whatsnew-17", // apps: a one-time "What's new" sheet after updating (Tiku story, couch mode, weekly challenge, Nepal walk), skippable
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
-["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home", "nepal-walk", "alive-pics", "fit-q", "polish-16"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
+["calm-top", "trail-path", "fold-done", "deva-type", "contrast-aa", "nav-split", "level-scale", "eve-theme", "pandu-stone", "speak-ring", "spell-peek", "pandu-tilt", "gp-bridge", "play-fab", "num-help", "first-start", "daily-grid", "fab-quiet", "little-grid", "side-lesson", "home-fit", "mini-jump", "play-page", "calm-home", "nepal-walk", "alive-pics", "fit-q", "polish-16", "small-17"].forEach(f => document.documentElement.classList.toggle("ui-" + f, featureOn(f)));   // 1.3 home-screen refresh: each one switches on its CSS
 /* 1.6 more-16: each new lesson joins the end of its chapter (content-16.js); its missions join the daily rotation */
 const NEW16 = new Set();
 if (featureOn("more-16")) {
@@ -2484,7 +2508,7 @@ function render() {
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (document.documentElement.classList.contains("landing") && !document.documentElement.classList.contains("native") && S.screen === "map") { $("#app").innerHTML = ""; return; }   // nothing behind the landing page (no second "Sajilo Nepali" header); Start draws the app
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
-  document.documentElement.classList.toggle("modal-open", !!(S.sheet || (S.stickers && !tabPagesOn()) || S.players || S.grown || S.safety || S.chSheet || (S.play && !playPageOn())));
+  document.documentElement.classList.toggle("modal-open", !!(S.sheet || (S.stickers && !tabPagesOn()) || S.players || S.grown || S.safety || S.whatsNew || S.chSheet || (S.play && !playPageOn())));
   document.body.classList.toggle("play-on", !!(S.play && playPageOn() && S.screen === "map"));
   if (tabPagesOn()) {   // 1.6 tab-pages
     if (S.lastScreen === "map" && S.screen !== "map" && S.pageWas) S.fromPage = S.pageWas;
@@ -3280,6 +3304,7 @@ function renderMap() {
     ${S.grown ? grownHTML() : ""}
     ${S.calHub && featureOn("cal-hub") ? calHubHTML() : ""}
     ${S.safety && featureOn("more-16") && window.SAFETY_16 ? `<div class="sheet-back" id="safetyBack"></div><div class="sheet players sf-sheet" role="dialog" aria-modal="true" aria-label="Health and safety phrases"><button class="x sheet-x" type="button" id="safetyClose" aria-label="Close">✕</button><div class="sheet-head"><div><strong>🆘 Health &amp; safety phrases</strong></div></div>${safetyHTML()}</div>` : ""}
+    ${S.whatsNew && featureOn("whatsnew-17") ? whatsNewHTML() : ""}
     ${S.chSheet && calmOn() ? `<div class="sheet-back" id="chSheetBack"></div><div class="sheet players ch-sheet" role="dialog" aria-modal="true" aria-label="All chapters"><button class="x sheet-x" type="button" id="chSheetClose" aria-label="Close">✕</button><div class="sheet-head"><div><strong>📚 All chapters</strong></div></div>${JB0.replace('class="jump jump-big"', 'class="jump jump-big in-sheet"').replace(' hidden', '')}</div>` : ""}
     ${sheetL ? `<div class="sheet-back" id="sheetBack"></div>
       <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(sheetL.title)}">
@@ -4073,11 +4098,12 @@ function optBtn(i, inner, key) { return `<button class="opt" type="button" data-
 /* 1.6 fit-q: every answer in view without scrolling. The CSS does most of it; if the lowest answer still sits under the
    Check bar (long words, a small phone), the question tightens one step (smaller pictures, flatter prompt). */
 function fitQuestion() {
-  const q = document.querySelector("section.q"); if (!q) return; q.classList.remove("tight");
-  const over = () => { const opts = [...q.querySelectorAll(".opts .opt, .match .opt, .tiles button, .tile")].filter(e => e.offsetParent); if (!opts.length) return false;
+  const q = document.querySelector("section.q"); if (!q) return; q.classList.remove("tight", "tighter");
+  const over = () => { const opts = [...q.querySelectorAll(".opts .opt, .match .opt, .tiles button, .tile" + (featureOn("small-17") ? ", .cards .card" : ""))].filter(e => e.offsetParent); if (!opts.length) return false;
     const fb = document.querySelector(".feedback"), limit = fb && getComputedStyle(fb).position !== "static" ? fb.getBoundingClientRect().top : innerHeight;
     return Math.max(...opts.map(e => e.getBoundingClientRect().bottom)) > limit - 4; };
   if (over()) q.classList.add("tight");
+  if (featureOn("small-17") && q.querySelector(".cards") && over()) q.classList.add("tighter");   // the smallest phones: one more step for Meet the words
 }
 function renderQuestion() {
   const q = S.queue[0], l = S.lesson; S.answered = false; S.sel = null;
@@ -4248,7 +4274,7 @@ function renderMBadge() {
 }
 /* Kids hear a few cards before the quiz unlocks. */
 const learnNeeded = () => { const q = S.queue && S.queue[0]; return Math.min(q && q.items ? q.items.length : 3, (S.lesson.items || []).length); };
-const learnLabel = heard => heard >= learnNeeded() ? "Start the quiz" : `Tap ${featureOn("polish-17") ? learnNeeded() : toDeva(learnNeeded())} cards to start (${toDeva(heard)}/${toDeva(learnNeeded())}${featureOn("polish-16") && featureOn("num-help") && P.level !== "big" ? ` · ${heard}/${learnNeeded()}` : ""})`;
+const learnLabel = heard => heard >= learnNeeded() ? "Start the quiz" : `Tap ${featureOn("polish-17") ? learnNeeded() : toDeva(learnNeeded())} cards${featureOn("small-17") ? "<span class=\"lbl-long\"> to start</span>" : " to start"} (${toDeva(heard)}/${toDeva(learnNeeded())}${featureOn("polish-16") && featureOn("num-help") && P.level !== "big" ? ` · ${heard}/${learnNeeded()}` : ""})`;
 
 /* ---------- Tracing ---------- */
 const TR = { mask: null, ink: null, total: 0, drawn: false };
@@ -5173,7 +5199,7 @@ function festCountHTML() {
   if (!featureOn("fest-countdown")) return "";
   const x = bigFests(1)[0]; if (!x) return "";
   const on = x.from <= isoToday(), n = festDays(x);
-  return `<button class="stat stat-btn fest-count-chip${on ? " now" : n <= 10 ? " soon" : ""}" type="button" id="openFestCount" title="${esc(x.en)}${on ? " is today!" : ` in ${n} days`}" aria-label="${esc(x.en)}${on ? " is on now" : ` in ${n} days`}"><span aria-hidden="true">${festIc(x.en)}</span><b lang="ne">${esc(x.ne)}</b><small>${on ? "now!" : n === 1 ? "tomorrow" : `<span lang="ne">${toDeva(n)}</span> days`}</small></button>`;
+  return `<button class="stat stat-btn fest-count-chip${on ? " now" : n <= 10 ? " soon" : ""}" type="button" id="openFestCount" title="${esc(x.en)}${on ? " is today!" : ` in ${n} days`}" aria-label="${esc(x.en)}${on ? " is on now" : ` in ${n} days`}"><span aria-hidden="true">${festIc(x.en)}</span><b lang="ne">${esc(x.ne)}</b><small>${on ? "now!" : n === 1 ? "tomorrow" : `<span lang="ne">${toDeva(n)}</span><span class="cd-w"> days</span>`}</small></button>`;
 }
 /* ---------- fest-corner: seasonal festival events (Dashain tika, Tihar rangoli, Deusi-Bhailo) ---------- */
 const FEST_ACTS = [
@@ -6383,7 +6409,7 @@ document.addEventListener("click", e => {
   if (t.dataset.learn) {
     say(t.dataset.learn, t); t.classList.add("heard"); t.querySelector(".tick").textContent = "✓ heard";
     const heard = document.querySelectorAll(".card.heard").length, btn = $("#next");
-    if (btn && btn.disabled) { btn.textContent = learnLabel(heard); if (heard >= learnNeeded()) { btn.disabled = false; setTimeout(() => beep("good"), 500); } }
+    if (btn && btn.disabled) { btn.innerHTML = learnLabel(heard); if (heard >= learnNeeded()) { btn.disabled = false; setTimeout(() => beep("good"), 500); } }
     return;
   }
   if (S.answered) return;
@@ -6490,6 +6516,35 @@ function openScene(force) {
   });
 }
 if (featureOn("open-scene") && !document.documentElement.classList.contains("landing") && S.screen === "map" && !deepLinkAsk && !/[?&](story|lesson)=/i.test(location.search)) openScene();
+/* whatsnew-17: once after updating the app, a short sheet of what's new, each row opening that thing (Skip / ✕ / tap outside closes it).
+   Only in the apps, the test site and previews, only for families who already played (a brand-new install gets the landing page instead),
+   only on the home screen and after the opening scene; seen once per device (sn-wn). */
+const WN_VER = "1.7";
+function whatsNewHTML() {
+  const I = window.IMG || {}, tl = (window.TALES || []).find(t => t.id === "tiku"), ti = tl && tales().includes(tl) ? allStories().indexOf(tl) + 1 : 0;
+  const pic = (k, e) => I[k] ? `<span class="wn-pic"><img src="${I[k]}" alt=""></span>` : `<span class="wn-pic" aria-hidden="true">${e}</span>`;
+  const row = (attr, p, title, note) => `<button class="wn-row" type="button" ${attr}>${p}<span><b>${title}</b><small>${note}</small></span><span class="wn-go" aria-hidden="true">›</span></button>`;
+  return `<div class="sheet-back" id="wnBack"></div><div class="sheet players wn-sheet" id="wnSheet" role="dialog" aria-modal="true" aria-label="What's new"><button class="x sheet-x" type="button" id="wnClose" aria-label="Close">✕</button>
+    <div class="sheet-head"><div><strong>✨ <span lang="ne">नयाँ के छ?</span> · What's new</strong></div></div>
+    <div class="wn-list">
+      ${ti ? row(`data-story="${ti}"`, pic(tl.art, "☂️"), `A new story: <span lang="ne">टिकु, छाता र टप-टप पाहुना</span>`, "Tiku the squirrel, Gulu the tortoise and a very dry umbrella") : ""}
+      ${featureOn("couch-mode") ? row('id="openCouch"', pic("ic-together", "🛋️"), "Couch mode", "Two children play at once on one screen, big and little together") : ""}
+      ${featureOn("weekly") ? row('id="weeklyGo"', pic("ic-star", "🏆"), "Pandu's challenge of the week", "A new 8-word round every Monday, with a weekly trophy") : ""}
+      ${featureOn("nepal-walk") ? row('id="wnWalk"', pic("scn-home", "🗺️"), "A walk through Nepal", "Every chapter opens with a painted scene to tap and hear") : ""}
+    </div>
+    <button class="go" type="button" id="wnDone"><span lang="ne">ल खेलौँ!</span> · Let's play</button></div>`;
+}
+function whatsNewSeen() { S.whatsNew = false; try { localStorage.setItem("sn-wn", WN_VER); } catch (e) {} }
+document.addEventListener("click", e => {   // runs before the app's own click handler, so a row also opens its feature
+  const t = e.target.closest && e.target.closest("#wnSheet button, #wnBack"); if (!t || !S.whatsNew) return;
+  whatsNewSeen();
+  if (t.id === "wnClose" || t.id === "wnDone" || t.id === "wnBack" || t.id === "wnWalk") { e.stopImmediatePropagation(); render(); if (t.id === "wnWalk") { const c = document.querySelector(".nw-scene, .chapter"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+}, true);
+if (featureOn("whatsnew-17") && (NATIVE || window.SN_TEST || window.SN_PREVIEW) && !document.documentElement.classList.contains("landing") && !deepLinkAsk && !/[?&](story|lesson)=/i.test(location.search)) {
+  let seen = ""; try { seen = localStorage.getItem("sn-wn") || ""; } catch (e) {}
+  const played = Object.keys(P.stars || {}).some(k => P.stars[k]);
+  if (seen !== WN_VER && played) setTimeout(() => { if (S.screen === "map" && !S.sheet && !S.players && !S.grown && !pageOpen() && !document.querySelector(".os")) { S.whatsNew = true; render(); } }, 2600);
+}
 </script>
 <script>
 /* Web landing page: sideways slides, Pandu's greeting, the tap-to-hear word cards with the learner switch, and Start free */
