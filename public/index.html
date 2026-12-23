@@ -2066,6 +2066,7 @@ if (NATIVE) document.documentElement.classList.add("native");
 function androidBack() {
   const vis = e => e && e.offsetParent !== null;
   const gate = document.getElementById("gate"); if (gate) { closeGate(); return; }
+  const os = document.querySelector(".os:not(.out)"); if (os) { os.click(); return; }   // the 2-second opening scene: Back skips it instead of leaving the app
   const close = [...document.querySelectorAll(".sheet .sheet-x, .sheet [id$='Close'], .sheet-back")].find(vis);
   if (close) { close.click(); return; }
   if (S.screen !== "map") { const q = [...document.querySelectorAll("#quit, #placeMap, .lesson-top .x")].find(vis); if (q) q.click(); else { S.screen = "map"; render(); } window.scrollTo(0, 0); return; }

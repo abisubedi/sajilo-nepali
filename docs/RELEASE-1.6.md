@@ -147,9 +147,16 @@ To remake them after a change: `docs/app-store/screenshots-1.6/make/` (`node cap
 
 ## Google Play: held until 1.7
 
+**Android checks done for 1.7 (23 Dec 2026, in a browser, simulating the Back button):** Back closes, in order, the grown-ups'
+check, the opening scene (it used to leave the app), any sheet including What's new, then lessons, stories and couch mode
+(back to the chapters), the Play / Stickers / Grown-ups pages, scrolls a long home screen to the top, and only then puts the
+app in the background. The tab bar sits above the gesture bar (safe-area padding) and the status bar has its solid strip.
+**Still to try on a real phone before uploading:** an Android 16 phone with gesture navigation (the new "predictive" back
+swipe), a 3-button phone, an Android tablet held sideways (the 1.7 two-column home), and the keyboard in typed answers.
+
 - Nothing is uploaded to the Play Console now. The Android app in closed testing stays on 1.5 (versionCode 1).
 - When Apple 1.7 is ready, the Android update ships with it: `npx cap sync android`, then in `android/app/build.gradle`
-  set `versionName "1.7"` and keep `versionCode` above the last upload (2 is still unused, so 2 is fine).
+  check `versionName "1.7"` and `versionCode 2` (already set on 23 Dec 2026; 2 is still unused, so it's fine).
   Build → Generate Signed App Bundle (the same upload key) → Play Console → upload. Steps: `docs/google-play/RELEASE-PLAY.md`.
 - Google Play badges stay off the website (`googlePublic: false`) until you say "Android is public". The printed book
   waits for that too, because of its Google Play QR code.
