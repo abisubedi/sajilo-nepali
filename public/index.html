@@ -1245,6 +1245,12 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .s-end .lp-ctas { justify-content: center; } .s-end .lp-try { background: #fff; color: #b9541a; box-shadow: 0 5px 0 #f3c9a7; }
 .lp-foot { margin-top: 28px; color: #fff4e6; font-weight: 700; font-size: 14px; } .lp-foot a { color: #fff; }
 .nobr { white-space: nowrap; } .greet .im-pandu { display: block; }
+/* dark-17 */
+.set-row.set-theme { cursor: default; } .set-row.set-theme:active { transform: none; }
+.theme-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: -4px 0 4px; }
+.theme-seg button { min-height: 44px; border-radius: 14px; border: 2px solid var(--line); background: var(--snow); font: 800 15px var(--display); color: var(--ink, #1f2a44); cursor: pointer; }
+.theme-seg button[aria-checked="true"] { background: #1d4f9e; border-color: #1d4f9e; color: #fff; }
+html.eve .theme-seg button { background: #2d3654; border-color: #3d4766; color: #eef2fa; } html.eve .theme-seg button[aria-checked="true"] { background: #f6b71c; border-color: #f6b71c; color: #1f2a44; }
 /* glass-17: frosted glass on the floating bars (falls back to the solid bars where blur isn't supported or "Reduce transparency" is on) */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { @media not (prefers-reduced-transparency: reduce) {
   html.ui-glass-17.ui-nav-split .bottom-nav { left: 50%; bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); width: min(700px, calc(100% - 20px)); border-radius: 30px;
@@ -2105,6 +2111,7 @@ const FEATURES_NOT_IN_APP_YET = [
   "polish-17",   // small polish: "2-minute" never splits, "I'm Pandu." on its own line, "Tap 4 cards" in English digits
   "small-17",    // small phones: Meet the words fits as a 2×2 grid above the button, a shorter button label, the festival chip keeps its name
   "whatsnew-17", // apps: a one-time "What's new" sheet after updating (Tiku story, couch mode, weekly challenge, Nepal walk), skippable
+  "dark-17",     // ⚙️ Settings → 🌙 Dark colours: from 7:30 pm (as now), like the phone's dark mode, always dark or always light (per device, sn-theme)
   "glass-17",    // a soft frosted-glass look for the bars that float over the page: a floating tab bar, the small chapter bar, the Back to chapters bar, the lesson's Check bar
   "tablet-17",   // tablets and wide screens (900 px and up): the home screen in two columns, Pandu's card and the chapter grid on the left, the walk through Nepal on the right
 ];
@@ -2562,7 +2569,7 @@ function render() {
   keepAwake(S.screen === "story" && !!P.autoRead);
   if (S.screen !== "room") { window.onpointermove = null; window.onpointerup = null; }
   document.body.classList.toggle("hide-rom", !romOn()); document.body.classList.toggle("lv-big", P.level === "big");
-  document.documentElement.classList.toggle("eve", featureOn("eve-theme") && isEvening());
+  document.documentElement.classList.toggle("eve", featureOn("eve-theme") && eveColours());
   if (ANDROID) { const eve = document.documentElement.classList.contains("eve"); if (eve !== window.snBarsEve) { window.snBarsEve = eve; Promise.resolve().then(() => window.Capacitor.Plugins.SystemBars.setStyle({ style: eve ? "DARK" : "LIGHT" })).catch(() => {}); } }   // light clock and icons on the evening colours
   document.body.dataset.screen = S.screen;   // lets the evening theme give story pages a warm paper background   // 1.3: from 7:30 pm the whole app turns to a soft twilight
   if (S.screen !== "done") document.querySelectorAll(".confetti").forEach(c => c.remove());
@@ -2727,6 +2734,13 @@ function panduNow() {
   return panduSrc(want) ? want : want === "sleep" ? "wave" : panduSrc("namaste") ? "namaste" : "wave";
 }
 const isNight = () => { const h = new Date().getHours(); return h >= 20 || h < 5; };
+/* dark-17: which colours to use. "auto" (the default) keeps the 1.3 evening colours from 7:30 pm; "phone" follows the phone's dark mode;
+   "dark" and "light" always. Only the colours change: Pandu's good-night greeting, sleepy pose and quieter sounds still follow the clock. */
+const THEMES = [["auto", "From 7:30 pm"], ["phone", "Like the phone"], ["dark", "Always dark"], ["light", "Always light"]];
+const themeMode = () => { if (!featureOn("dark-17")) return "auto"; let m = ""; try { m = localStorage.getItem("sn-theme") || ""; } catch (e) {} return THEMES.some(t => t[0] === m) ? m : "auto"; };
+const DARK_MQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+const eveColours = () => { const m = themeMode(); return m === "dark" ? true : m === "light" ? false : m === "phone" ? !!(DARK_MQ && DARK_MQ.matches) : isEvening(); };
+if (DARK_MQ && DARK_MQ.addEventListener) DARK_MQ.addEventListener("change", () => { if (themeMode() === "phone") render(); });
 const isEvening = () => { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= 19 * 60 + 30 || m < 5 * 60; };   // from 7:30 pm the greeting card turns into a calm night sky
 /* Sticker and avatar pictures: artwork when we have it, otherwise the emoji. Not-yet-won stickers show greyed out with a lock. */
 function stickerPic(x, showLock) {
@@ -2898,6 +2912,8 @@ function settingsHTML() {
       ${row("tSound", !!P.sound, P.sound ? SPEAKER : MUTED, "Sound", "Voices, words and stories")}
       ${row("tBeeps", P.beeps !== false, P.beeps !== false ? "🎵" : "🔕", "Game chimes", "Little music for right and wrong answers. Voices stay on.")}
       ${row("tRom", romOn(), "Aa", "How to say it", `The English letters under Nepali words (${P.level === "big" ? "Big" : "Little"} learners)`)}
+      ${featureOn("dark-17") ? `<div class="set-row set-theme"><span class="set-ico" aria-hidden="true">🌙</span><span><b>Dark colours</b><small>The calm navy evening colours. Pandu still says good night by the clock.</small></span></div>
+      <div class="theme-seg" role="radiogroup" aria-label="Dark colours">${THEMES.map(([k, n]) => `<button type="button" role="radio" data-theme="${k}" aria-checked="${themeMode() === k}">${n}</button>`).join("")}</div>` : ""}
       ${featureOn("alive-pics") ? row("tMotion", !document.documentElement.classList.contains("still"), "✨", "Moving pictures", "Pictures gently float and bounce. Turn off for a stiller screen.") : ""}
     </div>
     <h4 class="set-h">For grown-ups</h4>
@@ -6315,6 +6331,7 @@ document.addEventListener("click", e => {
   if (t.dataset.nwsay) { say(t.dataset.nwsay, t); t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop"); return; }   // 1.6 nepal-walk tap spot
   if (t.id === "openSafety") { S.safety = true; beep("tap"); render(); return; }
   if (t.id === "safetyClose") { S.safety = false; render(); return; }
+  if (t.dataset && t.dataset.theme && featureOn("dark-17")) { try { localStorage.setItem("sn-theme", t.dataset.theme); } catch (e) {} beep("tap"); render(); return; }
   if (t.id === "tMotion") { const still = !document.documentElement.classList.contains("still"); document.documentElement.classList.toggle("still", still); try { localStorage.setItem("sn-still", still ? "1" : ""); } catch (e) {} beep("tap"); render(); return; }
   if (t.id === "dailyMore") { S.dailyMore = !S.dailyMore; beep("tap"); render(); return; }
   if (t.id === "lvTag") { S.showLevels = !S.showLevels; beep("tap"); render(); return; }
