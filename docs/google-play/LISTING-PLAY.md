@@ -16,6 +16,11 @@ Made for Nepali families everywhere: children growing up outside Nepal who want 
 brushing up their own Nepali, partners joining a Nepali family, and anyone starting from नमस्ते.
 
 WHAT'S INSIDE
+• NEW: Pandu's word of the day on your home screen: a widget for Android phones and tablets
+• NEW: Step into every chapter: tap the glowing pictures in its painted scene and hear Pandu say each word
+• NEW: Couch mode: two children play at once on one screen, a big and a little learner together
+• NEW: Pandu's challenge, a new 8-word round every Monday, 13 more phrase lessons and a new story, Tiku, the Umbrella and the Tap-Tap Guest
+• NEW: A two-column home on tablets, calm dark colours for bedtime, and a weekly chart of the words your child knows
 • Picture lessons in 12 chapters: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
 • Every word, sentence and story spoken aloud in a clear, warm Nepali voice. Tap anything to hear it again
 • Two levels: Little learners (listen and tap, ages 4–7) and Big learners (read and type, ages 8 to adult). Big learners who already know some Nepali can take a 1-minute check and skip ahead

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP app.example 127.0.0.1:8766']});
+const c=await b.newContext({viewport:{width:1032,height:1376},deviceScaleFactor:1,isMobile:true,hasTouch:true});const p=await c.newPage();
+await c.addInitScript(()=>{window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'ios',Plugins:{App:{addListener(){}}}};localStorage.setItem('sn-wn','1.7');localStorage.setItem('sn-pass',JSON.stringify({until:Date.now()+3e10,id:'yearly'}))});
+await p.goto('http://app.example/');await p.waitForTimeout(1500);
+await p.evaluate(()=>{document.documentElement.classList.remove('landing');startLesson('greet',true);const i=S.queue.findIndex(q=>q.type==='match');S.queue=S.queue.slice(i);render()});await p.waitForTimeout(600);
+console.log(await p.evaluate(()=>{let e=document.querySelector('.match'),o=[];while(e&&e.id!=='app'){const cs=getComputedStyle(e);o.push(e.tagName+'.'+e.className.slice(0,40)+' w='+Math.round(e.getBoundingClientRect().width)+' disp='+cs.display+' maxw='+cs.maxWidth+' ai='+cs.alignItems);e=e.parentElement}const a=document.getElementById('app');const ca=getComputedStyle(a);o.push('APP w='+Math.round(a.getBoundingClientRect().width)+' ai='+ca.alignItems+' disp='+ca.display+' cls='+a.className);const q=document.querySelector('section.q');o.push('q cls='+q.className+' alignSelf='+getComputedStyle(q).alignSelf+' w-css='+getComputedStyle(q).width+' maxw='+getComputedStyle(q).maxWidth);return o.join('\n')+'\nhtml:'+document.documentElement.className.includes('ui-tablet-17')+' screen='+document.body.dataset.screen}));
+await b.close()})();

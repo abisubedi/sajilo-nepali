@@ -25,7 +25,7 @@ Sajilo Nepali
 Learn Nepali for Kids & Family
 
 ## Promotional text (max 170, can be changed any time without a new review)
-NEW in 1.6: step into every chapter, couch mode for two kids, a weekly challenge, 13 new lessons and a new story. Chapter 1 is free.
+NEW in 1.7: Pandu's word of the day on your home screen, more room on iPad, calm dark colours and a weekly progress chart. Chapter 1 is free.
 
 ## Keywords (max 100, commas, no spaces)
 nepal,easy,game,beginner,alphabet,devanagari,language,speak,words,phrases,story,rhymes,नेपाली,abc
@@ -40,11 +40,12 @@ brushing up their own Nepali, partners joining a Nepali family, and anyone start
 
 WHAT'S INSIDE
 • Up to 12 chapters of picture lessons: home and family, animals, food, feelings, festivals, school, real conversations, the geography of Nepal, kitchen and spices, and a toys-and-play chapter just for little learners
-• NEW: Step into every chapter: tap the glowing pictures in its painted scene and hear Pandu say each word
-• NEW: Couch mode: two children play at once on one screen, a big and a little learner together
-• NEW: Pandu's challenge, a new 8-word round every Monday with a weekly trophy
-• NEW: 13 more phrase lessons (family talk, weather, feelings, time, money, feeling unwell, trekking, tea-time talk) and a new story, Tiku, the Umbrella and the Tap-Tap Guest
-• NEW: The chapter trail is a painted walk through Nepal, and health & safety phrases are one tap away
+• NEW: Pandu's word of the day on your home screen: a widget for iPhone and iPad
+• NEW: More room on iPad: a two-column home, plus calm dark colours for bedtime (or follow your device's dark mode)
+• NEW for grown-ups: a weekly chart of the words your child knows
+• Step into every chapter: tap the glowing pictures in its painted scene and hear Pandu say each word
+• Couch mode: two children play at once on one screen, a big and a little learner together
+• Pandu's challenge, a new 8-word round every Monday, and stories like Tiku, the Umbrella and the Tap-Tap Guest
 • Every line in one warm Nepali voice, and little learners just tap a picture to answer
 • For grown-ups: a "This week" card with the new words, an optional daily reminder, and progress that follows your family to your other iPhone or iPad through your own iCloud
 • Big learners who already know some Nepali can take a 1-minute check and skip ahead

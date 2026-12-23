@@ -1293,6 +1293,9 @@ html.tab-wide .jump.jump-mini { display: none !important; }
   html.ui-tablet-17 body[data-screen="lesson"] section.q:not(.tight) .cards .card { padding: 18px 10px; }
   html.ui-tablet-17 body[data-screen="lesson"] section.q .prompt:not(.matra-sum):not(.order-prompt) { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; column-gap: 10px; row-gap: 6px; }
   html.ui-tablet-17 body[data-screen="lesson"] section.q .prompt:not(.matra-sum):not(.order-prompt) > :not(.say) { grid-column: 1 / -1; }
+  html.ui-tablet-17 body[data-screen="lesson"] section.q .match { max-width: 680px; width: 100%; margin: 0 auto; gap: 14px 18px; }
+  html.ui-tablet-17 body[data-screen="lesson"] section.q:not(.tight) .match .opt { min-height: 84px !important; padding: 10px 16px !important; font-size: 20px; }
+  html.ui-tablet-17 body[data-screen="lesson"] section.q:not(.tight) .match .opt .ne { font-size: 30px !important; } html.ui-tablet-17 body[data-screen="lesson"] section.q:not(.tight) .match .opt .has-art .wpic { width: 64px !important; height: 64px !important; }
 }
 /* small-17: small phones */
 html.ui-small-17 section.q.tight .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -2570,6 +2573,7 @@ document.addEventListener("visibilitychange", async () => {
   if (S.screen === "map" && !S.sheet && !S.play && !S.stickers && !S.grown) location.reload(); else S.needsReload = true;
 });
 function render() {
+  if (S.screen !== "map") document.documentElement.classList.remove("tab-wide");   // tablet-17: the two-column layout is for the home screen only
   if (S.needsReload && S.screen === "map") { location.reload(); return; }
   if (document.documentElement.classList.contains("landing") && !document.documentElement.classList.contains("native") && S.screen === "map") { $("#app").innerHTML = ""; return; }   // nothing behind the landing page (no second "Sajilo Nepali" header); Start draws the app
   if (S.screen !== "madal" && S.madalTimers && S.madalTimers.length) stopMadal();
