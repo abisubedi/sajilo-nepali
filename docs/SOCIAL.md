@@ -8,7 +8,7 @@ The videos themselves never go in this repo: finished posts live only in
 
 Numbers are the reel numbers used in the file names. Abi's own numbering runs ahead
 in places (Abi made Reels 13, 37 and 49 as references), so **check the Mac folder for
-the highest number before picking the next one**. Next free number after these: 52.
+the highest number before picking the next one**. Next free number after these: 53.
 
 | # | Title | Length | Made | Words / idea | Status |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@ the highest number before picking the next one**. Next free number after these: 
 | 50 | Momo – 6 Nepali Words | 24.4 s | Dec 17 | भोक, पसल, मोमो, पिरो, पानी, खुसी; भोक लाग्यो, पसल गयौँ! / मोमो खायौँ, पिरो भयो! / पानी पियौँ, खुसी भयौँ! | Final (no rap, no rapid slides) |
 | – | Days of the week | 25 s | Dec 17 | planet-named days, Saturday-holiday twist, 5-second challenge (made in the Mac chat) | Number not recorded; check the Mac folder |
 | 51 | How Nepali Families Say I Love You (माया) | 23 s | Dec 19 | hook "Nepali parents rarely say 'I love you'"; माया, खाना खायौ?, आफ्नो ख्याल गर।, छिटो घर आऊ।, माया गर्छु।; maroon style from Abi's frame (family-hug card, big pink word, Pandu circle, gold pill) | Final |
+| 52 | English Needs 4 Words (पर्सि) | 23.6 s | Dec 23 | culture-surprise hook "English needs 4 words for this. Nepali needs just one."; the day after tomorrow → पर्सि; timeline अस्ति · हिजो · आज · भोलि · पर्सि with Pandu walking; payoff पर्सि भेटौँ!; twist अस्ति = "the other day"; night look, synthesized madal bed; ends on the payoff (no follow-us outro) | Made, waiting for Abi |
 | Story 01 | पाण्डु र जून · Pandu and the Moon | 122 s | Dec 18 | read-along story: vertical, 16:9 YouTube, 30 s teaser, Spotify cover, YouTube thumbnail | Final |
 | Story 02 | पाण्डु र डाँफे · Pandu and the Danphe | 129 s | Dec 18 | read-along story (narrator Abi, Pandu = Kamal Subedi, little Danphe = Dimple `FtX5TLLA2KyGZEgVeltJ`, Mother Danphe = Muna `UMlOiFJJEHgdHVoEl2wm`): vertical, 16:9 YouTube, 30 s teaser, Spotify audio episode + episode art, YouTube thumbnail; words डाँफे, लालीगुराँस, बाटो, आमा, साथी | Final |
 | Story 03 | टिकु, छाता र टप-टप पाहुना · Tiku, the Umbrella and the Tap-Tap Guest | 162 s | Dec 22 | Spotify audio only (narrator Abi, Tiku = Rabin `AZM5lMuxNd6hhJtc1ZLs`, Gulu = Dil Abiral `bLIkmHVstcH0OxehbwHE`; rain, drips, knock and madal synthesized, birds and bowl from Story 02): audio episode + 3000×3000 episode art; words छाता, झरी, ढोका, पाहुना, साथी | Final |
@@ -83,7 +84,7 @@ and close copies of other creators' videos (own topics only, even when another r
 - मोमो, not मम.
 - Polite forms in anything Pandu says to the child: हेर्नुहोस् (not हेर), छुनुहोस् (not छोऊ), आउनुहोस् (not आऊ).
 - "हुन्छ, छ" does not mean "it works"; Reel 44 uses चिया छ? instead.
-- Still waiting for a native-speaker check: गोलो गोलभेडाले गोली खाएर गोल हान्यो, हिउँको गोला,
+- Still waiting for a native-speaker check: पर्सि भेटौँ and अस्ति meaning "the other day" (Reel 52), गोलो गोलभेडाले गोली खाएर गोल हान्यो, हिउँको गोला,
   खाना मिठो भयो, गुलियो, the momo lines, and बिहीबार / शुक्रबार in the days-of-week reel.
 
 ## captions.md
