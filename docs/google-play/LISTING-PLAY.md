@@ -56,8 +56,10 @@ Privacy policy: https://sajilonepali.app/privacy
 ## Graphics (in this folder)
 - **App icon:** `app-icon-512.png` (512 × 512)
 - **Feature graphic:** `feature-graphic-1024x500.png` (1024 × 500)
-- **Phone screenshots:** `screenshots/phone-01 … phone-10` (1080 × 2160). Upload all 10 in number order; the first 3 show in search.
-- **Tablet screenshots (7-inch and 10-inch):** use the iPad pictures in `docs/app-store/screenshots-1.4/app-store/ipad-13-01 … 10` (2064 × 2752). They are accepted as they are.
+- **Phone screenshots (1.7):** `screenshots-1.7/phone-01 … phone-10` (1080 × 1920). Upload all 10 in number order; the first 3 show in search.
+- **7-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-7in-01 … 10` (1200 × 1920, 9 pictures).
+- **10-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-10in-01 … 10` (2560 × 1600 landscape, 9 pictures).
+- (The older 1.5 phone set in `screenshots/` is no longer used.)
 
 ## Store settings
 - **App category:** Education. **Tags:** Language learning, Kids, Education (pick what the Console offers).
