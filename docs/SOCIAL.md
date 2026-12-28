@@ -31,6 +31,7 @@ the highest number before picking the next one**. Next free number after these: 
 | Story 01 | पाण्डु र जून · Pandu and the Moon | 122 s | Dec 18 | read-along story: vertical, 16:9 YouTube, 30 s teaser, Spotify cover, YouTube thumbnail | Final |
 | Story 02 | पाण्डु र डाँफे · Pandu and the Danphe | 129 s | Dec 18 | read-along story (narrator Abi, Pandu = Kamal Subedi, little Danphe = Dimple `FtX5TLLA2KyGZEgVeltJ`, Mother Danphe = Muna `UMlOiFJJEHgdHVoEl2wm`): vertical, 16:9 YouTube, 30 s teaser, Spotify audio episode + episode art, YouTube thumbnail; words डाँफे, लालीगुराँस, बाटो, आमा, साथी | Final |
 | Story 03 | टिकु, छाता र टप-टप पाहुना · Tiku, the Umbrella and the Tap-Tap Guest | 162 s | Dec 22 | Spotify audio only (narrator Abi, Tiku = Rabin `AZM5lMuxNd6hhJtc1ZLs`, Gulu = Dil Abiral `bLIkmHVstcH0OxehbwHE`; rain, drips, knock and madal synthesized, birds and bowl from Story 02): audio episode + 3000×3000 episode art; words छाता, झरी, ढोका, पाहुना, साथी | Final |
+| Story 04 | चतुर खरायो र सिंह · The Clever Rabbit and the Lion | 136 s | Dec 28 | Spotify audio only (narrator Abi, the lion = Ananta `eiNWvXoXBHpg1oOt2CG5`, the rabbit = Aswin `9P6nFewEyR3y0aY0G6Bs`, the animals' cheer = Dimple + Muna + Kamal layered; forest breeze and synthesized birds that go quiet while the lion is near, trembling thuds, the roar echoing from the well, splash and whoosh, singing bowl): audio episode + 3000×3000 episode art from `art/tale-rabbit-10`; words खरायो, सिंह, जङ्गल, इनार, चतुर | Final |
 
 ## Formats Abi approved
 
