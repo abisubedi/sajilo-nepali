@@ -72,7 +72,7 @@ Made by `docs/app-store/screenshots-1.7/make/` (`capture.js`, then `compose.js`)
 | 9 | `09-dark` | Calm colours for bedtime |
 | 10 | `10-story` | Picture stories read in Nepali |
 
-- **App Store** (`docs/app-store/screenshots-1.7/app-store/`): `iphone-6.9-*` (1320 × 2868, 10 pictures) for the
+- **App Store** (`docs/app-store/screenshots-1.7/app-store/`; App Store Connect now asks for "iPhone with Dynamic Island (medium display)": use the `iphone-6.3-*` set, 1206 × 2622): `iphone-6.9-*` (1320 × 2868, 10 pictures) for the
   6.9" iPhone size (App Store Connect scales it to the smaller iPhones), and `ipad-13-*` (2064 × 2752, 9 pictures)
   for the 13" iPad size.
 - **Google Play** (`docs/google-play/screenshots-1.7/`): `phone-*` (1080 × 1920, 10), `tablet-7in-*` (1200 × 1920, 9)
