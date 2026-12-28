@@ -1,4 +1,4 @@
-/* App 1.8 ("fest-greet-18"): festival greetings and festival words, in the same warm voice (ElevenLabs voice VfsxF66).
+/* App 1.7 ("fest-greet-17"; the file is named 18 because the greetings were first planned for 1.8): festival greetings and festival words, in the same warm voice (ElevenLabs voice VfsxF66).
    Merged after audio-16.js. */
 window.AUDIO_18 = {
  "ल्होसारको शुभकामना": "audio/5c95d24e23.mp3?v=d10b4456",

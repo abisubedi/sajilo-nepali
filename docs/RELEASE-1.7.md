@@ -14,6 +14,7 @@ them it also brings everything from 1.6.
 - **Tablets:** on iPad and Android tablets (and opened foldables) the home screen has two columns,
   with Pandu's card and the chapter grid on the left and the walk through Nepal on the right.
   Lessons sit in the middle of the big screen with bigger cards and pairs.
+- **Festival greetings:** in the festival corner, from 10 days before each big festival: what to say to family (🔊) and three words for it.
 - **Dark colours:** ⚙️ Settings → 🌙 Dark colours: from 7:30 pm (as before), like the phone, always dark or always light.
 - **Frosted-glass look:** a floating tab bar and soft glass bars.
 - **Words learned, week by week:** a chart in the grown-ups' area.
@@ -30,6 +31,7 @@ NEW in 1.7
 • Pandu's word of the day on your home screen: add the new widget for a fresh Nepali word every day, with how to say it
 • More room on iPad: a two-column home with Pandu beside you as you walk through Nepal, and bigger lessons
 • Calm dark colours for bedtime: in Settings, choose from 7:30 pm, like your iPhone or iPad, always dark or always light
+• Festival greetings: before each big festival, Pandu teaches what to say to your family, like ल्होसारको शुभकामना! and विजया दशमीको शुभकामना!
 • For grown-ups: a weekly chart of the words your child knows
 • A fresh, softer look with a floating tab bar
 • Lessons fit better on small iPhones
@@ -41,7 +43,7 @@ No ads, no tracking, and everything still works offline.
 ## Release notes for Google Play (max 500 characters; copy and paste)
 
 ```
-NEW: Pandu's word of the day home-screen widget. Step into every chapter and tap its painted scene. Couch mode: two kids play together on one screen. Pandu's weekly challenge, 13 new phrase lessons and the new Tiku story. A two-column home on tablets, calm dark colours for bedtime and a weekly progress chart for grown-ups. Back skips the opening scene. Lessons fit better on small phones. No ads, no tracking, works offline.
+NEW: Pandu's word of the day home-screen widget. Step into every chapter and tap its painted scene. Couch mode: two kids play together on one screen. Pandu's weekly challenge, 13 new phrase lessons and the new Tiku story. Festival greetings to say to family. A two-column home on tablets, dark colours for bedtime and a weekly progress chart. Back skips the opening scene. Lessons fit better on small phones. No ads, no tracking, works offline.
 ```
 
 ## Promotional text (App Store, max 170, can be changed any time)

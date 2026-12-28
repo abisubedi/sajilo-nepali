@@ -4,9 +4,9 @@
 under "New app features for 1.8" in `FEATURES_NOT_IN_APP_YET` (`public/index.html`), so sajilonepali.app only gets it
 once 1.8 is live.
 
-## Done
+## Moved into 1.7
 
-- **`fest-greet-18`: Festival greetings.** In the festival corner, from 10 days before a festival until it ends: the
+- **`fest-greet-17`: Festival greetings** (first built for 1.8; the owner moved it into 1.7 on 28 Dec 2026). In the festival corner, from 10 days before a festival until it ends: the
   greeting to say to family (🔊, with how to say it and the English) and three words that go with the festival.
   All 12 big festivals: Tamu and Sonam Lhosar (ल्होसारको शुभकामना!), Maghe Sankranti, Maha Shivaratri, Holi, Nepali
   New Year, Buddha Jayanti, Janai Purnima, Teej, Dashain (विजया दशमीको शुभकामना!), Tihar (शुभ दीपावली!) and Chhath.

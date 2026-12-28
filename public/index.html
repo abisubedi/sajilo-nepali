@@ -1245,7 +1245,7 @@ html.lp-app .lp-nav .lp-in-nav { justify-content: center; } html:not(.lp-app) .l
 .s-end .lp-ctas { justify-content: center; } .s-end .lp-try { background: #fff; color: #b9541a; box-shadow: 0 5px 0 #f3c9a7; }
 .lp-foot { margin-top: 28px; color: #fff4e6; font-weight: 700; font-size: 14px; } .lp-foot a { color: #fff; }
 .nobr { white-space: nowrap; } .greet .im-pandu { display: block; }
-/* fest-greet-18 */
+/* fest-greet-17 */
 .fg-card { display: flex; gap: 14px; align-items: flex-start; background: #fff8e1; border: 2px solid #f3d37a; border-radius: 20px; padding: 14px 16px; margin: 12px 0; box-shadow: 0 4px 0 #f3d37a; }
 .fg-ico { font-size: 40px; line-height: 1; flex: none; } .fg-ico img { width: 56px; height: 56px; }
 .fg-main { min-width: 0; flex: 1; } .fg-when { display: block; font-weight: 700; color: #6b4a00; margin-bottom: 4px; }
@@ -2145,13 +2145,13 @@ const FEATURES_NOT_IN_APP_YET = [
   "polish-17",   // small polish: "2-minute" never splits, "I'm Pandu." on its own line, "Tap 4 cards" in English digits
   "small-17",    // small phones: Meet the words fits as a 2×2 grid above the button, a shorter button label, the festival chip keeps its name
   "whatsnew-17", // apps: a one-time "What's new" sheet after updating (Tiku story, couch mode, weekly challenge, Nepal walk), skippable
-  // New app features for 1.8 go here (after the 1.7 ones, so the 1.7 names can be removed on their own when 1.7 is live).
-  "fest-greet-18", // festival corner: the festival's greeting to say to family (🔊) and three words that go with it, from 10 days before until it ends
+  "fest-greet-17", // festival corner: the festival's greeting to say to family (🔊) and three words that go with it, from 10 days before until it ends
   "widget-17",   // apps: "Pandu's word of the day" home-screen widget (iPhone/iPad and Android); the app hands it the next 7 days' words
   "progress-17", // grown-ups: "📈 Words learned, week by week", a bar chart of the last 8 weeks (words known and lessons each week), from a weekly snapshot P.grow
   "dark-17",     // ⚙️ Settings → 🌙 Dark colours: from 7:30 pm (as now), like the phone's dark mode, always dark or always light (per device, sn-theme)
   "glass-17",    // a soft frosted-glass look for the bars that float over the page: a floating tab bar, the small chapter bar, the Back to chapters bar, the lesson's Check bar
   "tablet-17",   // tablets and wide screens (900 px and up): the home screen in two columns, Pandu's card and the chapter grid on the left, the walk through Nepal on the right
+  // New app features for 1.8 go here.
 ];
 const featureOn = name => NATIVE || !!window.SN_TEST || !!window.SN_PREVIEW || !FEATURES_NOT_IN_APP_YET.includes(name);
 document.documentElement.classList.toggle("tile-drag", featureOn("tile-drag"));
@@ -2259,7 +2259,7 @@ if (featureOn("car-voice")) Object.assign(AUDIO, window.AUDIO_13_CAR || {});
 if (featureOn("lullaby")) Object.assign(AUDIO, window.AUDIO_13_NEW || {});   // 1.3: new lines (lullabies, riddles, Deusi-Bhailo, family cheers)   // 1.3: Car ride questions, intro and cheers re-recorded in Abi's voice
 if (featureOn("voice-15")) Object.assign(AUDIO, window.AUDIO_15 || {});
 if (featureOn("more-16")) Object.assign(AUDIO, window.AUDIO_16 || {});
-if (featureOn("fest-greet-18")) Object.assign(AUDIO, window.AUDIO_18 || {});   // 1.8: festival greetings and words   // 1.6: the new phrases, in the same warm voice   // 1.5: the remaining older-voice lines in the new warm voice
+if (featureOn("fest-greet-17")) Object.assign(AUDIO, window.AUDIO_18 || {});   // 1.7: festival greetings and words   // 1.6: the new phrases, in the same warm voice   // 1.5: the remaining older-voice lines in the new warm voice
 const SPEECH = {};   // key -> text for the device voice
 let voice = null;
 function pickVoice() {
@@ -5333,7 +5333,7 @@ function renderFest() {
     <h3 class="kin-h">🏅 My festival badges</h3>
     <div class="fest-badges">${FEST_ACTS.map(a => `<span class="fest-badge${B[a.id] ? " got" : ""}" title="${esc(a.en)}"><i>${a.ico}</i><small>${B[a.id] ? `<span lang="ne">${esc(a.ne)}</span> ${esc(B[a.id])}` : "Not yet"}</small></span>`).join("")}</div>`;
 }
-/* fest-greet-18: what to say to family for each festival (🔊), and three words that go with it.
+/* fest-greet-17: what to say to family for each festival (🔊), and three words that go with it.
    Shown in the festival corner from 10 days before a festival until it ends. Recordings in audio-18.js (and the app's existing words). */
 const FEST_GREET = {
   "Tamu Lhosar": ["ल्होसारको शुभकामना!", "lhosaarko shubhakaamanaa!", "Happy Lhosar!", [["नयाँ वर्ष", "nayaa barsha", "new year"], ["नाच", "naach", "dance"], ["गीत", "geet", "song"]]],
@@ -5350,7 +5350,7 @@ const FEST_GREET = {
   "Chhath": ["छठ पर्वको शुभकामना!", "chhath parbako shubhakaamanaa!", "Happy Chhath!", [["सूर्य", "surya", "sun"], ["पूजा", "pujaa", "worship"], ["फूल", "phool", "flower"]]],
 };
 function festGreetHTML() {
-  if (!featureOn("fest-greet-18")) return "";
+  if (!featureOn("fest-greet-17")) return "";
   const d0 = isoToday(), soon = (window.FESTIVALS || []).filter(x => FEST_GREET[x.en] && x.to >= d0 && festDays(x) <= 10).sort((a, b) => a.from < b.from ? -1 : 1)[0];
   if (!soon) return "";
   const [ne, rom, en, words] = FEST_GREET[soon.en], on = soon.from <= d0, n = festDays(soon);
