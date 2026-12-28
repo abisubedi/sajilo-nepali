@@ -1,6 +1,6 @@
 # App 1.8: plan (draft, 28 Dec 2026)
 
-1.8 comes after 1.7 is live on both stores. Every 1.8 feature is gated with `featureOn("<name>-18")` and listed
+1.8 comes after 1.7 is live on both stores, and goes to the App Store and Google Play together, on the same day. Every 1.8 feature is gated with `featureOn("<name>-18")` and listed
 under "New app features for 1.8" in `FEATURES_NOT_IN_APP_YET` (`public/index.html`), so sajilonepali.app only gets it
 once 1.8 is live.
 
