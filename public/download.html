@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Sajilo Nepali · iPhone, iPad and Android</title>
+<meta name="description" content="Download Sajilo Nepali, everyday spoken Nepali with Pandu the red panda, on the App Store or Google Play.">
+<meta property="og:title" content="Get Sajilo Nepali on your phone or tablet">
+<meta property="og:description" content="Everyday spoken Nepali with Pandu the red panda. Chapter 1 is free. iPhone, iPad and Android.">
+<meta property="og:image" content="https://sajilonepali.app/og-image.jpg?v=3">
+<meta property="og:url" content="https://sajilonepali.app/download">
+<meta name="theme-color" content="#1d4f9e">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/stores.js"></script>
+<script>
+/* /download: one link for social posts. iPhone and iPad go straight to the App Store, Android to Google Play,
+   computers see the two buttons below. Add ?stay to see the page on a phone without being sent on.
+   The private test site never links to a store: it goes to its own home page instead. */
+(function () {
+  var h = location.hostname;
+  if (/^testpage\./.test(h) || /\.workers\.dev$/.test(h)) { location.replace("/"); return; }
+  if (/[?&]stay\b/.test(location.search)) return;
+  var S = window.STORES || {}, ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (ios && S.apple) location.replace(S.apple);
+  else if (android && S.google && S.googlePublic) location.replace(S.google);
+})();
+</script>
+<style>
+  @font-face { font-family: Baloo; src: url(/fonts/baloo2-latin-983902.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: Baloo; src: url(/fonts/baloo2-devanagari-e3e5fc.woff2) format("woff2"); font-display: swap; unicode-range: U+0900-097F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 17px/1.5 -apple-system, system-ui, sans-serif; color: #1f2a44; background: #e8f4ff;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
+  .flags { position: fixed; top: 0; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(90deg, #2f6fd6 0 40px, #fff 40px 80px, #e2453c 80px 120px, #2fa75a 120px 160px, #f6b71c 160px 200px); }
+  .card { background: #fff; border-radius: 28px; padding: 28px 22px 24px; max-width: 460px; width: 100%; box-shadow: 0 6px 0 rgba(31, 42, 68, .12), 0 10px 30px rgba(31, 42, 68, .1); }
+  .pandu { width: 120px; height: 120px; border-radius: 50%; }
+  h1 { font: 800 32px/1.1 Baloo, system-ui, sans-serif; margin: 10px 0 2px; } h1 span { display: block; font-size: 20px; color: #1d4f9e; }
+  p { margin: 8px 0; } .small { color: #5a6780; font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 18px 0 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; text-decoration: none; border-radius: 14px; padding: 8px 18px 8px 12px; min-height: 58px; border: 1px solid #555; box-shadow: 0 5px 0 #444; }
+  .badge:active { transform: translateY(4px); box-shadow: 0 1px 0 #444; }
+  .badge svg { width: 28px; height: 28px; } .badge span { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+  .badge small { font: 600 11px system-ui, sans-serif; } .badge b { font: 600 22px system-ui, sans-serif; white-space: nowrap; }
+  .try { display: inline-block; margin-top: 10px; font-weight: 800; color: #1d4f9e; }
+  .price { display: inline-block; background: #fff4d6; border: 2px solid #e8c66a; border-radius: 12px; padding: 4px 12px; font-weight: 800; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="flags"></div>
+<main class="card">
+  <img class="pandu" src="/img/pandu-wave.webp" alt="Pandu the red panda waving">
+  <h1>Sajilo Nepali<span lang="ne">सजिलो नेपाली</span></h1>
+  <p>Everyday spoken Nepali with Pandu the red panda, for the whole family.</p>
+  <div class="badges" id="badges">
+    <a class="badge" id="asBadge" href="https://apps.apple.com/us/app/sajilo-nepali/id6834950092" aria-label="Download Sajilo Nepali on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+    <a class="badge" id="gpBadge" href="https://play.google.com/store/apps/details?id=app.sajilonepali" aria-label="Get Sajilo Nepali on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M4 2.6 13.6 12 4 21.4c-.4-.2-.6-.6-.6-1.1V3.7c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.7 15.1-3.1-3.1 3.1-3.1 3.6 2c1 .6 1 1.6 0 2.2z"/><path fill="#ea4335" d="M4 21.4 13.6 12l3.1 3.1L5.3 21.6c-.5.3-.9.2-1.3-.2z"/><path fill="#4285f4" d="M4 2.6c.4-.4.8-.5 1.3-.2l11.4 6.5-3.1 3.1z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+  </div>
+  <p><span class="price">Chapter 1 free<br>7-day free trial · $1.99/mo or $14.99/yr</span></p>
+  <p class="small">On a computer? Open <b>sajilonepali.app/download</b> on your phone or tablet, or search “Sajilo Nepali” in your app store.</p>
+  <a class="try" href="/">Try Chapter 1 free in your browser →</a>
+</main>
+<script>
+  /* links come from stores.js, so a store link only ever changes in one place; Google Play hides if it ever goes non-public */
+  (function () { var S = window.STORES || {};
+    if (S.apple) document.getElementById("asBadge").href = S.apple;
+    if (S.google) document.getElementById("gpBadge").href = S.google;
+    if (!S.googlePublic) document.getElementById("gpBadge").remove(); })();
+</script>
+</body>
+</html>
