@@ -39,11 +39,21 @@ const page=(w,h,kind,c,img,land)=>{const dark=c[7]==='dark',fg=dark?'#1f2a44':'#
  .ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:${rad-bez}px;display:block}
  </style></head><body><div class="flags"></div><div class="cap"><div class="eb">${c[1]}</div><h1>${c[2]}<span>${c[3]}</span></h1><p>${c[4]}</p></div>
  <div class="ph"><img src="data:image/png;base64,${img}"></div></body></html>`};
-(async()=>{const b=await chromium.launch();
-for(const [sz,w,h,dpr,kind,out,land] of SIZES){const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr});const p=await ctx.newPage();
- for(let c of C){const f=`${RAW}/${kind}-${c[0]}.png`;if(!fs.existsSync(f))continue;
+// Google Play order (owner, 31 Dec 2026): Grandparent Bridge and Listen & Tap right after the opener, in slots 2 and 3
+const GP_ORDER=['01-opener','07-voices','06-lesson','02-couch','03-widget','04-progress','05-home','08-play','09-dark','10-story'];
+// a long caption pushes the device frame down (and shrinks it to fit) so the frame never covers the caption
+const unclash=()=>{const cap=document.querySelector('.cap'),ph=document.querySelector('.ph');if(!cap||!ph||cap.style.textAlign==='left')return;
+ const H=innerHeight,W=innerWidth,cb=cap.getBoundingClientRect().bottom,gap=Math.round(H*0.025),r=ph.getBoundingClientRect();
+ if(cb+gap<=r.top)return;const ratio=r.height/r.width,top=cb+gap,fh=Math.min(r.height,H-top+r.height*0.18),fw=fh/ratio;
+ ph.style.top=top+'px';ph.style.height=fh+'px';ph.style.width=fw+'px';ph.style.left=((W-fw)/2)+'px';};
+(async()=>{const b=await chromium.launch();const GPONLY=!!process.env.GP_ONLY;
+for(const [sz,w,h,dpr,kind,out,land] of SIZES){if(GPONLY&&out!==GP)continue;const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr});const p=await ctx.newPage();
+ const list=out===GP?GP_ORDER.map(id=>C.find(c=>c[0]===id)):C;let n=0;
+ if(out===GP)fs.readdirSync(GP).filter(f=>f.startsWith(sz+'-')&&f.endsWith('.jpg')).forEach(f=>fs.unlinkSync(GP+'/'+f));
+ for(let c of list){const f=`${RAW}/${kind}-${c[0]}.png`;if(!fs.existsSync(f))continue;
   if(c[0]==='05-home'&&!['phone','aphone'].includes(kind))c=TAB_HOME;
-  await p.setContent(page(w,h,kind,c,fs.readFileSync(f).toString('base64'),land));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);
-  await p.screenshot({path:`${out}/${sz}-${c[0]}.jpg`,type:'jpeg',quality:90});}
+  await p.setContent(page(w,h,kind,c,fs.readFileSync(f).toString('base64'),land));await p.evaluate(()=>document.fonts.ready);await p.evaluate(unclash);await p.waitForTimeout(150);
+  n++;const name=out===GP?`${sz}-${String(n).padStart(2,'0')}-${c[0].slice(3)}`:`${sz}-${c[0]}`;
+  await p.screenshot({path:`${out}/${name}.jpg`,type:'jpeg',quality:90});}
  await ctx.close();console.log(sz,'done')}
 await b.close()})();

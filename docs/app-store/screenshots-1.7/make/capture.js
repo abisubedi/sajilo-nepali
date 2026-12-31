@@ -24,7 +24,8 @@ const SHOTS=[
  ['10-story',`const t=TALES.find(t=>t.id==='tiku');S.story=allStories().indexOf(t);S.page=7;S.screen='story';render();scrollTo(0,0);`,async p=>{await p.waitForTimeout(900)}],
 ];
 (async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP app.example 127.0.0.1:8766']});
-for(const [dn,[dev,plat]] of Object.entries(DEV)){
+const ONLY=(process.env.DEVS||'').split(',').filter(Boolean);
+for(const [dn,[dev,plat]] of Object.entries(DEV)){ if(ONLY.length&&!ONLY.includes(dn)) continue;
  for(const [name,js,after,only] of SHOTS){
   const phone=dn==='phone'||dn==='aphone'; if(only==='phones'&&!phone) continue; const pick=process.argv.slice(2); if(pick.length&&!pick.includes(name)) continue;
   const c=await b.newContext({...dev,serviceWorkers:'block'});const p=await c.newPage();p.setDefaultTimeout(8000);const errs=[];p.on('pageerror',e=>errs.push(e.message));

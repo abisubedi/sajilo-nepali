@@ -57,8 +57,10 @@ Privacy policy: https://sajilonepali.app/privacy
 - **App icon:** `app-icon-512.png` (512 × 512)
 - **Feature graphic:** `feature-graphic-1024x500.png` (1024 × 500)
 - **Phone screenshots (1.7):** `screenshots-1.7/phone-01 … phone-10` (1080 × 1920). Upload all 10 in number order; the first 3 show in search.
-- **7-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-7in-01 … 10` (1200 × 1920, 9 pictures).
-- **10-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-10in-01 … 10` (2560 × 1600 landscape, 9 pictures).
+  Order (owner, 31 Dec 2026): 01 Step into every chapter, 02 Grandparent Bridge, 03 Listen & Tap, 04 Couch mode, 05 Widget, 06 Words learned each week,
+  07 Walk through Nepal, 08 Pandu's weekly challenge, 09 Dark colours, 10 Stories. Tablets: the same order without the widget (9 pictures).
+- **7-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-7in-01 … 09` (1200 × 1920, 9 pictures).
+- **10-inch tablet screenshots (1.7):** `screenshots-1.7/tablet-10in-01 … 09` (2560 × 1600 landscape, 9 pictures).
 - (The older 1.5 phone set in `screenshots/` is no longer used.)
 
 ## Store settings

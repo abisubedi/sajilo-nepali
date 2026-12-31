@@ -12,7 +12,7 @@ window.HOME_QUESTS = [
   { ne: "तपाईंलाई कस्तो छ?", rom: "tapaainlaai kasto chha?", en: "How are you?", go: "📞 Call or video-call Hajuraama or Hajurbaa and ask:" },
   { ne: "शुभ रात्रि!", rom: "shubha raatri!", en: "Good night!", go: "🌙 Bedtime quest! Say good night to everyone at home:", when: "eve" },
   { ne: "फेरि भेटौँला", rom: "pheri bhetaunlaa", en: "See you again", go: "👋 When a guest leaves, say:" },
-  { ne: "माफ गर्नुहोस्", rom: "maaph garnuhos", en: "Excuse me / Sorry", go: "😊 If you bump into someone today, say:" }
+  { ne: "माफ गर्नुहोस्", rom: "maaf garnuhos", en: "Excuse me / Sorry", go: "😊 If you bump into someone today, say:" }
 ];
 // fast-tracks: 3-minute survival modules for visits and trips (phrases come from the First Steps lessons, recordings included)
 window.FASTTRACKS = [
