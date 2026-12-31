@@ -1010,6 +1010,18 @@ input, textarea, .share-text, [contenteditable] { -webkit-user-select: text; use
 .feedback { padding-bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
 /* Parental gate */
 .gate { text-align: center; }
+/* Design review (31 Dec 2026), against nine design books: readable sizes, 44-point taps, clear contrast and tappable-looking chips */
+.jump .jp-name, .jp-name { font-size: 12px; }                                  /* chapter names under the grid pictures: 10.5 → 12 px */
+@media (max-width: 380px) { .jump .jp-name { font-size: 11.5px; } }            /* the narrowest phones keep every name on its tile */
+.jp-prog { font-size: 11px; } .jp-prog .num-latin { font-size: 10px; opacity: .85; }   /* progress "०/८ · 0/8": the small 0/8 was 8 px */
+html.ui-polish-16 .bottom-nav .nav-label .nl-en, .bottom-nav .nl-en { font-size: 12px; opacity: .95; }                                       /* tab labels: 11.5 → 12 px */
+.gr-col .gr-d { font-size: 12px; }                                              /* chart dates in the grown-ups' area: 11 → 12 px */
+html .lp-tiles .free { background: #1e7a3f; }                                         /* landing "FREE" tags: white on deeper green, about 5:1 (was 3.1:1) */
+#openPlayers, #openFestCount, .ch-goal, #openVoices, #openPhrases, #openPride, #openGuide, #offlineAudio, #saveCode, #loadCode { min-height: 44px; }   /* Apple's 44-point taps */
+#openSettings.gear-btn { width: 44px; height: 44px; min-width: 44px; }
+.stat-btn { transition: transform .1s; } .stat-btn:active, .ch-goal:active { transform: translateY(2px); }   /* chips press in when tapped */
+.lp-note .lp-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 8px 14px; border: 2px solid rgba(246, 183, 28, .7); border-radius: 999px; background: rgba(246, 183, 28, .12); text-decoration: none; }   /* "See all 700+ words" is a proper button */
+.lp-foot a { display: inline-block; padding: 10px 8px; min-height: 44px; }      /* Privacy and Help links: 26 → 44 px tall */
 /* Chapter 1 fixes (31 Dec 2026), for every screen that uses these parts */
 .lesson-top .x { width: 44px; height: 44px; flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%; background: rgba(127, 140, 170, .14); position: relative; z-index: 3; font-size: 24px; }   /* the ✕ always shows: its own soft round background, whatever is behind it */
 html.eve .lesson-top .x, body.night .lesson-top .x { background: rgba(243, 234, 214, .16); }
